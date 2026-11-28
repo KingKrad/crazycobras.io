@@ -1741,6 +1741,16 @@ body[data-screen="christmas"] .screen.active#s-christmas { background: none; bor
 .themed-mode.tm-xmas .tm-tag { background: #c8202a; color: #fff6e0; }
 .car-card.event { border-color: #c8202a; box-shadow: 0 0 0 2px #ffd23a inset; }
 .car-card.event button.tag.locked { cursor: pointer; }
+/* the CHRISTMAS '26 rarity: red and green, candy-cane striped */
+.rar.rxmas { color: #fff6e0; background: linear-gradient(90deg, #a3161c 50%, #146b34 50%); border: 2px solid transparent; border-image: repeating-linear-gradient(45deg, #ff3b3b 0 3px, #2ee06a 3px 6px) 2; text-shadow: 1px 1px 0 #000; }
+.car-card.rar-xmas { border-color: transparent; border-image: repeating-linear-gradient(45deg, #d42020 0 6px, #1f9a46 6px 12px) 4; box-shadow: none; }
+.car-card.owned.rar-xmas { box-shadow: -6px 0 16px rgba(212, 32, 32, 0.45), 6px 0 16px rgba(31, 154, 70, 0.45); }
+.car-card.rar-xmas:hover { border-color: transparent; }
+.car-reveal.rxmas { --rc: #d42020; }
+.car-reveal.rxmas .cr-box { border-color: transparent; border-image: repeating-linear-gradient(45deg, #d42020 0 8px, #1f9a46 8px 16px) 4; }
+.car-reveal.rxmas.open .cr-box { box-shadow: -18px 0 50px rgba(212, 32, 32, 0.6), 18px 0 50px rgba(31, 154, 70, 0.6); }
+.car-reveal.rxmas .cr-kicker { color: #2ee06a; }
+.car-reveal.rxmas .cr-light { background: radial-gradient(ellipse at 30% 100%, #d42020, transparent 55%), radial-gradient(ellipse at 70% 100%, #1f9a46, transparent 55%); }
 /* every mode's home fits the screen below the top bar (the map behind it fills the rest), so its start
    button is in view without scrolling, on desktop too */
 body .screen.mode-lobby.active { min-height: calc(100dvh - var(--place-top, 180px) - 14px) !important; }

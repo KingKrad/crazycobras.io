@@ -144,22 +144,26 @@ export const PREMIUM = [
 CARS.push(...PREMIUM);
 // EVENT cars: won in a limited-time mode, then never again. Like premium cars they don't count towards the
 // GARAGE %, and they only show in the garage while their event is on (or once they're yours).
+const XMAS26 = "CHRISTMAS '26";
 export const EVENT_CARS = [
   // finish 5 races in the CHRISTMAS mode (Christmas 2026): Santa's own sleigh, with its reindeer, and a
   // trail of sparkles. As fast as a middle class S car.
   // and four only Santa's presents can drop (about 1 present in 25): drop: true
-  { ...C("candycane26", "CANDY CANE ROADSTER", "B", 0, 1, 2, "roadster", "#f4f4f4", "#d42020"), event: "xmas", drop: true, rarity: "LEGENDARY", fx: "sparkle", hiRes: true },
-  { ...C("gingerbug26", "GINGERBREAD BUG", "C", 0, 1, 2, "micro", "#b8732e", "#fff6ec"), event: "xmas", drop: true, rarity: "EPIC", fx: "sparkle", hiRes: true },
-  { ...C("plow26", "NORTH POLE SNOWPLOW", "C", 0, 1, 2, "van", "#f4f4f4", "#1f6a3a"), event: "xmas", drop: true, rarity: "EPIC", fx: "sparkle", hiRes: true },
-  { ...C("rudolph26", "RED-NOSED HOT HATCH", "A", 0, 1, 3, "hatch", "#8a5a32", "#d42020"), event: "xmas", drop: true, rarity: "LEGENDARY", fx: "sparkle", hiRes: true },
-  { ...C("sleigh26", "CHRISTMAS '26 SANTA'S SLEIGH", "S", 0, 1, 4, "hyper", "#c8202a", "#ffd23a"), event: "xmas", rarity: "LEGENDARY", fx: "sparkle", hiRes: true },
+  { ...C("candycane26", "CANDY CANE ROADSTER", "B", 0, 1, 2, "roadster", "#f4f4f4", "#d42020"), event: "xmas", drop: true, rarity: XMAS26, fx: "sparkle", hiRes: true },
+  { ...C("gingerbug26", "GINGERBREAD BUG", "C", 0, 1, 2, "micro", "#b8732e", "#fff6ec"), event: "xmas", drop: true, rarity: XMAS26, fx: "sparkle", hiRes: true },
+  { ...C("plow26", "NORTH POLE SNOWPLOW", "C", 0, 1, 2, "van", "#f4f4f4", "#1f6a3a"), event: "xmas", drop: true, rarity: XMAS26, fx: "sparkle", hiRes: true },
+  { ...C("rudolph26", "RED-NOSED HOT HATCH", "A", 0, 1, 3, "hatch", "#8a5a32", "#d42020"), event: "xmas", drop: true, rarity: XMAS26, fx: "sparkle", hiRes: true },
+  { ...C("sleigh26", "CHRISTMAS '26 SANTA'S SLEIGH", "S", 0, 1, 4, "hyper", "#c8202a", "#ffd23a"), event: "xmas", rarity: XMAS26, fx: "sparkle", hiRes: true },
 ];
 CARS.push(...EVENT_CARS);
 // today's premium car (UTC day), the same on every device and on the server
 export const premiumFor = (day) => PREMIUM[((Math.round((Date.parse(day + "T00:00:00Z") - Date.parse("2026-01-01T00:00:00Z")) / 86400000) % PREMIUM.length) + PREMIUM.length) % PREMIUM.length];
 
-// Rarity, apart from the speed class: COMMON, RARE, EPIC, LEGENDARY (the answer-tier colours)
-export const RARITIES = { COMMON: 1, RARE: 3, EPIC: 4, LEGENDARY: 5, "ONE OF A KIND": 5 };
+// Rarity, apart from the speed class: COMMON, RARE, EPIC, LEGENDARY (the answer-tier colours), and the
+// Christmas 2026 event's own rarity (red and green), celebrated like a LEGENDARY.
+export const RARITIES = { COMMON: 1, RARE: 3, EPIC: 4, LEGENDARY: 5, "ONE OF A KIND": 5, "CHRISTMAS '26": 5 };
+// the CSS class suffix for a car's rarity: the tier number, or a word for the event rarities
+export const rarityClass = (car) => (rarityOf(car) === "CHRISTMAS '26" ? "xmas" : String(RARITIES[rarityOf(car)]));
 export function rarityOf(car) {
   if (car.giftOnly) return "ONE OF A KIND";
   if (car.rarity) return car.rarity;

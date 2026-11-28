@@ -466,7 +466,7 @@ test("the car collection: about 80 to earn, rarities, premium cars no faster tha
   const { CARS, COLLECTION, PREMIUM, rarityOf, paintsFor } = await import("../public/vroomillion/js/cars.js");
   assert.ok(COLLECTION.length >= 75, String(COLLECTION.length));
   assert.equal(new Set(CARS.map((c) => c.id)).size, CARS.length, "unique ids");
-  for (const c of CARS) assert.ok(["COMMON", "RARE", "EPIC", "LEGENDARY", "ONE OF A KIND"].includes(rarityOf(c)), c.id);
+  for (const c of CARS) assert.ok(["COMMON", "RARE", "EPIC", "LEGENDARY", "ONE OF A KIND", "CHRISTMAS '26"].includes(rarityOf(c)), c.id);
   for (const p of PREMIUM) {
     const top = Math.max(...CARS.filter((c) => c.cls === p.cls && !c.premium && !c.giftOnly && !c.exclusive).map((c) => c.power));
     assert.ok(p.power < top, `${p.id} must not be the best of class ${p.cls}`);
@@ -504,5 +504,5 @@ test("the Christmas cars: event cars outside the garage collection, four from pr
   const { EVENT_CARS, COLLECTION, rarityOf } = await import("../public/vroomillion/js/cars.js");
   assert.equal(EVENT_CARS.filter((c) => c.drop).length, 4);
   assert.ok(EVENT_CARS.some((c) => c.id === "sleigh26" && !c.drop));
-  for (const c of EVENT_CARS) { assert.ok(!COLLECTION.includes(c), c.id); assert.ok(c.power > 1, c.id + " power"); assert.ok(rarityOf(c)); }
+  for (const c of EVENT_CARS) { assert.ok(!COLLECTION.includes(c), c.id); assert.ok(c.power > 1, c.id + " power"); assert.equal(rarityOf(c), "CHRISTMAS '26", c.id); }
 });

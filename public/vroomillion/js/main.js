@@ -1,4 +1,4 @@
-import { CARS, CLASSES, GIFT_CARS, EVENT_CARS, carById, carSprite, painted, paintsFor, rarityOf, RARITIES, COLLECTION, PREMIUM, premiumFor, fairCar } from "./cars.js";
+import { CARS, CLASSES, GIFT_CARS, EVENT_CARS, carById, carSprite, painted, paintsFor, rarityOf, rarityClass, RARITIES, COLLECTION, PREMIUM, premiumFor, fairCar } from "./cars.js";
 import {
   TIERS, ROUNDS, ANSWER_SECONDS, buildIndex, judge, metresFor, applyFenderBender, effectTier, EQUAL_CAR, CRAZY_METRES, tossWinner, roundMetres,
   payout, soloPayout, exampleAnswer,
@@ -2169,7 +2169,7 @@ function checkCollection() {
 }
 
 // RARITY badge, in the answer-tier colours
-const rarityBadge = (car) => h("span", { class: "rar r" + RARITIES[rarityOf(car)], text: rarityOf(car) });
+const rarityBadge = (car) => h("span", { class: "rar r" + rarityClass(car), text: rarityOf(car) });
 
 // TODAY'S DEALS: three cars you don't own yet, near what you can afford, 20-40% off. Picked once a day
 // (so they don't shuffle as your cash changes) and kept in the save.
@@ -2259,7 +2259,7 @@ function renderGarage() {
                 "aria-label": `Buy ${car.name} for ${money(price)}`,
                 onclick: () => buy(car, price),
               });
-      grid.append(h("div", { class: "car-card" + (owned ? " owned" : "") + (equipped ? " is-equipped" : "") + (car.giftOnly ? " gift" : "") + (car.premium ? " premium" : "") + (car.event ? " event" : "") + " rar-" + RARITIES[rarityOf(car)] },
+      grid.append(h("div", { class: "car-card" + (owned ? " owned" : "") + (equipped ? " is-equipped" : "") + (car.giftOnly ? " gift" : "") + (car.premium ? " premium" : "") + (car.event ? " event" : "") + " rar-" + rarityClass(car) },
         car.giftOnly ? h("div", { class: "tag gift-tag", text: "★ ADMIN GIFT · ONE OF A KIND" }) : rarityBadge(car),
         spriteCanvas(car, 4), h("div", { class: "car-name", text: car.name }), statLine(car), action,
         owned ? levelRow(car) : null));
@@ -2348,7 +2348,7 @@ function revealCar(car, milestones = [], kicker = "NEW CAR!") {
   const rar = rarityOf(car);
   const tier = RARITIES[rar];
   const close = () => { pop.remove(); if (current === "garage") renderGarage(); };
-  const pop = h("div", { class: `car-reveal r${tier}`, role: "dialog", "aria-modal": "true", "aria-label": `New car: ${car.name}` },
+  const pop = h("div", { class: `car-reveal r${rarityClass(car)}`, role: "dialog", "aria-modal": "true", "aria-label": `New car: ${car.name}` },
     h("div", { class: "cr-box" },
       h("div", { class: "cr-kicker", text: kicker }),
       h("div", { class: "cr-stage" }, h("div", { class: "cr-light" }), spriteCanvas(car, 7), h("div", { class: "cr-door" })),
