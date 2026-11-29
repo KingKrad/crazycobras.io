@@ -447,8 +447,10 @@ test("daily order: fixed, every daily family at most once, seven groups a race, 
   }
   // nearly every listed family still exists, and nearly every daily family is listed (run tools/daily-order.mjs)
   assert.ok([...seen].filter((id) => !byId.has(id)).length < 20);
-  // (word games beyond one a race wait for more prompts)
-  assert.ok(poolFamilies("daily").filter((f) => !seen.has(f.id) && !isWordGame(f)).length < 50, "run node tools/daily-order.mjs");
+  // (word games and one-artist prompts beyond one a race wait for more prompts; a family with only its dozen obvious answers stays
+  // out of new daily races: tools/daily-order.mjs dailyCheckable)
+  const { dailyCheckable } = await import("../tools/daily-order.mjs");
+  assert.ok(poolFamilies("daily").filter((f) => !seen.has(f.id) && !isWordGame(f) && !f.single && dailyCheckable(f)).length < 50, "run node tools/daily-order.mjs");
   // the start day gets the first line
   assert.deepEqual(dailyRace(DAILY_START).map((x) => x.family.id), DAILY_ORDER[0].split(","));
 });

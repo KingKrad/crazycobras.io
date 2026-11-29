@@ -38,6 +38,10 @@ import { W27 } from "./w27.js";
 import { W28 } from "./w28.js";
 import { W29 } from "./w29.js";
 import { W30 } from "./w30.js";
+import { K01 } from "./k01.js";
+import { K02 } from "./k02.js";
+import { K03 } from "./k03.js";
+import { K04 } from "./k04.js";
 import { GEO, GEO_JOIN } from "./geo.js";
 import { GEO_EXTRA } from "./geoextra.js";
 import { FILM, FILM_JOIN } from "./film.js";
@@ -46,7 +50,7 @@ import { SPORT, SPORT_JOIN } from "./sport.js";
 import { XMAS, XMAS_JOIN } from "./xmas.js";
 
 export const TOPICS = ["food", "drink", "animals", "places", "people", "music", "screen", "sports", "brands", "science", "objects", "wild"];
-export const SOURCES = [EXISTING, CAR, W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, GEO, GEO_EXTRA, FILM, MUSIC, SPORT, XMAS];
+export const SOURCES = [EXISTING, CAR, W01, W02, W03, W04, W05, W06, W07, W08, W09, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, K01, K02, K03, K04, GEO, GEO_EXTRA, FILM, MUSIC, SPORT, XMAS];
 
 export function parseCatalog(texts) {
   const fams = [];
