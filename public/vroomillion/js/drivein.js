@@ -61,7 +61,7 @@ export class DriveInScene {
   coverTop() { return this.H * 0.44 - 6 * this.u; }
   setRacers(list) {
     if (!list.some((r) => r.label === "")) this.lobby = false;
-    this.racers = list.map((r, i) => ({ ...r, dist: 0, boost: 0, nitro: false, roll: 0, lane: list.length > 1 ? (i ? 0.58 : 0.42) : 0.5, honk: 0 }));
+    this.racers = list.map((r, i) => ({ ...r, dist: 0, boost: 0, roll: 0, lane: list.length > 1 ? (i ? 0.58 : 0.42) : 0.5, honk: 0 }));
     this.rows = 0; this.cards = []; this.particles = []; this.show = null; this.fin = null;
   }
   anchor(i) {
@@ -77,9 +77,9 @@ export class DriveInScene {
       this.cardsDone = resolve;
     });
   }
-  launch(i, tier, nitro, secs) {
+  launch(i, tier, secs) {
     const r = this.racers[i]; if (!r) return;
-    r.roll = tier ? (0.6 + tier * 0.55) * (nitro ? 1.3 : 1) : 0;
+    r.roll = tier ? (0.6 + tier * 0.55) : 0;
     r.rollT = 0; r.rollSecs = Math.max(1, secs);
     if (!tier) { this.puff(r, 8, "#c9c4d6"); return; }
     r.honk = 0.6;

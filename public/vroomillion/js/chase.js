@@ -715,7 +715,7 @@ export class ChaseScene {
       ...r,
       frames: [rearSprite(r.car, 0), rearSprite(r.car, 1)],
       lane: list.length === 1 ? LANES.solo : LANES[i],
-      dist: 0, boost: 0, nitro: false, gap: 0, wheel: 0, lift: 0, drift: 0,
+      dist: 0, boost: 0, gap: 0, wheel: 0, lift: 0, drift: 0,
       trail: [], tier: 0, launchT: 0, box: null, charge: 0, chargeV: 0, fireTier: 0, fireT: 0, fireMax: 0, popT: 0, sputterT: 0,
     }));
     this.kick = 0;
@@ -738,7 +738,7 @@ export class ChaseScene {
   }
 
   // seconds: how long the boost lasts, so the exhaust fire burns for the whole run
-  launch(i, tier, nitro, seconds = 2.5) {
+  launch(i, tier, seconds = 2.5) {
     const r = this.racers[i];
     if (!r || !r.box) return;
     const { x, y, w } = r.box;
@@ -763,7 +763,7 @@ export class ChaseScene {
     if (tier === 3) this.glow = Math.max(this.glow, 1.3); // FAST LANE: the road edges light up
     // exhaust fire: none for TRAFFIC, a flicker for CRUISING, up to a huge blast for ONE IN A VROOMILLION
     if (tier >= 2) { r.fireTier = tier; r.fireT = seconds; r.fireMax = seconds; }
-    const power = [0, 0.25, 0.4, 0.6, 0.85, 1.2][tier] + (nitro ? 0.35 : 0);
+    const power = [0, 0.25, 0.4, 0.6, 0.85, 1.2][tier];
     this.kick = Math.max(this.kick, power);
     r.lift = Math.min(1, 0.4 + power * 0.5);
     if (!this.calm) this.shake = Math.max(this.shake, power * 0.7);
@@ -784,7 +784,7 @@ export class ChaseScene {
       this.glow = Math.max(this.glow, tier === 5 ? 3.2 : 2.2);
     }
     if (tier === 5) this.tunnel = Math.max(this.tunnel, 2.8);
-    if (tier === 5 || nitro) this.warp = Math.max(this.warp, tier === 5 ? 1.6 : 0.9);
+    if (tier === 5) this.warp = Math.max(this.warp, tier === 5 ? 1.6 : 0.9);
   }
 
   // REV & SHIFT's red light: the engine stalls on the line in a puff of black smoke (no run, no cheer)
@@ -2568,8 +2568,8 @@ export class ChaseScene {
       const cols = r.fireTier === 5 ? [rgb(this.time * 540, 0.55), rgb(this.time * 540 + 90, 0.65), "#ffffff"] : FIRE[r.fireTier];
       for (const fx of [left + w * 0.2, left + w * 0.8]) this.drawFlame(g, fx, bottom - h * 0.2, Math.max(3, s * (3.2 + r.fireTier * 0.6)), len, cols, true);
     }
-    // nitro: long blue jets on top of the fire
-    if (r.nitro && r.boost > 0.05 && !this.calm) {
+    // car level 5 and up: long exhaust jets on top of the fire while it boosts
+    if (r.levelTrail && r.boost > 0.05 && !this.calm) {
       const len = h * (0.35 + Math.min(1.5, r.boost) * 0.2);
       for (const fx of [left + w * 0.2, left + w * 0.8]) this.drawFlame(g, fx, bottom - h * 0.18, Math.max(2, s * 1.8), len, elec(r) ? ["#8a1fd6", "#ff4fd8", "#ffffff"] : ["#2f6bff", "#4fd1ff", "#ffffff"]);
     }
@@ -2580,6 +2580,11 @@ export class ChaseScene {
     g.translate(cx, bottom);
     g.rotate(roll);
     g.drawImage(s >= 1.5 ? carArt(frame) : frame, Math.round(-w / 2), Math.round(-h), Math.round(w), Math.round(h));
+    // car level 10: gold trim along the sills
+    if (r.goldTrim) {
+      g.fillStyle = "#ffd23a";
+      g.fillRect(Math.round(-w * 0.42), Math.round(-h * 0.2), Math.round(w * 0.84), Math.max(1, Math.round(h * 0.035)));
+    }
     g.restore();
     // A-DOG'S HONDEEZY: the rocket booster fires straight at the camera while it boosts
     if (r.car?.rocket && !this.calm && (r.boost > 0.05 || r.fireT > 0)) {

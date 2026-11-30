@@ -515,7 +515,7 @@ test("DEAN'S MAZZY: gift-only, and the best car in the game by a big margin", as
   assert.equal(mazzy.cls, "X");
   const next = Math.max(...CARS.filter((c) => !c.giftOnly).map((c) => c.power));
   assert.ok(mazzy.power >= next * 1.4, `${mazzy.power} vs ${next}`);
-  assert.ok(mazzy.nitro > Math.max(...CARS.filter((c) => !c.giftOnly).map((c) => c.nitro)));
+  assert.equal(mazzy.nitro, undefined, "no nitro charges any more");
 });
 
 test("the car collection: about 80 to earn, rarities, premium cars no faster than their class", async () => {
@@ -629,4 +629,23 @@ test("medals: gold in 4 or fewer, silver 5, bronze 6, none after that or for a D
   const r = (p, fin = true) => raceResult({ dist: fin ? 3000 : 100, length: 2800, prompts: p, ms: 60000 });
   assert.deepEqual([1, 4, 5, 6, 7].map((p) => medalFor(r(p))), ["gold", "gold", "silver", "bronze", null]);
   assert.equal(medalFor(r(3, false)), null);
+});
+
+test("car levels 5 and 10 add looks instead of nitro", async () => {
+  const { levelLooks } = await import("../public/vroomillion/js/logic.js");
+  assert.deepEqual(levelLooks(4), { trail: false, gold: false });
+  assert.deepEqual(levelLooks(5), { trail: true, gold: false });
+  assert.deepEqual(levelLooks(10), { trail: true, gold: true });
+});
+
+test("nitro is gone from the game (only old-save migration mentions it)", async () => {
+  const fs = await import("node:fs");
+  const dir = new URL("../public/vroomillion/js/", import.meta.url);
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".js") && !f.startsWith("data")).map((f) => ["js/" + f, fs.readFileSync(new URL(f, dir), "utf8")]);
+  files.push(["index.html", fs.readFileSync(new URL("../public/vroomillion/index.html", import.meta.url), "utf8")]);
+  files.push(["style.css", fs.readFileSync(new URL("../public/vroomillion/style.css", import.meta.url), "utf8")]);
+  for (const [name, text] of files) {
+    const lines = text.split("\n").filter((l) => /nitro|N2O/i.test(l) && !/migrat|old save|old ENGINE|ups\?\.nitro|const \{ nitro/i.test(l));
+    assert.deepEqual(lines, [], name);
+  }
 });

@@ -107,7 +107,7 @@ export class SideScene {
   setRacers(list) {
     if (!list.some((r) => r.label === "")) this.lobby = false;
     const start = this.startCity();
-    this.racers = list.map((r, i) => ({ ...r, dist: 0, boost: 0, nitro: false, wx: i ? -26 : 0, lane: i, leg: null, pending: null, pins: [], visited: [start.name], stalled: 0, alt: 0 }));
+    this.racers = list.map((r, i) => ({ ...r, dist: 0, boost: 0, wx: i ? -26 : 0, lane: i, leg: null, pending: null, pins: [], visited: [start.name], stalled: 0, alt: 0 }));
     this.stops = [{ wx: 0, city: start, tier: 0, i: -1 }];
     this.cam = 0; this.cards = []; this.particles = []; this.fin = null; this.answers = 0;
     this.onSetRacers?.();
@@ -141,12 +141,12 @@ export class SideScene {
     r.visited = [...r.visited, city.name].slice(-10);
     r.pending = { city, tier: c.tier, label: city.name };
   }
-  launch(i, tier, nitro, secs) {
+  launch(i, tier, secs) {
     const r = this.racers[i];
     if (!r) return;
     if (!tier || !r.pending) { r.stalled = 1.2; this.puffAt(r, 8, "#c9c4d6"); this.onStall?.(r); return; }
-    const to = r.wx + STEP[tier] * (nitro ? 1.25 : 1);
-    r.leg = { ...r.pending, from: r.wx, to, t: 0, secs: Math.max(1, secs), nitro };
+    const to = r.wx + STEP[tier];
+    r.leg = { ...r.pending, from: r.wx, to, t: 0, secs: Math.max(1, secs) };
     r.pending = null;
     this.stops.push({ wx: to, city: r.leg.city, tier, i, label: r.leg.label, arrived: false });
     if (this.stops.length > 40) this.stops.splice(1, this.stops.length - 40);

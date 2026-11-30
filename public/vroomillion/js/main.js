@@ -5,6 +5,7 @@ import {
   dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
+  levelLooks,
 } from "./logic.js";
 import * as audio from "./audio.js";
 import { Scene } from "./scene.js";
@@ -1025,7 +1026,7 @@ function renderOnline() {
     save.onlineName = jName.value.trim().slice(0, 16); persist();
     const car = tuned(carById(save.car));
     try {
-      const out = await onlineCall({ action: "join", code: code.value.trim().toUpperCase(), name: jName.value || "RACER", car: car.id, power: fairCar(car).power, nitro: car.nitro, seen: seenList() });
+      const out = await onlineCall({ action: "join", code: code.value.trim().toUpperCase(), name: jName.value || "RACER", car: car.id, power: fairCar(car).power, seen: seenList() });
       online = { code: code.value.trim().toUpperCase(), token: out.token, seat: 1, host: false };
       renderOnline();
     } catch (err) { jMsg.textContent = err.message === "offline" ? "Online races work on the VROOMILLION website." : err.message; }
@@ -1052,7 +1053,7 @@ function renderOnline() {
       const prompts = []; // picked at START, once the friend's history is in
       const car = tuned(carById(save.car));
       try {
-        const out = await onlineCall({ action: "create", deck, name: cName.value || "YOU", car: car.id, power: fairCar(car).power, nitro: car.nitro, prompts, crazy: !!save.crazy, equalCars: !!save.equalCars });
+        const out = await onlineCall({ action: "create", deck, name: cName.value || "YOU", car: car.id, power: fairCar(car).power, prompts, crazy: !!save.crazy, equalCars: !!save.equalCars });
         online = { code: out.code, token: out.token, seat: 0, host: true };
           renderOnline();
       } catch (err) { cMsg.textContent = err.message === "offline" ? "Online races work on the VROOMILLION website." : err.message; }
@@ -1166,7 +1167,7 @@ function rematchPoll(r) {
 async function rematchJoin(r) {
   const car = tuned(carById(save.car));
   try {
-    const out = await onlineCall({ action: "join", code: r.next, name: r.name, car: car.id, power: fairCar(car).power, nitro: car.nitro, seen: seenList() });
+    const out = await onlineCall({ action: "join", code: r.next, name: r.name, car: car.id, power: fairCar(car).power, seen: seenList() });
     rematch = null; clearTimeout(r.poll);
     online = { code: r.next, token: out.token, seat: 1, host: false };
     show("online");
@@ -1187,7 +1188,7 @@ async function rematchGo() {
   const prompts = []; // the host picks fresh ones at START
   const car = tuned(carById(save.car));
   try {
-    const out = await onlineCall({ action: "create", deck: r.deck, name: r.name, car: car.id, power: fairCar(car).power, nitro: car.nitro, prompts, from: r.code, fromToken: r.token, crazy: !!r.crazy, equalCars: !!r.equal });
+    const out = await onlineCall({ action: "create", deck: r.deck, name: r.name, car: car.id, power: fairCar(car).power, prompts, from: r.code, fromToken: r.token, crazy: !!r.crazy, equalCars: !!r.equal });
     rematch = null; clearTimeout(r.poll);
     online = { code: out.code, token: out.token, seat: 0, host: true };
     show("online");
@@ -1195,10 +1196,10 @@ async function rematchGo() {
 }
 
 // my result for a round (sent once; retried a couple of times if the network blips)
-function onlineSend(round, res, nitro, tries = 0) {
+function onlineSend(round, res, tries = 0) {
   const o = race.online;
-  onlineCall({ action: "answer", code: o.code, token: o.token, round, tier: res.tier, answer: res.display || "", nitro: !!nitro })
-    .catch(() => { if (tries < 3) setTimeout(() => onlineSend(round, res, nitro, tries + 1), 1000); });
+  onlineCall({ action: "answer", code: o.code, token: o.token, round, tier: res.tier, answer: res.display || "" })
+    .catch(() => { if (tries < 3) setTimeout(() => onlineSend(round, res, tries + 1), 1000); });
 }
 
 // wait for my friend's result for this round; a friend who's gone quiet for long counts as stalled
@@ -1216,13 +1217,12 @@ function onlineOpponent(round, token, index = null) {
         const st = await onlineCall({ action: "state", code: o.code, token: o.token });
         const hit = st.results.find((x) => x.seat === opp && x.round === round);
         if (hit) {
-          if (hit.nitro && r.nitro > 0) { r.useNitro = true; r.nitro -= 1; } else r.useNitro = false;
           // a jackpot answer (CRAZY MODE) is worked out here from the same list
           const key = normalize(hit.answer || "");
           return done({ tier: hit.tier, display: hit.answer || "", key, ...(hit.tier === 1 && index?.get(key)?.top ? { top: true } : {}) });
         }
       } catch { /* keep trying */ }
-      if (Date.now() - t0 > give) { r.useNitro = false; return done({ tier: 0, display: "", key: "" }); }
+      if (Date.now() - t0 > give) { return done({ tier: 0, display: "", key: "" }); }
       overlay(`WAITING FOR ${r.name}…`, "small");
       setTimeout(tick, 1200);
     };
@@ -1815,7 +1815,7 @@ function spriteCanvas(car0, scale = 4) {
   return cv;
 }
 
-// a car as you race it: with its level's power and nitro, in the paint you picked
+// a car as you race it: with its level's power and looks, in the paint you picked
 const tuned = (car) => painted(tunedCar(car, save.carXp), save.paint?.[car.id] || 0);
 const carLevel = (id) => levelFor(save.carXp?.[id]);
 function statLine(car0) {
@@ -1826,7 +1826,7 @@ function statLine(car0) {
   bar.firstChild.style.width = Math.min(100, Math.max(4, pct)) + "%";
   return h("div", { class: "statline" },
     h("span", { text: "PWR" }), bar, h("span", { class: "num" + (car.unlimited ? " inf" : ""), text: car.unlimited ? "×∞" : "×" + car.power.toFixed(2), title: car.unlimited ? "Unlimited power (the daily race and online races count it as ×" + fairCar(car).power.toFixed(2) + ")" : "" }),
-    h("span", { class: "n2o", text: "N2O " + car.nitro }),
+    car.level >= MAX_LEVEL ? h("span", { class: "lv-tag maxed", text: "MAXED" }) : car.level >= 5 ? h("span", { class: "lv-tag", text: "TRAIL" }) : null,
     h("span", { class: "reach", text: "GOES AS FAR AS " + carReach(car).name }));
 }
 
@@ -2149,7 +2149,7 @@ function ruleToggles(versusRules) {
       onclick: () => { audio.sfx.click(); save[key] = !save[key]; persist(); draw(); } },
       h("span", { class: "rule-name", text: `${label}: ${save[key] ? "ON" : "OFF"}` }), h("span", { class: "rule-note", text: save[key] ? on : off }));
     box.append(toggle("crazy", "CRAZY MODE", `Flipped! Only the ${CRAZY_TOP} most obvious answers hit the jackpot`, "Rarer answers score more"));
-    if (versusRules) box.append(toggle("equalCars", "EQUAL CARS", "Cars don't matter: both x1, 2 nitro", "Your car's power and nitro count"));
+    if (versusRules) box.append(toggle("equalCars", "EQUAL CARS", "Cars don't matter: both x1", "Your car's power counts"));
   };
   draw();
   return box;
@@ -2310,7 +2310,7 @@ function levelRow(car) {
   const lo = xpForLevel(level), hi = xpForLevel(level + 1);
   const bar = h("div", { class: "lv-bar" }, h("span", { class: "lv-fill" }));
   bar.firstChild.style.width = (level >= MAX_LEVEL ? 100 : Math.round(((xp - lo) / (hi - lo)) * 100)) + "%";
-  const nextPerk = level >= MAX_LEVEL ? "MAX LEVEL" : `NEXT: +2.5% PWR${level + 1 === 5 || level + 1 === 10 ? " · +1 N2O" : ""}${PAINT_LEVELS.includes(level + 1) ? " · NEW PAINT" : ""}`;
+  const nextPerk = level >= MAX_LEVEL ? "MAX LEVEL" : `NEXT: +2.5% PWR${level + 1 === 5 ? " · EXHAUST TRAIL" : level + 1 === 10 ? " · GOLD TRIM" : ""}${PAINT_LEVELS.includes(level + 1) ? " · NEW PAINT" : ""}`;
   const paints = paintsFor(car);
   const sw = paints.map((col, i) => {
     const unlocked = level >= PAINT_LEVELS[i];
@@ -2354,7 +2354,8 @@ function nextCarCard() {
 function levelUpCard({ id, to }) {
   const car = carById(id);
   const perks = ["+" + ((to - 1) * 2.5).toFixed(1) + "% PWR"];
-  if (to >= 5) perks.push(`+${to >= 10 ? 2 : 1} N2O`);
+  if (to >= 5) perks.push("EXHAUST TRAIL");
+  if (to >= 10) perks.push("GOLD TRIM · MAXED");
   const paint = PAINT_LEVELS.filter((l) => l > 1 && l <= to).length;
   if (paint) perks.push(`${paint} NEW PAINT${paint > 1 ? "S" : ""}`);
   return h("div", { class: "levelup" }, spriteCanvas(car, 3),
@@ -2550,14 +2551,13 @@ let lastSetup = null;
 function hudCard(r, i) {
   r.elDist = h("span", { class: "dist", text: "0 M" });
   r.elTier = h("span", { class: "badge t0 ghost", text: "READY" });
-  r.elNitro = h("span", { class: "n2o", text: "N2O " + r.nitro });
   r.elSpeed = h("span", { class: "speedo", text: "READY" });
   return h("div", { class: "hud-card p" + (i + 1) },
     h("div", { class: "hud-name", text: r.name }),
     h("div", { class: "hud-car", text: r.car.name }),
     h("div", { class: "dist-row" }, r.elDist, r.elSpeed),
     race.solo ? h("div", { class: "hud-best", text: save.best ? `BEST ${Math.round(save.best).toLocaleString("en-US")} M` : "FIRST RUN" }) : null,
-    h("div", { class: "hud-foot" }, r.elTier, r.elNitro));
+    h("div", { class: "hud-foot" }, r.elTier));
 }
 
 // A gear shift on a launch: the shift sound, and a backfire on Fast Lane and up (some cars on every shift)
@@ -2576,7 +2576,7 @@ function shiftUp(i, g, tier, run) {
   if (g >= 2) {
     const left = run ? Math.max(0.6, (run.dur - (performance.now() - run.t0)) / 1000) : 2;
     const banners = scene.banners?.length;
-    scene.launch(i, g, r.useNitro, left);
+    scene.launch(i, g, left);
     if (g < tier && scene.banners && scene.banners.length > banners) scene.banners.pop(); // one roadside banner per answer
     musicBuild(g);
     if (g >= 2) (r.car.electric ? audio.ev : r.car.reggae ? audio.reggae : audio.sfx).whoosh?.(g);
@@ -2613,12 +2613,11 @@ function rareMoment(tier, crazy = false) {
 }
 
 // "+720 M" bursting up from a car, sized by how rare the answer was.
-function popGain(i, metres, tier, nitro, crazy = false) {
+function popGain(i, metres, tier, crazy = false) {
   const at = scene.anchor(i);
   const el = h("div", { class: `gain-pop gp${tier}` },
     h("span", { class: "gain-m", text: tier ? `+${metres.toLocaleString("en-US")} M` : "STALLED" }),
-    tier >= 3 ? h("span", { class: "gain-tag", text: crazy ? (tier === 5 ? "JACKPOT!" : tier === 4 ? "NICE!" : "OK!") : tier === 5 ? "VROOMILLION!" : tier === 4 ? "TURBO! ULTRA RARE" : "RARE!" }) : null,
-    nitro ? h("span", { class: "gain-tag nitro", text: "NITRO!" }) : null);
+    tier >= 3 ? h("span", { class: "gain-tag", text: crazy ? (tier === 5 ? "JACKPOT!" : tier === 4 ? "NICE!" : "OK!") : tier === 5 ? "VROOMILLION!" : tier === 4 ? "TURBO! ULTRA RARE" : "RARE!" }) : null);
   el.style.left = (at.x * 100).toFixed(1) + "%";
   el.style.top = (at.y * 100).toFixed(1) + "%";
   $("pops").append(el);
@@ -2688,7 +2687,7 @@ function startRace(setup) {
   const token = ++raceToken;
   const solo = setup.mode === "solo";
   // an UNLIMITED car (AMELIA'S TESSY) counts at its fair power in the daily race and online races
-  const mk = (name, car0) => { const car = daily || setup.online ? fairCar(car0) : car0; return { name, car, power: car.power, nitro: car.nitro, dist: 0, tiers: [], log: [], useNitro: false }; };
+  const mk = (name, car0) => { const car = daily || setup.online ? fairCar(car0) : car0; return { name, car, power: car.power, dist: 0, tiers: [], log: [] }; };
   const racers = solo
     ? [mk("YOU", tuned(carById(save.car)))]
     : [mk(setup.names[0], tuned(carById(setup.cars[0]))), mk(setup.names[1], tuned(carById(setup.cars[1])))];
@@ -2696,10 +2695,9 @@ function startRace(setup) {
     if (i === setup.online.seat) return;
     const p = setup.online.players[i];
     if (p.power) r.power = p.power;
-    if (Number.isInteger(p.nitro)) r.nitro = p.nitro;
   });
-  // 1v1 with "cars don't matter": everyone races as a x1 car with 2 nitro charges (the car still shows)
-  if (!solo && setup.equal) racers.forEach((r) => { r.power = EQUAL_CAR.power; r.nitro = EQUAL_CAR.nitro; });
+  // 1v1 with "cars don't matter": everyone races as a x1 car (the car still shows)
+  if (!solo && setup.equal) racers.forEach((r) => { r.power = EQUAL_CAR.power; });
   const crazy = !!setup.crazy && !daily; // CRAZY MODE never applies to the daily race
   const deck = setup.online ? setup.online.deck : setup.deck || save.deck;
   const themed = !daily && THEMED[deck] ? deck : null; // a themed mode races in its own scene
@@ -2714,9 +2712,11 @@ function startRace(setup) {
   lineLaunch = false;
   chaseScene.parked = false;
   if (!fromLine) chaseScene.todBase = clockPhase();
+  // car level 5 and up trails flames, level 10 has gold trim
+  const looks = (car) => { const l = levelLooks(car.level || 1); return { levelTrail: l.trail, goldTrim: l.gold }; };
   scene.setRacers(solo
-    ? [{ car: racers[0].car, label: "P1", color: "#4fd1ff", lane: 1 }]
-    : [{ car: racers[0].car, label: "P1", color: "#4fd1ff" }, { car: racers[1].car, label: "P2", color: "#ff4fd8" }], fromLine);
+    ? [{ car: racers[0].car, label: "P1", color: "#4fd1ff", lane: 1, ...looks(racers[0].car) }]
+    : [{ car: racers[0].car, label: "P1", color: "#4fd1ff", ...looks(racers[0].car) }, { car: racers[1].car, label: "P2", color: "#ff4fd8", ...looks(racers[1].car) }], fromLine);
   attractCar = null; // the title screen sets its car up again next time
   scene.speed = fromLine ? Math.max(scene.speed, 0.25) : 0.08;
   chaseScene.glideNext = fromLine; // the camera glides from the title view to the race view
@@ -2832,7 +2832,7 @@ async function runRace(token) {
       const mine = race.online.seat;
       results[mine] = await askAnswer(race.racers[mine], mine, token, index);
       if (!alive()) return;
-      onlineSend(round, results[mine], race.racers[mine].useNitro);
+      onlineSend(round, results[mine]);
       results[1 - mine] = await onlineOpponent(round, token, index);
       if (!alive()) return;
     } else {
@@ -2859,12 +2859,12 @@ async function runRace(token) {
     }
     const smashCards = final.map((res, i) => {
       const r = race.racers[i];
-      const m = roundMetres(res, r.power, r.useNitro, race.crazy);
+      const m = roundMetres(res, r.power, race.crazy);
       return {
         who: race.solo ? "" : r.name.toUpperCase(),
         answer: (res.display || "NO ANSWER").toUpperCase(),
         tierName: (race.crazy && isJackpot(res) ? "JACKPOT! · TOP " + CRAZY_TOP + " ANSWER" : TIERS[res.tier].name + (res.tier ? " · " + TIERS[res.tier].rarity : "")) + (res.bump ? (res.half ? " · LOST TOSS, HALF" : " · WON THE TOSS") : ""),
-        gain: res.tier ? `+${m.toLocaleString("en-US")} M${r.useNitro ? " NITRO" : ""}` : "0 M",
+        gain: res.tier ? `+${m.toLocaleString("en-US")} M` : "0 M",
         tier: res.tier,
         fx: effectTier(res.tier, race.crazy, res.top), // how big the show is (the payout, in CRAZY MODE)
         color: i ? "#ff4fd8" : "#4fd1ff",
@@ -2875,11 +2875,11 @@ async function runRace(token) {
     // The boost starts the moment each car breaks through its card, from the speed it hit it at,
     // so the car never slows down between the crash and the run up the road.
     const from = race.racers.map((r) => r.dist);
-    const gain = race.racers.map((r, i) => roundMetres(final[i], r.power, r.useNitro, race.crazy));
+    const gain = race.racers.map((r, i) => roundMetres(final[i], r.power, race.crazy));
     const topTier = Math.max(...final.map((f) => f.tier));
     race.racers.forEach((r, i) => {
       r.tiers.push(final[i].tier);
-      r.log.push({ q: q.q, answer: final[i].display || "—", tier: final[i].tier, top: !!final[i].top, gain: gain[i], nitro: r.useNitro, bump: !!final[i].bump });
+      r.log.push({ q: q.q, answer: final[i].display || "—", tier: final[i].tier, top: !!final[i].top, gain: gain[i], bump: !!final[i].bump });
       // the tier badge waits for the card's reveal (rare ones build up first)
       r.elTier.className = "badge";
       r.elTier.textContent = "…";
@@ -2899,24 +2899,21 @@ async function runRace(token) {
       if (runs[i] || !alive()) return;
       const r = race.racers[i];
       const tier = effectTier(final[i].tier, race.crazy, final[i].top); // the size of the effects: the payout, not the rarity, in CRAZY MODE
-      const nitro = r.useNitro && tier > 0;
-      const dur = BOOST_MS[tier] + (nitro ? 300 : 0);
+      const dur = BOOST_MS[tier];
       runs[i] = { t0: performance.now(), dur, b0: scene.racers[i].boost || 0, peak: (gain[i] / 1500) * 3, gears: 2 + tier, gear: 0, tier, show };
-      scene.racers[i].nitro = nitro;
       // the full reveal launches in 1st gear and builds up a gear at a time (shiftUp); the sign replaces the pop-ups
       const first = show ? 1 : tier;
-      scene.launch(i, first, nitro, dur / 1000);
+      scene.launch(i, first, dur / 1000);
       musicBuild(first);
-      if (!show) popGain(i, gain[i], tier, nitro, race.crazy);
+      if (!show) popGain(i, gain[i], tier, race.crazy);
       if (topFx >= 3 && !fxShown && !show) { fxShown = true; rareMoment(topFx, race.crazy); }
       const sfx = r.car.electric ? audio.ev : r.car.reggae ? audio.reggae : audio.sfx; // an electric car fires lasers and plasma instead; ZIG'S WHIP is all reggae
       sfx.launch(first);
       if (first >= 2) sfx.whoosh(first);
       if (tier === 0) sfx.sputter();
-      if (nitro) sfx.nitro();
-      if (r.car.rocket) { audio.rocket.roar(tier); if (nitro) audio.rocket.surge(); } // the Hondeezy's booster
+      if (r.car.rocket) audio.rocket.roar(tier); // the Hondeezy's booster
       if (r.car.v12) audio.v12.scream(tier); // NICO'S CRAZY CAR
-      if (r.car.megaFire) { audio.audi.launch(tier); if (nitro) audio.audi.nitro(); } // AUDI 5000's recorded revs
+      if (r.car.megaFire) audio.audi.launch(tier); // AUDI 5000's recorded revs
       if (!stage.classList.contains("launch")) stage.classList.add("launch", "launch-t" + topTier);
     };
     scene.onEvent = (type, card) => {
@@ -3005,8 +3002,6 @@ async function runRace(token) {
     if (!alive()) return;
     race.racers.forEach((r, i) => {
       r.elSpeed.textContent = "CRUISING";
-      r.useNitro = false;
-      scene.racers[i].nitro = false;
       scene.racers[i].boost = 0;
     });
     if (!race.solo) {
@@ -3157,7 +3152,7 @@ function revealCard(r, res, i) {
     h("div", { class: "reveal-who", text: r.name }),
     h("div", { class: "reveal-answer", text: (res.display || "(no answer)").toUpperCase() }),
     race.crazy && isJackpot(res) ? h("span", { class: "badge t5", text: "JACKPOT!" }) : tierBadge(res.tier),
-    h("div", { class: "reveal-gain", text: `+${roundMetres(res, r.power, r.useNitro, race.crazy).toLocaleString("en-US")} M` + (r.useNitro && res.tier ? " · NITRO" : "") + (res.bump ? (res.half ? " · LOST THE TOSS, HALF" : " · WON THE TOSS") : "") }),
+    h("div", { class: "reveal-gain", text: `+${roundMetres(res, r.power, race.crazy).toLocaleString("en-US")} M` + (res.bump ? (res.half ? " · LOST THE TOSS, HALF" : " · WON THE TOSS") : "") }),
     rarityRoad(r, res));
 }
 
@@ -3264,7 +3259,6 @@ function askAnswer(r, i, token, index) {
     const zone = $("answer-zone");
     const input = $("answer");
     const fill = $("timer-fill");
-    const nitroBtn = $("btn-nitro");
     const hidden = !race.solo && !race.online; // same-screen 2P hides answers; online doesn't need to
     const ring = $("ring-fg");
     const secs = $("secs");
@@ -3280,15 +3274,6 @@ function askAnswer(r, i, token, index) {
     $("turn").textContent = race.solo || race.online
       ? (!save.races && race.round < 2 ? "TYPE ANY ANSWER THAT FITS, THEN TAP GO! RARER ANSWERS GO FURTHER." : "")
       : `${r.name} — TYPE IT (HIDDEN). OTHER PLAYER LOOK AWAY!`;
-    r.useNitro = false;
-    const drawNitro = () => {
-      const narrow = window.innerWidth < 520;
-      nitroBtn.textContent = r.useNitro ? (narrow ? "N2O ON" : "NITRO ARMED ×1.5") : `${narrow ? "N2O" : "NITRO"} ×${r.nitro}`;
-      nitroBtn.classList.toggle("armed", r.useNitro);
-      nitroBtn.disabled = r.nitro < 1 && !r.useNitro;
-      r.elNitro.textContent = "N2O " + r.nitro;
-    };
-    drawNitro();
     input.focus({ preventScroll: true });
 
     const t0 = performance.now();
@@ -3344,7 +3329,6 @@ function askAnswer(r, i, token, index) {
       input.removeEventListener("keydown", onKey);
       input.removeEventListener("input", onInput);
       $("btn-go").removeEventListener("click", onGo);
-      nitroBtn.removeEventListener("click", toggleNitro);
     };
     const stalled = { tier: 0, display: "OUT OF TIME", key: "" };
     const say = (text, cls) => {
@@ -3465,14 +3449,6 @@ function askAnswer(r, i, token, index) {
         });
       }, 220);
     };
-    const toggleNitro = () => {
-      if (!r.useNitro && r.nitro < 1) return;
-      r.useNitro = !r.useNitro;
-      r.nitro += r.useNitro ? -1 : 1;
-      audio.sfx.click();
-      drawNitro();
-      input.focus({ preventScroll: true });
-    };
     let raf = 0;
     const tick = (now) => {
       if (token !== raceToken) { end(); return resolve(stalled); }
@@ -3492,7 +3468,6 @@ function askAnswer(r, i, token, index) {
     input.addEventListener("keydown", onKey);
     input.addEventListener("input", onInput);
     $("btn-go").addEventListener("click", onGo);
-    nitroBtn.addEventListener("click", toggleNitro);
     raf = requestAnimationFrame(tick);
   });
 }

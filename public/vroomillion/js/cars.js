@@ -1,11 +1,11 @@
 // The showroom, plus the pixel-art sprite generator.
 // Car names are made up on purpose: real makes and models are trademarks that
 // car makers license to games. Real brands only appear as trivia answers.
-// power = distance multiplier (set by class below), nitro = boost charges per race.
+// power = distance multiplier (set by class below). The sixth column (once boost charges) is ignored.
 
 import { handDrawn, handSide, handRear } from "./cars-hand.js";
 
-const C = (id, name, cls, price, power, nitro, body, color, accent) => ({ id, name, cls, price, power, nitro, body, color, accent });
+const C = (id, name, cls, price, power, _old, body, color, accent) => ({ id, name, cls, price, power, body, color, accent });
 
 export const CLASSES = {
   D: "CLASS D · BEATERS",

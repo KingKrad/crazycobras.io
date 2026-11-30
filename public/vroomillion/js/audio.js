@@ -104,7 +104,6 @@ export const sfx = {
   beep: () => tone(440, 0.14, { vol: 0.2 }),
   go: () => tone(880, 0.4, { vol: 0.22 }),
   lock: () => { tone(520, 0.05, { vol: 0.12 }); tone(780, 0.07, { vol: 0.12, at: 0.05 }); },
-  nitro: () => { noise(0.5, { vol: 0.2, hp: 1500 }); tone(200, 0.5, { type: "sawtooth", vol: 0.12, slide: 4 }); },
   cash: () => [N.E5, N.G5, N.C6, N.E6].forEach((f, i) => tone(f, 0.08, { vol: 0.13, at: i * 0.05 })),
   buy: () => [N.C5, N.E5, N.G5, N.C6, N.G5, N.C6].forEach((f, i) => tone(f, 0.1, { vol: 0.15, at: i * 0.08 })),
   flip: () => [0, 0.09, 0.18, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.81, 0.9].forEach((at, i) => tone(1500 + (i % 2) * 300, 0.03, { vol: 0.07, at })),
@@ -232,12 +231,6 @@ export const ev = {
   },
   // a gear change: a single laser shot instead of a backfire
   backfire: () => ev.zap(0),
-  // nitro: a hyperspace jump, a deep "vwoom" and a rush of noise
-  nitro: () => {
-    tone(90, 0.7, { type: "sawtooth", vol: 0.12, slide: 0.45 });
-    tone(45, 0.8, { type: "sine", vol: 0.3, slide: 0.6 });
-    noiseF(0.8, { vol: 0.14, type: "lowpass", freq: 400, sweep: 5000, attack: 0.15 });
-  },
   // STALLED: the ship powers down, a falling hum and a few crackles
   sputter: () => {
     tone(110, 0.8, { type: "sawtooth", vol: 0.08, slide: 0.35 });
@@ -256,8 +249,6 @@ export const rocket = {
     tone(38, dur, { type: "sine", vol: 0.3, slide: 1.4 });
     for (let i = 0; i < 6 + t * 3; i++) noiseF(0.03, { vol: 0.07, type: "highpass", freq: 3500, at: 0.1 + Math.random() * dur * 0.8 });
   },
-  // nitro: the booster throttles up again
-  surge: () => { noiseF(0.9, { vol: 0.16, type: "lowpass", freq: 300, sweep: 2500, attack: 0.1 }); tone(45, 0.9, { type: "sine", vol: 0.28, slide: 1.6 }); },
 };
 
 // NICO'S CRAZY CAR: a V12 scream on launch and big exhaust pops and crackles on every gear change.
@@ -376,7 +367,6 @@ export const audi = {
     noiseF(0.09, { vol: 0.22, type: "lowpass", freq: 700 });
     tone(55, 0.14, { type: "square", vol: 0.14, slide: 0.5 });
   },
-  nitro: () => { tone(40, 1, { type: "sine", vol: 0.3, slide: 0.7 }); noiseF(0.8, { vol: 0.12, type: "lowpass", freq: 250, sweep: 2000, attack: 0.1 }); }, // a deep boom under the full recording, not a second copy of it
 };
 export const reggae = {
   // the air horn: "bap bap baaaa"
@@ -428,8 +418,6 @@ export const reggae = {
     if (t >= 3) siren(1.1, { from: 600, to: 1300, rate: 9, vol: 0.045, at: 8 * e });
     if (t >= 5) reggae.horn(8 * e + 0.4, 0.06);
   },
-  // nitro: the dub siren climbs and the bass drops
-  nitro: () => { clip(zigClip, { rate: 1.3, vol: 0.6, at: 0.15, echo: 0.3 }); siren(1.2, { from: 300, to: 1500, rate: 9, vol: 0.06 }); tone(55, 0.9, { type: "sine", vol: 0.3, slide: 0.6 }); },
   // STALLED: a sad trombone-ish fall, echoing
   sputter: () => { const out = dub(); [0, 0.22, 0.44].forEach((at, k) => tone([233, 220, 208][k], k === 2 ? 0.6 : 0.2, { type: "sawtooth", vol: 0.05, at, slide: k === 2 ? 0.8 : 1, out })); },
 };

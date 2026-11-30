@@ -107,6 +107,8 @@ export function tunedCar(car, carXp) {
   const { nitro, ...rest } = car;
   return { ...rest, level, power: Math.round(car.power * (1 + 0.025 * (level - 1)) * 100) / 100 };
 }
+// what a car's level shows on the road: an exhaust trail from level 5, gold trim at level 10
+export const levelLooks = (level) => ({ trail: level >= 5, gold: level >= MAX_LEVEL });
 // the old ENGINE / NITRO upgrades become levels (each upgrade bought is worth two levels)
 export function migrateUpgrades(save) {
   if (!save.upgrades || typeof save.upgrades !== "object") return save;
