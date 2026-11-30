@@ -3840,7 +3840,7 @@ function finish(token) {
     drawRematch();
   } else { rematch = null; $("btn-redo").disabled = false; }
   show("results");
-  if (questJustDone.length) setTimeout(() => { if (current === "results") { overlay(`QUEST DONE: ${questJustDone[0].text.toUpperCase()}${questJustDone.length > 1 ? ` +${questJustDone.length - 1} MORE` : ""}`, "small"); setTimeout(() => overlay(""), 2600); } }, sleighNow ? 7000 : 2400);
+  if (questJustDone.length) { const done = questJustDone; setTimeout(() => { if (current !== "race") questToast(done); }, sleighNow ? 7000 : 2400); }
   if (sleighNow) setTimeout(() => revealCar(SLEIGH, [], "★ CHRISTMAS '26 · YOU EARNED IT ★"), 900);
   if (archiveJustUnlocked) { // every CLASSIC prompt raced: the RACE ARCHIVE opens
     archiveJustUnlocked = false;
@@ -3986,6 +3986,18 @@ function questEvents(ev, save_ = true) {
   questDot();
   return done;
 }
+// "QUEST DONE" on top of whatever is on screen (its own layer: the race stage sits behind the menus)
+let questToastTimer = 0;
+function questToast(done) {
+  if (!done?.length) return;
+  const t = $("quest-toast");
+  t.replaceChildren(h("div", { class: "qt-kicker", text: done.length > 1 ? `${done.length} QUESTS DONE!` : "QUEST DONE!" }),
+    h("div", { class: "qt-text", text: done[0].text.toUpperCase() + (done.length > 1 ? ` +${done.length - 1} MORE` : "") }),
+    h("div", { class: "qt-hint", text: "CLAIM IT ON THE QUESTS TAB" }));
+  t.classList.remove("hidden", "out"); void t.offsetWidth; t.classList.add("in");
+  clearTimeout(questToastTimer);
+  questToastTimer = setTimeout(() => { t.classList.remove("in"); t.classList.add("out"); questToastTimer = setTimeout(() => t.classList.add("hidden"), 300); }, 4200);
+}
 function questDot() {
   if (!questsReady) return;
   const q = quests();
@@ -4110,7 +4122,7 @@ function nextPresent() {
     opened = true;
     const p = presentPrize();
     santaToday().opened = (save.santa.opened || 0) + 1;
-    questEvents({ present: 1 }, false);
+    questToast(questEvents({ present: 1 }, false));
     gift.classList.add("shake");
     btn.disabled = true;
     audio.sfx.drumroll?.(0.6, p.car ? 5 : p.jackpot ? 5 : 3);
