@@ -44,6 +44,12 @@ function easy(id) {
   if (kind === "gsight") return FAMOUS_CITIES.has(what);
   return false;
 }
+// obvious answers Wikidata files as something else (Corsica and Martinique are "regions of France",
+// Kilimanjaro a volcano): written here, they're TRAFFIC instead of Wikidata's best-known items (autotop)
+const TOP = {
+  "gislc/france": "corsica, tahiti, réunion, martinique, guadeloupe, mayotte, bora bora, new caledonia, saint martin, moorea, île de ré",
+  "gpeak/mountain": "mount everest, kilimanjaro, mount fuji, k2, mont blanc, matterhorn, denali, mount olympus, mount rushmore, mount vesuvius, etna, mount st. helens",
+};
 function fam(topic, id, lvl0, prompt, where0, opts = "") {
   const lvl = easy(id) ? 1 : Math.max(2, lvl0);
   let where = where0;
@@ -57,7 +63,7 @@ function fam(topic, id, lvl0, prompt, where0, opts = "") {
   // (a population figure: real, living places only; ancient cities and ruins don't have one)
   const extra = settle ? " noadmin" : "";
   if (settle) where += " ?i wdt:P1082 [].";
-  lines[topic].push(`${id} | ${lvl} | geo | g:${topic} | ${prompt} | geo autotop=12 max=800 ${opts}${extra} w:${where} FILTER NOT EXISTS { ?i wdt:P576 [] } |`);
+  lines[topic].push(`${id} | ${lvl} | geo | g:${topic} | ${prompt} | geo autotop=12 max=800 ${opts}${extra} w:${where} FILTER NOT EXISTS { ?i wdt:P576 [] } |${TOP[id] ? " " + TOP[id] : ""}`);
 }
 const SOV = "?i wdt:P31 wd:Q3624078. FILTER NOT EXISTS { ?i wdt:P576 [] }";
 // the countries of a continent, listed (much faster for Wikidata than working them out per item)
