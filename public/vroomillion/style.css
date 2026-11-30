@@ -2147,3 +2147,12 @@ body.rare-on .gain-pop .gain-tag { display: none; }
 /* the race clock (3:00) needs more room in the ring than the old 25-second count */
 .ring span.race-clock { font-size: 9px; letter-spacing: -0.5px; }
 body.kb #s-race .ring span.race-clock { font-size: 8px; }
+
+/* the solo track choice */
+.track-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 6px 0 10px; }
+.track-btn { display: grid; grid-template-columns: auto 1fr; gap: 2px 6px; align-items: center; text-align: left; padding: 7px 8px; background: #141428; border: 2px solid #2d2d4a; color: #e8e8ee; font: inherit; cursor: pointer; }
+.track-btn .track-cls { grid-row: span 2; font-size: 14px; color: var(--cyan); }
+.track-btn .track-name { font-size: 9px; }
+.track-btn .track-why { font-size: 8px; color: #9a96b4; }
+.track-btn.on { border-color: var(--cyan); background: #10325c; }
+.track-btn.locked { opacity: 0.45; cursor: not-allowed; }

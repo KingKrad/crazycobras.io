@@ -695,3 +695,10 @@ test("which track a race is on: daily rotates at x1, solo your pick if your car 
   assert.equal(th.id, null);
   assert.ok(T.length === 12);
 });
+
+test("VROOMILLION CITY opens with GOLD on both class S tracks", async () => {
+  const { cityOpen } = await import("../public/vroomillion/js/logic.js");
+  assert.equal(cityOpen({}), false);
+  assert.equal(cityOpen({ moon: { medal: "gold" }, skyway: { medal: "silver" } }), false);
+  assert.equal(cityOpen({ moon: { medal: "gold" }, skyway: { medal: "gold" } }), true);
+});

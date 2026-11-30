@@ -5,7 +5,7 @@ import {
   dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
-  levelLooks, raceTrackFor, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
+  levelLooks, raceTrackFor, cityOpen, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
 } from "./logic.js";
 import * as audio from "./audio.js";
 import { Scene } from "./scene.js";
@@ -1452,6 +1452,10 @@ async function adminPlayers(body, patch) {
           return h("button", { class: "btn small" + (has ? " on" : ""), type: "button", text: `${has ? "TAKE BACK" : "GIFT"} ${carById(id).name}`,
             onclick: () => act({ action: "gift-car", email: p.email, car: id, give: !has }, has ? "Taken back." : "Gifted! It appears in their garage next time they open the game logged in.", refresh) });
         })),
+      // gift cars are capped to the best class X car on medal tracks unless the player is uncapped
+      h("div", { class: "admin-actions row" },
+        h("button", { class: "btn small" + (p.uncapped ? " on" : ""), type: "button", text: p.uncapped ? "GIFT CARS: UNCAPPED ON TRACKS (CAP THEM)" : "GIFT CARS: CAPPED ON TRACKS (UNCAP THEM)",
+          onclick: () => act({ action: "set-uncapped", email: p.email, uncapped: !p.uncapped }, p.uncapped ? "Capped: their gift cars race at the best class X car's power on tracks." : "Uncapped: their gift cars race at full power on tracks (next time they open the game logged in).", refresh) })),
       h("div", { class: "step-label", text: "GAME MODES" }),
       h("div", { class: "admin-actions row" },
         ...THEMED_IDS.filter((id) => !THEMED[id].event).map((id) => [id, THEMED[id].name]).map(([id, name]) => {
@@ -1852,6 +1856,26 @@ function carPicker(mount, getId, setId) {
   draw();
 }
 
+// The solo track choice: the tracks your car can race (its class and every class below), and the ones
+// above it, locked. On a lower track your power is capped to that class's best car.
+const MEDAL_ICON = { gold: "🥇", silver: "🥈", bronze: "🥉" };
+function trackPicker(mount) {
+  const car = tuned(carById(save.car));
+  const open = cityOpen(save.tracks);
+  const current = raceTrackFor({ cars: [car], chosen: save.track, cityOpen: open });
+  mount.textContent = "";
+  for (const t of TRACKS) {
+    const fits = classRank(t.cls) <= classRank(car.cls);
+    const locked = !fits || (t.exclusive && !open);
+    const page = save.tracks?.[t.id];
+    const why = !fits ? `NEEDS A CLASS ${t.cls} CAR` : locked ? "GOLD ON BOTH CLASS S TRACKS" : `${(TRACK_LENGTH[t.cls] / 1000).toFixed(1)} KM` + (page?.medal ? ` · ${MEDAL_ICON[page.medal]}` : page ? " · ✓" : "");
+    mount.append(h("button", {
+      class: "track-btn" + (t.id === current.id ? " on" : "") + (locked ? " locked" : ""), type: "button", disabled: locked, "aria-pressed": String(t.id === current.id),
+      onclick: () => { audio.sfx.click(); save.track = t.id; persist(); trackPicker(mount); },
+    }, h("span", { class: "track-cls", text: t.cls }), h("span", { class: "track-name", text: locked && t.exclusive ? "??? (EXCLUSIVE)" : t.name }), h("span", { class: "track-why", text: why })));
+  }
+}
+
 // ---------- menus ----------
 const MODES = [
   { id: "classic", name: "CLASSIC", info: "SPORTS, SCREEN, MUSIC, PLACES" },
@@ -2132,7 +2156,8 @@ function renderLeagues() {
   const rules1p = $("rules-solo");
   rules1p.textContent = "";
   rules1p.append(ruleToggles(false));
-  carPicker($("picker-solo"), () => save.car, (id) => { save.car = id; persist(); });
+  carPicker($("picker-solo"), () => save.car, (id) => { save.car = id; persist(); trackPicker($("track-solo")); });
+  trackPicker($("track-solo"));
   $("best-solo").textContent = save.best ? Math.round(save.best).toLocaleString("en-US") + " M" : "—";
   const ok = canRace(me(), dayKey(), { mode: "solo", deck: save.deck });
   renderPromptsLeft($("left-solo"), $("btn-start-1p"), () => {
@@ -2708,7 +2733,7 @@ function startRace(setup) {
   const themed = !daily && THEMED[deck] ? deck : null; // a themed mode races in its own scene
   const geo = themed === "geo"; // WORLD TOUR: the world map, and places on it
   // Where the finish line is, and how much power each car races with there (logic.js raceTrackFor)
-  const track = raceTrackFor({ daily: !!daily, themed: !!themed, equal: !solo && !!setup.equal, cars: racers.map((r) => r.car), chosen: solo ? save.track : null, day: dday() });
+  const track = raceTrackFor({ daily: !!daily, themed: !!themed, equal: !solo && !!setup.equal, cars: racers.map((r) => r.car), chosen: solo ? save.track : null, day: dday(), cityOpen: cityOpen(save.tracks) });
   racers.forEach((r) => {
     r.power = track.equal ? EQUAL_CAR.power : themed ? r.power : racePower({ ...r.car, power: r.power }, track, { uncapped: !setup.online && !!account?.uncapped });
     Object.assign(r, { prompts: 0, ms: 0, done: false, result: null });

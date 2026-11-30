@@ -826,6 +826,22 @@ test("admins can gift DEAN'S MAZZY, and take it back; nobody else can", async ()
   assert.deepEqual((await (await worker.fetch(get("me", { cookie }), adminEnv())).json()).gifts, []);
 });
 
+test("admins choose who races gift cars uncapped on tracks; nobody else can", async () => {
+  const boss = await signup("boss@example.com");
+  const { cookie } = await signup("amelia@example.com");
+  const call = async (body, c = boss.cookie, e = adminEnv()) => worker.fetch(post("admin", body, { cookie: c }), e);
+  const me = async () => (await worker.fetch(get("me", { cookie }), adminEnv())).json();
+  assert.equal((await me()).uncapped, false, "capped by default");
+  assert.equal((await call({ action: "set-uncapped", email: "amelia@example.com", uncapped: true }, cookie)).status, 404, "not for players");
+  assert.equal((await call({ action: "set-uncapped", email: "amelia@example.com", uncapped: "yes" })).status, 400);
+  const out = await (await call({ action: "set-uncapped", email: "amelia@example.com", uncapped: true })).json();
+  assert.equal(out.uncapped, true);
+  assert.equal((await (await call({ action: "lookup", email: "amelia@example.com" })).json()).uncapped, true);
+  assert.equal((await me()).uncapped, true);
+  await call({ action: "set-uncapped", email: "amelia@example.com", uncapped: false });
+  assert.equal((await me()).uncapped, false);
+});
+
 // ---------- premium cars ----------
 test("premium cars: only today's car, right price, kept on the account once Stripe says it's paid", async () => {
   const { premiumOn, PREMIUM_CARS } = await import("../src/premium.js");

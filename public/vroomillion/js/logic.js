@@ -95,6 +95,8 @@ export function raceTrackFor({ daily = false, themed = false, equal = false, car
   const t = ok ? pick : home;
   return { ...t, length: TRACK_LENGTH[t.cls], equal: false };
 }
+// VROOMILLION CITY opens once both class S tracks have GOLD (tracks: save.tracks, a page per track)
+export const cityOpen = (tracks) => TRACKS.filter((t) => t.cls === "S").every((t) => tracks?.[t.id]?.medal === "gold");
 export const raceResult = ({ dist, length, prompts, ms }) => ({ finished: dist >= length, prompts, ms: Math.round(ms), dist: Math.round(dist), length });
 // best first: finishers by prompts then clock, then DNFs by how far they got
 export function compareResults(a, b) {
