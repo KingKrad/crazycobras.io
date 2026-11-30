@@ -10,8 +10,8 @@ export const DAILY = [
   { id: "d-races", text: "Finish 2 races", n: 2, ev: "race", cash: 2000 },
   { id: "d-fast", text: "Give 3 FAST LANE answers (or rarer)", n: 3, ev: "tier3", cash: 2500 },
   { id: "d-turbo", text: "Give a TURBO answer (or rarer)", n: 1, ev: "tier4", cash: 3000 },
-  { id: "d-far", text: "Go 3,000 M in one race", n: 1, ev: "far", cash: 2500 },
-  { id: "d-clean", text: "Finish a race without a single stall", n: 1, ev: "clean", cash: 3000 },
+  { id: "d-far", text: "Finish a race in 6 prompts or fewer", n: 1, ev: "six", cash: 2500 },
+  { id: "d-clean", text: "Finish a race without a single stall or skip", n: 1, ev: "clean", cash: 3000 },
   { id: "d-right", text: "Give 12 right answers", n: 12, ev: "right", cash: 2000 },
   { id: "d-win", text: "Win a 2-player or online race", n: 1, ev: "win", cash: 3000, unl: true },
   { id: "d-mode", text: "Finish a race in a game mode", n: 1, ev: "themed", cash: 2500, unl: true },
@@ -37,7 +37,7 @@ export const MILESTONES = [
   { id: "m-500", text: "Finish 500 races", n: 500, stat: (s) => s.races || 0, cash: 250000, badge: "ROAD LEGEND" },
   { id: "m-vroom", text: "Give a ONE IN A VROOMILLION answer", n: 1, stat: (s) => s.vrooms || 0, cash: 25000, badge: "ONE IN A VROOMILLION" },
   { id: "m-turbo", text: "Give 25 TURBO answers", n: 25, stat: (s) => s.deep || 0, cash: 30000, badge: "TURBO TALKER" },
-  { id: "m-stamps", text: "Collect 10 passport stamps", n: 10, stat: (s) => Object.keys(s.passport || {}).length, cash: 20000, badge: "GLOBETROTTER" },
+  { id: "m-stamps", text: "Stamp 10 track pages in your passport", n: 10, stat: (s) => Object.keys(s.tracks || {}).length, cash: 20000, badge: "GLOBETROTTER" },
   { id: "m-streak", text: "Play 7 days in a row", n: 7, stat: (s) => s.streak?.count || 0, cash: 15000, badge: "DEDICATED" },
   { id: "m-cars", text: "Own 10 cars", n: 10, stat: (s) => (s.owned || []).length, cash: 25000, badge: "COLLECTOR" },
   { id: "m-presents", text: "Catch 10 presents from Santa", n: 10, stat: (s) => s.santa?.opened || 0, cash: 20000, badge: "SANTA'S FAVOURITE", xmas: true },
@@ -70,12 +70,13 @@ export function questState(save, day, opts) {
 }
 
 // what one race (or a present, or the sleigh) adds: ev -> count
-export function raceEvents({ daily, themed, xmas, won, tiers, dist }) {
+// result: the race's result in the race to the finish line ({ finished, prompts, ... })
+export function raceEvents({ daily, themed, xmas, won, tiers, result }) {
   const right = tiers.filter((t) => t >= 1).length;
   const ev = {
     race: 1, daily: daily ? 1 : 0, themed: themed ? 1 : 0, win: won ? 1 : 0,
     tier3: tiers.filter((t) => t >= 3).length, tier4: tiers.filter((t) => t >= 4).length,
-    right, far: dist >= 3000 ? 1 : 0, clean: tiers.length && tiers.every((t) => t >= 1) ? 1 : 0,
+    right, six: result?.finished && result.prompts <= 6 ? 1 : 0, clean: tiers.length && tiers.every((t) => t >= 1) ? 1 : 0,
   };
   if (xmas) Object.assign(ev, { xmrace: 1, xmcity: right, xmtier4: ev.tier4 });
   return ev;

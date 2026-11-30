@@ -3,6 +3,18 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-11-30b",
+    date: "Nov 30, 2026",
+    title: "RACE TO THE FINISH",
+    items: [
+      "Every race has a finish line now: the fewest prompts to get there wins, and the race clock breaks a tie.",
+      "One 3:00 race clock for the whole race, and a SKIP button for prompts you're stuck on (a skip counts as a prompt).",
+      "12 tracks, two for each car class, and a new passport: stamp a track by finishing it, and win GOLD, SILVER or BRONZE.",
+      "Nitro is gone. Car levels 5 and 10 now add an exhaust trail and gold trim.",
+      "In the daily race every car has equal power (×1), so only your answers count.",
+    ],
+  },
+  {
     id: "2026-11-30a",
     date: "Nov 30, 2026",
     title: "WORD PLAY mode",

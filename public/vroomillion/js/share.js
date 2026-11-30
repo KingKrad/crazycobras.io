@@ -1,6 +1,13 @@
-// Passport share card: a 1080x1350 picture (the shape TikTok and Instagram posts use) of a stamped
-// destination, with the distance and stamp count, to share or save. Made on the device; nothing is uploaded.
+// Passport share card: a 1080x1350 picture (the shape TikTok and Instagram posts use) of a stamped track,
+// with its best result and medal (or, for an old CLASSIC PASSPORT stamp, the distance), and the page
+// count, to share or save. Made on the device; nothing is uploaded.
 import { ChaseScene } from "./chase.js";
+import { clockText } from "./logic.js";
+
+// best: a track page { prompts, ms, medal }, or metres for a CLASSIC PASSPORT stamp
+const isPage = (b) => !!b && typeof b === "object";
+const MEDAL_WORD = { gold: "GOLD", silver: "SILVER", bronze: "BRONZE" };
+const bestLine = (b) => (isPage(b) ? `${b.prompts} PROMPT${b.prompts > 1 ? "S" : ""} · ${clockText(b.ms)}` : `${Math.round(b).toLocaleString("en-US")} M`);
 
 const W = 1080, H = 1350;
 const SITE = "vroomillion.com";
@@ -26,7 +33,7 @@ function fitFont(g, text, size, max) {
   return 18;
 }
 
-// dest: a DESTINATIONS entry; best: metres; stamps: [got, total]
+// dest: a TRACKS (or DESTINATIONS) entry; best: a track page or metres; stamps: [got, total]
 export async function drawShareCard(dest, best, stamps) {
   try { await document.fonts.load(`40px ${FONT}`); } catch { /* falls back to monospace */ }
   const cv = document.createElement("canvas");
@@ -61,12 +68,12 @@ export async function drawShareCard(dest, best, stamps) {
   g.fillText("VROOMILLION", W / 2, 130);
   g.fillStyle = "#7df9ff";
   g.font = `26px ${FONT}`;
-  g.fillText(gold ? "EXCLUSIVE AREA UNLOCKED" : "NEW PASSPORT STAMP", W / 2, 190);
+  g.fillText(isPage(best) && best.medal ? `${MEDAL_WORD[best.medal]} MEDAL` : gold ? "EXCLUSIVE AREA UNLOCKED" : "NEW PASSPORT STAMP", W / 2, 190);
   // the stamp itself
   let y = ay + ah + 95;
   g.fillStyle = "#ffffff";
   g.font = `28px ${FONT}`;
-  g.fillText("I DROVE ALL THE WAY TO", W / 2, y);
+  g.fillText(isPage(best) ? "I RACED TO THE FINISH AT" : "I DROVE ALL THE WAY TO", W / 2, y);
   const size = fitFont(g, dest.name, 64, W - 120);
   g.font = `${size}px ${FONT}`;
   g.fillStyle = gold ? "#ffd23f" : "#ff2e88";
@@ -78,11 +85,11 @@ export async function drawShareCard(dest, best, stamps) {
   y += 80;
   g.fillStyle = "#ffffff";
   g.font = `40px ${FONT}`;
-  g.fillText(`${Math.round(best).toLocaleString("en-US")} M`, W / 2, y);
+  g.fillText(bestLine(best), W / 2, y);
   y += 56;
   g.fillStyle = "#9aa0c8";
   g.font = `22px ${FONT}`;
-  g.fillText(`PASSPORT: ${stamps[0]} OF ${stamps[1]} STAMPS`, W / 2, y);
+  g.fillText(`PASSPORT: ${stamps[0]} OF ${stamps[1]} ${isPage(best) ? "TRACKS" : "STAMPS"}`, W / 2, y);
   // footer
   g.fillStyle = gold ? "#ffd23f" : "#ff2e88";
   g.fillRect(0, H - 120, W, 120);
@@ -103,7 +110,9 @@ export async function shareCard(dest, best, stamps) {
   const blob = await toBlob(cv);
   const name = `vroomillion-${dest.id}.png`;
   const file = new File([blob], name, { type: "image/png" });
-  const text = `I drove ${Math.round(best).toLocaleString("en-US")} m to ${dest.name} in VROOMILLION! Can you beat me? https://${SITE}`;
+  const text = isPage(best)
+    ? `I finished ${dest.name} in ${best.prompts} prompts (${clockText(best.ms)})${best.medal ? ` for ${MEDAL_WORD[best.medal].toLowerCase()}` : ""} in VROOMILLION! Can you beat me? https://${SITE}`
+    : `I drove ${Math.round(best).toLocaleString("en-US")} m to ${dest.name} in VROOMILLION! Can you beat me? https://${SITE}`;
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file], text }); return "shared"; } catch (e) { if (e?.name === "AbortError") return "cancelled"; }
   }

@@ -132,19 +132,20 @@
         <h2>HOW TO PLAY</h2>
         <h3 class="sub-title">THE BASICS</h3>
         <ul class="how">
-          <li>Every race is <b>7 prompts</b>, each with lots of right answers. Type one: the <b>more niche</b> it is, the further your car blasts down the road.</li>
-          <li><b>Almost anything real counts.</b> Not on our list? We check it while the clock runs (Wikipedia, or our AI referee), so Mayochup counts as a condiment. Wrong? Keep guessing until the timer runs out.</li>
+          <li>Every race has a <b>finish line</b>. Each prompt has lots of right answers: type one, and the <b>more niche</b> it is, the further your car blasts down the road. <b>Fewest prompts to the line wins</b>; the race clock breaks a tie.</li>
+          <li>One <b>3:00 race clock</b> for the whole race (it stops while answers are checked and shown). Stuck? <b>SKIP</b> to the next prompt, but a skip counts as a prompt. Up to 12 prompts: run out of clock or prompts first and it's <b>DNF</b>.</li>
+          <li><b>Almost anything real counts.</b> Not on our list? We check it while the clock runs (Wikipedia, or our AI referee), so Mayochup counts as a condiment. Wrong? Keep guessing (the clock keeps running).</li>
           <li>Small typo? We show the fix in the box; press <b>GO</b> again to use it. It scores the same as the real answer.</li>
           <li>Your <b>car</b> multiplies your distance (a beater ×1, the best hypercars ×5). Race a car to <b>level it up</b> (more power, new paint, an exhaust trail at level 5 and gold trim at 10) and collect them all in the <b>GARAGE</b>: new deals every day.</li>
-          <li>Your total distance takes you somewhere, from the scrapyard to the Moon. Each new place is a <b>passport</b> stamp, and the further ones need a better car class.</li>
+          <li><b>12 tracks</b>, two for each car class, from the Scrapyard to the Moon (and VROOMILLION CITY, for those who earn it). A better car opens longer tracks; on a lower track its power is capped, so it's still fair. Finish a track to stamp its page in your <b>passport</b>: <b>GOLD</b> in 4 prompts or fewer, <b>SILVER</b> 5, <b>BRONZE</b> 6.</li>
           <li><b>No repeats:</b> you never see a prompt twice, in any mode, until you've played them all.</li>
         </ul>
         <h3 class="sub-title">MODES &amp; RULES</h3>
         <ul class="how">
-          <li><b>Daily race:</b> free, once a day, the same seven prompts for everyone, with a leaderboard.</li>
+          <li><b>Daily race:</b> free, once a day, the same prompts for everyone and every car equal (×1), with a leaderboard.</li>
           <li><b>Unlimited</b> ($5, once): as many races as you like, plus 2P, ONLINE 1V1, <b>GEARHEAD</b> (cars and how they work) and <b>HARD MODE</b> (niche stuff).</li>
-          <li><b>2P and online 1v1:</b> same prompts for both of you. Same answer? <b>FENDER BENDER</b>: a coin toss decides who keeps the points, and the loser gets half. Online, the host sends a code or link and the friend joins free.</li>
-          <li><b>CRAZY MODE</b> flips the scoring: the more obvious, the further you go, and only the 2 most obvious answers to each prompt hit the JACKPOT (just for fun: no best runs or stamps). <b>EQUAL CARS</b> makes cars not matter in a 1v1.</li>
+          <li><b>2P and online 1v1:</b> same prompts and the same track for both of you; first across the line wins. Same answer? <b>FENDER BENDER</b>: a coin toss decides who keeps the points, and the loser gets half. Online, the host sends a code or link and the friend joins free.</li>
+          <li><b>CRAZY MODE</b> flips the scoring: the more obvious, the further you go, and only the 2 most obvious answers to each prompt hit the JACKPOT (just for fun: no passport pages or medals). <b>EQUAL CARS</b> makes cars not matter in a 1v1.</li>
           <li><b>REDO THIS RACE</b> on the results screen replays the same prompts.</li>
         </ul>
         <div class="tiers" id="tier-legend"></div>
@@ -157,7 +158,7 @@
         <div class="menu row">
           <button class="btn big" id="btn-start-1p" type="button">START RACE</button>
         </div>
-        <p class="note">Seven prompts a race. Go as far as you can. Your best: <span id="best-solo">—</span></p>
+        <p class="note">Race to the finish line in as few prompts as you can. <span id="best-solo"></span></p>
         <h3 class="sub-title">RACE SETTINGS</h3>
         <div class="modes" id="mode-solo" role="group" aria-label="Question mode"></div>
         <p class="prompts-left" id="left-solo" role="status"></p>
@@ -330,7 +331,7 @@
 
       <section class="screen" id="s-passport">
         <h2>PASSPORT</h2>
-        <p class="note">Each race's total distance takes you somewhere. Go further to reach cooler places. <span id="passport-count"></span></p>
+        <p class="note">A page for every track. Finish one to stamp it; fewer prompts win medals. <span id="passport-count"></span></p>
         <div class="passport-grid" id="passport-grid"></div>
         <button class="btn" data-go="title" type="button">BACK</button>
       </section>
@@ -374,7 +375,7 @@
 
       <section class="screen" id="s-garage">
         <h2>GARAGE &amp; SHOWROOM</h2>
-        <p class="note">PWR multiplies your distance and each class reaches further: C the city, B Monaco, A the mountains, S the Moon, X Vroomillion City. Race a car to level it up (power, paint, an exhaust trail at 5, gold trim at 10). Collect them all for GARAGE % rewards.</p>
+        <p class="note">PWR multiplies your distance, and each class opens two longer tracks: D the Scrapyard and Sleepy Town, C the beach and the city, B Monaco and the canyon, A the mountains and the volcano, S the Moon and the Neon Skyway, X the Comet Highway. Race a car to level it up (power, paint, an exhaust trail at 5, gold trim at 10). Collect them all for GARAGE % rewards.</p>
         <div id="garage-list"></div>
         <button class="btn sticky" data-go="title" type="button">BACK</button>
       </section>

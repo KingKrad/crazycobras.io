@@ -5,8 +5,18 @@ import {
   dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
-  levelLooks, raceTrackFor, cityOpen, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
+  levelLooks, raceTrackFor, cityOpen, recordTrack, CLASS_ORDER, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
 } from "./logic.js";
+
+// ---- the race to the finish line: how results and medals read ----
+const MEDAL_ICON = { gold: "🥇", silver: "🥈", bronze: "🥉" };
+const MEDAL_NAME = { gold: "GOLD", silver: "SILVER", bronze: "BRONZE" };
+const TILT = [-4, 3, -2, 5, -3, 2, -5, 4, -1]; // how the passport's stickers sit on the page
+// today's daily result, for the title screen: "6 PROMPTS · 1:42" or "DNF · 1.8 KM"
+function dailyText(r) { return r.finished ? `${r.prompts} PROMPT${r.prompts > 1 ? "S" : ""} · ${clockText(r.ms)}` : `DNF · ${(r.metres / 1000).toFixed(1)} KM`; }
+// a daily result, short, for a leaderboard row: "6 · 1:42", "DNF · 1.8 KM" (a score from before the
+// finish line: its distance)
+function boardResult(r) { return r.prompts == null ? `${(r.metres || 0).toLocaleString("en-US")} M` : r.finished ? `${r.prompts} · ${clockText(r.ms)}` : `DNF · ${(r.metres / 1000).toFixed(1)} KM`; }
 import * as audio from "./audio.js";
 import { Scene } from "./scene.js";
 import { ChaseScene, setFestive } from "./chase.js";
@@ -70,7 +80,8 @@ const SAVE_KEY = "vroomillion.v1";
 const fresh = () => ({
   cash: 0, owned: ["rustbucket"], car: "rustbucket", deck: "classic", muted: false,
   races: 0, wins: 0, vrooms: 0, deep: 0, best: 0, lastRunDay: null, seen: [],
-  passport: {}, // destination id -> best distance there
+  passport: {}, // the CLASSIC PASSPORT (from before the finish line): destination id -> best distance there
+  tracks: {}, // the passport's track pages: track id -> { prompts, ms, medal }, the best finish there
 });
 // Progress is saved on this device whether or not there's an account. Three copies keep it safe:
 // the main save, a backup copy on the device (a damaged save never overwrites a good one), and a copy
@@ -88,6 +99,8 @@ const tidy = (s) => {
   if (!s.carXp || typeof s.carXp !== "object") s.carXp = {};
   if (!s.paint || typeof s.paint !== "object") s.paint = {};
   if (!s.passport || typeof s.passport !== "object") s.passport = {};
+  if (!s.tracks || typeof s.tracks !== "object" || Array.isArray(s.tracks)) s.tracks = {};
+  for (const [id, p] of Object.entries(s.tracks)) if (!p || !Number.isInteger(p.prompts) || !Number.isFinite(p.ms)) delete s.tracks[id];
   cleanCounts(s); // "$NaN" from a damaged save
   if (!s.owned.includes(s.car)) s.car = s.owned[0] || "rustbucket";
   // a damaged or edited save can hold junk numbers: fall back to the fresh values
@@ -579,14 +592,15 @@ function drawDailyHero(today) {
   result.classList.toggle("hidden", !!n);
   if (n) {
     btn.textContent = "▶ HIT THE GAS";
-    $("daily-status").textContent = `${ROUNDS} PROMPTS · ${ANSWER_SECONDS} SECONDS EACH · NICHER ANSWERS GO FURTHER`;
+    $("daily-status").textContent = `${(DAILY_LENGTH / 1000).toFixed(1)} KM · ${clockText(RACE_SECONDS * 1000)} RACE CLOCK · FEWEST PROMPTS WINS`;
     btn.onclick = () => launchFromLine({ mode: "solo", daily: n });
   } else {
     // done: today's result takes the big spot, and racing on is the smaller button below it
     const m = Object.values(done).find((v) => typeof v === "number" && v > 0);
+    const res = save.dailyResult?.day === dday() ? save.dailyResult : null; // today's result in the race to the finish line
     result.append(
       h("span", { class: "dr-kicker", text: "🏁 PARKED FOR TODAY" }),
-      h("span", { class: "dr-m", text: m ? `${m.toLocaleString("en-US")} M` : "FINISHED" }),
+      h("span", { class: "dr-m", text: res ? dailyText(res) : m ? `${m.toLocaleString("en-US")} M` : "FINISHED" }),
       h("span", { class: "dr-next", text: `BACK ON THE ROAD IN ${timeLeft()}` }),
       h("span", { class: "dr-link", text: "SEE TODAY'S LEADERBOARD ›" }));
     result.onclick = () => { audio.sfx.click(); show("board"); };
@@ -606,7 +620,7 @@ function drawDailyHero(today) {
     h("ol", {},
       h("li", { text: "Tap HIT THE GAS." }),
       h("li", { text: "Type any answer that fits the question." }),
-      h("li", { text: "Rarer answers drive further!" })),
+      h("li", { text: "Rarer answers drive further: reach the finish line in as few prompts as you can!" })),
     h("div", { class: "note", text: "No account needed." }));
   $("btn-account").textContent = account ? "MY ACCOUNT" : "SIGN UP / LOG IN";
   $("ico-account").setAttribute("aria-label", account ? "My account" : "Sign up or log in");
@@ -1061,7 +1075,7 @@ function renderOnline() {
     create.append(h("p", { class: "note", text: "Pick the prompts, then send your friend the code or link." }), cName, modes, ruleToggles(true), go, cMsg);
   }
   box.append(...(linkCode ? [join, create] : [create, join]),
-    h("p", { class: "note", text: `You race in your ${carById(save.car).name}. Same seven prompts for both of you; rarer answers drive further.` }));
+    h("p", { class: "note", text: `You race in your ${carById(save.car).name}. Same prompts and track for both of you; first across the line wins.` }));
   if (linkCode) jName.focus();
 }
 
@@ -1735,7 +1749,7 @@ function show(name) {
     attract();
     renderDaily();
     $("stats").textContent = save.races
-      ? `BEST ${Math.round(save.best).toLocaleString("en-US")} M · RACES ${save.races} · TURBOS ${save.deep} · VROOMILLIONS ${save.vrooms}`
+      ? `TRACKS ${Object.keys(save.tracks || {}).length}/${TRACKS.length} · GOLDS ${Object.values(save.tracks || {}).filter((p) => p.medal === "gold").length} · RACES ${save.races} · TURBOS ${save.deep} · VROOMILLIONS ${save.vrooms}`
       : "NEW DRIVER. YOUR '92 RUSTBUCKET AWAITS.";
   }
   if (updateReady) setTimeout(reloadForUpdate, 300);
@@ -1832,7 +1846,7 @@ function statLine(car0) {
   return h("div", { class: "statline" },
     h("span", { text: "PWR" }), bar, h("span", { class: "num" + (car.unlimited ? " inf" : ""), text: car.unlimited ? "×∞" : "×" + car.power.toFixed(2), title: car.unlimited ? "Unlimited power (the daily race and online races count it as ×" + fairCar(car).power.toFixed(2) + ")" : "" }),
     car.level >= MAX_LEVEL ? h("span", { class: "lv-tag maxed", text: "MAXED" }) : car.level >= 5 ? h("span", { class: "lv-tag", text: "TRAIL" }) : null,
-    h("span", { class: "reach", text: "GOES AS FAR AS " + carReach(car).name }));
+    h("span", { class: "reach", text: `RACES CLASS ${car.cls} TRACKS AND BELOW` }));
 }
 
 // ◀ car ▶ selector over the cars you own.
@@ -1858,7 +1872,6 @@ function carPicker(mount, getId, setId) {
 
 // The solo track choice: the tracks your car can race (its class and every class below), and the ones
 // above it, locked. On a lower track your power is capped to that class's best car.
-const MEDAL_ICON = { gold: "🥇", silver: "🥈", bronze: "🥉" };
 function trackPicker(mount) {
   const car = tuned(carById(save.car));
   const open = cityOpen(save.tracks);
@@ -2010,9 +2023,6 @@ function streakNow() {
   return Math.max(local, account?.streak || 0);
 }
 
-// a daily result, short, for a leaderboard row: "6 · 1:42", "DNF · 1.8 KM" (a score from before the
-// finish line: its distance)
-const boardResult = (r) => (r.prompts == null ? `${(r.metres || 0).toLocaleString("en-US")} M` : r.finished ? `${r.prompts} · ${clockText(r.ms)}` : `DNF · ${(r.metres / 1000).toFixed(1)} KM`);
 // One leaderboard (top 10 for a daily race), drawn into el.
 async function drawBoard(el, n) {
   el.textContent = "";
@@ -2135,13 +2145,13 @@ function renderLeagues() {
     const played = n in done;
     daily.append(h("button", {
       class: "btn daily-race" + (played ? " done" : ""), type: "button", disabled: played,
-      text: played ? "TODAY'S DAILY RACE" + (done[n] ? ` ✓ ${done[n].toLocaleString("en-US")} M` : " ✓ PLAYED") : "PLAY TODAY'S DAILY RACE",
+      text: played ? "TODAY'S DAILY RACE" + (save.dailyResult?.day === dday() ? ` ✓ ${dailyText(save.dailyResult)}` : done[n] ? ` ✓ ${done[n].toLocaleString("en-US")} M` : " ✓ PLAYED") : "PLAY TODAY'S DAILY RACE",
       onclick: () => { audio.sfx.click(); startRace({ mode: "solo", daily: n }); },
     }));
   }
   const st = streakNow();
   $("daily-note").textContent = (dailyLeft(save, dday())
-    ? "Same 7 prompts for everyone today. Free, once a day."
+    ? "Same prompts for everyone today, every car equal. Free, once a day."
     : `Done. A new daily race in ${timeLeft()}.`) + (st ? ` Streak: ${st} day${st === 1 ? "" : "s"}.` : "");
   modeSwitch($("mode-solo"), renderLeagues);
   // the themed modes: each has its own home screen
@@ -2158,7 +2168,7 @@ function renderLeagues() {
   rules1p.append(ruleToggles(false));
   carPicker($("picker-solo"), () => save.car, (id) => { save.car = id; persist(); trackPicker($("track-solo")); });
   trackPicker($("track-solo"));
-  $("best-solo").textContent = save.best ? Math.round(save.best).toLocaleString("en-US") + " M" : "—";
+  { const pages = Object.values(save.tracks || {}); $("best-solo").textContent = pages.length ? `Passport: ${pages.length} of ${TRACKS.length} tracks, ${pages.filter((p) => p.medal === "gold").length} gold.` : ""; }
   const ok = canRace(me(), dayKey(), { mode: "solo", deck: save.deck });
   renderPromptsLeft($("left-solo"), $("btn-start-1p"), () => {
     $("btn-start-1p").textContent = ok ? `START RACE #${(racesRun() + 1).toLocaleString("en-US")}` : "UNLIMITED RACES — $5";
@@ -3586,23 +3596,24 @@ function waitNext(label, token, auto = 0) {
   });
 }
 
-function destResult({ dest, newStamp, carUnlocked, top, car, blocked }) {
-  const next = DESTINATIONS.find((d) => d.min > dest.min && (d.min > top || blocked === d));
-  const needs = (d) => (car && classRank(car.cls) < classRank(d.cls) ? ` · NEEDS A CLASS ${d.cls} CAR` : "");
-  return h("div", { class: "dest-result" + (dest.exclusive ? " exclusive" : "") },
-    h("div", { class: "note", text: "THIS RACE TOOK YOU TO" }),
-    h("div", { class: "dest-name", text: dest.name }),
-    h("div", { class: "note", text: [newStamp ? "NEW PASSPORT STAMP!" : "", carUnlocked ? "GOLD CAR UNLOCKED: THE VROOMILLIONAIRE" : "",
-      blocked ? `YOU WENT FAR ENOUGH FOR ${blocked.name}, BUT IT NEEDS A CLASS ${blocked.cls} CAR` : "",
-      next && next !== blocked ? `NEXT: ${next.exclusive ? "??? (EXCLUSIVE)" : next.name} AT ${next.min.toLocaleString("en-US")} M${needs(next)}` : !next ? "YOU'VE BEEN EVERYWHERE." : ""].filter(Boolean).join(" · ") }),
+// The results screen's track card: the result, the page it stamped, the medal, and what's next.
+function trackResult({ track, result, page, newStamp, newMedal, cityNow, carUnlocked }) {
+  const next = !result.finished ? "FINISH IT TO STAMP ITS PASSPORT PAGE"
+    : page?.medal === "gold" ? "GOLD! THE BEST THERE IS ON THIS TRACK"
+    : `${MEDAL_NAME[page?.medal === "silver" ? "gold" : page?.medal === "bronze" ? "silver" : "bronze"]} IN ${page?.medal === "silver" ? 4 : page?.medal === "bronze" ? 5 : 6} PROMPTS OR FEWER`;
+  return h("div", { class: "dest-result" + (track.exclusive ? " exclusive" : "") },
+    h("div", { class: "note", text: track.name }),
+    h("div", { class: "dest-name", text: resultText(result) }),
+    h("div", { class: "note", text: [newStamp ? "NEW PASSPORT PAGE!" : "", newMedal ? `${MEDAL_NAME[newMedal]} MEDAL!` : "", cityNow ? "VROOMILLION CITY IS OPEN!" : "",
+      carUnlocked ? "GOLD CAR UNLOCKED: THE VROOMILLIONAIRE" : "", next].filter(Boolean).join(" · ") }),
     h("div", { class: "dest-actions" },
-      newStamp || dest.exclusive ? shareButtons(dest, save.passport[dest.id] || top) : null,
+      page && (newStamp || newMedal) ? shareButtons(track, page) : null,
       h("button", { class: "btn small", type: "button", text: "OPEN PASSPORT", onclick: () => { audio.sfx.click(); show("passport"); } })));
 }
 
 // SHARE (the phone's share sheet: TikTok, Instagram, Messages...) and SAVE IMAGE for a passport stamp.
 function shareButtons(dest, best, small = false) {
-  const stamps = () => [Object.keys(save.passport).length, DESTINATIONS.length];
+  const stamps = () => (typeof best === "object" ? [Object.keys(save.tracks || {}).length, TRACKS.length] : [Object.keys(save.passport).length, DESTINATIONS.length]);
   const cls = "btn small share" + (small ? " tiny" : "");
   const busy = async (btn, job, done) => {
     audio.sfx.click();
@@ -3628,27 +3639,34 @@ function renderPassport() {
   const root = $("passport-grid");
   root.textContent = "";
   root.className = "pp-wrap";
-  const got = Object.keys(save.passport).length;
-  $("passport-count").textContent = `${got} OF ${DESTINATIONS.length} STAMPS`;
+  const got = Object.keys(save.tracks || {}).length;
+  const old = Object.keys(save.passport || {}).length;
+  $("passport-count").textContent = `${got} OF ${TRACKS.length} TRACKS`;
   // Always the open two-page spread. On a phone it's drawn at a fixed size and scaled down to fit;
   // tapping a page zooms in on it.
   const narrow = window.innerWidth < 720;
   const page = (cls, ...kids) => h("div", { class: "pp-page " + cls }, ...kids);
   // each page can be made again (fresh, with working stickers) for the zoomed view
   const makers = [() => ppIdPage(got, page)];
-  for (let k = 0; k < DESTINATIONS.length; k += 2) {
-    const n = makers.length;
-    makers.push(() => page("pp-visas", h("div", { class: "pp-head", text: `VISAS · ${n}` }),
-      h("div", { class: "pp-stamps" }, ...DESTINATIONS.slice(k, k + 2).map((d, j) => ppSticker(d, k + j, got)))));
+  // a page per car class, with its two tracks
+  for (const cls of CLASS_ORDER) {
+    const list = TRACKS.filter((t) => t.cls === cls);
+    makers.push(() => page("pp-visas", h("div", { class: "pp-head", text: `CLASS ${cls} · ${(TRACK_LENGTH[cls] / 1000).toFixed(1)} KM` }),
+      h("div", { class: "pp-stamps" }, ...list.map((t) => ppSticker(t, TRACKS.indexOf(t), got)))));
+  }
+  // the old passport's stamps (by distance), kept as a souvenir
+  if (old) for (let k = 0; k < DESTINATIONS.length; k += 2) {
+    makers.push(() => page("pp-visas classic", h("div", { class: "pp-head", text: "CLASSIC PASSPORT" }),
+      h("div", { class: "pp-stamps" }, ...DESTINATIONS.slice(k, k + 2).map((d, j) => ppClassic(d, k + j)))));
   }
   const pages = makers.map((make, i) => { const el = make(); el.dataset.page = String(i); return el; });
   const cover = h("div", { class: "pp-cover" },
     h("div", { class: "pp-crest" }, h("span", { class: "pp-wheel" })),
     h("div", { class: "pp-cover-title", text: "VROOMILLION" }),
     h("div", { class: "pp-cover-sub", text: "PASSPORT" }),
-    h("div", { class: "pp-cover-count", text: `${got} / ${DESTINATIONS.length} STAMPS` }),
+    h("div", { class: "pp-cover-count", text: `${got} / ${TRACKS.length} TRACKS` }),
     h("div", { class: "pp-cover-tap", text: "TAP TO OPEN" }));
-  const endpaper = () => page("pp-end", h("div", { class: "pp-seal", text: "VROOM" }), h("div", { class: "pp-note", text: "MORE PLACES THE FURTHER YOU DRIVE" }));
+  const endpaper = () => page("pp-end", h("div", { class: "pp-seal", text: "VROOM" }), h("div", { class: "pp-note", text: "BETTER CARS OPEN NEW TRACKS" }));
   const faces = [cover, ...pages];
   const leaves = [];
   for (let i = 0; i < faces.length; i += 2) leaves.push([faces[i], faces[i + 1] || endpaper()]);
@@ -3738,40 +3756,60 @@ function ppIdPage(got, page) {
     h("div", { class: "pp-head", text: "PASSPORT · PASSEPORT · PASAPORTE" }),
     h("div", { class: "pp-id-top" }, h("div", { class: "pp-photo" }, h("span", { class: "pp-wheel dark" })),
       h("div", {}, field("NAME", name), field("CAR", car.name.toUpperCase()), field("CLASS", car.cls))),
-    field("BEST RUN", save.best ? `${Math.round(save.best).toLocaleString("en-US")} M` : "—"),
     field("RACES", String(save.races || 0)),
-    field("STAMPS", `${got} OF ${DESTINATIONS.length}`),
+    field("TRACKS", `${got} OF ${TRACKS.length}`),
+    field("MEDALS", ["gold", "silver", "bronze"].map((m) => `${MEDAL_ICON[m]} ${Object.values(save.tracks || {}).filter((p) => p.medal === m).length}`).join("  ")),
     field("VROOMILLIONS", String(save.vrooms || 0)),
     h("div", { class: "pp-mrz", text: mrz }),
     h("div", { class: "pp-mrz", text: `${String(save.races || 0).padStart(6, "0")}<${String(got)}VRM<<<<<<<<<<<<<<<<<<<<`.slice(0, 30) }));
 }
 
-// a visited place is a sticker you can tap; one you haven't reached is an empty slot
-function ppSticker(d, idx, got) {
-  const best = save.passport[d.id];
+// a finished track is a sticker you can tap (with its medal and best result); one you haven't finished
+// is an empty slot that says what it needs
+function ppArt(id) {
   const cv = h("canvas", { class: "pp-art", width: 192, height: 108, "aria-hidden": "true" });
-  try { const sc = new ChaseScene(cv); sc.resize(192, 108, 100); sc.preview(d.id); } catch { /* preview is decoration only */ }
-  if (!best) {
-    return h("div", { class: "pp-slot" + (d.exclusive ? " exclusive" : "") }, cv,
-      h("div", { class: "pp-slot-name", text: d.exclusive ? "??? EXCLUSIVE ???" : d.name }),
-      h("div", { class: "pp-slot-need", text: d.min ? `REACH ${d.min.toLocaleString("en-US")} M · CLASS ${d.cls}+ CAR` : "FINISH ANY RACE" }));
+  try { const sc = new ChaseScene(cv); sc.resize(192, 108, 100); sc.preview(id); } catch { /* preview is decoration only */ }
+  return cv;
+}
+function ppSticker(t, idx, got) {
+  const page = save.tracks?.[t.id];
+  const cv = ppArt(t.id);
+  if (!page) {
+    const locked = t.exclusive && !cityOpen(save.tracks);
+    return h("div", { class: "pp-slot" + (t.exclusive ? " exclusive" : "") }, cv,
+      h("div", { class: "pp-slot-name", text: locked ? "??? EXCLUSIVE ???" : t.name }),
+      h("div", { class: "pp-slot-need", text: locked ? "GOLD ON BOTH CLASS S TRACKS OPENS IT" : `FINISH IT · CLASS ${t.cls}+ CAR` }));
   }
-  const el = h("button", { class: "pp-sticker" + (d.exclusive ? " gold" : ""), type: "button", "aria-label": `${d.name}. Best ${best.toLocaleString("en-US")} metres. Open the picture` },
-    cv, h("div", { class: "pp-sticker-name", text: d.name }),
-    h("div", { class: "pp-best", text: `BEST ${best.toLocaleString("en-US")} M` }),
-    h("div", { class: "pp-ink", text: "VISITED" }));
-  el.style.setProperty("--tilt", [-4, 3, -2, 5, -3, 2, -5, 4, -1][idx % 9] + "deg");
+  const best = `${page.prompts} PROMPT${page.prompts > 1 ? "S" : ""} · ${clockText(page.ms)}`;
+  const el = h("button", { class: "pp-sticker" + (t.exclusive || page.medal === "gold" ? " gold" : ""), type: "button", "aria-label": `${t.name}. ${page.medal ? MEDAL_NAME[page.medal] + " medal. " : ""}Best ${best}. Open the picture` },
+    cv, h("div", { class: "pp-sticker-name", text: t.name }),
+    h("div", { class: "pp-best", text: best }),
+    h("div", { class: "pp-ink", text: page.medal ? MEDAL_NAME[page.medal] : "FINISHED" }));
+  el.style.setProperty("--tilt", TILT[idx % 9] + "deg");
   el.addEventListener("click", (e) => {
     e.stopPropagation();
     audio.sfx.click();
     el.classList.add("lift");
-    setTimeout(() => { el.classList.remove("lift"); openStamp(d, best, got); }, 320);
+    setTimeout(() => { el.classList.remove("lift"); openStamp(t, page, [got, TRACKS.length]); }, 320);
   });
+  return el;
+}
+// an old passport stamp (from before the finish line): the place and the furthest you drove there
+function ppClassic(d, idx) {
+  const best = save.passport?.[d.id];
+  const cv = ppArt(d.id);
+  if (!best) return h("div", { class: "pp-slot classic" }, cv, h("div", { class: "pp-slot-name", text: d.exclusive ? "???" : d.name }), h("div", { class: "pp-slot-need", text: "NOT VISITED" }));
+  const el = h("button", { class: "pp-sticker classic" + (d.exclusive ? " gold" : ""), type: "button", "aria-label": `${d.name}. Furthest ${best.toLocaleString("en-US")} metres. Open the picture` },
+    cv, h("div", { class: "pp-sticker-name", text: d.name }),
+    h("div", { class: "pp-best", text: `${best.toLocaleString("en-US")} M` }),
+    h("div", { class: "pp-ink", text: "CLASSIC" }));
+  el.style.setProperty("--tilt", TILT[idx % 9] + "deg");
+  el.addEventListener("click", (e) => { e.stopPropagation(); audio.sfx.click(); openStamp(d, best, [Object.keys(save.passport).length, DESTINATIONS.length]); });
   return el;
 }
 
 // the picture for a place, shown big on the page, with SHARE and SAVE
-async function openStamp(d, best, got) {
+async function openStamp(d, best, stamps) {
   closeStamp();
   const shot = h("div", { class: "pp-shot", text: "DEVELOPING…" });
   const close = h("button", { class: "btn", type: "button", text: "CLOSE", onclick: () => { audio.sfx.click(); closeStamp(); } });
@@ -3781,7 +3819,7 @@ async function openStamp(d, best, got) {
   document.body.append(v);
   close.focus({ preventScroll: true });
   try {
-    const cv = await drawShareCard(d, best, [got, DESTINATIONS.length]);
+    const cv = await drawShareCard(d, best, stamps);
     cv.className = "pp-card";
     cv.setAttribute("role", "img");
     cv.setAttribute("aria-label", `${d.name} passport stamp`);
@@ -3810,15 +3848,32 @@ function finish(token) {
   let pay;
   let title;
   let newBest = false;
+  let trackCard = null; // the results screen's track card (solo track races)
   if (race.solo) {
     pay = soloPayout(a.dist, a.car, a.tiers);
     newBest = false; // a track's best result is on its passport page
+    // a solo track race (not the daily, a themed mode or CRAZY MODE) stamps the track's passport page
+    if (!race.daily && !race.themed && !race.crazy && race.track.id && a.result.finished) {
+      const before = save.tracks?.[race.track.id], wasOpen = cityOpen(save.tracks);
+      save.tracks = recordTrack(save.tracks || {}, race.track.id, a.result);
+      const page = save.tracks[race.track.id];
+      const rank = { gold: 3, silver: 2, bronze: 1 };
+      const newMedal = page.medal && (rank[page.medal] || 0) > (rank[before?.medal] || 0) ? page.medal : null;
+      // VROOMILLION CITY: finish it and the gold car is yours
+      const carUnlocked = race.track.exclusive && !save.owned.includes(EXCLUSIVE_CAR);
+      if (carUnlocked) { save.owned.push(EXCLUSIVE_CAR); checkCollection(); }
+      trackCard = { track: race.track, result: a.result, page, newStamp: !before, newMedal, cityNow: !wasOpen && cityOpen(save.tracks), carUnlocked };
+      if (newMedal === "gold" || !before) newBest = true;
+    } else if (race.track.id && !race.daily && !race.themed) trackCard = { track: race.track, result: a.result, page: save.tracks?.[race.track.id] || null };
     const archN = race.replay || race.unlNo;
     if (archN) save.raceBest = { ...(save.raceBest || {}), [archN]: Math.max(save.raceBest?.[archN] || 0, Math.round(a.dist)) };
     if (race.unlNo && !save.archiveUnlocked && classicLeft() === 0) { save.archiveUnlocked = true; archiveJustUnlocked = true; }
-    title = a.result.finished ? (race.daily ? "DAILY RACE: FINISHED!" : "FINISHED!") : a.dist <= 0 ? "NO POINTS · TRY AGAIN" : "DID NOT FINISH";
+    title = a.result.finished ? (race.daily ? "DAILY RACE: FINISHED!" : trackCard?.newMedal ? `${MEDAL_NAME[trackCard.newMedal]} MEDAL!` : "FINISHED!") : a.dist <= 0 ? "NO POINTS · TRY AGAIN" : "DID NOT FINISH";
     delete save.dailyRun;
-    if (race.daily && dailyDone(save, dday())[race.daily] != null) save.daily = markDaily(save, dday(), race.daily, a.dist);
+    if (race.daily && dailyDone(save, dday())[race.daily] != null) {
+      save.daily = markDaily(save, dday(), race.daily, a.dist);
+      save.dailyResult = { day: dday(), prompts: a.result.prompts, ms: a.result.ms, finished: a.result.finished, metres: a.result.dist };
+    }
     save.vrooms += a.tiers.filter((t) => t === 5).length;
     save.deep += a.tiers.filter((t) => t === 4).length;
   } else {
@@ -3863,7 +3918,7 @@ function finish(token) {
   // QUESTS: what this race did (your own racer: online your seat, on one screen player 1)
   {
     const mine = race.online ? race.online.seat : 0, me = race.racers[mine];
-    const ev = raceEvents({ daily: !!race.daily, themed: !!race.themed, xmas: race.themed === "xmas", won: !race.solo && winner === mine, tiers: me.tiers, dist: me.dist });
+    const ev = raceEvents({ daily: !!race.daily, themed: !!race.themed, xmas: race.themed === "xmas", won: !race.solo && winner === mine, tiers: me.tiers, result: me.result });
     if (sleighNow) ev.sleigh = 1;
     questJustDone = questEvents(ev, false);
   }
@@ -3885,6 +3940,7 @@ function finish(token) {
         h("div", { class: "dist", text: r.result.finished ? `${r.result.prompts} PROMPT${r.result.prompts > 1 ? "S" : ""}` : race.solo || r.ms >= RACE_SECONDS * 1000 ? "DNF" : `${Math.round(race.track.length - r.dist).toLocaleString("en-US")} M SHORT` }),
         h("div", { class: "note", text: r.result.finished ? `FINISHED IN ${clockText(r.result.ms)}` + (race.track.name ? ` · ${race.track.name}` : "") : `${resultText(r.result).replace(/^DNF · /, "")}` })))),
     keepRacingCard(),
+    trackCard ? trackResult(trackCard) : null,
     race.themed === "xmas" && !sleighNow && !save.owned.includes(SLEIGH.id) && modeOpen("xmas") ? h("div", { class: "payout xm-progress" },
       h("div", { text: "SANTA'S SLEIGH" }),
       h("div", { class: "xm-dots" }, ...Array.from({ length: SLEIGH_RACES }, (_, i) => h("span", { class: "xm-dot" + (i < save.xmasRaces ? " on" : "") }))),

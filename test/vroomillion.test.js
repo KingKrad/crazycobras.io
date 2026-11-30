@@ -539,8 +539,8 @@ test("quests: three daily quests a day, only ones the player can do, progress an
   for (const id of a) { const q = DAILY.find((d) => d.id === id); assert.ok(!q.unl && !q.xmas, id + " needs something a free player hasn't got"); }
   const save = { races: 12, owned: ["rustbucket"] };
   const q = questState(save, "2026-12-01", { unlimited: true, xmas: true });
-  const ev = raceEvents({ daily: true, themed: "xmas", xmas: true, won: false, tiers: [1, 3, 4, 0, 2, 5, 1], dist: 3200 });
-  assert.equal(ev.right, 6); assert.equal(ev.tier4, 2); assert.equal(ev.clean, 0); assert.equal(ev.far, 1); assert.equal(ev.xmcity, 6);
+  const ev = raceEvents({ daily: true, themed: "xmas", xmas: true, won: false, tiers: [1, 3, 4, 0, 2, 5, 1], result: { finished: false, prompts: 7 } });
+  assert.equal(ev.right, 6); assert.equal(ev.tier4, 2); assert.equal(ev.clean, 0); assert.equal(ev.six, 0); assert.equal(ev.xmcity, 6);
   addEvents(q, ev, { xmasOn: true });
   assert.equal(q.prog["x-races"], 1);
   addEvents(q, { xmcity: 50 }, { xmasOn: true });
@@ -641,7 +641,7 @@ test("car levels 5 and 10 add looks instead of nitro", async () => {
 test("nitro is gone from the game (only old-save migration mentions it)", async () => {
   const fs = await import("node:fs");
   const dir = new URL("../public/vroomillion/js/", import.meta.url);
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".js") && !f.startsWith("data")).map((f) => ["js/" + f, fs.readFileSync(new URL(f, dir), "utf8")]);
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".js") && !f.startsWith("data") && f !== "changelog.js").map((f) => ["js/" + f, fs.readFileSync(new URL(f, dir), "utf8")]);
   files.push(["index.html", fs.readFileSync(new URL("../public/vroomillion/index.html", import.meta.url), "utf8")]);
   files.push(["style.css", fs.readFileSync(new URL("../public/vroomillion/style.css", import.meta.url), "utf8")]);
   for (const [name, text] of files) {
@@ -701,4 +701,49 @@ test("VROOMILLION CITY opens with GOLD on both class S tracks", async () => {
   assert.equal(cityOpen({}), false);
   assert.equal(cityOpen({ moon: { medal: "gold" }, skyway: { medal: "silver" } }), false);
   assert.equal(cityOpen({ moon: { medal: "gold" }, skyway: { medal: "gold" } }), true);
+});
+
+test("track pages keep the better result and its medal", async () => {
+  const { recordTrack } = await import("../public/vroomillion/js/logic.js");
+  const r = (prompts, ms, finished = true) => raceResult({ dist: finished ? 3000 : 1000, length: 2800, prompts, ms });
+  let t = recordTrack({}, "town", r(6, 90000));
+  assert.deepEqual(t.town, { prompts: 6, ms: 90000, medal: "bronze" });
+  t = recordTrack(t, "town", r(7, 20000));
+  assert.deepEqual(t.town, { prompts: 6, ms: 90000, medal: "bronze" }, "a worse result doesn't replace it");
+  t = recordTrack(t, "town", r(4, 120000));
+  assert.deepEqual(t.town, { prompts: 4, ms: 120000, medal: "gold" });
+  assert.equal(recordTrack(t, "beach", r(12, 1000, false)).beach, undefined, "a DNF doesn't stamp a page");
+  assert.equal(recordTrack({}, "town", r(9, 1000)).town.medal, null, "finished, no medal: still stamped");
+});
+
+test("account progress merges track pages, keeping the better result on each", async () => {
+  const { mergeProgress } = await import("../public/vroomillion/js/logic.js");
+  const a = { owned: ["rustbucket"], races: 10, tracks: { town: { prompts: 5, ms: 1000, medal: "silver" }, beach: { prompts: 6, ms: 1, medal: "bronze" } } };
+  const b = { owned: ["rustbucket"], races: 3, tracks: { town: { prompts: 4, ms: 9000, medal: "gold" }, moon: { prompts: 8, ms: 5, medal: null } } };
+  for (const m of [mergeProgress(a, b), mergeProgress(b, a)]) {
+    assert.deepEqual(m.tracks, { town: { prompts: 4, ms: 9000, medal: "gold" }, beach: { prompts: 6, ms: 1, medal: "bronze" }, moon: { prompts: 8, ms: 5, medal: null } });
+  }
+});
+
+test("quests for the finish line: six prompts or fewer, no stalls or skips, stamping track pages", async () => {
+  const { DAILY, raceEvents, MILESTONES } = await import("../public/vroomillion/js/quests.js");
+  const fin = (prompts) => ({ finished: true, prompts });
+  assert.equal(raceEvents({ tiers: [3, 3, 3, 3, 3, 3], result: fin(6) }).six, 1);
+  assert.equal(raceEvents({ tiers: [3, 3, 3, 3, 3, 3, 1], result: fin(7) }).six, 0);
+  assert.equal(raceEvents({ tiers: [3, 0, 3], result: { finished: false, prompts: 12 } }).six, 0);
+  assert.equal(raceEvents({ tiers: [3, 0, 3, 3], result: fin(4) }).clean, 0, "a skip (0 m) isn't clean");
+  assert.match(DAILY.find((d) => d.id === "d-far").text, /6 prompts or fewer/i);
+  const stamps = MILESTONES.find((m) => m.id === "m-stamps");
+  assert.match(stamps.text, /track pages/i);
+  assert.equal(stamps.stat({ tracks: { town: {}, beach: {} }, passport: { a: 1, b: 1, c: 1 } }), 2);
+});
+
+test("HOW TO PLAY explains the finish line (no more seven prompts or nitro)", async () => {
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../public/vroomillion/index.html", import.meta.url), "utf8");
+  const how = html.slice(html.indexOf('id="s-how"'), html.indexOf("</section>", html.indexOf('id="s-how"')));
+  assert.match(how, /finish line/i);
+  assert.match(how, /SKIP/);
+  assert.doesNotMatch(how, /7 prompts|seven prompts/i);
+  assert.doesNotMatch(html, /Seven prompts a race|Same 7 prompts/);
 });

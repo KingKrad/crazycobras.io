@@ -106,6 +106,15 @@ export function compareResults(a, b) {
 }
 export const MEDALS = [["gold", 4], ["silver", 5], ["bronze", 6]];
 export const medalFor = (r) => (r?.finished ? (MEDALS.find(([, n]) => r.prompts <= n) || [null])[0] : null);
+// A track's passport page: stamped on its first finish, keeping the best result and its medal
+// (tracks: save.tracks, { [trackId]: { prompts, ms, medal } })
+export function recordTrack(tracks, id, result) {
+  if (!result?.finished) return tracks;
+  const old = tracks?.[id];
+  const better = !old || compareResults({ ...result }, { finished: true, prompts: old.prompts, ms: old.ms }) < 0;
+  return better ? { ...(tracks || {}), [id]: { prompts: result.prompts, ms: result.ms, medal: medalFor(result) } } : tracks;
+}
+const betterPage = (a, b) => (!a ? b : !b ? a : compareResults({ finished: true, ...a }, { finished: true, ...b }) <= 0 ? a : b);
 export const clockText = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 const km = (m) => (Math.max(0, m) / 1000).toFixed(1);
 export const resultText = (r) => (r.finished ? `FINISHED IN ${r.prompts} · ${clockText(r.ms)}` : `DNF · ${km(r.dist)} OF ${km(r.length)} KM`);
@@ -570,7 +579,7 @@ export function cleanCounts(s) {
 // The save with more races played is the base (it's the one that's been played on most recently);
 // nothing earned on either side is lost: cars, upgrades, stamps, bests and rare-answer counts combine.
 // Prompt history and settings stay the device's own.
-const isFreshSave = (s) => !s || (!(s.races > 0) && !(s.cash > 0) && (s.owned || []).length <= 1 && !Object.keys(s.passport || {}).length);
+const isFreshSave = (s) => !s || (!(s.races > 0) && !(s.cash > 0) && (s.owned || []).length <= 1 && !Object.keys(s.passport || {}).length && !Object.keys(s.tracks || {}).length);
 export function mergeProgress(local, remote) {
   if (!remote || !Array.isArray(remote.owned)) return local;
   if (isFreshSave(remote)) return local;
@@ -583,6 +592,8 @@ export function mergeProgress(local, remote) {
   out.passport = { ...(other.passport || {}) };
   for (const [k, v] of Object.entries(base.passport || {})) out.passport[k] = Math.max(out.passport[k] || 0, v || 0);
   for (const k of ["best", "vrooms", "deep", "wins", "races", "unlRaces"]) out[k] = Math.max(base[k] || 0, other[k] || 0);
+  out.tracks = { ...(other.tracks || {}) };
+  for (const [id, page] of Object.entries(base.tracks || {})) out.tracks[id] = betterPage(page, out.tracks[id]);
   out.carXp = { ...(other.carXp || {}) };
   for (const [car, xp] of Object.entries(base.carXp || {})) out.carXp[car] = Math.max(out.carXp[car] || 0, Number(xp) || 0);
   out.collect = [...new Set([...(base.collect || []), ...(other.collect || [])])];
