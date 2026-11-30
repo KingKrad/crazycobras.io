@@ -471,37 +471,47 @@ test("Unlimited race numbers are counted on the account", async () => {
 // ---------- daily races ----------
 
 test("daily scores make a leaderboard of nicknames (never emails), one score per race, and a streak", async () => {
-  const a = await signup("a@example.com"), b = await signup("b@example.com");
-  const send = (c, body) => worker.fetch(post("daily", body, { cookie: c }), env());
-  const tiers = [5, 5, 4, 4, 3, 3, 2];
-  let r = await send(a.cookie, { race: 1, metres: 9000, tiers });
+  const a = await signup("a@example.com"), b = await signup("b@example.com"), c = await signup("c@example.com"), d = await signup("d@example.com");
+  const send = (ck, body) => worker.fetch(post("daily", body, { cookie: ck }), env());
+  // a race to the finish line (2,400 m at x1): fewest prompts first, then the clock, then DNFs by distance
+  const six = { race: 1, prompts: 6, ms: 100000, finished: true, metres: 2440, tiers: [3, 3, 3, 3, 3, 2] };
+  let r = await send(a.cookie, six);
   assert.equal(r.status, 200);
   assert.deepEqual(await r.json().then((j) => [j.rank, j.streak]), [1, 1]);
-  assert.equal((await (await send(a.cookie, { race: 1, metres: 20000, tiers })).json()).metres, 9000, "the first score counts");
-  r = await send(b.cookie, { race: 1, metres: 12000, tiers });
-  assert.equal((await r.json()).rank, 1, "b beats a");
+  assert.equal((await (await send(a.cookie, { ...six, prompts: 3, tiers: [5, 5, 5], metres: 3000 })).json()).prompts, 6, "the first score counts");
+  r = await send(b.cookie, { race: 1, prompts: 5, ms: 150000, finished: true, metres: 2480, tiers: [4, 4, 3, 3, 1] });
+  assert.equal((await r.json()).rank, 1, "five prompts beats six, however long it took");
+  await send(c.cookie, { ...six, ms: 90000 });
+  await send(d.cookie, { race: 1, prompts: 12, ms: 170000, finished: false, metres: 1700, tiers: [3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0] });
   assert.equal((await worker.fetch(post("nickname", { nickname: "Speedy Gonzo" }, { cookie: b.cookie }), env())).status, 200);
   assert.equal((await worker.fetch(post("nickname", { nickname: "speedy gonzo" }, { cookie: a.cookie }), env())).status, 409, "names are unique");
   assert.equal((await worker.fetch(post("nickname", { nickname: "x" }, { cookie: a.cookie }), env())).status, 400);
   assert.equal((await worker.fetch(post("nickname", { nickname: "big shit" }, { cookie: a.cookie }), env())).status, 400, "nothing rude");
   const board = await (await worker.fetch(get("daily-board?race=1", { cookie: a.cookie }), env())).json();
-  assert.equal(board.players, 2);
-  assert.deepEqual(board.top.map((t) => [t.name, t.metres]), [["Speedy Gonzo", 12000], [board.top[1].name, 9000]]);
+  assert.equal(board.players, 4);
+  assert.deepEqual(board.top.map((t) => [t.prompts, t.ms, t.finished]), [[5, 150000, true], [6, 90000, true], [6, 100000, true], [12, 170000, false]]);
+  assert.equal(board.top[0].name, "Speedy Gonzo");
+  assert.equal(board.top[3].metres, 1700);
   assert.match(board.top[1].name, /^RACER /);
   assert.ok(!JSON.stringify(board).includes("@"), "no emails on the board");
-  assert.deepEqual([board.me.rank, board.me.metres], [2, 9000]);
+  assert.deepEqual([board.me.rank, board.me.prompts, board.me.ms], [3, 6, 100000]);
   assert.equal((await (await worker.fetch(get("daily-board?race=2"), env())).json()).top.length, 0);
 });
 
-test("daily scores refuse impossible distances, guests and other sites", async () => {
+test("daily scores refuse impossible results, the old kind of score, guests and other sites", async () => {
   const { cookie } = await signup();
   const send = (body, h = {}) => worker.fetch(post("daily", body, { cookie, ...h }), env());
-  assert.equal((await send({ race: 1, metres: 999999, tiers: [5, 5, 5, 5, 5, 5, 5] })).status, 400);
-  assert.equal((await send({ race: 1, metres: 20000, tiers: [1, 1, 1, 1, 1, 1, 1] })).status, 400, "too far for those answers");
-  assert.equal((await send({ race: 3, metres: 100, tiers: [1, 1, 1, 1, 1, 1, 1] })).status, 400);
-  assert.equal((await send({ race: 1, metres: 100, tiers: [1, 1] })).status, 400);
-  assert.equal((await worker.fetch(post("daily", { race: 1, metres: 100, tiers: [1, 1, 1, 1, 1, 1, 1] }), env())).status, 401);
-  assert.equal((await send({ race: 1, metres: 100, tiers: [1, 1, 1, 1, 1, 1, 1] }, { origin: "https://evil.test" })).status, 403);
+  const ok = { race: 1, prompts: 6, ms: 100000, finished: true, metres: 2440, tiers: [3, 3, 3, 3, 3, 2] };
+  assert.equal((await send({ race: 1, metres: 100, tiers: [1, 1, 1, 1, 1, 1, 1] })).status, 400, "the old distance-only score");
+  assert.equal((await send({ ...ok, metres: 5000 })).status, 400, "further than those answers go at x1");
+  assert.equal((await send({ ...ok, prompts: 5 })).status, 400, "a tier for every prompt");
+  assert.equal((await send({ ...ok, prompts: 13, tiers: Array(13).fill(1), metres: 1560, finished: false })).status, 400, "twelve prompts at most");
+  assert.equal((await send({ ...ok, ms: 180001 })).status, 400, "the clock is 3:00");
+  assert.equal((await send({ ...ok, finished: false })).status, 400, "past 2,400 m is a finish");
+  assert.equal((await send({ ...ok, race: 3 })).status, 400);
+  assert.equal((await worker.fetch(post("daily", ok), env())).status, 401);
+  assert.equal((await send(ok, { origin: "https://evil.test" })).status, 403);
+  assert.equal((await send(ok)).status, 200);
 });
 
 // ---------- device save backup ----------
@@ -601,11 +611,12 @@ test("admin overview, player list, daily moderation, announcement and deleting a
   assert.match(csv[1], /^racer@example\.com,"'=HYPERLINK\(1\)",paid,/, "formulas are defused");
   db.sql.prepare("UPDATE users SET nickname = NULL WHERE email = 'racer@example.com'").run();
   // leaderboard moderation
-  await worker.fetch(post("daily", { race: 1, metres: 5000, tiers: [3, 3, 3, 3, 3, 3, 3] }, { cookie: racer.cookie }), env());
+  await worker.fetch(post("daily", { race: 1, prompts: 5, ms: 60000, finished: true, metres: 2400, tiers: [3, 3, 3, 3, 3] }, { cookie: racer.cookie }), env());
   await worker.fetch(post("nickname", { nickname: "Sneaky Pete" }, { cookie: racer.cookie }), env());
   let daily = await call({ action: "daily" });
   assert.equal(daily.races[0].players, 1);
   assert.equal(daily.races[0].scores[0].nickname, "Sneaky Pete");
+  assert.deepEqual([daily.races[0].scores[0].prompts, daily.races[0].scores[0].ms, daily.races[0].scores[0].finished], [5, 60000, true]);
   await call({ action: "reset-nickname", email: "racer@example.com" });
   await call({ action: "remove-score", email: "racer@example.com", race: 1, day: daily.day });
   daily = await call({ action: "daily" });

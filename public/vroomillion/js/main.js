@@ -1486,7 +1486,7 @@ async function adminDaily(body, d) {
       r.scores.length ? h("ol", { class: "board" }, ...r.scores.map((s, i) => h("li", {},
         h("span", { class: "board-rank", text: String(i + 1) }),
         h("span", { class: "board-name", text: `${s.nickname} · ${s.email}` }),
-        h("span", { class: "board-m", text: fmtM(s.metres) }),
+        h("span", { class: "board-m", text: boardResult(s) }),
         h("button", { class: "link", type: "button", text: "remove", "aria-label": `Remove ${s.nickname}'s score`,
           onclick: async () => { msg.textContent = "Removing…"; try { await adminCall({ action: "remove-score", email: s.email, race: r.race, day: out.day }); adminDaily(body, out.day); } catch (e) { msg.textContent = e.message; } } })))) : h("p", { class: "note", text: "No scores." }),
       msg));
@@ -1986,6 +1986,9 @@ function streakNow() {
   return Math.max(local, account?.streak || 0);
 }
 
+// a daily result, short, for a leaderboard row: "6 · 1:42", "DNF · 1.8 KM" (a score from before the
+// finish line: its distance)
+const boardResult = (r) => (r.prompts == null ? `${(r.metres || 0).toLocaleString("en-US")} M` : r.finished ? `${r.prompts} · ${clockText(r.ms)}` : `DNF · ${(r.metres / 1000).toFixed(1)} KM`);
 // One leaderboard (top 10 for a daily race), drawn into el.
 async function drawBoard(el, n) {
   el.textContent = "";
@@ -1996,10 +1999,10 @@ async function drawBoard(el, n) {
   const list = h("ol", { class: "board" });
   body.top.forEach((r, i) => list.append(h("li", { class: body.me && body.me.rank === i + 1 && body.me.name === r.name ? "me" : "" },
     h("span", { class: "board-rank", text: String(i + 1) }), h("span", { class: "board-name", text: r.name }),
-    h("span", { class: "board-m", text: r.metres.toLocaleString("en-US") + " M" }))));
+    h("span", { class: "board-m", text: boardResult(r) }))));
   el.append(list);
   el.append(h("p", { class: "note", text: body.me
-    ? `YOU: #${body.me.rank} OF ${body.players} · ${body.me.metres.toLocaleString("en-US")} M`
+    ? `YOU: #${body.me.rank} OF ${body.players} · ${boardResult(body.me)}`
     : `${body.players} PLAYER${body.players === 1 ? "" : "S"} TODAY` + (account ? "" : " · LOG IN TO GET ON THE BOARD") }));
 }
 
@@ -2009,7 +2012,7 @@ function dailyBoardSlot(n, racer) {
   (async () => {
     if (account) {
       try {
-        const { res, body } = await api("daily", { method: "POST", body: JSON.stringify({ race: n, metres: Math.round(racer.dist), tiers: racer.tiers.slice(0, 7) }) });
+        const { res, body } = await api("daily", { method: "POST", body: JSON.stringify({ race: n, prompts: racer.result.prompts, ms: racer.result.ms, finished: racer.result.finished, metres: racer.result.dist, tiers: racer.tiers.slice(0, racer.result.prompts) }) });
         if (res.ok && Number.isInteger(body.streak)) { account.streak = body.streak; account.streakDay = body.day; }
       } catch { /* offline: just show the board */ }
     }
