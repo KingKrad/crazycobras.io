@@ -36,9 +36,61 @@ export const blockedBy = (metres, car) => DESTINATIONS.find((d) => metres >= d.m
 export const carReach = (car) => [...DESTINATIONS].reverse().find((d) => canReach(d, car));
 export const EXCLUSIVE_CAR = "vroomillionaire";
 
+// ---- the race to the finish line ----
+// Every race has a finish line. A track's length is set so an average car of its class needs about
+// TRACK_PROMPTS answers of about AVG_ANSWER_M (before power) to get there. Your result is how many prompts
+// you needed (a SKIP counts as one), with the race clock breaking ties. Run out of clock or prompts first
+// and it's DID NOT FINISH.
+export const TRACK_PROMPTS = 6;
+export const AVG_ANSWER_M = 400;
+export const RACE_SECONDS = 180;
+export const MAX_PROMPTS = 12;
+export const TRACK_LENGTH = { D: 2800, C: 4100, B: 5800, A: 7700, S: 9700, X: 12100 };
+export const DAILY_LENGTH = TRACK_PROMPTS * AVG_ANSWER_M; // the daily race (and EQUAL CARS): everyone at x1
+// Two tracks a class. zone: the scenery in chase.js.
+export const TRACKS = [
+  { id: "scrapyard", name: "THE SCRAPYARD", cls: "D", zone: "scrap", blurb: "Rust, tyres and a dog that won't stop barking." },
+  { id: "town", name: "SLEEPY TOWN", cls: "D", zone: "town", blurb: "One traffic light, and it's always green." },
+  { id: "beach", name: "BEACH BOARDWALK", cls: "C", zone: "beach", blurb: "Sun, sand and ice cream on the dashboard." },
+  { id: "city", name: "BIG CITY", cls: "C", zone: "city", blurb: "Bright lights, tall towers, nowhere to park." },
+  { id: "monaco", name: "MONACO HARBOUR", cls: "B", zone: "monaco", blurb: "Yachts, a casino and a very expensive coffee." },
+  { id: "canyon", name: "DESERT CANYON", cls: "B", zone: "desert", blurb: "Red rock, tumbleweed and not a petrol station for miles." },
+  { id: "summit", name: "MOUNTAIN SUMMIT", cls: "A", zone: "summit", blurb: "Top of the world. Mind the hairpins." },
+  { id: "volcano", name: "THE VOLCANO", cls: "A", zone: "volcano", blurb: "Hot tarmac. Very, very hot tarmac." },
+  { id: "moon", name: "THE MOON", cls: "S", zone: "moon", blurb: "One small drive for a car, one giant lap for car-kind." },
+  { id: "skyway", name: "NEON SKYWAY", cls: "S", zone: "neon", blurb: "A motorway in the clouds, lit up like an arcade." },
+  { id: "comet", name: "COMET HIGHWAY", cls: "X", zone: "moon", blurb: "A road across the stars. Don't look down." },
+  { id: "vroomcity", name: "VROOMILLION CITY", cls: "X", zone: "gold", exclusive: true, blurb: "Streets of gold. Hardly anyone ever gets here." },
+];
+export const trackById = (id) => TRACKS.find((t) => t.id === id) || null;
+// the tracks a car can race: its own class and every class below
+export const tracksFor = (car) => TRACKS.filter((t) => classRank(t.cls) <= classRank(car?.cls || "D"));
+// The most power a car races with on a track: the best car of that class, fully levelled (class X: THE
+// VROOMILLIONAIRE at level 10). Keeps lower tracks fair, and caps the gift cars unless an admin uncaps them.
+const CLASS_TOP = { D: 1.3, C: 1.95, B: 2.7, A: 3.5, S: 4.4, X: 6.0 };
+export const powerCap = (cls) => CLASS_TOP[cls] * 1.225;
+export function racePower(car, track, { uncapped = false } = {}) {
+  if (!track) return car.power;
+  if (car.giftOnly && uncapped) return car.power;
+  if (car.cls === track.cls && !car.giftOnly) return car.power;
+  return Math.min(car.power, powerCap(track.cls));
+}
+export const raceResult = ({ dist, length, prompts, ms }) => ({ finished: dist >= length, prompts, ms: Math.round(ms), dist: Math.round(dist), length });
+// best first: finishers by prompts then clock, then DNFs by how far they got
+export function compareResults(a, b) {
+  if (a.finished !== b.finished) return a.finished ? -1 : 1;
+  if (a.finished) return a.prompts - b.prompts || a.ms - b.ms;
+  return b.dist - a.dist || a.ms - b.ms;
+}
+export const MEDALS = [["gold", 4], ["silver", 5], ["bronze", 6]];
+export const medalFor = (r) => (r?.finished ? (MEDALS.find(([, n]) => r.prompts <= n) || [null])[0] : null);
+export const clockText = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const km = (m) => (Math.max(0, m) / 1000).toFixed(1);
+export const resultText = (r) => (r.finished ? `FINISHED IN ${r.prompts} · ${clockText(r.ms)}` : `DNF · ${km(r.dist)} OF ${km(r.length)} KM`);
+
 // ---- car levels ----
 // The car you drive earns XP from the distance you race in it. Levels 1 to 10: each level adds 2.5%
-// power, levels 5 and 10 add a nitro charge, and levels 3, 6 and 9 unlock a new paint colour.
+// power, level 5 adds an exhaust trail, level 10 gold trim, and levels 3, 6 and 9 unlock a new paint colour.
 // Levels never change a car's class, so a better class is still needed to reach new places.
 export const MAX_LEVEL = 10;
 export const PAINT_LEVELS = [1, 3, 6, 9]; // paint 0 is the factory colour
@@ -49,10 +101,11 @@ export function levelFor(xp) {
   while (level < MAX_LEVEL && (Number(xp) || 0) >= xpForLevel(level + 1)) level++;
   return level;
 }
-// the car as it races: power and nitro with its level
+// the car as it races: power with its level
 export function tunedCar(car, carXp) {
   const level = levelFor(carXp?.[car.id]);
-  return { ...car, level, power: Math.round(car.power * (1 + 0.025 * (level - 1)) * 100) / 100, nitro: car.nitro + (level >= 5 ? 1 : 0) + (level >= 10 ? 1 : 0) };
+  const { nitro, ...rest } = car;
+  return { ...rest, level, power: Math.round(car.power * (1 + 0.025 * (level - 1)) * 100) / 100 };
 }
 // the old ENGINE / NITRO upgrades become levels (each upgrade bought is worth two levels)
 export function migrateUpgrades(save) {
@@ -68,7 +121,6 @@ export function migrateUpgrades(save) {
 
 export const ROUNDS = 7;
 export const ANSWER_SECONDS = 25;
-export const NITRO_BOOST = 1.5;
 
 // ---- daily free run ----
 // Local calendar day, e.g. "2026-11-17".
@@ -411,15 +463,15 @@ function partialMatch(index, key) {
 export const CRAZY_TOP = 2;
 export const CRAZY_METRES = [1000, 720, 480, 280, 120, 60];
 export const isJackpot = (res) => !!res && res.tier === 1 && !!res.top;
-export function metresFor(tier, power, nitro, crazy = false, top = false) {
+export function metresFor(tier, power, crazy = false, top = false) {
   const base = !tier ? 0 : crazy ? CRAZY_METRES[tier === 1 && top ? 0 : tier] : TIERS[tier].metres;
-  return Math.round(base * power * (nitro ? NITRO_BOOST : 1));
+  return Math.round(base * power);
 }
 // how big the effects are for a scored answer: the rarity normally, the payout in CRAZY MODE
 // (only a jackpot gets the full show)
 export const effectTier = (tier, crazy = false, top = false) => (!crazy || !tier ? tier : tier === 1 && top ? 5 : Math.max(1, 5 - tier));
-// "cars don't matter" in a 1v1: everyone drives like a x1 car with 2 nitro charges
-export const EQUAL_CAR = { power: 1, nitro: 2 };
+// "cars don't matter" in a 1v1: everyone drives like a x1 car
+export const EQUAL_CAR = { power: 1 };
 
 // Two racers giving the same answer rub doors: a FENDER BENDER. A coin toss decides who keeps the
 // points; the loser of the toss gets half. winner: 0 or 1 (see tossWinner).
@@ -438,7 +490,7 @@ export function tossWinner(seedText = null) {
   return (h >>> 0) % 2;
 }
 // distance for a round, with the fender-bender halving for the loser of the toss
-export const roundMetres = (res, power, nitro, crazy = false) => Math.round(metresFor(res.tier, power, nitro, crazy, res.top) * (res.half ? 0.5 : 1));
+export const roundMetres = (res, power, crazy = false) => Math.round(metresFor(res.tier, power, crazy, res.top) * (res.half ? 0.5 : 1));
 
 // 2P: the winner's prize. tiers = the tier this racer hit each round.
 export function payout(prize, won, tiers) {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { QUESTIONS } from "../public/vroomillion/js/data.js";
 import { carById } from "../public/vroomillion/js/cars.js";
 import {
-  DESTINATIONS, destinationFor,
+  DESTINATIONS, destinationFor, TRACKS, TRACK_LENGTH, DAILY_LENGTH, racePower, tracksFor, raceResult, compareResults, medalFor, resultText,
   TIERS, ROUNDS, classRank, blockedBy, carReach, tunedCar, normalize, buildIndex, judge, metresFor, applyFenderBender,
   payout, soloPayout, dayKey, msUntilTomorrow, canRace, markDaily, dailyLeft, nextDaily, DAILY_RACES,
 } from "../public/vroomillion/js/logic.js";
@@ -40,11 +40,11 @@ test("judge ranks obvious answers low and niche answers high", () => {
 test("CRAZY MODE flips the ladder: obvious answers score most, a stall is still nothing", async () => {
   const { metresFor, effectTier, CRAZY_METRES } = await import("../public/vroomillion/js/logic.js");
   // CRAZY MODE: only the jackpot (a top-2 answer) scores 1000; other common answers 720, down to 60
-  assert.equal(metresFor(1, 1, false, true, true), 1000);
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map((t) => metresFor(t, 1, false, true)), [0, 720, 480, 280, 120, 60]);
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map((t) => metresFor(t, 1, false)), [0, 120, 280, 480, 720, 1000]);
-  assert.equal(metresFor(5, 1, false, false, true), 1000, "top only matters in CRAZY MODE");
-  assert.equal(metresFor(1, 2, true, true, true), Math.round(CRAZY_METRES[0] * 2 * 1.5));
+  assert.equal(metresFor(1, 1, true, true), 1000);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((t) => metresFor(t, 1, true)), [0, 720, 480, 280, 120, 60]);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((t) => metresFor(t, 1)), [0, 120, 280, 480, 720, 1000]);
+  assert.equal(metresFor(5, 1, false, true), 1000, "top only matters in CRAZY MODE");
+  assert.equal(metresFor(1, 2, true, true), Math.round(CRAZY_METRES[0] * 2));
   assert.deepEqual([0, 1, 2, 5].map((t) => effectTier(t, true)), [0, 4, 3, 1]);
   assert.equal(effectTier(1, true, true), 5);
   // the first two answers on a prompt's list are the jackpot ones, with all their spellings
@@ -96,15 +96,16 @@ test("a duplicated answer keeps its most common tier", () => {
   assert.equal(judge(idx, "omega").tier, 5);
 });
 
-test("distance scales with tier, car power and nitro", () => {
-  assert.equal(metresFor(0, 1.5, true), 0);
-  assert.equal(metresFor(5, 1, false), 1000);
-  assert.equal(metresFor(5, 1.2, true), 1800);
+test("distance scales with tier and car power (no nitro)", () => {
+  assert.equal(metresFor(0, 1.5), 0);
+  assert.equal(metresFor(5, 1), 1000);
+  assert.equal(metresFor(3, 2), 960);
+  assert.equal(metresFor(5, 1.2), 1200);
   for (let t = 1; t < TIERS.length; t++) assert.ok(TIERS[t].metres > TIERS[t - 1].metres);
 });
 
 test("a niche answer in a starter car still beats an obvious one in the best car", () => {
-  assert.ok(metresFor(3, 1.0, false) > metresFor(2, 1.55, false));
+  assert.ok(metresFor(3, 1.0) > metresFor(2, 1.55));
 });
 
 test("matching answers cause a fender bender: a coin toss, and the loser gets half", async () => {
@@ -116,8 +117,8 @@ test("matching answers cause a fender bender: a coin toss, and the loser gets ha
   assert.ok(x.bump && y.bump);
   assert.equal(x.toss, "lost");
   assert.equal(y.toss, "won");
-  assert.equal(roundMetres(x, 1, false), Math.round(metresFor(a.tier, 1, false) / 2), "the loser of the toss gets half");
-  assert.equal(roundMetres(y, 1, false), metresFor(a.tier, 1, false));
+  assert.equal(roundMetres(x, 1), Math.round(metresFor(a.tier, 1) / 2), "the loser of the toss gets half");
+  assert.equal(roundMetres(y, 1), metresFor(a.tier, 1));
   const [p, q] = applyFenderBender(judge(fruit, "apple"), judge(fruit, "pear"));
   assert.equal(p.bump, undefined);
   assert.equal(q.tier, 1);
@@ -223,7 +224,7 @@ test("part of a longer answer is fixed to the full answer and scores the same", 
   assert.equal(judge(fruit, "dragon").display, "dragon fruit");
 });
 
-test("destinations get further away, need better cars, and the last one is exclusive and very hard", () => {
+test("CLASSIC PASSPORT places get further away and need better cars; the last one is exclusive", () => {
   for (let i = 1; i < DESTINATIONS.length; i++) {
     assert.ok(DESTINATIONS[i].min > DESTINATIONS[i - 1].min);
     assert.ok(classRank(DESTINATIONS[i].cls) >= classRank(DESTINATIONS[i - 1].cls), "never an easier car further on");
@@ -238,13 +239,10 @@ test("destinations get further away, need better cars, and the last one is exclu
   const top = DESTINATIONS.at(-1);
   assert.ok(top.exclusive);
   // the same great answers go much further in a better car
-  const great = metresFor(4, 1, false) * 7;
-  assert.ok(metresFor(4, hyper.power, false) * 7 > 4 * great);
-  // all Deep Cuts in the best buyable car aren't enough; mostly Vroomillions with nitro are
-  assert.ok(metresFor(4, legend.power, false) * 7 < top.min);
-  assert.ok(metresFor(5, legend.power, false) * 4 + metresFor(5, legend.power, true) * 3 >= top.min);
+  const great = metresFor(4, 1) * 7;
+  assert.ok(metresFor(4, hyper.power) * 7 > 4 * great);
   // starter car: about 3 races of average answers buys the first class C car
-  const avg = soloPayout(metresFor(2, 1, false) * 4 + metresFor(3, 1, false) * 3, beater, [2, 2, 2, 2, 3, 3, 3]).total;
+  const avg = soloPayout(metresFor(2, 1) * 4 + metresFor(3, 1) * 3, beater, [2, 2, 2, 2, 3, 3, 3]).total;
   assert.ok(avg * 4 > carById("wrangler").price);
 });
 
@@ -273,7 +271,7 @@ test("long-tail (deep) answers count instantly, and long typos snap to them only
   assert.equal(judge(index, "mayochup").tier, 0, "starting-with twists still need the letter");
 });
 
-test("car levels add power and nitro but never change the class; old upgrades become levels", async () => {
+test("car levels add power (no nitro) but never change the class; old upgrades become levels", async () => {
   const { levelFor, xpForLevel, migrateUpgrades, MAX_LEVEL } = await import("../public/vroomillion/js/logic.js");
   const car = carById("rustbucket");
   assert.equal(levelFor(0), 1);
@@ -282,7 +280,7 @@ test("car levels add power and nitro but never change the class; old upgrades be
   const t = tunedCar(car, { rustbucket: xpForLevel(10) });
   assert.equal(t.level, 10);
   assert.equal(t.power, Math.round(car.power * 1.225 * 100) / 100);
-  assert.equal(t.nitro, car.nitro + 2);
+  assert.equal(t.nitro, undefined);
   assert.equal(t.cls, "D");
   assert.equal(destinationFor(30000, t).id, "beach", "still can't leave the beach");
   assert.equal(tunedCar(car, {}).power, car.power);
@@ -594,4 +592,41 @@ test("no word games in the daily races from Dec 1, 2026 (they're in WORD PLAY)",
     const words = line.split(",").filter((id) => byId.has(id) && isWordGame(byId.get(id)));
     assert.deepEqual(words, [], `race ${from + i + 1}`);
   });
+});
+
+test("tracks: two per class, lengths sized for about six prompts", () => {
+  assert.equal(TRACKS.length, 12);
+  for (const c of ["D", "C", "B", "A", "S", "X"]) assert.equal(TRACKS.filter((t) => t.cls === c).length, 2);
+  assert.deepEqual(TRACK_LENGTH, { D: 2800, C: 4100, B: 5800, A: 7700, S: 9700, X: 12100 });
+  assert.equal(DAILY_LENGTH, 2400);
+  assert.ok(TRACKS.find((t) => t.id === "vroomcity").exclusive);
+  assert.equal(new Set(TRACKS.map((t) => t.id)).size, 12);
+});
+
+test("power is capped on lower tracks and for gift cars unless uncapped", () => {
+  const d = TRACKS.find((t) => t.cls === "D"), x = TRACKS.find((t) => t.cls === "X" && !t.exclusive);
+  assert.equal(racePower({ power: 4.0, cls: "S" }, d), 1.3 * 1.225);
+  assert.equal(racePower({ power: 1.2, cls: "D" }, d), 1.2);
+  assert.equal(racePower({ power: 5.4, cls: "X" }, x), 5.4);
+  assert.equal(racePower({ power: 1000, cls: "X", giftOnly: true }, x), 6.0 * 1.225);
+  assert.equal(racePower({ power: 1000, cls: "X", giftOnly: true }, x, { uncapped: true }), 1000);
+  assert.deepEqual(tracksFor({ cls: "C" }).map((t) => t.cls), ["D", "D", "C", "C"]);
+});
+
+test("results: prompts first, clock breaks ties, DNFs last by distance", () => {
+  const a = raceResult({ dist: 2500, length: 2400, prompts: 6, ms: 102000 });
+  const b = raceResult({ dist: 2900, length: 2400, prompts: 6, ms: 130000 });
+  const c = raceResult({ dist: 2000, length: 2400, prompts: 12, ms: 150000 });
+  const d = raceResult({ dist: 2300, length: 2400, prompts: 9, ms: 180000 });
+  assert.equal(a.finished, true);
+  assert.equal(c.finished, false);
+  assert.deepEqual([c, b, d, a].sort(compareResults), [a, b, d, c]);
+  assert.equal(resultText(a), "FINISHED IN 6 · 1:42");
+  assert.equal(resultText(c), "DNF · 2.0 OF 2.4 KM");
+});
+
+test("medals: gold in 4 or fewer, silver 5, bronze 6, none after that or for a DNF", () => {
+  const r = (p, fin = true) => raceResult({ dist: fin ? 3000 : 100, length: 2800, prompts: p, ms: 60000 });
+  assert.deepEqual([1, 4, 5, 6, 7].map((p) => medalFor(r(p))), ["gold", "gold", "silver", "bronze", null]);
+  assert.equal(medalFor(r(3, false)), null);
 });
