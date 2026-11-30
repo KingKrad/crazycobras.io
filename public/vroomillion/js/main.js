@@ -1237,7 +1237,8 @@ function onlineOpponent(round, token, index = null) {
           return done({ tier: hit.tier, display: hit.answer || "", key, ...(hit.tier === 1 && index?.get(key)?.top ? { top: true } : {}) });
         }
       } catch { /* keep trying */ }
-      if (Date.now() - t0 > give) { return done({ tier: 0, display: "", key: "" }); }
+      // gone quiet for longer than their whole clock: they're out of time, so the race stops waiting for them
+      if (Date.now() - t0 > give) { r.ms = RACE_SECONDS * 1000; return done({ tier: 0, display: "OUT OF TIME", key: "", timeout: true }); }
       overlay(`WAITING FOR ${r.name}…`, "small");
       setTimeout(tick, 1200);
     };
@@ -3864,7 +3865,7 @@ function finish(token) {
       if (carUnlocked) { save.owned.push(EXCLUSIVE_CAR); checkCollection(); }
       trackCard = { track: race.track, result: a.result, page, newStamp: !before, newMedal, cityNow: !wasOpen && cityOpen(save.tracks), carUnlocked };
       if (newMedal === "gold" || !before) newBest = true;
-    } else if (race.track.id && !race.daily && !race.themed) trackCard = { track: race.track, result: a.result, page: save.tracks?.[race.track.id] || null };
+    } else if (race.track.id && !race.daily && !race.themed && !race.crazy) trackCard = { track: race.track, result: a.result, page: save.tracks?.[race.track.id] || null };
     const archN = race.replay || race.unlNo;
     if (archN) save.raceBest = { ...(save.raceBest || {}), [archN]: Math.max(save.raceBest?.[archN] || 0, Math.round(a.dist)) };
     if (race.unlNo && !save.archiveUnlocked && classicLeft() === 0) { save.archiveUnlocked = true; archiveJustUnlocked = true; }

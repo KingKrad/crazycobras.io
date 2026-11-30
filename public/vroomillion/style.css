@@ -1424,7 +1424,7 @@ body.launching .title-bottom, body.launching .corner-btn, body.launching .title-
   #s-race .hud-card { padding: 5px 8px; border-width: 2px; }
   #s-race .hud-card .dist { font-size: 14px; }
   #s-race .hud-foot { margin-top: 3px; }
-  #s-race .hud-best { display: none; }
+  #s-race .hud-best { margin-top: 2px; }
   .race-buttons { flex-direction: row; gap: 6px; }
   #s-race .race-buttons .icon-btn { padding: 6px 8px; font-size: 8px; min-height: 34px; }
   .round-box { gap: 3px; padding-top: 0; }
@@ -2156,3 +2156,5 @@ body.kb #s-race .ring span.race-clock { font-size: 8px; }
 .track-btn .track-why { font-size: 8px; color: #9a96b4; }
 .track-btn.on { border-color: var(--cyan); background: #10325c; }
 .track-btn.locked { opacity: 0.45; cursor: not-allowed; }
+/* how far to the finish line (or the result): the race's key number, so it stays readable */
+#s-race .hud-best { font-size: 8px; color: #e8e8ee; letter-spacing: 0.5px; }
