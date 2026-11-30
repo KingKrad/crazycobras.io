@@ -49,7 +49,7 @@ const $ = (id) => document.getElementById(id);
 // per-frame readouts: only touch the page when the text actually changes (each change costs a layout)
 const setText = (el, t) => { if (el.textContent !== t) el.textContent = t; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+const money = (n) => (n >= 1e9 ? "$" + (n / 1e9).toFixed(n >= 1e10 ? 0 : 1).replace(/\.0$/, "") + "B" : "$" + Math.round(n).toLocaleString("en-US"));
 
 // Build DOM without innerHTML.
 function h(tag, attrs = {}, ...kids) {
@@ -88,6 +88,11 @@ const tidy = (s) => {
   if (!s.paint || typeof s.paint !== "object") s.paint = {};
   if (!s.passport || typeof s.passport !== "object") s.passport = {};
   if (!s.owned.includes(s.car)) s.car = s.owned[0] || "rustbucket";
+  // a damaged or edited save can hold junk numbers: fall back to the fresh values
+  const base = fresh();
+  for (const k of ["cash", "races", "wins", "vrooms", "deep", "best"]) {
+    if (typeof s[k] !== "number" || !Number.isFinite(s[k]) || s[k] < 0) s[k] = base[k];
+  }
   // Unlimited comes from the logged-in account on the server, never from this save.
   delete s.unlimited;
   delete s.receipt;
@@ -95,6 +100,16 @@ const tidy = (s) => {
 };
 const stored = readSave(SAVE_KEY) || readSave(BACKUP_KEY);
 let save = tidy({ ...fresh(), ...(stored || {}) });
+// A reload or crash in the middle of today's daily race gives it back (same prompts, from round 1)
+// instead of using up the day. Quitting or finishing clears save.dailyRun, so those still count.
+if (save.dailyRun) {
+  const { day, n } = save.dailyRun;
+  if (day === new Date().toISOString().slice(0, 10) && save.daily?.day === day && save.daily.done && save.daily.done[n] === 0) {
+    const { [n]: _undone, ...rest } = save.daily.done;
+    save.daily = { day, done: rest };
+  }
+  delete save.dailyRun;
+}
 // One home: vroomillion.com. A copy of the game on another address (vroomillion.vercel.app...) sends the
 // player there and brings their progress along in the link, because saves live per address. The real
 // site only takes it into a browser with no progress of its own, so a link can never overwrite a save.
@@ -2616,6 +2631,7 @@ function startRace(setup) {
     label = "ONLINE 1V1";
   } else if (daily) {
     save.daily = markDaily(save, today, daily);
+    save.dailyRun = { day: today, n: daily }; // cleared on finish or quit; still set after a reload mid-race
     label = "DAILY RACE";
   } else if (setup.replay) {
     label = `RACE #${setup.replay} · REPLAY`; // from the RACE ARCHIVE: not a new race
@@ -3720,7 +3736,8 @@ function finish(token) {
     const archN = race.replay || race.unlNo;
     if (archN) save.raceBest = { ...(save.raceBest || {}), [archN]: Math.max(save.raceBest?.[archN] || 0, Math.round(a.dist)) };
     if (race.unlNo && !save.archiveUnlocked && classicLeft() === 0) { save.archiveUnlocked = true; archiveJustUnlocked = true; }
-    title = newBest && save.races > 0 ? "NEW BEST!" : race.daily ? `DAILY RACE ${race.daily} DONE` : "RUN COMPLETE";
+    title = newBest && save.races > 0 ? "NEW BEST!" : a.dist <= 0 ? "NO POINTS · TRY AGAIN" : race.daily ? `DAILY RACE ${race.daily} DONE` : "RUN COMPLETE";
+    delete save.dailyRun;
     if (race.daily && dailyDone(save, dday())[race.daily] != null) save.daily = markDaily(save, dday(), race.daily, a.dist);
     save.vrooms += a.tiers.filter((t) => t === 5).length;
     save.deep += a.tiers.filter((t) => t === 4).length;
@@ -3891,7 +3908,7 @@ $("btn-garage").addEventListener("click", () => { audio.sfx.click(); show("garag
 $("btn-passport").addEventListener("click", () => { audio.sfx.click(); show("passport"); });
 $("btn-results-garage").addEventListener("click", () => { audio.sfx.click(); show("garage"); });
 $("btn-how").addEventListener("click", () => { audio.sfx.click(); show("how"); });
-$("btn-quit").addEventListener("click", () => { audio.sfx.deny(); overlay(""); show("title"); });
+$("btn-quit").addEventListener("click", () => { audio.sfx.deny(); overlay(""); if (save.dailyRun) { delete save.dailyRun; persist(); } show("title"); });
 $("btn-again").addEventListener("click", () => {
   audio.sfx.click();
   if (rematch) { clearTimeout(rematch.poll); rematch = null; online = null; return show("online"); }

@@ -156,7 +156,7 @@ function pixelCanvas(rows, pal) {
   const cv = document.createElement("canvas");
   cv.width = rows[0].length;
   cv.height = rows.length;
-  const g = cv.getContext("2d");
+  const g = cv.getContext("2d", { willReadFrequently: true });
   rows.forEach((row, y) => [...row].forEach((ch, x) => {
     if (!pal[ch]) return;
     g.fillStyle = pal[ch];

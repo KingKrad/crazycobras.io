@@ -6,6 +6,8 @@
   align-self: center;
   gap: 10px;
   width: fit-content;
+  max-width: calc(100vw - 16px);
+  min-width: 0;
   margin: 0 auto;
   padding: 6px 12px;
   background: rgba(11, 6, 24, 0.82);
@@ -17,11 +19,11 @@
 #s-race .round-box .pip.done { background: var(--green); border-color: var(--green); }
 #s-race .round-box .pip.on { background: var(--yellow); border-color: #fff; box-shadow: 0 0 8px var(--yellow); animation: pip-pulse 1.2s ease-in-out infinite; }
 @keyframes pip-pulse { 50% { box-shadow: 0 0 2px var(--yellow); opacity: 0.75; } }
-#s-race .round-label { font-size: 10px; letter-spacing: 0.08em; color: #fff; white-space: nowrap; }
-#s-race .mode-tag { padding: 0 0 0 10px; border: 0; border-left: 2px solid var(--line); background: none; font-size: 10px; letter-spacing: 0.08em; white-space: nowrap; }
+#s-race .round-label { font-size: 10px; letter-spacing: 0.08em; color: #fff; white-space: nowrap; flex: 0 0 auto; }
+#s-race .mode-tag { padding: 0 0 0 10px; border: 0; border-left: 2px solid var(--line); background: none; font-size: 10px; letter-spacing: 0.08em; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #s-race .mode-tag.mode-daily { background: none; color: var(--cyan); }
 #s-race .mode-tag:empty { display: none; }
-@media (max-width: 380px) { #s-race .round-box { gap: 7px; padding: 5px 9px; } #s-race .round-box .pip { width: 8px; height: 8px; } }
+@media (max-width: 380px) { #s-race .round-box { gap: 6px; padding: 5px 8px; } #s-race .round-label, #s-race .mode-tag { font-size: 9px; letter-spacing: 0.04em; } #s-race .mode-tag { padding-left: 6px; } #s-race .round-box .pip { width: 8px; height: 8px; } }
 @media (prefers-reduced-motion: reduce) { #s-race .round-box .pip.on { animation: none; } }
 
 html[data-season="xmas"] #s-race .round-box { background: rgba(5, 20, 11, 0.86); border-color: #ffd23a; box-shadow: 0 0 0 2px #4a0008, 0 4px 0 rgba(0, 0, 0, 0.45); }

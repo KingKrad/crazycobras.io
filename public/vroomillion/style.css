@@ -81,6 +81,10 @@ button { cursor: pointer; touch-action: manipulation; }
   border: var(--px) solid #1f5a33;
   color: var(--green);
   min-width: 96px;
+  max-width: 46vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-align: right;
   transition: transform 0.15s;
 }
