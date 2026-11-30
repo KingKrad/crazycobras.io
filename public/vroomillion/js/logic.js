@@ -100,6 +100,26 @@ export const canRace = (save, today, kind = {}, freePlay = FREE_PLAY) =>
   freePlay || !!save.unlimited || (!!kind.daily && kind.daily <= DAILY_RACES && !(kind.daily in dailyDone(save, today)));
 export const markDaily = (save, today, n, metres = 0) => ({ day: today, done: { ...dailyDone(save, today), [n]: Math.round(metres) } });
 
+// "a" or "an" by the sound of what follows, for showing a prompt (the catalog's own wording is kept as
+// it is, as an answer file's name comes from it): "an NFL team", "a US state", "a one-hit wonder".
+const SAID_AS_A_WORD = new Set(["NASCAR", "UNESCO", "LEGO", "SZA", "NATO", "NASA", "FIFA", "UEFA", "OPEC", "SWAT", "SCUBA", "NERF"]);
+export function article(subject) {
+  const s = String(subject).trim();
+  if (/^'?(8|11(?!\d)|18(?!\d)|18\d\d(?!\d))/.test(s)) return "an"; // "an '80s band", "an 8-bit game", "an 1800s painter"
+  if (/^['\d]/.test(s)) return "a";
+  // letters said one by one ("NFL", "F1", "X-Men", "R&B"): what the first letter's name sounds like
+  const caps = s.match(/^([A-Z][A-Z0-9&]*)(?![a-z])/);
+  if (caps && (caps[1].length > 1 || /^[A-Z][-\d]/.test(s)) && !SAID_AS_A_WORD.has(caps[1])) return /^[AEFHILMNORSX]/.test(s) ? "an" : "a";
+  if (/^(hour|honest|honou?r|heir)/i.test(s)) return "an";
+  if (/^(uni(?!n)|use|usu|ura|uri|uro|ure|uru|ute|uti|ubiq|uga|ukr|uku|unesco|uefa|eu|ewe|one\b|one-|once|ouija)/i.test(s)) return "a";
+  return /^[aeiou]/i.test(s) ? "an" : "a";
+}
+// a whole prompt with its article put right ("Name a Adam Sandler movie" -> "Name an Adam Sandler movie")
+export const withArticle = (prompt) => String(prompt).replace(/^(name) (an?) (?=\S)/i, (m, name, a, off, all) => {
+  const want = article(all.slice(m.length));
+  return `${name} ${a[0] === "A" ? want.toUpperCase() : want} `;
+});
+
 export function normalize(s) {
   return String(s)
     .toLowerCase()
@@ -191,6 +211,8 @@ export function typoDistance(a, b, max, subCost = 1, vowelCost = 0.5) {
   }
   return prev[m];
 }
+// a with one letter doubled is b: "kiwii" / "kiwi"
+const doubledOnce = (a, b) => a.length === b.length + 1 && [...a].some((c, i) => i > 0 && c === a[i - 1] && a.slice(0, i) + a.slice(i + 1) === b);
 // how a word sounds, roughly: so "sacksophone" meets saxophone and "chiuaua" meets chihuahua
 export const soundsLike = (s) => s.replace(/ph/g, "f").replace(/ck/g, "k").replace(/x/g, "ks").replace(/q(u)?/g, "kw").replace(/([aeiou])h/g, "$1").replace(/c([aou])/g, "k$1").replace(/z/g, "s");
 
@@ -293,7 +315,8 @@ export function judge(index, raw) {
       if (cand.length < 4) continue;
       const candS = soundsLike(cand);
       if (cand[0] !== key[0] && candS[0] !== keyS[0]) continue; // people rarely fumble the first letter
-      if (len < 6 && cand.length < len) continue; // short words: only a missing letter, never an extra one
+      // short words: only a missing letter, never an extra one, unless it just doubles a letter ("kiwii")
+      if (len < 6 && cand.length < len && !doubledOnce(key, cand)) continue;
       const dj = typoDistance(keyJ, cand.replace(/ /g, ""), 1, subCost, vowelCost); // spaces in the wrong place: "pine aple"
       const d = Math.min(typoDistance(key, cand, max, subCost, vowelCost), typoDistance(keyS, candS, max, subCost, vowelCost), dj <= 1 ? dj : Infinity);
       const room = len < 8 && hit.tier >= 4 ? 0.5 : len < 7 && hit.tier >= 3 ? 0.5 : max; // short typos only reach rare answers when nearly exact
@@ -439,12 +462,32 @@ export function soloPayout(distance, car, tiers) {
 }
 
 // A rare-but-not-top answer to show after a round (never a Vroomillion answer).
-export function exampleAnswer(question, tier = 4, rng = Math.random) {
+// With the prompt's index, only one that really scores its tier (modifierCap can score it lower).
+export function exampleAnswer(question, tier = 4, rng = Math.random, index = null) {
   for (let t = tier; t >= 1; t--) {
-    const list = question.a[t - 1];
-    if (list.length) return list[Math.floor(rng() * list.length)].split("|")[0];
+    const list = question.a[t - 1] || [];
+    const start = list.length ? Math.floor(rng() * list.length) : 0;
+    for (let k = 0; k < Math.min(list.length, 12); k++) {
+      const pick = list[(start + k) % list.length].split("|")[0];
+      if (!index || judge(index, pick).tier === t) return pick;
+    }
   }
   return "";
+}
+
+// A damaged save (a number stored as text, NaN, a negative count) would show "$NaN" everywhere and
+// turn cash into text on the next race: such counts go back to 0. Fixes the save in place.
+const COUNTS = ["cash", "races", "wins", "vrooms", "deep", "best", "unlRaces"];
+export function cleanCounts(s) {
+  for (const k of COUNTS) {
+    if (!(k in s)) continue;
+    const n = typeof s[k] === "number" ? s[k] : NaN;
+    s[k] = Number.isFinite(n) && n > 0 ? n : 0;
+  }
+  if (!Array.isArray(s.owned)) s.owned = [];
+  s.owned = s.owned.filter((id) => typeof id === "string");
+  if (!s.owned.length) s.owned = ["rustbucket"];
+  return s;
 }
 
 // Account progress meets a device's save (logging in, or opening the game on another device).

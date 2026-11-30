@@ -1,10 +1,10 @@
 import { CARS, CLASSES, GIFT_CARS, EVENT_CARS, carById, carSprite, painted, paintsFor, rarityOf, rarityClass, RARITIES, COLLECTION, PREMIUM, premiumFor, fairCar } from "./cars.js";
 import {
   TIERS, ROUNDS, ANSWER_SECONDS, buildIndex, judge, metresFor, applyFenderBender, effectTier, EQUAL_CAR, CRAZY_METRES, tossWinner, roundMetres,
-  payout, soloPayout, exampleAnswer,
+  payout, soloPayout, exampleAnswer, article, withArticle,
   dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
-  DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress,
+  DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
 } from "./logic.js";
 import * as audio from "./audio.js";
 import { Scene } from "./scene.js";
@@ -87,6 +87,7 @@ const tidy = (s) => {
   if (!s.carXp || typeof s.carXp !== "object") s.carXp = {};
   if (!s.paint || typeof s.paint !== "object") s.paint = {};
   if (!s.passport || typeof s.passport !== "object") s.passport = {};
+  cleanCounts(s); // "$NaN" from a damaged save
   if (!s.owned.includes(s.car)) s.car = s.owned[0] || "rustbucket";
   // Unlimited comes from the logged-in account on the server, never from this save.
   delete s.unlimited;
@@ -250,7 +251,13 @@ const themedScene = () => (race && THEMED[race.themed] && (current === "race" ||
 }
 let last = performance.now();
 let lastPlace = 0, placeDt = 0;
+let frameErr = false;
 function frame(now) {
+  // one bad frame (a canvas call that throws) must never stop the loop: log it once and keep drawing
+  requestAnimationFrame(frame);
+  try { drawFrame(now); } catch (e) { if (!frameErr) { frameErr = true; console.error(e); } }
+}
+function drawFrame(now) {
   // the first frame's timestamp can be a hair before `last`; never step time backwards
   const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
@@ -272,7 +279,6 @@ function frame(now) {
     scene.update(dt);
     scene.draw();
   }
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
@@ -385,7 +391,7 @@ function showQuestion(q) {
   const twist = subject.match(/^(.*) starting with "([A-Z])"$/);
   if (twist) subject = twist[1];
   // "a" or "an" by the sound of what follows (some older prompts say "a Adam Sandler movie")
-  const lead = m && /^name an?$/i.test(m[1]) ? (/^([aeiou]|'8|8|(HBO|FX|MTV|NBC|AMC|ABC|A24|LEGO)\b)/i.test(subject) ? "Name an" : "Name a") : m?.[1];
+  const lead = m && /^name an?$/i.test(m[1]) ? "Name " + article(subject) : m?.[1];
   $("q-lead").textContent = lead ? lead.toUpperCase() : "";
   const qEl = $("question");
   qEl.textContent = subject.toUpperCase();
@@ -1640,7 +1646,7 @@ function renderWhatsNew() {
   if (!latest) return;
   let seen = null;
   try { seen = localStorage.getItem(LOG_SEEN_KEY); } catch {}
-  // one short line on the title screen; it opens the full list
+  // one short line on the ME screen; it opens the full list
   box.append(h("button", { class: "news-line", type: "button", "data-go": "updates" },
     seen !== latest.id ? h("span", { class: "soon-tag", text: "NEW" }) : h("span", { class: "news-k", text: "UPDATE" }),
     " ", latest.title.toUpperCase(), " ›"));
@@ -1869,7 +1875,12 @@ function loadAnswers(prompts) {
 }
 function v2Questions(picks) {
   // a prompt whose answers didn't load: the live check alone judges it
-  return picks.map(({ family, prompt, tricky }) => ({ ...(getQ(prompt) || { q: prompt, a: [[], [], [], [], []], cat: "everyday" }), fam: famKey(family), ...(tricky ? { tricky: true } : {}) }));
+  return picks.map(({ family, prompt, tricky }) => ({ ...(getQ(prompt) || { q: prompt, a: [[], [], [], [], []], cat: "everyday", missing: true }), fam: famKey(family), ...(tricky ? { tricky: true } : {}) }));
+}
+// after a round: a rare answer the player could have given (none if the list didn't load)
+function rareLine(q, index) {
+  const ex = exampleAnswer(q, 4, Math.random, index);
+  return ex ? `A RARE ONE HERE: ${ex.toUpperCase()}` : q.missing ? "COULDN'T LOAD THIS PROMPT'S ANSWERS" : "";
 }
 // pick the race's prompts, load any answer files, then start it
 async function startRaceV2(setup) {
@@ -2742,6 +2753,11 @@ async function runRace(token) {
   const rounds = race.questions.length;
   for (let round = 0; round < rounds; round++) {
     race.round = round;
+    // answers that were still loading when the race started may be here by now
+    if (race.questions[round].missing && getQ(race.questions[round].q)) {
+      const was = race.questions[round];
+      race.questions[round] = { ...getQ(was.q), fam: was.fam, ...(was.tricky ? { tricky: true } : {}) };
+    }
     const q = race.questions[round];
     const index = buildIndex(q);
     index.prompt = q.base || q.q; // the live check knows prompts by their base wording
@@ -2762,7 +2778,8 @@ async function runRace(token) {
     requestAnimationFrame(fitCard);
     [...$("pips").children].forEach((p, i) => p.classList.toggle("on", i === round));
     $("reveal").textContent = "";
-    $("hint").textContent = "";
+    // its answer list didn't load (offline, or a slow connection): say so instead of stalling every answer quietly
+    $("hint").textContent = q.missing ? "COULDN'T LOAD THIS PROMPT'S ANSWERS (CHECK YOUR CONNECTION)" : "";
     const qEl = $("question");
     showQuestion(q);
     qEl.classList.remove("slam");
@@ -2972,7 +2989,7 @@ async function runRace(token) {
       ? `JACKPOT ANSWERS: ${q.a[0].slice(0, CRAZY_TOP).map((x) => x.split("|")[0].toUpperCase()).join(" & ")}`
       : best >= 5
         ? "THAT'S AS NICHE AS IT GETS."
-        : `A RARE ONE HERE: ${exampleAnswer(q, 4).toUpperCase()}`);
+        : rareLine(q, index));
 
     // what the crowd said (once a prompt has been played enough), under the answers
     const mine = race.online ? race.online.seat : 0;
@@ -3311,7 +3328,8 @@ function askAnswer(r, i, token, index) {
       suggestion = fix;
       input.value = fix.display;
       audio.sfx.click();
-      say(`DID YOU MEAN "${fix.display.toUpperCase().slice(0, 28)}"? PRESS GO TO USE IT`, "fix");
+      // 2P on one screen: the other player is watching, so never show the word itself
+      say(hidden ? "CLOSE! TYPO FIXED: PRESS GO TO USE IT" : `DID YOU MEAN "${fix.display.toUpperCase().slice(0, 28)}"? PRESS GO TO USE IT`, "fix");
       input.focus({ preventScroll: true });
       input.select();
     };
@@ -3386,7 +3404,7 @@ function askAnswer(r, i, token, index) {
     // The fix for a typo shows the moment it's typed ("DID YOU MEAN ..."), without sending anything.
     const hint = (value, fix) => {
       if (input.value !== value || finished) return;
-      const text = fix && `DID YOU MEAN "${fix.toUpperCase().slice(0, 28)}"? PRESS ENTER`;
+      const text = fix && (hidden ? "CLOSE! PRESS ENTER TO FIX THE TYPO" : `DID YOU MEAN "${fix.toUpperCase().slice(0, 28)}"? PRESS ENTER`);
       if (text) { if (feedback.textContent !== text) say(text, "fix hint"); }
       else if (feedback.classList.contains("hint")) { feedback.textContent = ""; feedback.className = "feedback"; }
     };
@@ -3720,7 +3738,7 @@ function finish(token) {
     const archN = race.replay || race.unlNo;
     if (archN) save.raceBest = { ...(save.raceBest || {}), [archN]: Math.max(save.raceBest?.[archN] || 0, Math.round(a.dist)) };
     if (race.unlNo && !save.archiveUnlocked && classicLeft() === 0) { save.archiveUnlocked = true; archiveJustUnlocked = true; }
-    title = newBest && save.races > 0 ? "NEW BEST!" : race.daily ? `DAILY RACE ${race.daily} DONE` : "RUN COMPLETE";
+    title = newBest && save.races > 0 ? "NEW BEST!" : race.daily ? (DAILY_RACES > 1 ? `DAILY RACE ${race.daily} DONE` : "DAILY RACE DONE") : "RUN COMPLETE";
     if (race.daily && dailyDone(save, dday())[race.daily] != null) save.daily = markDaily(save, dday(), race.daily, a.dist);
     save.vrooms += a.tiers.filter((t) => t === 5).length;
     save.deep += a.tiers.filter((t) => t === 4).length;
@@ -3808,7 +3826,7 @@ function finish(token) {
       h("button", { class: "btn big unlock-cta", type: "button", text: "GO UNLIMITED — $5", onclick: () => { audio.sfx.click(); openPaywall("used"); } })),
     h("div", { class: "log" },
       ...a.log.map((row, i) => h("div", { class: "log-row" },
-        h("div", { class: "log-q", text: `${i + 1}. ${row.q.toUpperCase()}` }),
+        h("div", { class: "log-q", text: `${i + 1}. ${withArticle(row.q).toUpperCase()}` }),
         ...race.racers.map((r, pi) => h("div", { class: `log-a p${pi + 1}` },
           h("span", { class: "log-text", text: r.log[i].answer.toUpperCase() }),
           race.crazy && isJackpot(r.log[i]) ? h("span", { class: "badge t5", text: "JACKPOT" }) : tierBadge(r.log[i].tier, "span", true),
@@ -3891,13 +3909,32 @@ $("btn-garage").addEventListener("click", () => { audio.sfx.click(); show("garag
 $("btn-passport").addEventListener("click", () => { audio.sfx.click(); show("passport"); });
 $("btn-results-garage").addEventListener("click", () => { audio.sfx.click(); show("garage"); });
 $("btn-how").addEventListener("click", () => { audio.sfx.click(); show("how"); });
-$("btn-quit").addEventListener("click", () => { audio.sfx.deny(); overlay(""); show("title"); });
+// the daily race counts as played once it starts, so quitting it takes a second tap
+let quitArmed = 0;
+const dailyRunning = () => current === "race" && !!race?.daily;
+$("btn-quit").addEventListener("click", () => {
+  const btn = $("btn-quit");
+  if (dailyRunning() && !quitArmed) {
+    audio.sfx.click();
+    btn.textContent = "SURE?";
+    const fb = $("feedback");
+    fb.textContent = "QUIT NOW AND TODAY'S FREE RACE IS USED UP. TAP SURE? TO QUIT.";
+    fb.className = "feedback bad";
+    quitArmed = setTimeout(() => { quitArmed = 0; btn.textContent = "QUIT"; }, 4000);
+    return;
+  }
+  clearTimeout(quitArmed); quitArmed = 0; btn.textContent = "QUIT";
+  audio.sfx.deny(); overlay(""); show("title");
+});
+// leaving the page mid daily race (reload, back, closing the tab) uses it up too: the browser asks first
+window.addEventListener("beforeunload", (e) => { if (dailyRunning() && !updateReady) { e.preventDefault(); e.returnValue = ""; } });
 $("btn-again").addEventListener("click", () => {
   audio.sfx.click();
   if (rematch) { clearTimeout(rematch.poll); rematch = null; online = null; return show("online"); }
   if (!lastSetup) return;
   const next = lastSetup.daily && !unlimitedNow() && !FREE_PLAY ? nextDaily(save, dday()) : 0;
-  startRace(next ? { mode: "solo", daily: next } : { ...lastSetup, daily: 0, redo: false });
+  // a new race picks new prompts: drop the last race's picks (and its RACE ARCHIVE replay number)
+  startRace(next ? { mode: "solo", daily: next } : { ...lastSetup, daily: 0, redo: false, replay: 0, v2questions: null });
 });
 $("btn-redo").addEventListener("click", () => {
   if (rematch) return rematchGo();

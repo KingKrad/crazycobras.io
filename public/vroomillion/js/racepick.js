@@ -42,13 +42,20 @@ export function pickRace(mode, seen, n = 7, rng = Math.random, opts = {}) {
   if ((pool === "geo" || pool === "film" || pool === "music" || pool === "sport" || pool === "xmas") && !opts.oneTrack && n > 1) {
     const all = poolFamilies(mode, opts.families);
     const lv = (f) => f[pool + "Level"] || f.level; // a mode can play an older prompt at its own level
-    const easy = pickRace(mode, seen, n - 1, rng, { ...opts, oneTrack: true, families: all.filter((f) => lv(f) === 1) });
+    // (once every level-1 family has been had, fresh harder ones fill the easy track before any repeat)
+    const easy = pickRace(mode, seen, n - 1, rng, { ...opts, oneTrack: true, families: all, prefer: (f) => lv(f) === 1 });
     const taken = new Set(easy.map((x) => x.family.group));
     // the tricky one: a topic the race hasn't had yet, if there is one
     const topics = new Set(easy.map((x) => topicOf(x.family, pool)));
     const harder = all.filter((f) => lv(f) > 1 && !taken.has(f.group));
     const fresh = harder.filter((f) => !topics.has(topicOf(f, pool)));
-    const hard = pickRace(mode, [...(seen || []), ...easy.map((x) => famKey(x.family))], 1, rng, { ...opts, oneTrack: true, families: fresh.length ? fresh : harder });
+    // a repeat only once nothing fresh is left: then a new topic or a new group gives way first
+    const hist = [...(seen || []), ...easy.map((x) => famKey(x.family))];
+    const had = new Set(hist);
+    const usable = (f) => !had.has(famKey(f)) && (!opts.has || f.prompts.some(opts.has));
+    const anyHarder = all.filter((f) => lv(f) > 1 && !easy.some((x) => x.family === f));
+    const from = [fresh, harder, anyHarder].find((l) => l.some(usable)) || (fresh.length ? fresh : harder);
+    const hard = pickRace(mode, hist, 1, rng, { ...opts, oneTrack: true, families: from });
     const out = [...easy];
     if (hard.length) out.splice(Math.max(Math.floor(n / 2), out.length - Math.floor(rng() * 3)), 0, { ...hard[0], tricky: true });
     return out.slice(0, n);
@@ -88,7 +95,11 @@ export function pickRace(mode, seen, n = 7, rng = Math.random, opts = {}) {
       picked.push(open.get(topics[Math.floor(rng() * topics.length)]));
     }
   };
-  fill(shuffled, true); fill(shuffled, false); fill(shuffled, false, false, true);
+  // opts.prefer: fresh families that pass it go first (a themed mode's easy prompts), then the other fresh ones
+  const first = opts.prefer ? shuffled.filter(opts.prefer) : shuffled;
+  const rest = opts.prefer ? shuffled.filter((f) => !opts.prefer(f)) : [];
+  fill(first, true); fill(first, false); fill(first, false, false, true);
+  fill(rest, true); fill(rest, false); fill(rest, false, false, true);
   fill(stale, true, true); fill(stale, false, true); fill(stale, false, true, true);
   return picked.map((f) => ({ family: f, prompt: choosePrompt(f, rng, opts.has) }));
 }

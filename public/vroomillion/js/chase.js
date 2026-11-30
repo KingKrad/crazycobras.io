@@ -662,6 +662,9 @@ export class ChaseScene {
   resize(w, h, carBottom = h - 12, glide = false) {
     w = Math.max(160, Math.round(w));
     h = Math.max(110, Math.round(h));
+    // a collapsed window (an iframe at height 0) asks for a car above the top: keep it on the road, so
+    // the horizon (and the sun drawn from it) never goes negative
+    carBottom = Math.min(h, Math.max(h * 0.42, carBottom));
     if (glide && w === this.W && h === this.H && this.carBottom) { this.glideTo = Math.round(carBottom); return; }
     const same = w === this.W && h === this.H;
     if (same && Math.round(carBottom) === this.carBottom) return;

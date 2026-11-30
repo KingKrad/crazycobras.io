@@ -59,7 +59,6 @@ export const XMAS_JOIN = {
  "findin/santa": "santa:1",
  "set/reindeer": "santa:1",
  "assocperson/santa": "santa:1",
- "sayd2/santa": "santa:1",
  "songe/buble": "songs:2",
  "findin/stocking": "festive:1"
 };
