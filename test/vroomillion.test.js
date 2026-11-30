@@ -584,3 +584,14 @@ test("CLASSIC has no word games; WORD PLAY mixes them and never takes a daily ra
   }
   assert.equal(new Set(seen).size, seen.length, "a repeat before the pool ran out");
 });
+
+test("no word games in the daily races from Dec 1, 2026 (they're in WORD PLAY)", async () => {
+  const { DAILY_ORDER, DAILY_START } = await import("../public/vroomillion/js/catalog/daily-order.js");
+  const { dayNumber } = await import("../public/vroomillion/js/racepick.js");
+  const byId = new Map(FAMILIES.map((f) => [f.id, f]));
+  const from = dayNumber("2026-12-01") - dayNumber(DAILY_START);
+  DAILY_ORDER.slice(from).forEach((line, i) => {
+    const words = line.split(",").filter((id) => byId.has(id) && isWordGame(byId.get(id)));
+    assert.deepEqual(words, [], `race ${from + i + 1}`);
+  });
+});

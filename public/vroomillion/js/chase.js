@@ -892,7 +892,7 @@ export class ChaseScene {
   smash(cards) {
     return new Promise((resolve) => {
       const n = cards.length;
-      const maxW = Math.round(this.W * (n > 1 ? 0.46 : 0.88));
+      const maxW = Math.round(this.W * (n > 1 ? 0.42 : 0.88)); // two side by side: room for the reveal pop without touching
       const top = this.horizon + (this.carBottom - this.horizon) * 0.08;
       this.smashes = cards.map((c, i) => {
         const card = buildCard(c, maxW, this.cssPx, this.hiScale || 1);
@@ -1042,7 +1042,7 @@ export class ChaseScene {
       if (s.phase === "broken" || s.alpha <= 0) continue;
       let sc = 1;
       if (s.phase === "slam") { const t = Math.min(1, s.t / 0.28); sc = 1 + 1.6 * (1 - t) * (1 - t); }
-      if (s.pop > 0) { s.pop = Math.max(0, s.pop - 1 / 60); sc *= 1 + s.pop * 0.6; }
+      if (s.pop > 0) { s.pop = Math.max(0, s.pop - 1 / 60); sc *= 1 + s.pop * (this.smashes.length > 1 ? 0.3 : 0.6); }
       let jx = 0;
       let jy = 0;
       // the build-up: shaking harder and harder until the reveal

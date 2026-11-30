@@ -205,7 +205,7 @@ export function dailyRace(day, fams = FAMILIES) {
 // "2026-11-21" -> days since 1 Jan 2026
 export const dayNumber = (day) => Math.round((Date.parse(day + "T00:00:00Z") - Date.parse("2026-01-01T00:00:00Z")) / 86400000);
 
-function seeded(text) {
+export function seeded(text) {
   let h = 1779033703 ^ text.length;
   for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
   return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };

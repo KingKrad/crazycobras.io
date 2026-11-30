@@ -2586,7 +2586,13 @@ function rareMoment(tier, crazy = false) {
   } else wordEl.textContent = word;
   const slam = h("div", { class: "rare-slam rs" + tier, "aria-hidden": "true" },
     h("div", { class: "rare-ring" }), wordEl, h("div", { class: "rare-sub", text: sub }));
-  document.querySelector(".stage")?.append(slam);
+  // up in the sky, just under the race header: clear of the cars and their "+720 M" pop-ups
+  const stageEl = document.querySelector(".stage"), head = document.querySelector("#s-race .race-top");
+  const hb = head?.getBoundingClientRect(), sb = stageEl?.getBoundingClientRect();
+  if (hb?.height && sb) slam.style.top = Math.round(hb.bottom - sb.top + 10) + "px";
+  document.body.classList.add("rare-on");
+  setTimeout(() => document.body.classList.remove("rare-on"), [0, 0, 0, 1900, 2900, 3800][tier]);
+  stageEl?.append(slam);
   setTimeout(() => slam.remove(), [0, 0, 0, 1900, 2900, 3800][tier]);
   if (tier === 5) { scene.confetti(); audio.sfx.win(); }
 }

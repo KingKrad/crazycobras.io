@@ -1076,7 +1076,7 @@ ol.board li .link { padding: 0 4px; font-size: 7px; }
 .coin-toss.landed .coin-result { animation: slam 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 
 /* rare answers: a big word slams into the middle of the road with a shockwave ring */
-.rare-slam { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; pointer-events: none; --rc: var(--t3); }
+.rare-slam { position: absolute; left: 0; right: 0; top: 18%; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding-top: 6px; pointer-events: none; --rc: var(--t3); }
 .rare-slam.rs4 { --rc: var(--t4); }
 .rare-slam.rs5 { --rc: var(--t5); }
 /* (one soft glow, and its own compositing layer: big blurred text re-painted while it scales was slow on phones) */
@@ -1136,7 +1136,8 @@ ol.board li .link { padding: 0 4px; font-size: 7px; }
 .rr-tick { position: absolute; left: var(--x); top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: #4a4466; }
 .rr-label { position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); font-size: 5px; color: #6f6a88; white-space: nowrap; }
 .rr-tick.end .rr-label { left: auto; right: -2px; transform: none; }
-.rr-tick.hit { animation: rr-ping 0.35s ease-out; }
+.rr-tick::before { content: ""; position: absolute; inset: 0; background: inherit; }
+.rr-tick.hit::before { animation: rr-ping 0.35s ease-out; }
 .rr-tick.hit.c1 { background: var(--t1); } .rr-tick.hit.c1 .rr-label { color: var(--t1); }
 .rr-tick.hit.c2 { background: var(--t2); } .rr-tick.hit.c2 .rr-label { color: var(--t2); }
 .rr-tick.hit.c3 { background: var(--t3); } .rr-tick.hit.c3 .rr-label { color: var(--t3); }
@@ -1153,7 +1154,7 @@ ol.board li .link { padding: 0 4px; font-size: 7px; }
 /* STALLED: the car never leaves the line */
 .rr.stalled.arrived .rr-car { animation: rr-cough 0.5s steps(4) 2; }
 @keyframes rr-cough { 25% { transform: translateX(-46%); } 75% { transform: translateX(-54%); } }
-@media (prefers-reduced-motion: reduce) { .rr .rr-car, .rr .rr-fill, .rr-tick { animation: none !important; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rr .rr-car, .rr .rr-fill, .rr-tick, .rr-tick::before { animation: none !important; transition: none; } }
 
 /* a car only an admin can gift */
 .car-card.gift { border-color: var(--t5); box-shadow: 0 0 22px rgba(255, 210, 63, 0.45); }
@@ -1951,7 +1952,7 @@ body.kb .rs-ladder { display: none; }
 .rs-flash.go { animation: rs-flash 0.45s ease-out; }
 @keyframes rs-flash { 0% { opacity: 0.85; } 100% { opacity: 0; } }
 .rs-callout { position: absolute; left: 0; right: 0; top: 33%; text-align: center; opacity: 0; }
-.rs-callout b { display: inline-block; font: clamp(26px, 8vw, 40px) var(--font-title); font-weight: 400; color: var(--c); -webkit-text-stroke: 2px #000; text-shadow: 4px 4px 0 #000, 0 0 24px var(--c); transform: skewX(-12deg); white-space: nowrap; }
+.rs-callout b { display: inline-block; font: clamp(20px, 6.4vw, 40px) var(--font-title); font-weight: 400; color: var(--c); -webkit-text-stroke: 2px #000; text-shadow: 4px 4px 0 #000, 0 0 24px var(--c); transform: skewX(-12deg); white-space: nowrap; }
 .rs-callout small { display: block; margin-bottom: 2px; font: 11px var(--font-title); letter-spacing: 0.3em; color: #fff; text-shadow: 2px 2px 0 #000; }
 .rs-callout.run { animation: rs-callout 0.78s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
 @keyframes rs-callout { 0% { opacity: 0; transform: translateX(120px); } 18% { opacity: 1; transform: translateX(0); } 72% { opacity: 1; transform: translateX(-10px); } 100% { opacity: 0; transform: translateX(-140px); } }
@@ -2004,7 +2005,8 @@ body.kb .rs-ladder { display: none; }
 @keyframes rs-throb { 50% { filter: brightness(1.18); } }
 /* during the reveal the answer box waits (the rig stays up) and the race's tips step aside */
 #s-race .answer-zone:has(.rs-rig.show) :is(.turn, .feedback:not(.bad):not(.checking)) { opacity: 0; }
-#s-race .answer-zone.rs-busy .answer-row, #s-race .answer-zone.rs-busy .timer, #s-race .answer-zone.rs-busy .turn, #s-race .answer-zone.rs-busy .feedback { opacity: 0.35; pointer-events: none; }
+/* during the reveal only the rig shows: the answer box, timer, GO and NITRO step out of the way */
+#s-race .answer-zone.rs-busy .answer-row, #s-race .answer-zone.rs-busy .timer, #s-race .answer-zone.rs-busy .turn, #s-race .answer-zone.rs-busy .feedback { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .rs-sign.show, .rs-sign.t5.show { animation: none; }
   .rs-sign.show .rs-board b span { animation: none; opacity: 1; }
@@ -2121,3 +2123,15 @@ html[data-season="xmas"] #s-title .xmas-banner { background: rgba(6, 26, 15, 0.8
 /* four prompt sets (CLASSIC, GEARHEAD, HARD MODE, WORD PLAY): a row of four, or two by two on phones */
 .modes:has(> .mode-words) { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 520px) { .modes:has(> .mode-words) { grid-template-columns: 1fr 1fr; } }
+/* the tier ladder: a little tighter, so it clears the prompt card above it on phones */
+@media (max-width: 600px) { .rs-ladder { gap: 3px; padding: 5px 6px; } }
+/* short screens (iPhone SE): the ladder as one row, 1 to 5, with the distance under it */
+.rs-ladder.compact { grid-template-columns: repeat(5, auto); gap: 3px; padding: 5px; }
+.rs-ladder.compact div { justify-content: center; gap: 0; }
+.rs-ladder.compact div span { display: none; }
+.rs-ladder.compact div[data-t="1"] { order: 1; } .rs-ladder.compact div[data-t="2"] { order: 2; } .rs-ladder.compact div[data-t="3"] { order: 3; }
+.rs-ladder.compact div[data-t="4"] { order: 4; } .rs-ladder.compact div[data-t="5"] { order: 5; }
+.rs-ladder.compact .rs-odo { order: 6; grid-column: 1 / -1; margin-top: 1px; padding-top: 3px; font-size: 13px; }
+.rs-ladder.compact .rs-odo small { display: none; }
+/* while RARE! / TURBO! / LEGENDARY! is up, the pop-ups by the cars show only the distance (the slam says the rest) */
+body.rare-on .gain-pop .gain-tag:not(.nitro) { display: none; }
