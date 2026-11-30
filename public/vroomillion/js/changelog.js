@@ -3,6 +3,16 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-11-30a",
+    date: "Nov 30, 2026",
+    title: "WORD PLAY mode",
+    items: [
+      "New mode: WORD PLAY, with rhymes, letters and words (\"a word that starts with sun\"). Find it in GAME MODES.",
+      "CLASSIC races are all trivia now, with no word games mixed in.",
+      "The home screen puts today's race first, and shows your distance and streak once you've raced.",
+    ],
+  },
+  {
     id: "2026-11-29a",
     date: "Nov 29, 2026",
     title: "New daily prompts",

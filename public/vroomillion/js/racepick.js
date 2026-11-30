@@ -3,7 +3,8 @@
 //      then the ones you had longest ago come back first
 //   2. seven different topics, and never two families from the same group
 //   3. at most one "one artist / one show" style prompt
-//   4. at most one word game (rhymes, "starts with", "means"...)
+//   4. no word games (rhymes, "starts with", "means"...) in CLASSIC: they have their own mode, WORD PLAY,
+//      which mixes the kinds instead (a rhyme, a "starts with", a "means"...)
 // The history is a list of family ids ("F:<id>"), oldest first.
 import { FAMILIES, TOPICS } from "./catalog/index.js";
 import { DAILY_START, DAILY_ORDER } from "./catalog/daily-order.js";
@@ -17,8 +18,8 @@ const byPrompt = new Map(FAMILIES.flatMap((f) => f.prompts.map((p) => [p, f])));
 export const familyOf = (prompt) => byPrompt.get(prompt) || null;
 
 // which families a mode draws from, and how the topics are counted there
-const POOL = { classic: "main", car: "car", hard: "hard", daily: "daily", geo: "geo", film: "film", music: "music", sport: "sport", xmas: "xmas" };
-const topicOf = (f, pool) => (pool === "car" ? f.carTopic || f.topic : f[pool + "Topic"] || f.topic); // each mode its own topics
+const POOL = { classic: "main", car: "car", hard: "hard", daily: "daily", geo: "geo", film: "film", music: "music", sport: "sport", xmas: "xmas", words: "words" };
+const topicOf = (f, pool) => (pool === "words" ? wordKind(f) : pool === "car" ? f.carTopic || f.topic : f[pool + "Topic"] || f.topic); // each mode its own topics
 // word games: rhymes, letters, prefixes, synonyms. One a race is fun; three is a spelling test.
 const WORD_GAME = /\b(rhymes? with|starts? with|begins? with|ends? (in|with)|contains?|spelled|sounds like a letter|letters?|a word that means|word that)\b/i;
 const wordCache = new Map();
@@ -26,12 +27,28 @@ export const isWordGame = (f) => {
   if (!wordCache.has(f.id)) wordCache.set(f.id, f.prompts.some((p) => WORD_GAME.test(p)));
   return wordCache.get(f.id);
 };
+// WORD PLAY's "topics": the kind of word game, so a race mixes them
+export const wordKind = (f) => {
+  const p = f.prompts[0];
+  if (/rhymes? with/i.test(p)) return "rhyme";
+  if (/\bmeans?\b/i.test(p)) return "means";
+  if (/\bcontains?\b/i.test(p)) return "contains";
+  if (!/\bword\b/i.test(p)) return "letter"; // "an animal that starts with B"
+  if (/(starts?|begins?) with/i.test(p)) return "starts";
+  if (/ends? (in|with)/i.test(p)) return "ends";
+  return "other";
+};
+// WORD PLAY draws from every word game except those already set for a daily race (catalog/daily-order.js),
+// so it never spoils a day that's coming up
+const DAILY_PLACED = new Set(DAILY_ORDER.flatMap((r) => r.split(",")));
+const wordPlay = (f) => isWordGame(f) && (f.pools.includes("main") || f.pools.includes("daily")) && !DAILY_PLACED.has(f.id);
 // Unlimited skips retired families (only a short hand-written list can check them: tools/retire.mjs);
 // the daily races and CHRISTMAS keep every prompt
 const KEEPS_ALL = new Set(["daily", "xmas"]);
 export const poolFamilies = (mode, fams = FAMILIES) => {
   const pool = POOL[mode] || "main";
-  return fams.filter((f) => f.pools.includes(pool) && (KEEPS_ALL.has(pool) || !RETIRED.has(f.id)));
+  if (pool === "words") return fams.filter((f) => wordPlay(f) && !RETIRED.has(f.id));
+  return fams.filter((f) => f.pools.includes(pool) && (KEEPS_ALL.has(pool) || !RETIRED.has(f.id)) && !(pool === "main" && isWordGame(f)));
 };
 
 // seen: the history list; returns families in play order, each with the prompt text to ask
@@ -73,7 +90,7 @@ export function pickRace(mode, seen, n = 7, rng = Math.random, opts = {}) {
     const t = topicOf(f, pool);
     if (picked.some((p) => p.group === f.group || famKey(p) === famKey(f))) return false;
     if (f.single && picked.some((p) => p.single)) return false;
-    if (isWordGame(f) && picked.some(isWordGame)) return false;
+    if (pool !== "words" && isWordGame(f) && picked.some(isWordGame)) return false;
     if (strict && picked.some((p) => topicOf(p, pool) === t)) return false;
     return true;
   };

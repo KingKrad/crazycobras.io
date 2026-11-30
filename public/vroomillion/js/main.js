@@ -12,7 +12,6 @@ import { ChaseScene, setFestive } from "./chase.js";
 import { shareCard, saveShareCard, drawShareCard } from "./share.js";
 import { prefetchDeep, deepAnswers } from "./deep.js";
 import { CHANGELOG } from "./changelog.js";
-import { DAILY_START } from "./catalog/daily-order.js";
 import { applySeason, toggleXmasLook, xmasLookLabel, xmasLookOn } from "./theme.js";
 import { Places, PLACE_OF } from "./places.js";
 import { WorldScene, loadMap } from "./world.js";
@@ -545,9 +544,6 @@ function renderDaily() {
   // once the daily is done, the result card above the big button links to the leaderboard
 }
 
-// Every day's daily race has a number, counted from the first one (catalog/daily-order.js): RACE #1
-const raceNumber = (day) => Math.round((Date.parse(day + "T00:00:00Z") - Date.parse(DAILY_START + "T00:00:00Z")) / 86400000) + 1;
-
 // The first and biggest button on the title screen: today's daily race, or (once it's played) how you
 // did and the leaderboard. New players also get three steps telling them exactly what to do.
 function drawDailyHero(today) {
@@ -559,9 +555,8 @@ function drawDailyHero(today) {
   const done = dailyDone(save, today);
   const st = streakNow();
   const free = unlimitedNow() || FREE_PLAY;
-  const num = raceNumber(today);
-  // like a daily puzzle: today's race number and the streak, always shown (STREAK 0 is a start)
-  $("daily-meta").textContent = `RACE #${num} · STREAK ${st}`;
+  // the streak, always shown under the big button (STREAK 0 is a start)
+  $("daily-meta").textContent = n ? (st ? `STREAK ${st} · DON'T BREAK IT` : "STREAK 0 · START ONE TODAY") : `STREAK ${st}`;
   btn.classList.toggle("done", !n && free);
   const result = $("daily-result");
   result.textContent = "";
@@ -574,9 +569,9 @@ function drawDailyHero(today) {
     // done: today's result takes the big spot, and racing on is the smaller button below it
     const m = Object.values(done).find((v) => typeof v === "number" && v > 0);
     result.append(
-      h("span", { class: "dr-kicker", text: `✓ RACE #${num} DONE` }),
+      h("span", { class: "dr-kicker", text: "🏁 PARKED FOR TODAY" }),
       h("span", { class: "dr-m", text: m ? `${m.toLocaleString("en-US")} M` : "FINISHED" }),
-      h("span", { class: "dr-next", text: `NEXT RACE IN ${timeLeft()}` }),
+      h("span", { class: "dr-next", text: `BACK ON THE ROAD IN ${timeLeft()}` }),
       h("span", { class: "dr-link", text: "SEE TODAY'S LEADERBOARD ›" }));
     result.onclick = () => { audio.sfx.click(); show("board"); };
     $("daily-status").textContent = "";
@@ -1846,6 +1841,7 @@ const MODES = [
   { id: "classic", name: "CLASSIC", info: "SPORTS, SCREEN, MUSIC, PLACES" },
   { id: "car", name: "GEARHEAD", info: "CARS & HOW THEY WORK" },
   { id: "hard", name: "HARD MODE", info: "NICHE & EXPERT" },
+  { id: "words", name: "WORD PLAY", info: "RHYMES, LETTERS & WORDS" },
 ];
 const modeName = (id) => THEMED[id]?.name || MODES.find((m) => m.id === id)?.name || "CLASSIC";
 
@@ -2408,6 +2404,14 @@ function renderModes() {
         h("span", { class: "mc-line", text: m.card }),
         h("span", { class: "mc-tag", text: m.event ? (ownsMode(id) ? "LIMITED TIME ▶" : eventFreeLeft(id) ? "FREE TODAY ▶" : "UNLIMITED ▶") : ownsMode(id) ? "YOURS ▶" : modeTrialLeft(id) ? "1 FREE RACE ▶" : "$5 ▶" }))));
   }
+  // WORD PLAY: rhymes, letters and words, kept out of CLASSIC so they get a mode of their own (Unlimited)
+  const free = unlimitedNow() || FREE_PLAY;
+  box.append(h("button", { class: "mode-card mc-words", type: "button", onclick: () => { audio.sfx.click(); startRace({ mode: "solo", deck: "words" }); } },
+    h("div", { class: "mc-view v-words", "aria-hidden": "true" }, ...["R", "H", "Y", "M", "E"].map((c) => h("span", { text: c }))),
+    h("div", { class: "mc-body" },
+      h("span", { class: "mc-name", text: "WORD PLAY" }),
+      h("span", { class: "mc-line", text: "Rhymes, letters & words · \"a word that starts with sun\"" }),
+      h("span", { class: "mc-tag", text: free ? "PLAY ▶" : "UNLIMITED ▶" }))));
   for (const c of COMING.filter((c) => !THEMED[c.id])) {
     box.append(h("div", { class: "mode-card soon", "aria-label": c.name + ", coming soon" },
       h("div", { class: "mc-view " + c.view, "aria-hidden": "true" }),

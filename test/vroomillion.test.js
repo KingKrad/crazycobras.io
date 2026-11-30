@@ -564,3 +564,23 @@ test("the Christmas cars: event cars outside the garage collection, four from pr
   assert.ok(EVENT_CARS.some((c) => c.id === "sleigh26" && !c.drop));
   for (const c of EVENT_CARS) { assert.ok(!COLLECTION.includes(c), c.id); assert.ok(c.power > 1, c.id + " power"); assert.equal(rarityOf(c), "CHRISTMAS '26", c.id); }
 });
+
+test("CLASSIC has no word games; WORD PLAY mixes them and never takes a daily race's prompt", async () => {
+  const { DAILY_ORDER } = await import("../public/vroomillion/js/catalog/daily-order.js");
+  const { wordKind } = await import("../public/vroomillion/js/racepick.js");
+  assert.equal(poolFamilies("classic").filter(isWordGame).length, 0);
+  const words = poolFamilies("words");
+  assert.ok(words.length >= 200, "word play has " + words.length);
+  assert.ok(words.every(isWordGame));
+  const placed = new Set(DAILY_ORDER.flatMap((r) => r.split(",")));
+  assert.ok(words.every((f) => !placed.has(f.id)), "a daily race's prompt in WORD PLAY");
+  const seen = [];
+  for (let i = 0; i < 20; i++) {
+    const race = pickRace("words", seen);
+    assert.equal(race.length, 7);
+    assert.ok(new Set(race.map((x) => wordKind(x.family))).size >= 4, "a race of one kind");
+    seen.push(...race.map((x) => famKey(x.family)));
+    assert.equal(pickRace("classic", seen).filter((x) => isWordGame(x.family)).length, 0);
+  }
+  assert.equal(new Set(seen).size, seen.length, "a repeat before the pool ran out");
+});

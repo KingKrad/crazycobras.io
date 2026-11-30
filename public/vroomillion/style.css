@@ -2080,12 +2080,12 @@ body.kb .crowd { display: none; }
 /* once it's done, RACE AGAIN is a smaller button under the result */
 #s-title .btn.daily-hero.done { padding: 11px 10px; font-size: clamp(12px, 3.4vw, 16px); }
 /* the other ways to play: one row of small outlined buttons */
-.home-tiles { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#s-title .home-tiles { grid-template-columns: repeat(4, 1fr); gap: 6px; }
 #s-title .home-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 4px; min-height: 44px;
   background: rgba(13, 7, 32, 0.55); border: 2px solid rgba(207, 233, 255, 0.45); box-shadow: none; }
-.home-tile svg { width: 14px; height: 14px; }
-.home-tile span { display: none; }
-.home-tile b { font-size: clamp(8px, 2.5vw, 12px); line-height: 1.25; letter-spacing: 0.06em; }
+#s-title .home-tile svg { width: 14px; height: 14px; }
+#s-title .home-tile span { display: none; }
+#s-title .home-tile b { font-size: clamp(8px, 2.5vw, 12px); line-height: 1.25; letter-spacing: 0.06em; }
 .tile-modes { border-color: rgba(255, 210, 58, 0.7); }
 .tile-new { top: -8px; right: -4px; font-size: 8px; padding: 2px 4px; }
 html[data-season="xmas"] #s-title .home-tile { background: rgba(6, 26, 15, 0.6); border-color: rgba(185, 216, 196, 0.45); }
@@ -2107,3 +2107,17 @@ html[data-season="xmas"] #s-title .xmas-banner { background: rgba(6, 26, 15, 0.8
   .daily-result { padding: 8px 8px 7px; gap: 2px; }
   .daily-result .dr-m { font-size: 26px; }
 }
+/* WORD PLAY: its card on GAME MODES is a row of letter tiles, and its tag and switch are pink */
+.mode-card.mc-words { border-color: #ff4fd8; box-shadow: 0 0 0 3px #000, 0 0 20px rgba(255, 79, 216, 0.3); }
+.mc-view.v-words { display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: repeating-linear-gradient(90deg, rgba(255, 79, 216, 0.08) 0 2px, transparent 2px 22px), linear-gradient(#1a0830, #2a0f3f); }
+.mc-view.v-words span { display: grid; place-items: center; width: 46px; height: 52px; font-family: var(--font-title); font-size: 28px; color: #2a1206;
+  background: linear-gradient(#ffe9b8, #f3cf86); border: 3px solid #000; box-shadow: 3px 3px 0 #000; }
+.mc-view.v-words span:nth-child(odd) { transform: translateY(-5px) rotate(-3deg); }
+.mc-view.v-words span:nth-child(even) { transform: translateY(4px) rotate(3deg); }
+.mode-card.mc-words .mc-tag { border-color: #ff4fd8; color: #ff4fd8; }
+.mode-words[aria-pressed="true"] { border-color: #ff4fd8; }
+.mode-tag.mode-words { color: #ff4fd8; }
+/* four prompt sets (CLASSIC, GEARHEAD, HARD MODE, WORD PLAY): a row of four, or two by two on phones */
+.modes:has(> .mode-words) { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 520px) { .modes:has(> .mode-words) { grid-template-columns: 1fr 1fr; } }
