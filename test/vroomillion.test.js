@@ -53,7 +53,7 @@ test("CRAZY MODE flips the ladder: obvious answers score most, a stall is still 
   assert.deepEqual(["lab", "poodle", "beagle", "pug", "labradr"].map((x) => isJackpot(judge(idx, x))), [true, true, false, false, true]);
 });
 
-test("typo forgiveness: none under 5 letters, one for 5-9, two for 10+", async () => {
+test("long-tail typo fix: none under 5 letters, one for 5-9, two for 10+", async () => {
   const { typoAllowance } = await import("../public/vroomillion/js/logic.js");
   assert.deepEqual([3, 4, 5, 9, 10, 20].map(typoAllowance), [0, 0, 1, 1, 2, 2]);
 });
@@ -80,6 +80,14 @@ test("autocorrect snaps close misspellings to the real answer", () => {
   assert.equal(judge(music, "harb").tier, 0, "4-letter words don't forgive a wrong letter");
   assert.equal(judge(fruit, "peech").display, "peach");
   assert.equal(judge(music, "violn").display, "violin");
+});
+
+test("a doubled letter on a short answer is offered as a fix, the way the comment says (\"kiwii\")", () => {
+  const idx = buildIndex({ q: "Name a fruit", a: [["kiwi", "pear", "plum"], [], [], [], []] });
+  assert.equal(judge(idx, "kiwii").display, "kiwi");
+  assert.equal(judge(idx, "kiwii").corrected, true);
+  assert.equal(judge(idx, "pearr").display, "pear");
+  assert.equal(judge(idx, "kiwiz").tier, 0, "any other extra letter on a short word is still no");
 });
 
 test("a duplicated answer keeps its most common tier", () => {
@@ -293,6 +301,37 @@ test("an answer with a word in front of a common answer is never much rarer than
   assert.ok(judge(pancake, "chocolate chip banana pancake").tier <= 2, "the long tail too");
 });
 
+test("the rare-answer hint only suggests answers that really score their tier", async () => {
+  const { exampleAnswer } = await import("../public/vroomillion/js/logic.js");
+  const q = { q: "Name a tree", a: [["oak", "pine"], [], [], ["huon pine", "wollemi"], []] };
+  const idx = buildIndex(q);
+  assert.equal(judge(idx, "huon pine").tier, 2, "capped by modifierCap");
+  for (let i = 0; i < 20; i++) assert.equal(exampleAnswer(q, 4, Math.random, idx), "wollemi");
+  assert.equal(exampleAnswer({ q: "x", a: [[], [], [], [], []] }, 4), "", "nothing to show when the answers didn't load");
+});
+
+test("a prompt is shown with the right a / an", async () => {
+  const { article, withArticle } = await import("../public/vroomillion/js/logic.js");
+  const cases = { "NFL team": "an", "F1 driver": "an", "R&B singer": "an", "X-Men movie": "an", "HBO show": "an", "US state": "a", "U2 song": "a",
+    "UNESCO World Heritage Site": "a", "NASCAR driver": "a", "LEGO set": "a", "SZA song": "a", "university": "a", "unit of time": "a", "one-hit wonder": "a",
+    "One Direction song": "a", "Euphoria character": "a", "'80s band": "an", "'90s band": "a", "8-bit game": "an", "Adam Sandler movie": "an", "ugly animal": "an",
+    "hour of the day": "an", "Usher song": "an", "Italian dish": "an", "Hogwarts house": "a", "2000s pop star": "a" };
+  for (const [subject, want] of Object.entries(cases)) assert.equal(article(subject), want, subject);
+  assert.equal(withArticle("Name a Adam Sandler movie"), "Name an Adam Sandler movie");
+  assert.equal(withArticle("Name an One Direction song"), "Name a One Direction song");
+  assert.equal(withArticle("Name a fruit"), "Name a fruit");
+  assert.equal(withArticle("Name another fruit"), "Name another fruit");
+});
+
+test("a damaged save's counts go back to numbers (no \"$NaN\")", async () => {
+  const { cleanCounts } = await import("../public/vroomillion/js/logic.js");
+  const s = cleanCounts({ cash: "abc", best: NaN, races: null, wins: -3, vrooms: 2, deep: Infinity, owned: [] });
+  assert.deepEqual([s.cash, s.best, s.races, s.wins, s.vrooms, s.deep], [0, 0, 0, 0, 2, 0]);
+  assert.deepEqual(s.owned, ["rustbucket"], "never an empty garage");
+  assert.equal(cleanCounts({ cash: 1234, owned: ["rustbucket", 5, "zippy"] }).cash, 1234);
+  assert.deepEqual(cleanCounts({ owned: ["rustbucket", 5, "zippy"] }).owned, ["rustbucket", "zippy"]);
+});
+
 test("hand-picked top answers fix Wikidata-built prompts", () => {
   const tier = (q, a) => judge(buildIndex(QUESTIONS.find((x) => x.q === q)), a).tier;
   assert.equal(tier("Name a baseball player", "babe ruth"), 1);
@@ -359,6 +398,23 @@ test("races: no family twice, no group twice, at most one single, seven topics w
   assert.equal(new Set(race.map((x) => x.family.topic)).size, 7);
 });
 
+test("themed modes: no repeat while fresh prompts are left, even after the easy ones run out", () => {
+  let x = 7;
+  const rng = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648);
+  for (const mode of ["geo", "film", "music", "sport", "xmas"]) {
+    const keys = new Set(poolFamilies(mode).map(famKey));
+    let seen = [];
+    for (let r = 0; keys.size - new Set(seen).size >= 7; r++) {
+      const race = pickRace(mode, seen, 7, rng);
+      assert.equal(race.length, 7);
+      const had = new Set(seen);
+      const rep = race.filter((p) => had.has(famKey(p.family))).map((p) => p.family.id);
+      assert.deepEqual(rep, [], `${mode} race ${r + 1} repeats with ${keys.size - had.size} fresh left`);
+      for (const p of race) seen = [...seen.filter((k) => k !== famKey(p.family)), famKey(p.family)];
+    }
+  }
+});
+
 test("races: once everything is used, the oldest-seen families come back first", () => {
   const fams = parseTiny();
   const seen = fams.map((f) => famKey(f)); // all seen, first ones oldest
@@ -391,8 +447,10 @@ test("daily order: fixed, every daily family at most once, seven groups a race, 
   }
   // nearly every listed family still exists, and nearly every daily family is listed (run tools/daily-order.mjs)
   assert.ok([...seen].filter((id) => !byId.has(id)).length < 20);
-  // (word games beyond one a race wait for more prompts)
-  assert.ok(poolFamilies("daily").filter((f) => !seen.has(f.id) && !isWordGame(f)).length < 50, "run node tools/daily-order.mjs");
+  // (word games and one-artist prompts beyond one a race wait for more prompts; a family with only its dozen obvious answers stays
+  // out of new daily races: tools/daily-order.mjs dailyCheckable)
+  const { dailyCheckable } = await import("../tools/daily-order.mjs");
+  assert.ok(poolFamilies("daily").filter((f) => !seen.has(f.id) && !isWordGame(f) && !f.single && dailyCheckable(f)).length < 50, "run node tools/daily-order.mjs");
   // the start day gets the first line
   assert.deepEqual(dailyRace(DAILY_START).map((x) => x.family.id), DAILY_ORDER[0].split(","));
 });
@@ -505,4 +563,35 @@ test("the Christmas cars: event cars outside the garage collection, four from pr
   assert.equal(EVENT_CARS.filter((c) => c.drop).length, 4);
   assert.ok(EVENT_CARS.some((c) => c.id === "sleigh26" && !c.drop));
   for (const c of EVENT_CARS) { assert.ok(!COLLECTION.includes(c), c.id); assert.ok(c.power > 1, c.id + " power"); assert.equal(rarityOf(c), "CHRISTMAS '26", c.id); }
+});
+
+test("CLASSIC has no word games; WORD PLAY mixes them and never takes a daily race's prompt", async () => {
+  const { DAILY_ORDER } = await import("../public/vroomillion/js/catalog/daily-order.js");
+  const { wordKind } = await import("../public/vroomillion/js/racepick.js");
+  assert.equal(poolFamilies("classic").filter(isWordGame).length, 0);
+  const words = poolFamilies("words");
+  assert.ok(words.length >= 200, "word play has " + words.length);
+  assert.ok(words.every(isWordGame));
+  const placed = new Set(DAILY_ORDER.flatMap((r) => r.split(",")));
+  assert.ok(words.every((f) => !placed.has(f.id)), "a daily race's prompt in WORD PLAY");
+  const seen = [];
+  for (let i = 0; i < 20; i++) {
+    const race = pickRace("words", seen);
+    assert.equal(race.length, 7);
+    assert.ok(new Set(race.map((x) => wordKind(x.family))).size >= 4, "a race of one kind");
+    seen.push(...race.map((x) => famKey(x.family)));
+    assert.equal(pickRace("classic", seen).filter((x) => isWordGame(x.family)).length, 0);
+  }
+  assert.equal(new Set(seen).size, seen.length, "a repeat before the pool ran out");
+});
+
+test("no word games in the daily races from Dec 1, 2026 (they're in WORD PLAY)", async () => {
+  const { DAILY_ORDER, DAILY_START } = await import("../public/vroomillion/js/catalog/daily-order.js");
+  const { dayNumber } = await import("../public/vroomillion/js/racepick.js");
+  const byId = new Map(FAMILIES.map((f) => [f.id, f]));
+  const from = dayNumber("2026-12-01") - dayNumber(DAILY_START);
+  DAILY_ORDER.slice(from).forEach((line, i) => {
+    const words = line.split(",").filter((id) => byId.has(id) && isWordGame(byId.get(id)));
+    assert.deepEqual(words, [], `race ${from + i + 1}`);
+  });
 });

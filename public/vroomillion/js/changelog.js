@@ -3,6 +3,27 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-11-30a",
+    date: "Nov 30, 2026",
+    title: "WORD PLAY mode",
+    items: [
+      "New mode: WORD PLAY, with rhymes, letters and words (\"a word that starts with sun\"). Find it in GAME MODES.",
+      "CLASSIC races are all trivia now, with no word games mixed in.",
+      "The home screen puts today's race first, and shows your distance and streak once you've raced.",
+    ],
+  },
+  {
+    id: "2026-11-29a",
+    date: "Nov 29, 2026",
+    title: "New daily prompts",
+    items: [
+      "The daily race has about 165 new prompts that spell out what counts: rivers over 1,000 km, films that won an Oscar, bands from Sweden, cheeses from France and more.",
+      "Every real answer counts on daily prompts now, not just the obvious ones, so a deep cut always gets you somewhere.",
+      "RACE AGAIN now gives you seven fresh prompts, and themed modes no longer repeat prompts while fresh ones are left.",
+      "Quitting the daily race asks first, since it uses up your free race.",
+    ],
+  },
+  {
     id: "2026-11-27e",
     date: "Nov 27, 2026",
     title: "Millions more answers",
