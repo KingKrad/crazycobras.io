@@ -2052,7 +2052,10 @@ body.kb .crowd { display: none; }
 .quest-toast { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; z-index: 1100; transform: translateX(-50%);
   width: max-content; max-width: min(92vw, 520px); padding: 10px 16px 9px; text-align: center; pointer-events: none;
   background: #140b2e; border: 3px solid var(--yellow); box-shadow: 4px 4px 0 #000, 0 0 22px rgba(255, 210, 58, 0.35); }
-.quest-toast.in { animation: qt-in 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.quest-toast.in { animation: qt-in 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; pointer-events: auto; cursor: pointer; }
+.qt-btn { display: block; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: center; cursor: inherit; }
+.qt-btn > span { display: block; }
+.qt-btn:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
 .quest-toast.out { animation: qt-out 0.3s ease-in both; }
 .qt-kicker { font-family: var(--font-title); font-size: 15px; color: var(--yellow); text-shadow: 2px 2px 0 #000; letter-spacing: 0.04em; }
 .qt-text { margin-top: 4px; font-size: 14px; color: #fff; line-height: 1.3; }

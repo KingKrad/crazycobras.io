@@ -3986,14 +3986,22 @@ function questEvents(ev, save_ = true) {
   questDot();
   return done;
 }
-// "QUEST DONE" on top of whatever is on screen (its own layer: the race stage sits behind the menus)
+// "QUEST DONE" on top of whatever is on screen (its own layer: the race stage sits behind the menus).
+// Tapping it opens the QUESTS tab (except mid-race, where leaving would throw the race away).
 let questToastTimer = 0;
 function questToast(done) {
   if (!done?.length) return;
   const t = $("quest-toast");
-  t.replaceChildren(h("div", { class: "qt-kicker", text: done.length > 1 ? `${done.length} QUESTS DONE!` : "QUEST DONE!" }),
-    h("div", { class: "qt-text", text: done[0].text.toUpperCase() + (done.length > 1 ? ` +${done.length - 1} MORE` : "") }),
-    h("div", { class: "qt-hint", text: "CLAIM IT ON THE QUESTS TAB" }));
+  const go = () => {
+    clearTimeout(questToastTimer);
+    t.classList.remove("in", "out"); t.classList.add("hidden");
+    if (current === "race") return;
+    audio.sfx.click(); overlay(""); show("quests");
+  };
+  t.replaceChildren(h("button", { class: "qt-btn", type: "button", onclick: go },
+    h("span", { class: "qt-kicker", text: done.length > 1 ? `${done.length} QUESTS DONE!` : "QUEST DONE!" }),
+    h("span", { class: "qt-text", text: done[0].text.toUpperCase() + (done.length > 1 ? ` +${done.length - 1} MORE` : "") }),
+    h("span", { class: "qt-hint", text: "TAP TO CLAIM ON THE QUESTS TAB" })));
   t.classList.remove("hidden", "out"); void t.offsetWidth; t.classList.add("in");
   clearTimeout(questToastTimer);
   questToastTimer = setTimeout(() => { t.classList.remove("in"); t.classList.add("out"); questToastTimer = setTimeout(() => t.classList.add("hidden"), 300); }, 4200);
