@@ -1457,7 +1457,7 @@ body[data-place="reststop"] .screen.active { border-color: #7a5228; background: 
 body[data-place="billboard"] .screen.active { border: 6px solid #e9e6d8; background: linear-gradient(180deg, rgba(42, 17, 96, 0.95), rgba(60, 14, 60, 0.95)); box-shadow: 0 0 0 3px #000, 0 0 30px rgba(255, 210, 58, 0.3); }
 
 /* ---------- type: pixel titles, clean sentences ---------- */
-.btn, h1, h2, h3, .logo, .mode-link, .drawer-item, .drawer-head, .step-label, .admin-tab, .corner-btn, .sub-title, .daily-status,
+.btn, h1, h2, h3, .logo, .mode-link, .drawer-item, .drawer-head, .step-label, .admin-tab, .corner-btn, .sub-title, .daily-status, .daily-meta,
 .hud-name, .dist, .question, .q-kicker, .q-lead, .q-twist, .badge, .tier-name, .acct-tab, .fs-title, .news-line, .round-label, .mode-tag,
 .overlay-text, .gain-pop, .signed-in, .cash, .icon-btn, .tagline, .result-title, .payout-total, .daily-line, .admin-n, .race-code,
 .brand, .rule-name, .rare-word, .rare-sub, .soon-tag, .log-title, .log-head, .pp-cover-title, .arrive-kicker, .next-car-name, .car-name, .admin-row-tags {
@@ -2062,3 +2062,48 @@ body.kb .crowd { display: none; }
 .qt-hint { margin-top: 4px; font-size: 11px; color: #a99fd0; }
 @keyframes qt-in { from { transform: translate(-50%, -140%); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 @keyframes qt-out { to { transform: translate(-50%, -140%); opacity: 0; } }
+
+/* ---------- home, daily first: the daily race is the one big thing; everything else is small ---------- */
+/* today's race number and the streak, right under the big button (STREAK 0 shows too) */
+.daily-meta { margin: -2px 0 2px; font-size: 10px; letter-spacing: 0.14em; color: #cfe9ff; text-shadow: 2px 2px 0 #000, 0 0 10px rgba(0, 0, 0, 0.9); }
+#s-title .daily-status:empty { display: none; }
+#s-title .daily-status { line-height: 1.7; }
+/* after the daily: today's result in the big spot, tap for the leaderboard */
+.daily-result { display: grid; justify-items: center; gap: 4px; width: 100%; padding: 12px 10px 10px; font: inherit; color: #fff; cursor: pointer;
+  background: rgba(13, 7, 32, 0.92); border: 3px solid #5dff8f; box-shadow: 0 0 0 2px #000, 0 0 22px rgba(93, 255, 143, 0.3); }
+.daily-result.hidden { display: none; }
+.daily-result .dr-kicker { font-family: var(--font-title); font-size: 11px; color: #5dff8f; letter-spacing: 0.08em; }
+.daily-result .dr-m { font-family: var(--font-title); font-size: clamp(26px, 8vw, 38px); line-height: 1.1; color: #fff; text-shadow: 3px 3px 0 #000; }
+.daily-result .dr-next { font-family: var(--font-title); font-size: 10px; color: #ffd23a; letter-spacing: 0.06em; }
+.daily-result .dr-link { font-size: 11px; color: #7cf9ff; }
+.daily-result:hover, .daily-result:focus-visible { outline: none; border-color: #fff; }
+/* once it's done, RACE AGAIN is a smaller button under the result */
+#s-title .btn.daily-hero.done { padding: 11px 10px; font-size: clamp(12px, 3.4vw, 16px); }
+/* the other ways to play: one row of small outlined buttons */
+.home-tiles { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#s-title .home-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 4px; min-height: 44px;
+  background: rgba(13, 7, 32, 0.55); border: 2px solid rgba(207, 233, 255, 0.45); box-shadow: none; }
+.home-tile svg { width: 14px; height: 14px; }
+.home-tile span { display: none; }
+.home-tile b { font-size: clamp(8px, 2.5vw, 12px); line-height: 1.25; letter-spacing: 0.06em; }
+.tile-modes { border-color: rgba(255, 210, 58, 0.7); }
+.tile-new { top: -8px; right: -4px; font-size: 8px; padding: 2px 4px; }
+html[data-season="xmas"] #s-title .home-tile { background: rgba(6, 26, 15, 0.6); border-color: rgba(185, 216, 196, 0.45); }
+html[data-season="xmas"] #s-title .home-tile.tile-modes { border-color: rgba(255, 210, 58, 0.7); }
+/* a limited-time event: a slim outlined bar with a tag, above the daily race (not a second big banner) */
+#s-title .xmas-banner { position: relative; margin: 10px 0 0; padding: 13px 12px 8px; border-radius: 0; background: rgba(13, 7, 32, 0.85); border: 2px solid #ffd23a; box-shadow: 0 0 0 2px #000; }
+html[data-season="xmas"] #s-title .xmas-banner { background: rgba(6, 26, 15, 0.88); box-shadow: 0 0 0 2px #000; }
+.xmas-banner b { font-size: 13px; }
+.xmas-banner span { font-size: 11px; color: #f3e9c8; }
+.xmas-banner .ev-tag { position: absolute; top: -9px; left: 10px; font-style: normal; font-family: var(--font-title); font-size: 8px; letter-spacing: 0.1em;
+  padding: 2px 6px; color: #120a2a; background: #ffd23a; border: 2px solid #000; }
+@media (max-height: 760px) { #s-title .xmas-banner { margin: 9px 0 0; padding: 11px 10px 5px; } .xmas-banner b { font-size: 12px; } }
+@media (orientation: landscape) and (max-height: 500px) { #s-title .daily-meta, #s-title .daily-result .dr-link { display: none; } .daily-result { padding: 6px; gap: 2px; } }
+/* short phones (iPhone SE): the new-player steps sit higher and replace the line above the button, and
+   the result card is tighter, so the small buttons stay above the tab bar */
+@media (max-height: 760px) {
+  #s-title .first-steps { margin-top: 140px; }
+  #s-title .first-steps:not(.hidden) + .title-bottom .daily-status { display: none; }
+  .daily-result { padding: 8px 8px 7px; gap: 2px; }
+  .daily-result .dr-m { font-size: 26px; }
+}

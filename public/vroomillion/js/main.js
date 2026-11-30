@@ -12,6 +12,7 @@ import { ChaseScene, setFestive } from "./chase.js";
 import { shareCard, saveShareCard, drawShareCard } from "./share.js";
 import { prefetchDeep, deepAnswers } from "./deep.js";
 import { CHANGELOG } from "./changelog.js";
+import { DAILY_START } from "./catalog/daily-order.js";
 import { applySeason, toggleXmasLook, xmasLookLabel, xmasLookOn } from "./theme.js";
 import { Places, PLACE_OF } from "./places.js";
 import { WorldScene, loadMap } from "./world.js";
@@ -540,12 +541,12 @@ function renderDaily() {
       h("button", { class: "btn small unlock-cta", type: "button", text: "KEEP UNLIMITED FOREVER — $5", onclick: () => { audio.sfx.click(); openPaywall("trial"); } }));
   } else if (unlimitedNow()) {
     box.append(h("div", { class: "daily-line good", text: `★ UNLIMITED — ${account.email.toUpperCase()}` }));
-  } else if (dailyLeft(save, today) > 0) {
-    // the big daily button at the top already says it's waiting
-  } else {
-    box.append(h("button", { class: "link", type: "button", text: "See how you did on today's leaderboard ›", onclick: () => { audio.sfx.click(); show("board"); } }));
   }
+  // once the daily is done, the result card above the big button links to the leaderboard
 }
+
+// Every day's daily race has a number, counted from the first one (catalog/daily-order.js): RACE #1
+const raceNumber = (day) => Math.round((Date.parse(day + "T00:00:00Z") - Date.parse(DAILY_START + "T00:00:00Z")) / 86400000) + 1;
 
 // The first and biggest button on the title screen: today's daily race, or (once it's played) how you
 // did and the leaderboard. New players also get three steps telling them exactly what to do.
@@ -557,16 +558,28 @@ function drawDailyHero(today) {
   const n = nextDaily(save, today);
   const done = dailyDone(save, today);
   const st = streakNow();
-  const streak = st ? ` · ${st}-DAY STREAK` : "";
   const free = unlimitedNow() || FREE_PLAY;
+  const num = raceNumber(today);
+  // like a daily puzzle: today's race number and the streak, always shown (STREAK 0 is a start)
+  $("daily-meta").textContent = `RACE #${num} · STREAK ${st}`;
   btn.classList.toggle("done", !n && free);
+  const result = $("daily-result");
+  result.textContent = "";
+  result.classList.toggle("hidden", !!n);
   if (n) {
-    btn.textContent = "▶ START TODAY'S RACE";
-    $("daily-status").textContent = `TODAY'S DAILY RACE · FREE · 7 QUESTIONS${streak}`;
+    btn.textContent = "▶ HIT THE GAS";
+    $("daily-status").textContent = `${ROUNDS} PROMPTS · ${ANSWER_SECONDS} SECONDS EACH · NICHER ANSWERS GO FURTHER`;
     btn.onclick = () => launchFromLine({ mode: "solo", daily: n });
   } else {
+    // done: today's result takes the big spot, and racing on is the smaller button below it
     const m = Object.values(done).find((v) => typeof v === "number" && v > 0);
-    $("daily-status").textContent = `✓ DAILY DONE${m ? `: ${m.toLocaleString("en-US")} M` : ""} · NEXT ONE IN ${timeLeft()}${streak}`;
+    result.append(
+      h("span", { class: "dr-kicker", text: `✓ RACE #${num} DONE` }),
+      h("span", { class: "dr-m", text: m ? `${m.toLocaleString("en-US")} M` : "FINISHED" }),
+      h("span", { class: "dr-next", text: `NEXT RACE IN ${timeLeft()}` }),
+      h("span", { class: "dr-link", text: "SEE TODAY'S LEADERBOARD ›" }));
+    result.onclick = () => { audio.sfx.click(); show("board"); };
+    $("daily-status").textContent = "";
     // Unlimited players race again from here; everyone else can keep racing with Unlimited (the
     // leaderboard is a link just below)
     btn.textContent = free ? "▶ RACE AGAIN" : "▶ KEEP RACING — $5";
@@ -580,7 +593,7 @@ function drawDailyHero(today) {
   if (!save.races) steps.append(
     h("div", { class: "fs-title", text: "NEW HERE? IT'S EASY:" }),
     h("ol", {},
-      h("li", { text: "Tap START TODAY'S RACE." }),
+      h("li", { text: "Tap HIT THE GAS." }),
       h("li", { text: "Type any answer that fits the question." }),
       h("li", { text: "Rarer answers drive further!" })),
     h("div", { class: "note", text: "No account needed." }));
