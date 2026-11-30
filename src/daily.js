@@ -16,7 +16,10 @@ export const MAX_PROMPTS = 12;
 const TIER_M = [0, 120, 280, 480, 720, 1000];
 // one number to rank by, lowest best: finishers by prompts then clock, then DNFs by distance
 export const rankKey = ({ finished, prompts, ms, metres }) => (finished ? prompts * 1e6 + ms : 1e8 - metres);
-const ORDER = "COALESCE(d.rank_key, 999999999) ASC, d.at ASC";
+// a score sent before the finish line has no rank_key: it ranks after every new result, furthest first
+const KEY = (t = "") => `COALESCE(${t}rank_key, 200000000 - ${t}metres)`;
+const keyOf = (r) => r.rank_key ?? 2e8 - r.metres;
+const ORDER = `${KEY("d.")} ASC, d.at ASC`;
 const BOARD = 10;
 
 // Leaderboard names never show an email: a chosen nickname, or "RACER" plus a few letters of the account id.
@@ -80,8 +83,8 @@ export async function handleDailyScore(request, env) {
 
 const resultOf = (r) => ({ prompts: r.prompts ?? null, ms: r.ms ?? null, finished: !!r.finished, metres: r.metres });
 async function rankOf(db, day, race, mine) {
-  const key = mine.rank_key ?? 999999999;
-  const better = await db.prepare("SELECT COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ? AND (COALESCE(rank_key, 999999999) < ? OR (COALESCE(rank_key, 999999999) = ? AND at < ?))")
+  const key = keyOf(mine);
+  const better = await db.prepare(`SELECT COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ? AND (${KEY()} < ? OR (${KEY()} = ? AND at < ?))`)
     .bind(day, race, key, key, mine.at).first();
   return better.n + 1;
 }

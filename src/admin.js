@@ -205,7 +205,7 @@ export async function handleAdmin(request, env) {
     for (const race of [1, 2]) {
       const s = await one("SELECT COUNT(*) AS n, AVG(metres) AS avg, MAX(metres) AS top FROM daily_scores WHERE day = ? AND race = ?", d, race);
       const scores = await all(`SELECT d.metres, d.prompts, d.ms, d.finished, d.at, u.email, u.nickname, u.id FROM daily_scores d JOIN users u ON u.id = d.user_id
-        WHERE d.day = ? AND d.race = ? ORDER BY COALESCE(d.rank_key, 999999999) ASC, d.at ASC LIMIT 100`, d, race);
+        WHERE d.day = ? AND d.race = ? ORDER BY COALESCE(d.rank_key, 200000000 - d.metres) ASC, d.at ASC LIMIT 100`, d, race);
       races.push({ race, players: s.n, avg: Math.round(s.avg || 0), top: s.top || 0,
         scores: scores.map((r) => ({ metres: r.metres, prompts: r.prompts ?? null, ms: r.ms ?? null, finished: !!r.finished, at: r.at, email: r.email, nickname: r.nickname || "RACER " + String(r.id).replace(/[^a-z0-9]/gi, "").slice(0, 4).toUpperCase() })) });
     }

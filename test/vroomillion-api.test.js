@@ -498,6 +498,19 @@ test("daily scores make a leaderboard of nicknames (never emails), one score per
   assert.equal((await (await worker.fetch(get("daily-board?race=2"), env())).json()).top.length, 0);
 });
 
+test("scores sent before the finish line rank after every new result, furthest first", async () => {
+  const a = await signup("a@example.com"), b = await signup("b@example.com"), c = await signup("c@example.com");
+  const send = (ck, body) => worker.fetch(post("daily", body, { cookie: ck }), env());
+  await send(c.cookie, { race: 1, prompts: 12, ms: 170000, finished: false, metres: 1700, tiers: [3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0] });
+  // two old-style scores from earlier the same day (distance only), the shorter one sent first
+  const day = new Date().toISOString().slice(0, 10);
+  db.sql.prepare("INSERT INTO daily_scores (day, race, user_id, metres, at) VALUES (?, 1, ?, 11879, 1)").run(day, userId("a@example.com"));
+  db.sql.prepare("INSERT INTO daily_scores (day, race, user_id, metres, at) VALUES (?, 1, ?, 15120, 2)").run(day, userId("b@example.com"));
+  const board = await (await worker.fetch(get("daily-board?race=1", { cookie: a.cookie }), env())).json();
+  assert.deepEqual(board.top.map((t) => t.metres), [1700, 15120, 11879]);
+  assert.equal(board.me.rank, 3);
+});
+
 test("daily scores refuse impossible results, the old kind of score, guests and other sites", async () => {
   const { cookie } = await signup();
   const send = (body, h = {}) => worker.fetch(post("daily", body, { cookie, ...h }), env());
