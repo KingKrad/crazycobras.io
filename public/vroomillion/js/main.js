@@ -3924,7 +3924,8 @@ function finish(token) {
   }
   persist();
 
-  const happy = race.solo ? newBest || a.tiers.includes(5) : winner !== -1;
+  // solo: crossing the line is a good race (a DNF only cheers for a new page or a Vroomillion)
+  const happy = race.solo ? a.result.finished || newBest || a.tiers.includes(5) : winner !== -1;
   if (happy) { audio.sfx.win(); scene.confetti(); } else audio.sfx.lose();
   setTimeout(() => { audio.sfx.cash(); renderCash(true); }, 900);
 
