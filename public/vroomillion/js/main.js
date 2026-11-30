@@ -1055,7 +1055,7 @@ function renderOnline() {
     create.append(h("p", { class: "note", text: "Creating online races is part of Unlimited. Your friends join free." }),
       h("button", { class: "btn big unlock-cta", type: "button", text: "GO UNLIMITED — $5", onclick: () => { audio.sfx.click(); openPaywall("mode"); } }));
   } else {
-    const cName = nameIn(myName || "YOU");
+    const cName = nameIn(myName); // no name: "HOST" (a host called "YOU" made the friend's screen read "YOU WINS!")
     const modes = h("div", { class: "modes" });
     let deck = ["classic", "car", "hard"].includes(save.onlineDeck) ? save.onlineDeck : "classic";
     const drawModes = () => { modes.textContent = ""; for (const [id, label] of [["classic", "CLASSIC"], ["car", "GEARHEAD"], ["hard", "HARD MODE"]]) modes.append(h("button", { class: `mode mode-${id}`, type: "button", "aria-pressed": String(deck === id), onclick: () => { deck = id; drawModes(); } }, h("span", { class: "mode-name", text: label }))); };
@@ -1067,7 +1067,7 @@ function renderOnline() {
       const prompts = []; // picked at START, once the friend's history is in
       const car = tuned(carById(save.car));
       try {
-        const out = await onlineCall({ action: "create", deck, name: cName.value || "YOU", car: car.id, power: fairCar(car).power, prompts, crazy: !!save.crazy, equalCars: !!save.equalCars });
+        const out = await onlineCall({ action: "create", deck, name: cName.value.trim() || "HOST", car: car.id, power: fairCar(car).power, prompts, crazy: !!save.crazy, equalCars: !!save.equalCars });
         online = { code: out.code, token: out.token, seat: 0, host: true };
           renderOnline();
       } catch (err) { cMsg.textContent = err.message === "offline" ? "Online races work on the VROOMILLION website." : err.message; }
