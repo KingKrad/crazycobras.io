@@ -81,7 +81,7 @@ const ZONES = [
 const BASE_ZONES = 5; // the ones a race passes through; the rest are destinations
 const zoneIndex = (id) => ZONES.findIndex((z) => z.id === id);
 // destination id (logic.js) -> zone id
-const DEST_ZONE = { scrapyard: "scrap", town: "town", beach: "beach", city: "city", monaco: "monaco", summit: "summit", volcano: "volcano", moon: "moon", vroomcity: "gold" };
+const DEST_ZONE = { scrapyard: "scrap", town: "town", beach: "beach", city: "city", monaco: "monaco", canyon: "desert", summit: "summit", volcano: "volcano", moon: "moon", skyway: "neon", comet: "moon", vroomcity: "gold" };
 // each destination has its own sky; null = the time of day it would be anyway
 const DEST_SKY = {
   scrap: { sky: ["#5b6680", "#7f8aa3", "#a9b2c4", "#d0d5df"], tint: ["#8a7a5a", 0.08], stars: 0, sun: 0.35, lamps: 0 },

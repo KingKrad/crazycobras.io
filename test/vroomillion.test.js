@@ -671,3 +671,27 @@ test("daily race: the saved seven first, then five extras, twelve in all, the sa
   }
   assert.deepEqual(race(DAILY_START).slice(0, 7).map((x) => x.family.id), DAILY_ORDER[0].split(","));
 });
+
+test("which track a race is on: daily rotates at x1, solo your pick if your car can race it, 1v1 the best car's class", async () => {
+  const { raceTrackFor, TRACKS: T, DAILY_LENGTH: DL } = await import("../public/vroomillion/js/logic.js");
+  const d = { cls: "D" }, s = { cls: "S" }, x = { cls: "X" };
+  const daily1 = raceTrackFor({ daily: true, cars: [s], day: "2026-12-01" });
+  assert.equal(daily1.length, DL);
+  assert.equal(daily1.equal, true);
+  assert.ok(!daily1.exclusive);
+  assert.notEqual(raceTrackFor({ daily: true, cars: [s], day: "2026-12-02" }).id, daily1.id, "a new track look each day");
+  assert.equal(raceTrackFor({ cars: [s], chosen: "town" }).id, "town", "a lower track is fine");
+  assert.equal(raceTrackFor({ cars: [d], chosen: "moon" }).id, "scrapyard", "a class D car can't race the Moon: its own class instead");
+  assert.equal(raceTrackFor({ cars: [s], chosen: null }).id, "moon");
+  assert.equal(raceTrackFor({ cars: [s], chosen: null }).length, 9700);
+  assert.equal(raceTrackFor({ cars: [x], chosen: "vroomcity" }).id, "comet", "VROOMILLION CITY is locked");
+  assert.equal(raceTrackFor({ cars: [x], chosen: "vroomcity", cityOpen: true }).id, "vroomcity");
+  assert.equal(raceTrackFor({ cars: [d, s] }).cls, "S");
+  const eq = raceTrackFor({ equal: true, cars: [d, s] });
+  assert.equal(eq.length, DL);
+  assert.equal(eq.equal, true);
+  const th = raceTrackFor({ themed: true, cars: [s] });
+  assert.equal(th.length, 9700);
+  assert.equal(th.id, null);
+  assert.ok(T.length === 12);
+});

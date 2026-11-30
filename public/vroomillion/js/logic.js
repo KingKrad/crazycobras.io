@@ -75,6 +75,26 @@ export function racePower(car, track, { uncapped = false } = {}) {
   if (car.cls === track.cls && !car.giftOnly) return car.power;
   return Math.min(car.power, powerCap(track.cls));
 }
+// The track a race is on, with its finish line (length) and whether everyone races at x1 (equal).
+// daily: a new track look each day, everyone at x1. equal: a 1v1 with EQUAL CARS. themed: the mode's own
+// scene, as long as the car's class track. Otherwise the chosen track if the car can race it (VROOMILLION
+// CITY only once cityOpen), else the first track of the best car's class.
+const OPEN_TRACKS = TRACKS.filter((t) => !t.exclusive);
+const dayIndex = (day) => Math.floor(Date.parse(day + "T00:00:00Z") / 86400000);
+export function raceTrackFor({ daily = false, themed = false, equal = false, cars = [], chosen = null, day = "2026-01-01", cityOpen = false } = {}) {
+  const best = cars.reduce((a, c) => (classRank(c?.cls || "D") > classRank(a) ? c.cls : a), "D");
+  const home = OPEN_TRACKS.find((t) => t.cls === best);
+  if (daily) {
+    const n = OPEN_TRACKS.length;
+    return { ...OPEN_TRACKS[((dayIndex(day) % n) + n) % n], length: DAILY_LENGTH, equal: true };
+  }
+  if (equal) return { ...home, length: DAILY_LENGTH, equal: true };
+  if (themed) return { id: null, name: "", cls: best, zone: null, length: TRACK_LENGTH[best], equal: false };
+  const pick = trackById(chosen);
+  const ok = pick && cars.length === 1 && classRank(pick.cls) <= classRank(best) && (!pick.exclusive || cityOpen);
+  const t = ok ? pick : home;
+  return { ...t, length: TRACK_LENGTH[t.cls], equal: false };
+}
 export const raceResult = ({ dist, length, prompts, ms }) => ({ finished: dist >= length, prompts, ms: Math.round(ms), dist: Math.round(dist), length });
 // best first: finishers by prompts then clock, then DNFs by how far they got
 export function compareResults(a, b) {

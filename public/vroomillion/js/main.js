@@ -5,7 +5,7 @@ import {
   dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
-  levelLooks, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
+  levelLooks, raceTrackFor, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
 } from "./logic.js";
 import * as audio from "./audio.js";
 import { Scene } from "./scene.js";
@@ -1196,10 +1196,10 @@ async function rematchGo() {
 }
 
 // my result for a round (sent once; retried a couple of times if the network blips)
-function onlineSend(round, res, tries = 0) {
+function onlineSend(round, res, ms = 0, tries = 0) {
   const o = race.online;
-  onlineCall({ action: "answer", code: o.code, token: o.token, round, tier: res.tier, answer: res.display || "" })
-    .catch(() => { if (tries < 3) setTimeout(() => onlineSend(round, res, tries + 1), 1000); });
+  onlineCall({ action: "answer", code: o.code, token: o.token, round, tier: res.tier, answer: res.display || "", ms: Math.round(Math.min(ms, RACE_SECONDS * 1000)) })
+    .catch(() => { if (tries < 3) setTimeout(() => onlineSend(round, res, ms, tries + 1), 1000); });
 }
 
 // wait for my friend's result for this round; a friend who's gone quiet for long counts as stalled
@@ -1207,7 +1207,7 @@ function onlineOpponent(round, token, index = null) {
   const o = race.online;
   const opp = 1 - o.seat;
   const r = race.racers[opp];
-  const give = ANSWER_SECONDS * 1000 + 20000;
+  const give = Math.max(0, RACE_SECONDS * 1000 - r.ms) + 20000; // whatever is left on their race clock, and a bit
   const t0 = Date.now();
   return new Promise((resolve) => {
     const done = (res) => { overlay(""); resolve(res); };
@@ -1217,6 +1217,7 @@ function onlineOpponent(round, token, index = null) {
         const st = await onlineCall({ action: "state", code: o.code, token: o.token });
         const hit = st.results.find((x) => x.seat === opp && x.round === round);
         if (hit) {
+          r.ms = Math.max(r.ms, Number(hit.ms) || 0); // their race clock (the tiebreak)
           // a jackpot answer (CRAZY MODE) is worked out here from the same list
           const key = normalize(hit.answer || "");
           return done({ tier: hit.tier, display: hit.answer || "", key, ...(hit.tier === 1 && index?.get(key)?.top ? { top: true } : {}) });
@@ -2548,6 +2549,8 @@ let raceToken = 0;
 let race = null;
 let lastSetup = null;
 
+// how far to the finish line: "2,800 M TO GO", then "FINISHED IN 6 · 1:42" or "DNF · ..."
+const toGo = (r) => (r.result ? resultText(r.result) : `${Math.max(0, Math.round(race.track.length - r.dist)).toLocaleString("en-US")} M TO GO`);
 function hudCard(r, i) {
   r.elDist = h("span", { class: "dist", text: "0 M" });
   r.elTier = h("span", { class: "badge t0 ghost", text: "READY" });
@@ -2556,7 +2559,8 @@ function hudCard(r, i) {
     h("div", { class: "hud-name", text: r.name }),
     h("div", { class: "hud-car", text: r.car.name }),
     h("div", { class: "dist-row" }, r.elDist, r.elSpeed),
-    race.solo ? h("div", { class: "hud-best", text: save.best ? `BEST ${Math.round(save.best).toLocaleString("en-US")} M` : "FIRST RUN" }) : null,
+    h("div", { class: "hud-line" }, r.elBar = h("span", { class: "hud-line-fill" })),
+    r.elLeft = h("div", { class: "hud-best", text: toGo(r) }),
     h("div", { class: "hud-foot" }, r.elTier));
 }
 
@@ -2696,13 +2700,17 @@ function startRace(setup) {
     const p = setup.online.players[i];
     if (p.power) r.power = p.power;
   });
-  // 1v1 with "cars don't matter": everyone races as a x1 car (the car still shows)
-  if (!solo && setup.equal) racers.forEach((r) => { r.power = EQUAL_CAR.power; });
   const crazy = !!setup.crazy && !daily; // CRAZY MODE never applies to the daily race
   const deck = setup.online ? setup.online.deck : setup.deck || save.deck;
   const themed = !daily && THEMED[deck] ? deck : null; // a themed mode races in its own scene
   const geo = themed === "geo"; // WORLD TOUR: the world map, and places on it
-  race = { token, solo, setup, racers, round: 0, questions, daily, label, online: setup.online || null, crazy, geo, themed, unlNo, replay: setup.replay || 0 };
+  // Where the finish line is, and how much power each car races with there (logic.js raceTrackFor)
+  const track = raceTrackFor({ daily: !!daily, themed: !!themed, equal: !solo && !!setup.equal, cars: racers.map((r) => r.car), chosen: solo ? save.track : null, day: dday() });
+  racers.forEach((r) => {
+    r.power = track.equal ? EQUAL_CAR.power : themed ? r.power : racePower({ ...r.car, power: r.power }, track, { uncapped: !setup.online && !!account?.uncapped });
+    Object.assign(r, { prompts: 0, ms: 0, done: false, result: null });
+  });
+  race = { token, solo, setup, racers, round: 0, questions, daily, label, online: setup.online || null, crazy, geo, themed, unlNo, replay: setup.replay || 0, track };
 
   scene = themed ? THEMED[themed].scene() : chaseScene; // races use the behind-the-car view (themed modes: their own)
   if (THEMED[themed]?.track) { audio.music.play(THEMED[themed].track); audio.music.level(0); } else audio.music.stop();
@@ -2791,6 +2799,8 @@ async function runRace(token) {
 
   const rounds = race.questions.length;
   for (let round = 0; round < rounds; round++) {
+    // the race is over once someone has crossed the line (1v1: the first across wins) or everyone is out
+    if (race.racers.some((r) => r.result?.finished) || race.racers.every((r) => r.done)) break;
     race.round = round;
     // answers that were still loading when the race started may be here by now
     if (race.questions[round].missing && getQ(race.questions[round].q)) {
@@ -2803,12 +2813,12 @@ async function runRace(token) {
     if (q.variant === "start") index.letter = (q.q.match(/"([A-Z])"$/) || [])[1]?.toLowerCase();
     // the long tail, fetched when the race started; read on each guess, so it counts as soon as it arrives
     Object.defineProperty(index, "deep", { get: () => deepAnswers(index.prompt), configurable: true });
-    $("round-label").textContent = `ROUND ${round + 1} OF ${rounds}`;
+    $("round-label").textContent = `PROMPT ${round + 1} · UP TO ${rounds}`;
     // the new prompt system shows no topic label (it would give the answer space away)
     // BOX OFFICE: the prompt is a cinema marquee
     const film = race.themed === "film";
     $("q-card").classList.toggle("marquee", film);
-    $("q-kicker").textContent = (film ? `NOW SHOWING · REEL ${round + 1}/${rounds}` : `PROMPT ${round + 1}/${rounds}`) + (q.tricky ? " · TRICKY ONE!" : "");
+    $("q-kicker").textContent = (film ? `NOW SHOWING · REEL ${round + 1}` : `PROMPT ${round + 1}`) + (q.tricky ? " · TRICKY ONE!" : "");
     $("q-hint").textContent = film ? "RARER = BIGGER PREMIERE" : "RARER = FURTHER";
     // a prompt counts as seen once it's shown, so quitting early doesn't use up the rest
     if (!race.replay) markSeen(q.fam || famKeyOf(q.q)); // the whole family, in every race type (a replay is a rerun)
@@ -2825,19 +2835,21 @@ async function runRace(token) {
     void qEl.offsetWidth;
     qEl.classList.add("slam");
 
-    // collect answers
+    // collect answers (a racer whose clock has run out just stalls: OUT OF TIME)
     const results = [];
+    const playing = race.racers.map((r) => !r.done);
+    const outOfTime = { tier: 0, display: "OUT OF TIME", key: "", timeout: true };
     if (race.online) {
       // online: I answer here, my friend answers on their device; the server swaps the results
       const mine = race.online.seat;
-      results[mine] = await askAnswer(race.racers[mine], mine, token, index);
+      results[mine] = playing[mine] ? await askAnswer(race.racers[mine], mine, token, index) : outOfTime;
       if (!alive()) return;
-      onlineSend(round, results[mine]);
-      results[1 - mine] = await onlineOpponent(round, token, index);
+      onlineSend(round, results[mine], race.racers[mine].ms);
+      results[1 - mine] = playing[1 - mine] ? await onlineOpponent(round, token, index) : outOfTime;
       if (!alive()) return;
     } else {
       for (let i = 0; i < race.racers.length; i++) {
-        results[i] = await askAnswer(race.racers[i], i, token, index);
+        results[i] = playing[i] ? await askAnswer(race.racers[i], i, token, index) : outOfTime;
         if (!alive()) return;
       }
     }
@@ -2951,6 +2963,8 @@ async function runRace(token) {
           scene.racers[i].boost = b;
           top = Math.max(top, b);
           setText(r.elDist, Math.round(r.dist).toLocaleString("en-US") + " M");
+          setText(r.elLeft, toGo(r));
+          r.elBar.style.width = Math.min(100, (r.dist / race.track.length) * 100).toFixed(1) + "%";
           setText(r.elSpeed, (r.car.unlimited && !race.daily && !race.online ? "∞" : Math.round(40 + Math.min(4.5, b) * 85 * Math.min(r.power, 12))) + " KM/H");
           // climb through the gears; Fast Lane and up backfire on each shift (the full reveal shifts on its own beat)
           const g = Math.min(R.gears - 1, Math.floor(e * R.gears));
@@ -3000,6 +3014,19 @@ async function runRace(token) {
     scene.onEvent = null;
     stage.classList.remove("launch", "launch-t" + topTier);
     if (!alive()) return;
+    // a prompt used (a SKIP counts); over the line, or out of clock or prompts, and that racer is done
+    let crossed = false;
+    race.racers.forEach((r, i) => {
+      if (!playing[i]) return;
+      r.prompts++;
+      if (r.dist >= race.track.length || r.ms >= RACE_SECONDS * 1000 || r.prompts >= rounds) {
+        r.done = true;
+        r.result = raceResult({ dist: r.dist, length: race.track.length, prompts: r.prompts, ms: Math.min(r.ms, RACE_SECONDS * 1000) });
+        if (r.result.finished) crossed = true;
+        setText(r.elLeft, toGo(r));
+      }
+    });
+    if (crossed) { audio.sfx.win(); overlay("FINISH LINE!", "count go"); setTimeout(() => { if (alive()) overlay(""); }, 1200); }
     race.racers.forEach((r, i) => {
       r.elSpeed.textContent = "CRUISING";
       scene.racers[i].boost = 0;
@@ -3029,7 +3056,8 @@ async function runRace(token) {
     const mine = race.online ? race.online.seat : 0;
     showCrowd(q.q, final[mine]?.tier > 0 ? final[mine].display : "", token);
     // solo: on to the next round by itself after a few seconds (tap NEXT to go now, or the card to stay)
-    await waitNext(round === rounds - 1 ? "FINISH ▶" : "NEXT ▶", token, race.solo && !race.online ? AUTO_NEXT_MS : 0);
+    const over = race.racers.some((r) => r.result?.finished) || race.racers.every((r) => r.done);
+    await waitNext(over ? "FINISH ▶" : "NEXT ▶", token, race.solo && !race.online ? AUTO_NEXT_MS : 0);
     if (!alive()) return;
   }
   await arrive(token);
@@ -3075,37 +3103,27 @@ async function playFinale(token) {
 // After the last round the road turns into wherever this race's distance has taken you.
 async function arrive(token) {
   const alive = () => token === raceToken;
-  // online: your own distance takes you somewhere (your friend's stamp is theirs); same screen: the leader's
-  const lead = race.online ? race.racers[race.online.seat] : race.racers.reduce((a, b) => (b.dist > a.dist ? b : a));
-  const top = lead.dist;
-  const dest = destinationFor(top, lead.car);
-  const blocked = blockedBy(top, lead.car); // went far enough, but the car can't go there
-  // CRAZY MODE is for fun: it shows where you'd have got to, but doesn't stamp the passport or unlock cars
-  const newStamp = !race.crazy && !(dest.id in save.passport);
-  if (!race.crazy) save.passport[dest.id] = Math.max(save.passport[dest.id] || 0, Math.round(top));
-  const carUnlocked = !race.crazy && !!dest.exclusive && !save.owned.includes(EXCLUSIVE_CAR);
-  if (carUnlocked) { save.owned.push(EXCLUSIVE_CAR); checkCollection(); }
-  persist();
-  race.arrival = { dest, newStamp, carUnlocked, top, car: lead.car, blocked };
-
+  // everyone still on the road when the race ended (1v1: the other one crossed first) gets their result now
+  for (const r of race.racers) if (!r.result) r.result = raceResult({ dist: r.dist, length: race.track.length, prompts: r.prompts, ms: r.ms });
+  // online: your own result; same screen: the winner's
+  const lead = race.online ? race.racers[race.online.seat] : [...race.racers].sort((a, b) => compareResults(a.result, b.result))[0];
+  const t = race.track;
+  race.arrival = { track: t, result: lead.result, car: lead.car };
   $("q-card").classList.add("hidden");
   document.body.classList.add("smashing");
-  scene.arrive(dest.id);
-  scene.speed = 0.55;
-  audio.engineSet(0.5);
+  if (t.id) scene.arrive(t.id);
+  scene.speed = lead.result.finished ? 0.55 : 0.2;
+  audio.engineSet(lead.result.finished ? 0.5 : 0.2);
   await sleep(1900);
   if (!alive()) return;
-  const card = h("div", { class: "arrive-card" + (dest.exclusive ? " exclusive" : "") },
-    h("div", { class: "arrive-kicker", text: dest.exclusive ? "EXCLUSIVE AREA · WELCOME TO" : "YOU'VE ARRIVED AT" }),
-    h("div", { class: "arrive-name", text: dest.name }),
-    h("div", { class: "arrive-blurb", text: dest.blurb }),
-    newStamp ? h("div", { class: "arrive-tag", text: "NEW PASSPORT STAMP!" }) : null,
-    blocked ? h("div", { class: "arrive-tag warn", text: `YOUR CAR MAXED OUT · ${blocked.name} NEEDS CLASS ${blocked.cls}` }) : null,
-    carUnlocked ? h("div", { class: "arrive-tag gold", text: "THE VROOMILLIONAIRE IS YOURS!" }) : null);
+  const card = h("div", { class: "arrive-card" + (t.exclusive && lead.result.finished ? " exclusive" : "") },
+    h("div", { class: "arrive-kicker", text: lead.result.finished ? (t.name ? `FINISH LINE · ${t.name}` : "FINISH LINE") : "DID NOT FINISH" }),
+    h("div", { class: "arrive-name", text: lead.result.finished ? `${lead.result.prompts} PROMPT${lead.result.prompts > 1 ? "S" : ""} · ${clockText(lead.result.ms)}` : resultText(lead.result).replace(/^DNF · /, "") }),
+    t.blurb ? h("div", { class: "arrive-blurb", text: t.blurb }) : null);
   $("overlay").textContent = "";
   $("overlay").append(card);
-  if (dest.exclusive || newStamp) { scene.confetti(); audio.sfx.win(); } else audio.sfx.cash();
-  await sleep(dest.exclusive ? 3600 : 2600);
+  if (lead.result.finished) { scene.confetti(); audio.sfx.win(); } else audio.sfx.lose();
+  await sleep(2600);
   $("overlay").textContent = "";
   document.body.classList.remove("smashing");
 }
@@ -3253,7 +3271,8 @@ function onlineTier(hit) {
 }
 
 // Shows the input for one human and resolves with what they typed.
-// Only a right answer (or the timer running out) ends the turn.
+// Only a right answer, a SKIP or the race clock running out ends the turn. The race clock (r.ms used of
+// RACE_SECONDS) only runs while this is open, and stops while an answer is being checked.
 function askAnswer(r, i, token, index) {
   return new Promise((resolve) => {
     const zone = $("answer-zone");
@@ -3262,6 +3281,10 @@ function askAnswer(r, i, token, index) {
     const hidden = !race.solo && !race.online; // same-screen 2P hides answers; online doesn't need to
     const ring = $("ring-fg");
     const secs = $("secs");
+    const skipBtn = $("btn-skip");
+    const raceMs = RACE_SECONDS * 1000, startMs = r.ms;
+    skipBtn.classList.remove("hidden");
+    skipBtn.disabled = false;
     $("q-hint").classList.remove("hidden");
     zone.classList.remove("hidden");
     zone.dataset.player = String(i + 1);
@@ -3324,13 +3347,16 @@ function askAnswer(r, i, token, index) {
       if (finished) return;
       finished = true;
       resume();
+      r.ms = Math.min(raceMs, startMs + elapsed(performance.now()));
+      skipBtn.classList.add("hidden");
+      skipBtn.removeEventListener("click", onSkip);
       if (!keepRig) rig.hide();
       cancelAnimationFrame(raf);
       input.removeEventListener("keydown", onKey);
       input.removeEventListener("input", onInput);
       $("btn-go").removeEventListener("click", onGo);
     };
-    const stalled = { tier: 0, display: "OUT OF TIME", key: "" };
+    const stalled = { tier: 0, display: "OUT OF TIME", key: "", timeout: true };
     const say = (text, cls) => {
       feedback.textContent = text;
       feedback.className = "feedback " + cls;
@@ -3449,18 +3475,26 @@ function askAnswer(r, i, token, index) {
         });
       }, 220);
     };
+    // SKIP: give up on this prompt (0 m, and it counts as a prompt used)
+    function onSkip() {
+      if (finished || showing || checking) return;
+      audio.sfx.click();
+      end();
+      input.value = "";
+      resolve({ tier: 0, display: "SKIPPED", key: "", skip: true });
+    }
     let raf = 0;
     const tick = (now) => {
       if (token !== raceToken) { end(); return resolve(stalled); }
-      const left = ANSWER_SECONDS - elapsed(now) / 1000;
-      const frac = Math.max(0, left / ANSWER_SECONDS);
+      const left = (raceMs - startMs - elapsed(now)) / 1000;
+      const frac = Math.max(0, left / RACE_SECONDS);
       fill.style.transform = `scaleX(${frac})`;
-      fill.classList.toggle("low", left < 6);
+      fill.classList.toggle("low", left < 20);
       ring.style.strokeDashoffset = String(100 - frac * 100);
-      ring.classList.toggle("low", left < 6);
-      setText(secs, String(Math.max(0, Math.ceil(left))));
+      ring.classList.toggle("low", left < 20);
+      setText(secs, clockText(Math.max(0, left) * 1000));
       const whole = Math.ceil(left);
-      if (whole < lastTick && whole <= 5 && whole > 0) audio.sfx.tick();
+      if (whole < lastTick && whole <= 10 && whole > 0) audio.sfx.tick();
       lastTick = whole;
       if (left <= 0) return submit(true);
       raf = requestAnimationFrame(tick);
@@ -3468,6 +3502,7 @@ function askAnswer(r, i, token, index) {
     input.addEventListener("keydown", onKey);
     input.addEventListener("input", onInput);
     $("btn-go").addEventListener("click", onGo);
+    skipBtn.addEventListener("click", onSkip);
     raf = requestAnimationFrame(tick);
   });
 }
@@ -3738,7 +3773,9 @@ document.addEventListener("keydown", (e) => {
 function finish(token) {
   if (token !== raceToken) return;
   const [a, b] = race.racers;
-  const winner = race.solo ? 0 : a.dist === b.dist ? -1 : a.dist > b.dist ? 0 : 1;
+  // fewest prompts wins, the clock breaks a tie; a dead heat only if both are exactly level
+  const cmp = race.solo ? 0 : compareResults(a.result, b.result);
+  const winner = race.solo ? 0 : cmp === 0 ? -1 : cmp < 0 ? 0 : 1;
   audio.engineStop();
   scene.speed = 0.3;
 
@@ -3747,12 +3784,11 @@ function finish(token) {
   let newBest = false;
   if (race.solo) {
     pay = soloPayout(a.dist, a.car, a.tiers);
-    newBest = !race.crazy && a.dist > save.best; // a CRAZY MODE run never sets your best
-    if (newBest) save.best = a.dist;
+    newBest = false; // a track's best result is on its passport page
     const archN = race.replay || race.unlNo;
     if (archN) save.raceBest = { ...(save.raceBest || {}), [archN]: Math.max(save.raceBest?.[archN] || 0, Math.round(a.dist)) };
     if (race.unlNo && !save.archiveUnlocked && classicLeft() === 0) { save.archiveUnlocked = true; archiveJustUnlocked = true; }
-    title = newBest && save.races > 0 ? "NEW BEST!" : a.dist <= 0 ? "NO POINTS · TRY AGAIN" : race.daily ? (DAILY_RACES > 1 ? `DAILY RACE ${race.daily} DONE` : "DAILY RACE DONE") : "RUN COMPLETE";
+    title = a.result.finished ? (race.daily ? "DAILY RACE: FINISHED!" : "FINISHED!") : a.dist <= 0 ? "NO POINTS · TRY AGAIN" : "DID NOT FINISH";
     delete save.dailyRun;
     if (race.daily && dailyDone(save, dday())[race.daily] != null) save.daily = markDaily(save, dday(), race.daily, a.dist);
     save.vrooms += a.tiers.filter((t) => t === 5).length;
@@ -3818,10 +3854,9 @@ function finish(token) {
       ...race.racers.map((r, i) => h("div", { class: `final-card p${i + 1}` + (i === winner ? " winner" : "") },
         spriteCanvas(r.car, 4),
         h("div", { class: "hud-name", text: r.name }),
-        h("div", { class: "dist", text: Math.round(r.dist).toLocaleString("en-US") + " M" }),
-        race.solo ? h("div", { class: "note", text: newBest ? "PERSONAL BEST" : `BEST ${Math.round(save.best).toLocaleString("en-US")} M` }) : null))),
+        h("div", { class: "dist", text: r.result.finished ? `${r.result.prompts} PROMPT${r.result.prompts > 1 ? "S" : ""}` : race.solo || r.ms >= RACE_SECONDS * 1000 ? "DNF" : `${Math.round(race.track.length - r.dist).toLocaleString("en-US")} M SHORT` }),
+        h("div", { class: "note", text: r.result.finished ? `FINISHED IN ${clockText(r.result.ms)}` + (race.track.name ? ` · ${race.track.name}` : "") : `${resultText(r.result).replace(/^DNF · /, "")}` })))),
     keepRacingCard(),
-    race.arrival ? destResult(race.arrival) : null,
     race.themed === "xmas" && !sleighNow && !save.owned.includes(SLEIGH.id) && modeOpen("xmas") ? h("div", { class: "payout xm-progress" },
       h("div", { text: "SANTA'S SLEIGH" }),
       h("div", { class: "xm-dots" }, ...Array.from({ length: SLEIGH_RACES }, (_, i) => h("span", { class: "xm-dot" + (i < save.xmasRaces ? " on" : "") }))),

@@ -654,11 +654,12 @@ test("online 1v1: an Unlimited host makes a room, a friend joins without an acco
   st = await (await on({ action: "start", code: room.code, token: room.token })).json();
   assert.equal(st.status, "racing");
   assert.ok(st.startAt > st.now);
-  await on({ action: "answer", code: room.code, token: room.token, round: 0, tier: 4, answer: "durian" });
+  await on({ action: "answer", code: room.code, token: room.token, round: 0, tier: 4, answer: "durian", ms: 12345 });
   await on({ action: "answer", code: room.code, token: g.token, round: 0, tier: 1, answer: "apple" });
   await on({ action: "answer", code: room.code, token: g.token, round: 0, tier: 5, answer: "changed my mind" });
   st = await (await on({ action: "state", code: room.code, token: g.token })).json();
   assert.deepEqual(st.results.map((x) => [x.seat, x.tier, x.answer, x.nitro]), [[0, 4, "durian", undefined], [1, 1, "apple", undefined]], "first answer per round counts");
+  assert.deepEqual(st.results.map((x) => x.ms), [12345, 0], "each racer's race clock so far (for the tiebreak)");
   assert.equal((await on({ action: "state", code: room.code, token: "0".repeat(32) })).status, 403);
   assert.equal((await on({ action: "state", code: "ZZZZZZ", token: g.token })).status, 404);
   // rematch: the friend asks, the host makes the new room, the friend's game finds it in the old one

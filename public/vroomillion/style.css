@@ -2137,3 +2137,13 @@ html[data-season="xmas"] #s-title .xmas-banner { background: rgba(6, 26, 15, 0.8
 .rs-ladder.compact .rs-odo small { display: none; }
 /* while RARE! / TURBO! / LEGENDARY! is up, the pop-ups by the cars show only the distance (the slam says the rest) */
 body.rare-on .gain-pop .gain-tag { display: none; }
+
+/* the race to the finish line: a bar from the start to the chequered flag */
+.hud-line { position: relative; height: 4px; margin: 3px 0 2px; background: rgba(255,255,255,0.15); }
+.hud-line::after { content: ""; position: absolute; right: -3px; top: -3px; width: 6px; height: 10px; background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / 4px 4px; }
+.hud-line-fill { display: block; height: 100%; width: 0; background: var(--cyan); }
+.hud-card.p2 .hud-line-fill { background: #ff4fd8; }
+.race-clock { font-variant-numeric: tabular-nums; }
+/* the race clock (3:00) needs more room in the ring than the old 25-second count */
+.ring span.race-clock { font-size: 9px; letter-spacing: -0.5px; }
+body.kb #s-race .ring span.race-clock { font-size: 8px; }

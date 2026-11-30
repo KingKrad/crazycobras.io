@@ -6,7 +6,7 @@
 //     join   { code, name, car, power }                  -> { token, seat: 1, ... }
 //     state  { code, token }                             -> the room, results so far and server time
 //     start  { code, token }                             -> host starts the race (both seats filled)
-//     answer { code, token, round, tier, answer }        -> this player's result for a round
+//     answer { code, token, round, tier, answer, ms }    -> this player's result for a round
 //   With the new prompt system the host creates with no prompts; the friend joins with their history
 //   of prompt families (seen), the host's state shows it (guestSeen), and the host sends the seven
 //   prompts with start, picked fresh for both players.
@@ -20,6 +20,7 @@ const ROOM_TTL = 2 * 3600 * 1000;
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no I, L, O, 0, 1
 const DECKS = new Set(["classic", "car", "hard"]);
 const START_DELAY = 5000; // ms between START and GO, so both phones count down together
+const RACE_MS = 180000; // the race clock (3:00)
 const ROUNDS = 12; // prompts a race (a race to the finish line can use up to twelve)
 
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))];
@@ -52,6 +53,8 @@ export async function ensureOnlineSchema(db) {
   for (const col of ["next_code TEXT", "rematch_ask INTEGER NOT NULL DEFAULT 0", "guest_seen TEXT", "crazy INTEGER NOT NULL DEFAULT 0", "equal_cars INTEGER NOT NULL DEFAULT 0"]) {
     try { await db.prepare(`ALTER TABLE online_rooms ADD COLUMN ${col}`).run(); } catch {}
   }
+  // the racer's race clock so far, in ms (the tiebreak in a race to the finish line)
+  try { await db.prepare("ALTER TABLE online_results ADD COLUMN ms INTEGER NOT NULL DEFAULT 0").run(); } catch {}
 }
 
 // which seat a token belongs to in a room (or -1)
@@ -73,7 +76,7 @@ function view(room, results, seat) {
       { name: room.guest_name || null, car: room.guest_car || null, power: room.guest_power || null, joined: !!room.guest_hash },
     ],
     next: room.next_code || null, rematchAsk: !!room.rematch_ask,
-    results: results.map((r) => ({ seat: r.seat, round: r.round, tier: r.tier, answer: r.answer })),
+    results: results.map((r) => ({ seat: r.seat, round: r.round, tier: r.tier, answer: r.answer, ms: Number(r.ms) || 0 })),
   };
 }
 
@@ -166,8 +169,9 @@ export async function handleOnline(request, env) {
     const round = Number.isInteger(body.round) && body.round >= 0 && body.round < ROUNDS ? body.round : -1;
     const tier = Number.isInteger(body.tier) && body.tier >= 0 && body.tier <= 5 ? body.tier : -1;
     if (round < 0 || tier < 0 || room.status !== "racing") return json({ error: "Bad request." }, 400);
-    await db.prepare("INSERT OR IGNORE INTO online_results (code, seat, round, tier, answer, at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(code, seat, round, tier, clean(body.answer, 40), now).run();
+    const ms = Number.isInteger(body.ms) && body.ms >= 0 && body.ms <= RACE_MS ? body.ms : 0;
+    await db.prepare("INSERT OR IGNORE INTO online_results (code, seat, round, tier, answer, ms, at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(code, seat, round, tier, clean(body.answer, 40), ms, now).run();
     return json({ ok: true });
   }
   if (action === "rematch") {
