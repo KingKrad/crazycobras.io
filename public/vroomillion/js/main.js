@@ -2764,6 +2764,8 @@ function startRace(setup) {
   scene.setRacers(solo
     ? [{ car: racers[0].car, label: "P1", color: "#4fd1ff", lane: 1, ...looks(racers[0].car) }]
     : [{ car: racers[0].car, label: "P1", color: "#4fd1ff", ...looks(racers[0].car) }, { car: racers[1].car, label: "P2", color: "#ff4fd8", ...looks(racers[1].car) }], fromLine);
+  // a track race drives through the track's own three sections (trackscape.js), to its finish gantry
+  if (scene === chaseScene) chaseScene.setTrack(track.id, track.length);
   attractCar = null; // the title screen sets its car up again next time
   scene.speed = fromLine ? Math.max(scene.speed, 0.25) : 0.08;
   chaseScene.glideNext = fromLine; // the camera glides from the title view to the race view

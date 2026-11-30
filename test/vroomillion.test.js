@@ -747,3 +747,19 @@ test("HOW TO PLAY explains the finish line (no more seven prompts or nitro)", as
   assert.doesNotMatch(how, /7 prompts|seven prompts/i);
   assert.doesNotMatch(html, /Seven prompts a race|Same 7 prompts/);
 });
+
+test("every track has three scenery sections, each a real zone, and the race moves through them in thirds", async () => {
+  const { TRACK_SECTIONS, SECTION_ZONES, sectionAt, POSTER } = await import("../public/vroomillion/js/trackscape.js");
+  const known = new Set(["city", "coast", "desert", "alpine", "neon", "scrap", "town", "beach", "monaco", "summit", "volcano", "moon", "gold", ...SECTION_ZONES.map((z) => z.id)]);
+  for (const t of TRACKS) {
+    const secs = TRACK_SECTIONS[t.id];
+    assert.equal(secs?.length, 3, t.id);
+    for (const z of secs) assert.ok(known.has(z), `${t.id}: ${z}`);
+    assert.ok(secs.includes(POSTER[t.id]), "the passport picture is one of its sections: " + t.id);
+  }
+  for (const z of SECTION_ZONES) {
+    assert.ok(z.name && z.verge?.length === 2 && z.road?.length === 2 && z.rumble?.length === 2 && z.line && z.weather?.length, z.id);
+    assert.equal(z.sky?.sky?.length, 4, "a sky for " + z.id);
+  }
+  assert.deepEqual([0, 0.2, 0.34, 0.66, 0.67, 0.99, 1.5].map(sectionAt), [0, 0, 1, 1, 2, 2, 2]);
+});
