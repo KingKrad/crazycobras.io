@@ -8,6 +8,7 @@
 // The history is a list of family ids ("F:<id>"), oldest first.
 import { FAMILIES, TOPICS } from "./catalog/index.js";
 import { DAILY_START, DAILY_ORDER } from "./catalog/daily-order.js";
+import { DAILY_EXTRA } from "./catalog/daily-extra.js";
 import { RETIRED } from "./catalog/retired.js";
 
 export const FAM_PREFIX = "F:";
@@ -193,7 +194,8 @@ export function dailyRace(day, fams = FAMILIES) {
       }
     }
     const rng = seeded("vroomillion-daily-words-" + idx);
-    return race.map((f) => ({ family: f, prompt: choosePrompt(f, rng) }));
+    const saved = race.map((f) => ({ family: f, prompt: choosePrompt(f, rng) }));
+    return [...saved, ...dailyExtras(idx, race)];
   }
   if (!layout || fams !== FAMILIES) layout = dailyLayout(fams);
   const races = layout;
@@ -201,6 +203,25 @@ export function dailyRace(day, fams = FAMILIES) {
   const idx = ((dayNumber(day) % races.length) + races.length) % races.length;
   const rng = seeded("vroomillion-daily-words-" + idx);
   return races[idx].map((f) => ({ family: f, prompt: choosePrompt(f, rng) }));
+}
+// A race to the finish line can use up to 12 prompts: after a day's saved seven come five extras
+// (catalog/daily-extra.js, written by tools/daily-order.mjs, a line per day that never changes). A day
+// whose extras line is missing or short is filled the same way for everyone. Own random streams, so the
+// saved seven's wording never changes.
+export const DAILY_EXTRAS = 5;
+export const extraFits = (f, race) => !race.some((p) => p === f || p.group === f.group || famKey(p) === famKey(f) || (p.single && f.single)) && !isWordGame(f);
+function dailyExtras(idx, race) {
+  const all = [...race];
+  const extras = (DAILY_EXTRA[idx] || "").split(",").map((id) => byId.get(id)).filter((f) => f && extraFits(f, all) && all.push(f));
+  if (extras.length < DAILY_EXTRAS) {
+    const rng = seeded("vroomillion-daily-extra-fill-" + idx);
+    for (const f of shuffle(poolFamilies("classic"), rng)) {
+      if (extras.length >= DAILY_EXTRAS) break;
+      if (!DAILY_PLACED.has(f.id) && extraFits(f, all)) { extras.push(f); all.push(f); }
+    }
+  }
+  const rng = seeded("vroomillion-daily-extra-words-" + idx);
+  return extras.slice(0, DAILY_EXTRAS).map((f) => ({ family: f, prompt: choosePrompt(f, rng) }));
 }
 // "2026-11-21" -> days since 1 Jan 2026
 export const dayNumber = (day) => Math.round((Date.parse(day + "T00:00:00Z") - Date.parse("2026-01-01T00:00:00Z")) / 86400000);

@@ -628,7 +628,8 @@ test("admin overview, player list, daily moderation, announcement and deleting a
 // ---------- online 1v1 ----------
 
 test("online 1v1: an Unlimited host makes a room, a friend joins without an account, they swap results", async () => {
-  const prompts = ["Name a fruit", "Name a dog breed", "Name a country", "Name a colour", "Name a sport", "Name a car brand", "Name a bird"];
+  const prompts = ["Name a fruit", "Name a dog breed", "Name a country", "Name a colour", "Name a sport", "Name a car brand", "Name a bird",
+    "Name a vegetable", "Name a cheese", "Name a planet", "Name a tree", "Name a fish"];
   const on = (body, h = {}) => worker.fetch(post("online", body, h), env());
   const host = await signup("host@example.com");
   db.sql.prepare("UPDATE users SET created_at = 0 WHERE email = 'host@example.com'").run(); // past the free first day
@@ -636,6 +637,7 @@ test("online 1v1: an Unlimited host makes a room, a friend joins without an acco
   let r = await on({ action: "create", deck: "classic", name: "Hosty", prompts }, { cookie: host.cookie });
   assert.equal(r.status, 402);
   db.sql.prepare("UPDATE users SET unlimited = 1 WHERE email = 'host@example.com'").run();
+  assert.equal((await on({ action: "create", deck: "classic", name: "Hosty", prompts: prompts.slice(0, 7) }, { cookie: host.cookie })).status, 400, "seven prompts is the old race");
   assert.equal((await on({ action: "create", prompts })).status, 401, "no account, no room");
   r = await on({ action: "create", deck: "car", name: "Hosty", car: "chiron", power: 4.1, prompts }, { cookie: host.cookie });
   const room = await r.json();
@@ -697,7 +699,7 @@ test("online 1v1, new prompt system: no prompts at create, the friend's history 
   assert.deepEqual(st.guestSeen, ["F:fruit/fruit", "F:dog/dog"]);
   assert.equal((await (await on({ action: "state", code: room.code, token: g.token })).json()).guestSeen, undefined, "only the host sees it");
   assert.equal((await on({ action: "start", code: room.code, token: room.token })).status, 400, "start needs the prompts");
-  const prompts = ["a", "b", "c", "d", "e", "f", "g"].map((x) => "Name " + x);
+  const prompts = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"].map((x) => "Name " + x);
   st = await (await on({ action: "start", code: room.code, token: room.token, prompts })).json();
   assert.deepEqual(st.prompts, prompts);
   assert.equal(st.status, "racing");

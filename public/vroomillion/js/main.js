@@ -5,7 +5,7 @@ import {
   dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
-  levelLooks,
+  levelLooks, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
 } from "./logic.js";
 import * as audio from "./audio.js";
 import { Scene } from "./scene.js";
@@ -1910,15 +1910,15 @@ function rareLine(q, index) {
 async function startRaceV2(setup) {
   await questionsLoaded;
   const daily = setup.daily && !setup.redo ? setup.daily : 0;
-  const picks = daily ? dailyRace(dday()) : pickRace(setup.deck || save.deck, seenList(), ROUNDS, Math.random, { has: hasQ });
+  const picks = daily ? dailyRace(dday()) : pickRace(setup.deck || save.deck, seenList(), MAX_PROMPTS, Math.random, { has: hasQ });
   overlay("LOADING…", "small");
   await Promise.race([loadAnswers(picks.map((x) => x.prompt)), new Promise((r) => setTimeout(r, 6000))]);
   overlay("");
   startRace({ ...setup, v2questions: v2Questions(picks) });
 }
-// online races: seven prompts fresh for both players (each one's history of families)
+// online races: twelve prompts fresh for both players (each one's history of families)
 const v2OnlinePrompts = (deck, otherSeen = [], avoid = []) =>
-  pickRace(deck, [...seenList(), ...otherSeen, ...avoid.map(famKeyOf)], ROUNDS, Math.random, { has: hasQ }).map((x) => x.prompt);
+  pickRace(deck, [...seenList(), ...otherSeen, ...avoid.map(famKeyOf)], MAX_PROMPTS, Math.random, { has: hasQ }).map((x) => x.prompt);
 
 let accountSeen = null; // the account's list once synced, null when logged out
 const deviceSeen = () => (Array.isArray(save.seen) ? save.seen : []);

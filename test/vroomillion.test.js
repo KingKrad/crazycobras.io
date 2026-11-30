@@ -450,7 +450,7 @@ test("daily order: fixed, every daily family at most once, seven groups a race, 
   const { dailyCheckable } = await import("../tools/daily-order.mjs");
   assert.ok(poolFamilies("daily").filter((f) => !seen.has(f.id) && !isWordGame(f) && !f.single && dailyCheckable(f)).length < 50, "run node tools/daily-order.mjs");
   // the start day gets the first line
-  assert.deepEqual(dailyRace(DAILY_START).map((x) => x.family.id), DAILY_ORDER[0].split(","));
+  assert.deepEqual(dailyRace(DAILY_START).slice(0, 7).map((x) => x.family.id), DAILY_ORDER[0].split(","));
 });
 
 test("catalog: every family has answers (built into the game, or an answers/<prompt>.json file)", async () => {
@@ -648,4 +648,26 @@ test("nitro is gone from the game (only old-save migration mentions it)", async 
     const lines = text.split("\n").filter((l) => /nitro|N2O/i.test(l) && !/migrat|old save|old ENGINE|ups\?\.nitro|const \{ nitro/i.test(l));
     assert.deepEqual(lines, [], name);
   }
+});
+
+test("daily race: the saved seven first, then five extras, twelve in all, the same for everyone", async () => {
+  const { DAILY_START, DAILY_ORDER } = await import("../public/vroomillion/js/catalog/daily-order.js");
+  const { DAILY_EXTRA } = await import("../public/vroomillion/js/catalog/daily-extra.js");
+  const { dailyRace: race, famKey: fk } = await import("../public/vroomillion/js/racepick.js");
+  assert.equal(DAILY_EXTRA.length, DAILY_ORDER.length, "an extras line for every daily race");
+  const placed = new Set(DAILY_ORDER.flatMap((l) => l.split(",")));
+  const used = new Set();
+  for (const line of DAILY_EXTRA) for (const id of line.split(",")) {
+    assert.ok(!placed.has(id), "an extra is never one of the saved seven of any day: " + id);
+    assert.ok(!used.has(id), "an extra is used once: " + id);
+    used.add(id);
+  }
+  for (const day of [DAILY_START, "2026-12-01", "2027-02-14"]) {
+    const r = race(day);
+    assert.equal(r.length, 12, day);
+    assert.equal(new Set(r.map((x) => x.family.id)).size, 12, "no family twice " + day);
+    assert.equal(new Set(r.map((x) => fk(x.family))).size, 12, "no twins " + day);
+    assert.deepEqual(race(day).map((x) => x.prompt), r.map((x) => x.prompt), "the same for everyone");
+  }
+  assert.deepEqual(race(DAILY_START).slice(0, 7).map((x) => x.family.id), DAILY_ORDER[0].split(","));
 });

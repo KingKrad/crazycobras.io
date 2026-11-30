@@ -20,7 +20,7 @@ const ROOM_TTL = 2 * 3600 * 1000;
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no I, L, O, 0, 1
 const DECKS = new Set(["classic", "car", "hard"]);
 const START_DELAY = 5000; // ms between START and GO, so both phones count down together
-const ROUNDS = 7;
+const ROUNDS = 12; // prompts a race (a race to the finish line can use up to twelve)
 
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))];
 const newCode = () => rand(6).map((b) => CODE_CHARS[b % CODE_CHARS.length]).join("");
