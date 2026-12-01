@@ -651,6 +651,27 @@ test("admin overview, player list, daily moderation, announcement and deleting a
 
 // ---------- online 1v1 ----------
 
+test("online FENDER BENDER: whoever says an answer first keeps it, the other gets half", async () => {
+  const prompts = Array.from({ length: 12 }, (_, i) => "Name " + "abcdefghijkl"[i]);
+  const on = async (body) => (await worker.fetch(post("online", body), env())).json();
+  const host = await signup("first@example.com");
+  db.sql.prepare("UPDATE users SET unlimited = 1, created_at = 0 WHERE email = 'first@example.com'").run();
+  const room = await (await worker.fetch(post("online", { action: "create", deck: "classic", name: "A", prompts }, { cookie: host.cookie }), env())).json();
+  const g = await on({ action: "join", code: room.code, name: "B" });
+  await on({ action: "start", code: room.code, token: room.token });
+  // round 0: the guest says durian first, then the host says it too
+  assert.equal((await on({ action: "answer", code: room.code, token: g.token, round: 0, tier: 4, answer: "Durian", key: "durian", ms: 5000 })).half, false);
+  assert.equal((await on({ action: "answer", code: room.code, token: room.token, round: 0, tier: 4, answer: "durian", key: "durian", ms: 9000 })).half, true, "second to say it");
+  // round 1: different answers
+  assert.equal((await on({ action: "answer", code: room.code, token: room.token, round: 1, tier: 2, answer: "kiwi", key: "kiwi", ms: 15000 })).half, false);
+  assert.equal((await on({ action: "answer", code: room.code, token: g.token, round: 1, tier: 3, answer: "lychee", key: "lychee", ms: 11000 })).half, false);
+  // a stall never bumps
+  await on({ action: "answer", code: room.code, token: room.token, round: 2, tier: 0, answer: "SKIPPED", key: "", ms: 16000 });
+  assert.equal((await on({ action: "answer", code: room.code, token: g.token, round: 2, tier: 0, answer: "SKIPPED", key: "", ms: 12000 })).half, false);
+  const st = await on({ action: "state", code: room.code, token: g.token });
+  assert.deepEqual(st.results.map((x) => [x.seat, x.round, x.half]), [[1, 0, false], [0, 0, true], [0, 1, false], [1, 1, false], [0, 2, false], [1, 2, false]]);
+});
+
 test("online 1v1: an Unlimited host makes a room, a friend joins without an account, they swap results", async () => {
   const prompts = ["Name a fruit", "Name a dog breed", "Name a country", "Name a colour", "Name a sport", "Name a car brand", "Name a bird",
     "Name a vegetable", "Name a cheese", "Name a planet", "Name a tree", "Name a fish"];

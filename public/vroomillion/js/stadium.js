@@ -79,7 +79,7 @@ export class StadiumScene {
   smash(cards) {
     return new Promise((resolve) => {
       const n = cards.length;
-      this.cards = cards.map((c, i) => ({ ...c, fx: c.fx ?? c.tier, build: BUILD[c.fx ?? c.tier] || 0, i, t: 0, phase: "slam", revealed: !(BUILD[c.fx ?? c.tier] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5 }));
+      this.cards = cards.map((c, i) => ({ ...c, fx: c.fx ?? c.tier, build: BUILD[c.fx ?? c.tier] || 0, i: c.i ?? i, t: 0, phase: "slam", revealed: !(BUILD[c.fx ?? c.tier] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5 }));
       this.cardsDone = resolve;
     });
   }

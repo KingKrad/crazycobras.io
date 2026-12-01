@@ -567,6 +567,9 @@ export function applyFenderBender(a, b, winner = 0) {
   }
   return [a, b];
 }
+// FENDER BENDER, said first wins: a right answer the rival had already given to the same prompt scores
+// half (on one screen player 1 has always answered first; online the server decides who was first).
+export const firstSaid = (res, rival) => (res?.tier > 0 && rival?.tier > 0 && res.key && res.key === rival.key ? { ...res, bump: true, half: true } : res);
 // The coin. Online both games must land the same way, so it's worked out from text both sides know
 // (the room code and the round); on one screen it's just random.
 export function tossWinner(seedText = null) {

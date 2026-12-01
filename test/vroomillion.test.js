@@ -815,3 +815,15 @@ test("records: best and fastest finishes, the best daily, the rarest answer, fin
     assert.equal(m.records.finishes, 7);
   }
 });
+
+test("FENDER BENDER on one screen: the same answer as the rival's to that prompt, said second, gets half", async () => {
+  const { firstSaid, roundMetres: rm } = await import("../public/vroomillion/js/logic.js");
+  const durian = judge(fruit, "durian"), apple = judge(fruit, "apple");
+  const second = firstSaid(durian, durian);
+  assert.equal(second.half, true);
+  assert.equal(second.bump, true);
+  assert.equal(rm(second, 1), Math.round(rm(durian, 1) / 2));
+  assert.equal(firstSaid(durian, apple).half, undefined, "a different answer");
+  assert.equal(firstSaid(durian, null).half, undefined, "no rival answer");
+  assert.equal(firstSaid(durian, { tier: 0, key: "durian" }).half, undefined, "the rival stalled");
+});

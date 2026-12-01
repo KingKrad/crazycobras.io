@@ -3,6 +3,16 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-01b",
+    date: "Dec 1, 2026",
+    title: "RACE YOUR FRIENDS LIVE",
+    items: [
+      "Online 1v1: you each race at your own pace, and your friend's car drives up your road the moment they answer.",
+      "2 players on one screen: take turns, and the second player races the first one's ghost.",
+      "FENDER BENDER: whoever says an answer first keeps it, and the other gets half. No more coin toss.",
+    ],
+  },
+  {
     id: "2026-12-01a",
     date: "Dec 1, 2026",
     title: "NEW TRACK SCENERY",

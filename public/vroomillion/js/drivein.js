@@ -71,7 +71,7 @@ export class DriveInScene {
   // ---- the answer: a trailer on the big screen ----
   smash(cards) {
     return new Promise((resolve) => {
-      this.cards = cards.map((c, i) => ({ ...c, fx: c.fx ?? c.tier, build: BUILD[c.fx ?? c.tier] || 0, i, t: 0, phase: "slam", revealed: !(BUILD[c.fx ?? c.tier] > 0) }));
+      this.cards = cards.map((c, i) => ({ ...c, fx: c.fx ?? c.tier, build: BUILD[c.fx ?? c.tier] || 0, i: c.i ?? i, t: 0, phase: "slam", revealed: !(BUILD[c.fx ?? c.tier] > 0) }));
       // the rarest answer of the round gets the screen; a 2-player round splits it
       this.show = { t: 0, cards: this.cards };
       this.cardsDone = resolve;

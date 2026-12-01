@@ -126,7 +126,7 @@ export class SideScene {
   smash(cards) {
     return new Promise((resolve) => {
       const n = cards.length;
-      this.cards = cards.map((c, i) => { const fx = c.fx ?? c.tier; return { ...c, fx, build: BUILD[fx] || 0, i, t: 0, phase: "slam", revealed: !(BUILD[fx] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5 }; });
+      this.cards = cards.map((c, i) => { const fx = c.fx ?? c.tier; return { ...c, fx, build: BUILD[fx] || 0, i: c.i ?? i, t: 0, phase: "slam", revealed: !(BUILD[fx] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5 }; });
       this.cardsDone = resolve;
       for (const c of this.cards) this.planLeg(c);
     });

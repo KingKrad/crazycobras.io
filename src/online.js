@@ -55,7 +55,13 @@ export async function ensureOnlineSchema(db) {
   }
   // the racer's race clock so far, in ms (the tiebreak in a race to the finish line)
   try { await db.prepare("ALTER TABLE online_results ADD COLUMN ms INTEGER NOT NULL DEFAULT 0").run(); } catch {}
+  // the answer, normalized: the same answer as the rival's to the same prompt is a FENDER BENDER
+  try { await db.prepare("ALTER TABLE online_results ADD COLUMN key TEXT NOT NULL DEFAULT ''").run(); } catch {}
 }
+
+// FENDER BENDER: a right answer the rival had already given to the same prompt scores half (whoever
+// said it first keeps it all). rows come in the order they arrived (rowid).
+const secondToSay = (r, rows) => !!r.key && r.tier > 0 && rows.some((o) => o.seat !== r.seat && o.round === r.round && o.key === r.key && o.tier > 0 && o.rowid < r.rowid);
 
 // which seat a token belongs to in a room (or -1)
 async function seatOf(room, token) {
@@ -76,7 +82,7 @@ function view(room, results, seat) {
       { name: room.guest_name || null, car: room.guest_car || null, power: room.guest_power || null, joined: !!room.guest_hash },
     ],
     next: room.next_code || null, rematchAsk: !!room.rematch_ask,
-    results: results.map((r) => ({ seat: r.seat, round: r.round, tier: r.tier, answer: r.answer, ms: Number(r.ms) || 0 })),
+    results: results.map((r) => ({ seat: r.seat, round: r.round, tier: r.tier, answer: r.answer, ms: Number(r.ms) || 0, half: secondToSay(r, results) })),
   };
 }
 
@@ -147,7 +153,7 @@ export async function handleOnline(request, env) {
   if (seat < 0) return json({ error: "You're not in that race." }, 403);
 
   if (action === "state") {
-    const results = (await db.prepare("SELECT * FROM online_results WHERE code = ? ORDER BY round").bind(code).all()).results || [];
+    const results = (await db.prepare("SELECT rowid, * FROM online_results WHERE code = ? ORDER BY round, rowid").bind(code).all()).results || [];
     return json(view(room, results, seat));
   }
   if (action === "start") {
@@ -170,9 +176,13 @@ export async function handleOnline(request, env) {
     const tier = Number.isInteger(body.tier) && body.tier >= 0 && body.tier <= 5 ? body.tier : -1;
     if (round < 0 || tier < 0 || room.status !== "racing") return json({ error: "Bad request." }, 400);
     const ms = Number.isInteger(body.ms) && body.ms >= 0 && body.ms <= RACE_MS ? body.ms : 0;
-    await db.prepare("INSERT OR IGNORE INTO online_results (code, seat, round, tier, answer, ms, at) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .bind(code, seat, round, tier, clean(body.answer, 40), ms, now).run();
-    return json({ ok: true });
+    const key = tier > 0 ? clean(body.key, 40).toLowerCase() : "";
+    await db.prepare("INSERT OR IGNORE INTO online_results (code, seat, round, tier, answer, ms, at, key) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(code, seat, round, tier, clean(body.answer, 40), ms, now, key).run();
+    // was it said first? (the first answer per round counts, so look at what's stored)
+    const rows = (await db.prepare("SELECT rowid, * FROM online_results WHERE code = ? AND round = ?").bind(code, round).all()).results || [];
+    const mine = rows.find((r) => r.seat === seat);
+    return json({ ok: true, half: mine ? secondToSay(mine, rows) : false });
   }
   if (action === "rematch") {
     if (seat === 1 && !room.rematch_ask) await db.prepare("UPDATE online_rooms SET rematch_ask = 1 WHERE code = ?").bind(code).run();

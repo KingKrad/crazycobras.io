@@ -172,7 +172,7 @@ export class WorldScene {
       const n = cards.length;
       this.cards = cards.map((c, i) => {
         const fx = c.fx ?? c.tier;
-        return { ...c, fx, build: BUILD[fx] || 0, i, t: 0, phase: "slam", revealed: !(BUILD[fx] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5, done: false };
+        return { ...c, fx, build: BUILD[fx] || 0, i: c.i ?? i, t: 0, phase: "slam", revealed: !(BUILD[fx] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5, done: false };
       });
       this.cardsDone = resolve;
       // where each racer heads: the place they named (or, without coordinates, a hop east by rarity)

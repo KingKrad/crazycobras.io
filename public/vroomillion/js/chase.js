@@ -940,7 +940,7 @@ export class ChaseScene {
         // the hidden face: the answer, but no tier yet
         const hiddenCard = build ? buildCard({ ...c, tier: 1, tierName: ". . .", gain: "? ? ?" }, maxW, this.cssPx, this.hiScale || 1) : null;
         const hidden = hiddenCard?.lo || null;
-        return { ...c, fx, build, i, img, hidden, hiImg: card.hi, hiHidden: hiddenCard?.hi || null, cx, cy, t: 0, phase: "slam", dy: 0, vy: 0, alpha: 1, cracks: [], hitT: 0, revealed: !build, pop: 0 };
+        return { ...c, fx, build, i: c.i ?? i, img, hidden, hiImg: card.hi, hiHidden: hiddenCard?.hi || null, cx, cy, t: 0, phase: "slam", dy: 0, vy: 0, alpha: 1, cracks: [], hitT: 0, revealed: !build, pop: 0 };
       });
       this.smashDone = resolve;
     });
@@ -2541,7 +2541,14 @@ export class ChaseScene {
     g.drawImage(frame, Math.round(cx - w / 2), Math.round(bottom - h), Math.round(w), Math.round(h));
   }
 
+  // a ghost (the first player's run, on one screen) is see-through
   drawCar(g, r, p, rel, lights) {
+    if (!r.ghost) return this.drawCarSolid(g, r, p, rel, lights);
+    const a0 = g.globalAlpha;
+    g.globalAlpha = a0 * 0.5;
+    try { return this.drawCarSolid(g, r, p, rel, lights); } finally { g.globalAlpha = a0; }
+  }
+  drawCarSolid(g, r, p, rel, lights) {
     const { u } = this;
     if (!p || p.hidden) { r.box = null; return; }
     const frame = r.frames[Math.abs(Math.floor(r.wheel || 0)) % 2];
