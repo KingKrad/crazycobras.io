@@ -31,7 +31,7 @@ import { TourScene } from "./tour.js";
 import { SleighScene } from "./sleigh.js";
 import { flyover, presentCanvas } from "./presents.js";
 import { makeRig, makeReveal } from "./revshift.js";
-import { makeDive } from "./tachdive/dive.js";
+import { makeDive, miniTach } from "./tachdive/dive.js";
 import { povAt } from "./tachdive/timing.js";
 import { DAILY, XMAS, MILESTONES as QUEST_MILESTONES, questState, raceEvents, addEvents, progressOf, claimable } from "./quests.js";
 import { StadiumScene } from "./stadium.js";
@@ -1254,6 +1254,7 @@ function startOpponentFeed(token) {
     feed.anim = { t0: performance.now(), dur, from: r.dist, gain, peak: (gain / 1500) * 3 };
     r.dist += gain; // where it's going (the animation catches the car up)
     scene.launch(oi, fx, dur / 1000);
+    r.mini?.set(fx); // their rarity on their card's mini tach (your own reveal carries on)
     r.elTier.className = "badge t" + (race.crazy && res.top ? 5 : res.tier);
     r.elTier.textContent = race.crazy && res.top ? "JACKPOT" : TIERS[res.tier].short;
     settle();
@@ -2676,7 +2677,7 @@ function hudCard(r, i) {
     h("div", { class: "dist-row" }, r.elDist, r.elSpeed),
     h("div", { class: "hud-line" }, r.elBar = h("span", { class: "hud-line-fill" })),
     r.elLeft = h("div", { class: "hud-best", text: toGo(r) }),
-    h("div", { class: "hud-foot" }, r.elTier));
+    h("div", { class: "hud-foot" }, r.elTier, r.elMini = race && !race.solo ? h("span", { class: "mini-tach", "aria-hidden": "true" }) : null));
 }
 
 // A gear shift on a launch: the shift sound, and a backfire on Fast Lane and up (some cars on every shift)
@@ -2853,6 +2854,7 @@ function startRace(setup) {
   hud.textContent = "";
   for (const id of ["hud", "reveal", "result-body"]) $(id).classList.toggle("solo", solo);
   racers.forEach((r, i) => hud.append(hudCard(r, i)));
+  racers.forEach((r) => { r.mini = r.elMini ? miniTach(r.elMini, { skin: themed || "road" }) : null; }); // TACH DIVE: the other player's rarity
   $("pips").textContent = "";
   for (let i = 0; i < questions.length; i++) $("pips").append(h("i", { class: "pip" }));
   $("reveal").textContent = "";
@@ -3011,9 +3013,10 @@ async function runRace(token) {
     const final = results;
     const bumped = !!res.bump;
 
-    // REV & SHIFT's full reveal (the car shifts up a gear per tier, then the tier's road sign) takes the
-    // place of the answer card
-    const show = !!(final[a]?.show && final[a].tier > 0);
+    // TACH DIVE: every right answer on the road dives into the tach (themed scenes: their cards, for now)
+    const show = !!(final[a] && final[a].tier > 0 && scene === chaseScene);
+    // a stall (out of time, a skip) on the road: no card and no dive, the engine just coughs
+    const stallOnly = !!(final[a] && !final[a].tier && scene === chaseScene);
     // reveal: everything else fades, the answer slams into the middle and the car smashes through it
     if (!show) {
       $("answer-zone").classList.add("hidden");
@@ -3069,7 +3072,7 @@ async function runRace(token) {
       runs[i] = { t0: performance.now(), dur, b0: scene.racers[i].boost || 0, peak: (gain[i] / 1500) * 3, gears: 2 + tier, gear: 0, tier, show: false, dived: show && i === a };
       const first = tier; // TACH DIVE has already shown the rarity: launch at full power
       scene.launch(i, first, dur / 1000);
-      if (i !== a) return; // the ghost just drives
+      if (i !== a) { r.mini?.set(tier); return; } // the ghost just drives (its rarity on its card's mini tach)
       musicBuild(first);
       if (!show) popGain(i, gain[i], tier, race.crazy);
       if (topFx >= 3 && !fxShown && !show) { fxShown = true; rareMoment(topFx, race.crazy); }
@@ -3183,6 +3186,13 @@ async function runRace(token) {
       $("answer-zone").classList.remove("rs-busy");
       $("answer-zone").classList.add("hidden");
       $("q-hint").classList.add("hidden");
+    } else if (stallOnly) {
+      rigShow?.hide();
+      $("answer-zone").classList.add("hidden");
+      showBadge(a);
+      audio.sfx.bonk();
+      await new Promise((r) => setTimeout(r, 450));
+      startRun(a); if (ghost) startRun(gi);
     } else await scene.smash(smashCards);
     inRound.forEach(showBadge);
     document.body.classList.remove("smashing");
@@ -3474,13 +3484,11 @@ function askAnswer(r, i, token, index) {
       $("ring-fg").parentNode.parentNode.classList.remove("paused");
     };
     const elapsed = (now) => now - t0 - pausedMs - (pauseFrom ? Math.min(now - pauseFrom, CHECK_WAIT_MS) : 0);
-    rigShow ||= makeRig(zone, { tiers: TIERS, sfx: audio.sfx, scene: () => scene });
+    rigShow ||= makeRig(zone, { tiers: TIERS, sfx: audio.sfx, scene: () => scene, skin: () => race?.themed || "road" });
     const rig = rigShow;
     rig.hide();
     let showing = false; // REV & SHIFT is playing: GO waits for it
-    const gears = (res) => Math.max(1, effectTier(res.tier, race.crazy, res.top));
-    // solo road races get the full reveal over the road (the round's reveal plays it after the green light)
-    const full = !race.crazy && scene === chaseScene; // the full show on the road (themed scenes have their own)
+    const full = true; // TACH DIVE: every right answer dives (the round's reveal plays it after the needle lifts)
     // a right answer: the show (a quick sweep for one on our list), then it counts
     const win = (res, text, fast) => {
       showing = true;
@@ -3490,23 +3498,14 @@ function askAnswer(r, i, token, index) {
       // player still racing has answered)
       if (!race.racers.some((x, k) => k > i && !x.done)) { $("q-card").classList.add("hidden"); $("q-hint").classList.add("hidden"); }
       skipBtn.classList.add("hidden"); // it's in: nothing to skip
-      if (full) {
-        if (fast) rig.stage(text, hidden, true);
-        rig.green().then(() => {
-          showing = false;
-          resume();
-          if (finished || token !== raceToken) return rig.hide();
-          zone.classList.add("rs-busy");
-          input.blur();
-          lockIn({ ...res, show: true }, true);
-        });
-        return;
-      }
-      (fast ? rig.quick(text, gears(res), race.crazy, hidden) : rig.accept(gears(res), race.crazy)).then(() => {
+      if (fast) rig.stage(text, hidden, true);
+      rig.green().then(() => {
         showing = false;
         resume();
-        if (finished || token !== raceToken) return;
-        lockIn(res);
+        if (finished || token !== raceToken) return rig.hide();
+        zone.classList.add("rs-busy");
+        input.blur();
+        lockIn({ ...res, show: full }, true);
       });
     };
     const end = (keepRig = false) => {

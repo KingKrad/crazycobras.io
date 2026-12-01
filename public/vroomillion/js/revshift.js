@@ -10,50 +10,63 @@
 //   rejected = four red flashes, the needle drops, the engine stalls in a puff of smoke; the answer stays.
 // Only the show lives here: main.js (askAnswer and the round reveal) decides when, and pauses the clock.
 
-const BULB_MS = 210; // one amber bulb
+import { drawGauge } from "./tachdive/dive.js";
+import { bandLabels } from "./tachdive/timing.js";
+import { skinFor } from "./tachdive/skins.js";
+
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const TIER_HEX = ["#b9b2d6", "#b9b2d6", "#5dff8f", "#4fd1ff", "#ff4fd8", "#ffd23a"];
 const pulse = (node, cls) => { if (!node) return; node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); };
 
-// tiers: TIERS from logic.js (names); sfx: audio.sfx; scene: () => the race scene now (rev, stall)
-export function makeRig(zone, { tiers, sfx = {}, scene = () => null, racer = 0 }) {
+// TACH DIVE's checking tach (the rig): your answer on a plate beside the same gauge the reveal dives into.
+// While it's checked the needle idles and blips with the engine revs; a right answer's green() hands over
+// to the dive (js/tachdive/dive.js); a wrong one drops the needle, flashes red and stalls in smoke.
+// tiers: TIERS from logic.js; sfx: audio.sfx; scene: () => the race scene now (rev, stall, calm);
+// skin: () => the gauge's skin id (the mode)
+export function makeRig(zone, { sfx = {}, scene = () => null, racer = 0, skin = () => "road" }) {
   const rig = el("div", "rs-rig");
   rig.setAttribute("aria-hidden", "true");
-  const tree = el("div", "rs-tree");
-  const bulbs = Array.from({ length: 8 }, () => tree.appendChild(el("i")));
+  const tach = el("div", "rs-tach");
+  const cv = tach.appendChild(el("canvas"));
+  const g = cv.getContext("2d");
   const plate = el("div", "rs-plate");
   const plateText = plate.appendChild(el("b", null, "—"));
-  const tach = el("div", "rs-tach");
-  tach.innerHTML = '<svg viewBox="0 0 74 52"><path d="M8 46 A29 29 0 0 1 66 46" fill="none" stroke="#2a2440" stroke-width="7"/>'
-    + '<path d="M54.5 23.6 A29 29 0 0 1 66 46" fill="none" stroke="#ff3b5c" stroke-width="7"/>'
-    + '<g class="rs-needle"><rect x="35.5" y="18" width="3" height="28" fill="#fff"/></g><rect x="34" y="43" width="6" height="6" fill="#fff"/></svg>';
-  const gear = tach.appendChild(el("div", "rs-gear", "N"));
-  const needle = tach.querySelector(".rs-needle");
-  const ladder = el("div", "rs-ladder");
-  for (let t = 5; t >= 1; t--) {
-    const row = ladder.appendChild(el("div"));
-    row.dataset.t = String(t);
-    row.style.setProperty("--c", `var(--t${t})`);
-    row.append(el("span", null, tiers[t].short), el("em", null, String(t)));
-  }
-  // the distance this answer is worth, ticking up with each gear (the full reveal only)
-  const odo = ladder.appendChild(el("p", "rs-odo"));
-  odo.append(el("small", null, "DISTANCE"));
-  const odoVal = odo.appendChild(el("span", null, "+0 M"));
-  rig.append(tree, plate, tach, ladder);
+  rig.append(tach, plate);
   zone.appendChild(rig);
 
-  const PRE = [0, 1], AMB = [2, 3, 4, 5], LAST = [6, 7];
-  const set = (idx, cls) => idx.forEach((k) => { bulbs[k].className = cls; });
-  const clear = () => bulbs.forEach((b) => { b.className = ""; });
-  const rpm = (x) => { needle.style.transform = `rotate(${-90 + Math.max(0, Math.min(1.05, x)) * 180}deg)`; };
+  const st = { v: 0, to: 0.06, red: 0, puffs: [], raf: 0, last: 0, on: false };
+  function draw(now) {
+    st.raf = 0;
+    if (!st.on) return;
+    const dt = Math.min(0.05, (now - (st.last || now)) / 1000);
+    st.last = now;
+    st.v += (st.to - st.v) * Math.min(1, dt * 14);
+    st.red = Math.max(0, st.red - dt * 3);
+    const w = tach.clientWidth || 80, h = tach.clientHeight || 80, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    const R = Math.min(w, h) * 0.42;
+    drawGauge(g, w / 2, h / 2, R, { skin: skinFor(skin()), labels: bandLabels(false), lit: [0, 0, 0, 0, 0, 0], band: 0, v: st.v, gear: st.gear || "N", plate: "", t: now / 1000, lite: true });
+    if (st.red > 0) { g.fillStyle = `rgba(255,40,70,${0.55 * Math.min(1, st.red)})`; g.beginPath(); g.arc(w / 2, h / 2, R * 1.1, 0, Math.PI * 2); g.fill(); }
+    // black smoke off a stall
+    for (const p of st.puffs) {
+      p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      const k = p.t / p.life;
+      if (k >= 1) continue;
+      g.fillStyle = `rgba(43,38,51,${0.8 * (1 - k)})`; g.beginPath(); g.arc(p.x, p.y, p.r * (1 + k * 2), 0, Math.PI * 2); g.fill();
+    }
+    st.puffs = st.puffs.filter((p) => p.t < p.life);
+    st.raf = requestAnimationFrame(draw);
+  }
+  const startDraw = () => { st.on = true; if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(draw); } };
 
   let run = 0;        // the current show (a newer one cancels an older one's loop)
-  let sweeps = 0;     // full amber sweeps so far
-  let minSweeps = 2;  // a real check shows at least two; an answer on our own list one
-  let sweepDone = null; // resolves when the loop has shown its sweeps and been told to stop
+  let blips = 0;      // engine blips shown so far
+  let minBlips = 2;   // a real check shows at least two; an answer on our own list one
+  let blipDone = null; // resolves when the loop has shown its blips and been told to stop
 
   // the answer lifts off the input and lands on the plate
   function fly(text) {
@@ -77,138 +90,81 @@ export function makeRig(zone, { tiers, sfx = {}, scene = () => null, racer = 0 }
 
   function stage(text, hiddenText = false, quick = false) {
     const me = ++run;
-    sweeps = 0; minSweeps = quick ? 1 : 2;
+    blips = 0; minBlips = quick ? 1 : 2;
     let stopWanted = false, release;
-    sweepDone = { stop: () => { stopWanted = true; }, done: new Promise((r) => { release = r; }) };
+    blipDone = { stop: () => { stopWanted = true; }, done: new Promise((r) => { release = r; }) };
     const shown = hiddenText ? "• • • •" : String(text).toUpperCase().slice(0, 22);
     plateText.textContent = shown;
-    plate.className = "rs-plate"; plate.style.removeProperty("--pc");
-    gear.textContent = "N"; gear.style.removeProperty("--gc");
-    ladder.classList.remove("show", "full"); ladder.querySelectorAll("div").forEach((d) => d.classList.remove("lit", "final"));
-    odoVal.textContent = "+0 M";
-    clear(); rpm(0.1);
+    plate.className = "rs-plate";
+    st.gear = "N"; st.to = 0.06; st.v = 0; st.red = 0; st.puffs = [];
     rig.classList.add("show");
+    startDraw();
     if (!hiddenText) fly(shown);
     void plate.offsetWidth; plate.classList.add("land");
     sfx.lock?.();
     (async () => {
       const fast = reduce();
-      // pre-stage, then stage
-      await wait(fast ? 0 : quick ? 120 : 260);
-      if (me !== run) return release();
-      set([PRE[0]], "amber"); sfx.tick?.();
       await wait(fast ? 0 : quick ? 120 : 220);
-      if (me !== run) return release();
-      set(PRE, "amber"); sfx.tick?.();
-      await wait(fast ? 0 : quick ? 120 : 260);
-      let k = 0, lastRev = 0;
       while (me === run) {
-        for (let b = 0; b < AMB.length && me === run; b++) {
-          bulbs[AMB[b]].className = "amber"; sfx.tick?.();
-          rpm(0.5 + b * 0.1 + Math.random() * 0.06);
-          // the engine revs against the limiter (and the car shakes on the line) about every 0.6 s
-          const now = performance.now();
-          if (now - lastRev > 600) { lastRev = now; scene()?.rev?.(0.5); if (k % 2 === 0) sfx.rev?.(); }
-          await wait(fast ? 40 : BULB_MS);
-        }
-        if (me !== run) break;
-        rpm(0.62); await wait(fast ? 0 : 160);
-        set(AMB, ""); sweeps++; k++;
-        if (stopWanted && sweeps >= minSweeps) break;
+        // the engine blips against the limiter, the needle kicking up with it
+        st.to = 0.2 + Math.random() * 0.1; scene()?.rev?.(0.5); if (blips % 2 === 0) sfx.rev?.(); sfx.tick?.();
+        await wait(fast ? 40 : 170);
+        st.to = 0.07;
+        await wait(fast ? 0 : quick ? 200 : 380);
+        blips++;
+        if (stopWanted && blips >= minBlips) break;
         if (fast && stopWanted) break;
       }
       release();
     })();
   }
 
-  // wait until the staging has shown its sweeps, then stop it
+  // wait until the check has shown its blips, then stop it
   async function settle() {
-    if (!sweepDone) return;
-    const s = sweepDone;
-    sweepDone = null;
+    if (!blipDone) return;
+    const s = blipDone;
+    blipDone = null;
     s.stop();
     await s.done;
-    set([...PRE, ...AMB], "");
   }
 
-  // the green light (the full reveal takes it from here)
+  // a right answer: the needle lifts and the dive takes it from here
   async function green() {
     await settle();
     run++;
-    set(LAST, "green");
     sfx.go?.();
     pulse(plate, "good");
-    rpm(1.02);
+    st.to = 0.1;
   }
 
-  // one gear (the full reveal drives these)
-  function shiftTo(g, last = false) {
-    gear.textContent = String(g);
-    gear.style.setProperty("--gc", `var(--t${g})`);
-    plate.style.setProperty("--pc", `var(--t${g})`);
-    ladder.querySelector(`[data-t="${g}"]`)?.classList.add("lit");
-    rpm(0.28);
-    setTimeout(() => rpm(last ? 0.86 : 1), reduce() ? 0 : 110);
-  }
-  function showLadder(full = true) { ladder.classList.toggle("full", full); ladder.classList.add("show"); }
-  function finalTier(g) { ladder.querySelector(`[data-t="${g}"]`)?.classList.add("final"); }
-  function setOdo(m) { odoVal.textContent = "+" + Math.round(m).toLocaleString("en-US") + " M"; }
-  function hideLadder() { ladder.classList.remove("show"); }
-
-  // the short version: green, then one shift per gear in the rig (gears: how many; crazy: no tier names)
-  async function accept(gears, crazy = false) {
-    await green();
-    // centred over the rig (the full reveal moves it up the screen: put it back)
-    ladder.style.bottom = "";
-    ladder.classList.remove("compact");
-    ladder.classList.add("centred");
-    if (!crazy) showLadder(false);
-    for (let g = 1; g <= gears; g++) {
-      shiftTo(g, g === gears);
-      if (crazy) ladder.querySelector(`[data-t="${g}"]`)?.classList.remove("lit");
-      sfx.shift?.();
-      await wait(reduce() ? 60 : Math.max(200, 380 - g * 25));
-    }
-    if (!crazy) finalTier(gears);
-    await wait(reduce() ? 0 : 200);
-    hide();
-  }
-
-  // red light, the needle drops, a stall in a puff of smoke
+  // a wrong answer: the needle twitches and falls, two red flashes, a stall in a puff of black smoke
   async function reject(who = racer) {
     await settle();
     run++;
-    for (let k = 0; k < 4; k++) {
-      set(LAST, "red");
-      if (k === 0) sfx.deny?.();
-      await wait(reduce() ? 0 : 150);
-      set(LAST, "");
-      await wait(reduce() ? 0 : 90);
-    }
-    set(LAST, "red");
-    rpm(0); gear.textContent = "×"; gear.style.setProperty("--gc", "var(--red)");
+    const fast = reduce();
+    sfx.deny?.();
+    st.to = 0.32; await wait(fast ? 0 : 110);
+    st.to = 0;
+    for (let k = 0; k < 2; k++) { st.red = 1; await wait(fast ? 0 : 210); }
+    st.gear = "×";
     pulse(plate, "bad");
     sfx.sputter?.();
     scene()?.stall?.(who);
-    await wait(reduce() ? 150 : 450);
+    const w = tach.clientWidth || 80, h = tach.clientHeight || 80;
+    if (!fast) for (let k = 0; k < 9; k++) st.puffs.push({ x: w / 2 + (Math.random() - 0.5) * w * 0.3, y: h * 0.45, vx: (Math.random() - 0.5) * 20, vy: -20 - Math.random() * 25, r: 4 + Math.random() * 3, t: 0, life: 0.9 + Math.random() * 0.4 });
+    await wait(fast ? 150 : 480);
     hide();
-  }
-
-  // an answer found on our own list: one quick amber sweep, then the short version
-  function quick(text, gears, crazy = false, hiddenText = false) {
-    stage(text, hiddenText, true);
-    return accept(gears, crazy);
   }
 
   function hide() {
     run++;
-    if (sweepDone) { sweepDone.stop(); sweepDone = null; }
+    if (blipDone) { blipDone.stop(); blipDone = null; }
     rig.classList.remove("show");
-    ladder.classList.remove("show");
-    setTimeout(() => { if (!rig.classList.contains("show")) { clear(); rpm(0); } }, 250);
+    setTimeout(() => { if (!rig.classList.contains("show")) { st.on = false; st.v = 0; } }, 250);
   }
 
-  return { stage, settle, green, accept, reject, quick, hide, shiftTo, showLadder, finalTier, setOdo, hideLadder, el: rig };
+  const tachRect = () => tach.getBoundingClientRect();
+  return { stage, settle, green, reject, hide, tachRect, el: rig };
 }
 
 // ---------- the full reveal: over the road, from the green light to the tier's road sign ----------

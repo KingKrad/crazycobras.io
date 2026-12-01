@@ -286,3 +286,41 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
 
   return { play, skip, stop: finish, get playing() { return !!run && !run.done; } };
 }
+
+// The other player's answers, on a little tach on their HUD card: the needle swings to their band
+// (with the same fake-out, quicker), or drops to zero on a stall. hostEl: an empty element to draw in.
+export function miniTach(hostEl, { skin = "road" } = {}) {
+  const cv = document.createElement("canvas");
+  hostEl.appendChild(cv);
+  const g = cv.getContext("2d");
+  let anim = null, raf = 0, v = 0.06;
+  const drawNow = (fx) => {
+    const w = hostEl.clientWidth || 30, h = hostEl.clientHeight || 30, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    const lit = [0, 0, 0, 0, 0, 0];
+    if (fx) for (let b = 1; b <= fx; b++) lit[b] = b === fx ? 1 : 0.5;
+    drawGauge(g, w / 2, h / 2, Math.min(w, h) * 0.42, { skin: skinFor(skin), labels: ["", "", "", "", "", ""], lit, band: fx, v, gear: "", plate: "", t: 0, lite: true });
+  };
+  const step = (now) => {
+    raf = 0;
+    if (!anim) return;
+    const t = ((now - anim.t0) / 1000) / 0.6; // 0.6x the dial's time
+    v = anim.fx ? needleAt(anim.tl, anim.fx, Math.min(t, anim.tl.end), { calm: anim.calm }) : Math.max(0, 0.3 - t);
+    drawNow(anim.fx);
+    if (t < anim.tl.end) raf = requestAnimationFrame(step);
+    else anim = null;
+  };
+  drawNow(0);
+  return {
+    set(fx) {
+      fx = clamp(Math.round(fx) || 0, 0, 5);
+      const calm = reduce();
+      anim = { fx, t0: performance.now(), calm, tl: diveTimeline(Math.max(1, fx), { calm: true }) };
+      if (!fx) anim.tl = { end: 0.4 };
+      if (!raf) raf = requestAnimationFrame(step);
+    },
+    reset() { anim = null; v = 0.06; drawNow(0); },
+  };
+}

@@ -1893,7 +1893,7 @@ body[data-screen="race"] :is(.santa-sky, .santa-present) { visibility: hidden; p
 
 /* ---------- REV & SHIFT (js/revshift.js): the check between GO and the verdict ---------- */
 #s-race .answer-zone { position: relative; }
-.rs-rig { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+.rs-rig { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px;
   width: min(420px, 100%); height: 70px; padding: 8px 10px; background: rgba(11, 6, 24, 0.92); border: 3px solid var(--line); box-shadow: 0 0 0 3px #000;
   transform: translate(-50%, 14px); opacity: 0; pointer-events: none; transition: transform 0.2s cubic-bezier(0.2, 1.2, 0.4, 1), opacity 0.16s; }
 .rs-rig.show { transform: translate(-50%, 0); opacity: 1; }
@@ -1912,8 +1912,8 @@ body[data-screen="race"] :is(.santa-sky, .santa-present) { visibility: hidden; p
 @keyframes rs-good { 40% { transform: scale(1.08); } }
 .rs-plate.bad { animation: rs-bad 0.45s steps(6); filter: grayscale(0.7) brightness(0.8); }
 @keyframes rs-bad { 25% { transform: translateX(-6px) rotate(-3deg); } 50% { transform: translateX(6px) rotate(3deg); } 75% { transform: translateX(-3px) rotate(-1deg); } }
-.rs-tach { position: relative; width: 70px; height: 50px; }
-.rs-tach svg { width: 100%; height: 100%; overflow: visible; }
+.rs-tach { position: relative; width: 96px; height: 96px; margin: -34px 0 -8px; } /* the checking tach (js/revshift.js), the same gauge the dive grows */
+.rs-tach canvas { display: block; width: 100%; height: 100%; }
 .rs-needle { transform-origin: 37px 46px; transform: rotate(-90deg); transition: transform 0.12s cubic-bezier(0.3, 1.5, 0.5, 1); }
 .rs-gear { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 22px; height: 22px; font: 12px var(--font-title); color: #fff;
   background: #000; border: 2px solid var(--gc, #3b2a78); box-shadow: 0 0 8px var(--gc, transparent); }
@@ -1932,7 +1932,7 @@ body.kb .rs-rig { height: 52px; padding: 4px 8px; gap: 8px; }
 body.kb .rs-tree { grid-template-rows: repeat(4, 7px); grid-template-columns: repeat(2, 10px); gap: 2px 3px; }
 body.kb .rs-plate { height: 40px; padding-top: 11px; }
 body.kb .rs-plate b { font-size: 14px; }
-body.kb .rs-tach { width: 52px; height: 38px; }
+body.kb .rs-tach { width: 62px; height: 62px; margin: -14px 0 -6px; }
 body.kb .rs-ladder { display: none; }
 /* the full reveal (solo road races): the answer flies to the plate, a distance readout on the ladder, then
    over the road a flash, letterbox bars, gear callouts, the background effects and the tier's road sign */
@@ -2180,3 +2180,5 @@ body.kb #s-race .ring span.race-clock { font-size: 8px; }
 /* TACH DIVE (js/tachdive/dive.js): the answer reveal's layer over the stage */
 .td-layer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; display: none; }
 .td-layer.on { display: block; }
+.mini-tach { display: inline-block; width: 30px; height: 30px; margin-left: 6px; vertical-align: middle; }
+.mini-tach canvas { display: block; width: 100%; height: 100%; }
