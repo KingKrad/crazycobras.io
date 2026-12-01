@@ -565,7 +565,10 @@ SPRITE_MAKERS.push((S) => {
         for (let x = 1; x < 26; x += 6) R(x, 4, 2, 30, "#d8ccb0"); // pillars
         R(0, 33, 26, 1, "#a89878");
       }
-      for (let x = 4; x < 24; x += 6) for (const y of [8, 20]) { R(x, y + 1, 3, 7, lit ? "#ffd98a" : "#3a4a5a"); R(x + 1, y, 1, 1, lit ? "#ffd98a" : "#3a4a5a"); }
+      for (let x = 4; x < 24; x += 6) for (const y of [8, 20]) {
+        if (!lit) { R(x, y + 1, 3, 7, "#3a4a5a"); R(x + 1, y, 1, 1, "#3a4a5a"); }
+        else if ((x + y + k) % 3) R(x + 1, y + 3, 1, 3, "#e8a850"); // some windows lit, softly
+      }
     });
     const l = draw(true), o = document.createElement("canvas"); o.width = l.width + 2; o.height = l.height + 2; o.getContext("2d").drawImage(l, 1, 1);
     return { img: outline(draw(false)), lit: o };
