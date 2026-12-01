@@ -763,3 +763,23 @@ test("every track has three scenery sections, each a real zone, and the race mov
   }
   assert.deepEqual([0, 0.2, 0.34, 0.66, 0.67, 0.99, 1.5].map(sectionAt), [0, 0, 1, 1, 2, 2, 2]);
 });
+
+test("autocorrect, more powerful: neighbouring-key slips cost less, and a fumbled first letter on a longer word", () => {
+  assert.equal(judge(fruit, "mulbwrrt").display, "mulberry", "two slips onto neighbouring keys");
+  assert.equal(judge(fruit, "mulbwrrt").corrected, true);
+  assert.equal(judge(fruit, "vanana").display, "banana", "v is next to b, and the rest is exact");
+  assert.equal(judge(fruit, "nectsrine").display, "nectarine");
+  for (const junk of ["spanner", "zzzz", "keyboard", "car", "bread", "honey", "manila"]) assert.equal(judge(fruit, junk).tier, 0, junk);
+});
+
+test("autocorrect, more accurate: the name you meant, and no guessing between two equally close answers", () => {
+  assert.equal(judge(fruit, "cantaloupw").display, "cantaloupe", "not 'melon', the first name on its line");
+  assert.equal(judge(fruit, "clementine").display, "clementine");
+  assert.equal(judge(fruit, "pitaya").display, "pitaya");
+  assert.equal(judge(fruit, "grapes").display, "grape", "a plural shows the plain answer");
+  assert.equal(judge(fruit, "passionfruit").display, "passion fruit", "so does a spacing variant");
+  assert.equal(judge(fruit, "cantaloupe").tier, judge(fruit, "melon").tier, "it scores the same as the line's answer");
+  const tie = buildIndex({ q: "Name a spread", a: [["batter", "butter"], ["x1"], ["x2"], ["x3"], ["x4"]] });
+  assert.equal(judge(tie, "bitter").tier, 0, "batter or butter? too close to call, so neither");
+  assert.equal(judge(tie, "buttr").display, "butter");
+});

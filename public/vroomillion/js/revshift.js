@@ -158,6 +158,10 @@ export function makeRig(zone, { tiers, sfx = {}, scene = () => null, racer = 0 }
   // the short version: green, then one shift per gear in the rig (gears: how many; crazy: no tier names)
   async function accept(gears, crazy = false) {
     await green();
+    // centred over the rig (the full reveal moves it up the screen: put it back)
+    ladder.style.bottom = "";
+    ladder.classList.remove("compact");
+    ladder.classList.add("centred");
     if (!crazy) showLadder(false);
     for (let g = 1; g <= gears; g++) {
       shiftTo(g, g === gears);
@@ -374,6 +378,21 @@ export function makeReveal(stageEl, { tiers, sfx = {}, scene = () => null }) {
     rays.classList.toggle("on", tier === 5);
   }
 
+  // the tier ladder, centred on the screen just under the race header (its bottom is set from the rig,
+  // which it belongs to); the gear callout and the sign line up under it
+  function placeLadder() {
+    const ladderEl = rigEl?.querySelector(".rs-ladder");
+    if (!ladderEl) return;
+    ladderEl.classList.add("compact", "centred");
+    const rb = rigEl.getBoundingClientRect(), sb = stageEl.getBoundingClientRect();
+    const head = document.querySelector("#s-race .race-top")?.getBoundingClientRect();
+    const topY = Math.max(sb.top, head && head.height ? head.bottom : sb.top) + 10;
+    ladderEl.style.bottom = Math.round(rb.bottom - topY - ladderEl.offsetHeight) + "px";
+  }
+  const ladderBottom = () => {
+    const l = rigEl?.querySelector(".rs-ladder.centred.show");
+    return l ? l.getBoundingClientRect().bottom - stageEl.getBoundingClientRect().top : null;
+  };
   // the road you can see between the prompt card (top) and the rig (bottom), in px from the stage's top
   let rigEl = null;
   function freeRoad() {
@@ -384,8 +403,10 @@ export function makeReveal(stageEl, { tiers, sfx = {}, scene = () => null }) {
   }
   // the gear callout: just under the prompt card, in the road left of the tier ladder (never behind either)
   function placeCallout() {
-    const { top } = freeRoad();
-    const ladder = rigEl?.querySelector(".rs-ladder.show");
+    const { top: cardTop } = freeRoad();
+    const lb = ladderBottom();
+    const top = lb != null ? lb : cardTop;
+    const ladder = lb != null ? null : rigEl?.querySelector(".rs-ladder.show"); // a centred ladder is above, not beside
     callout.style.top = top != null ? Math.round(top + 8) + "px" : "";
     // centred, unless that would run into the ladder (phones): then centred in the road left of it
     callout.style.right = "";
@@ -426,13 +447,8 @@ export function makeReveal(stageEl, { tiers, sfx = {}, scene = () => null }) {
     if (!alive()) return end();
     rig?.showLadder(true);
     rig?.setOdo(0);
-    // a short screen: the ladder becomes one row of numbers, so it stays in the road under the prompt card
-    const ladderEl = rigEl?.querySelector(".rs-ladder");
-    if (ladderEl) {
-      ladderEl.classList.remove("compact");
-      const { top, bottom } = freeRoad();
-      if (top != null && bottom != null && ladderEl.offsetHeight > bottom - top - 16) ladderEl.classList.add("compact");
-    }
+    // the ladder: one row of numbers, centred at the top of the road where the prompt was
+    placeLadder();
     launch?.();
     if (!calm) pulse(stageEl, "rs-rumble");
     streaks.style.opacity = calm ? "0" : "0.4";

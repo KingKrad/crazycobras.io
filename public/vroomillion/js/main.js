@@ -3365,6 +3365,10 @@ function askAnswer(r, i, token, index) {
       showing = true;
       pause();
       say("", "");
+      // the answer's in: the prompt steps away so the show has the screen (on one screen, once the last
+      // player still racing has answered)
+      if (!race.racers.some((x, k) => k > i && !x.done)) { $("q-card").classList.add("hidden"); $("q-hint").classList.add("hidden"); }
+      skipBtn.classList.add("hidden"); // it's in: nothing to skip
       if (full) {
         if (fast) rig.stage(text, hidden, true);
         rig.green().then(() => {
@@ -3388,6 +3392,7 @@ function askAnswer(r, i, token, index) {
       if (finished) return;
       finished = true;
       resume();
+      if (fixing) { clearTimeout(fixing.timer); fixing = null; input.classList.remove("autofixed"); }
       r.ms = Math.min(raceMs, startMs + elapsed(performance.now()));
       skipBtn.classList.add("hidden");
       skipBtn.removeEventListener("click", onSkip);
@@ -3410,28 +3415,59 @@ function askAnswer(r, i, token, index) {
       input.value = "";
       resolve(res);
     };
-    // A typo is never sent on its own: the fix shows up as they type, Enter puts it in the box,
-    // and Enter / GO again uses it. A fixed typo scores the same as the real answer.
-    let suggestion = null;
+    // AUTOCORRECT: an answer that counts as something other than what was typed (a typo fixed, another
+    // name, a category word dropped) is never sent unseen. The answer it counts as goes in the box with
+    // AUTOCORRECTED, the clock stops, and a moment later it goes in by itself (Enter or GO sends it at
+    // once). Typing in that moment cancels it: their own words come back, and that wording isn't
+    // autocorrected again, so they can send it as they meant it. A fixed typo scores like the real answer.
+    const AUTOFIX_MS = 1000;
+    let fixing = null; // { res, typed, timer }: an autocorrected answer on its way in
+    const declined = new Set(); // what they typed when they cancelled an autocorrect
     let checking = false; // an online check is running for the last GO; further presses wait for it
-    const offer = (fix) => {
-      suggestion = fix;
+    const flat = (t) => normalize(t).replace(/ /g, "").replace(/s$/, "");
+    const changed = (typed, res) => res.tier > 0 && (res.corrected || flat(typed) !== flat(res.display));
+    const offer = (fix, typed) => {
+      if (declined.has(normalize(typed))) return reject(typed, true);
+      pause();
+      fixing = { res: fix, typed, timer: setTimeout(sendFix, AUTOFIX_MS) };
       input.value = fix.display;
+      input.classList.add("autofixed");
       audio.sfx.click();
       // 2P on one screen: the other player is watching, so never show the word itself
-      say(hidden ? "CLOSE! TYPO FIXED: PRESS GO TO USE IT" : `DID YOU MEAN "${fix.display.toUpperCase().slice(0, 28)}"? PRESS GO TO USE IT`, "fix");
+      say(hidden ? "AUTOCORRECTED · TYPE TO KEEP YOURS" : `AUTOCORRECTED TO "${fix.display.toUpperCase().slice(0, 28)}" · TYPE TO KEEP YOURS`, "fix");
       input.focus({ preventScroll: true });
-      input.select();
     };
+    function sendFix() {
+      const f = fixing;
+      if (!f) return;
+      clearTimeout(f.timer);
+      fixing = null;
+      input.classList.remove("autofixed");
+      resume();
+      if (finished || token !== raceToken) return;
+      win(f.res, f.res.display, true);
+    }
+    // they typed while it was on its way in: keep their own words (the key they pressed goes on them)
+    function cancelFix() {
+      const f = fixing;
+      clearTimeout(f.timer);
+      fixing = null;
+      declined.add(normalize(f.typed));
+      input.classList.remove("autofixed");
+      input.value = f.typed;
+      resume();
+      say("KEPT YOUR ANSWER · PRESS GO TO SEND IT", "fix");
+    }
     const submit = (timedOut = false) => {
       if (finished) return;
       if (token !== raceToken) { end(); return resolve(stalled); }
       if (showing && !timedOut) return;
+      if (fixing) { if (timedOut) { const f = fixing; clearTimeout(f.timer); fixing = null; return lockIn(f.res); } return sendFix(); }
       const value = input.value;
-      if (suggestion && normalize(value) === suggestion.key) return timedOut ? lockIn(suggestion) : win(suggestion, suggestion.display, true);
-      suggestion = null;
-      const res = judge(index, value);
-      if (res.tier > 0 && res.corrected && !timedOut) return offer(res);
+      let res = judge(index, value);
+      // they said no to this autocorrect: their own wording goes to the online check instead
+      if (changed(value, res) && res.corrected && declined.has(normalize(value))) res = { tier: 0, display: value.trim().slice(0, 40), key: normalize(value) };
+      if (changed(value, res) && !timedOut && !declined.has(normalize(value))) return offer(res, value);
       if (res.tier > 0) return timedOut ? lockIn(res) : win(res, value, true);
       if (timedOut) {
         end();
@@ -3448,7 +3484,7 @@ function askAnswer(r, i, token, index) {
         const verdict = (hit, staged) => {
           if (hit && same(hit.label) === same(value)) return staged ? win(asFound(hit), value, false) : win(asFound(hit), value, true);
           if (staged && hit) rig.hide(); // a near miss: offer the fix (a plain miss keeps the rig up for the red light)
-          if (hit) return offer({ ...asFound(hit), corrected: true });
+          if (hit) return offer({ ...asFound(hit), corrected: true }, value);
           reportMissed(index.prompt, value);
           if (!staged) return reject(value, true);
           // a red light and a stall, then the answer stays in the box to fix
@@ -3486,7 +3522,10 @@ function askAnswer(r, i, token, index) {
       input.focus({ preventScroll: true });
       if (keepInput && normalize(input.value) === normalize(value)) input.select(); // quick to fix a typo
     };
-    const onKey = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
+    const onKey = (e) => {
+      if (e.key === "Enter") { e.preventDefault(); submit(); return; }
+      if (fixing && !e.ctrlKey && !e.metaKey && (e.key.length === 1 || e.key === "Backspace" || e.key === "Delete")) cancelFix();
+    };
     const onGo = () => submit();
     // Look answers up while they type: a short pause after typing an answer that isn't on our list
     // starts the Wikidata check, so by the time they press GO the result is usually already here.
@@ -3494,7 +3533,7 @@ function askAnswer(r, i, token, index) {
     // The fix for a typo shows the moment it's typed ("DID YOU MEAN ..."), without sending anything.
     const hint = (value, fix) => {
       if (input.value !== value || finished) return;
-      const text = fix && (hidden ? "CLOSE! PRESS ENTER TO FIX THE TYPO" : `DID YOU MEAN "${fix.toUpperCase().slice(0, 28)}"? PRESS ENTER`);
+      const text = fix && (hidden ? "CLOSE! IT'LL BE AUTOCORRECTED" : `AUTOCORRECTS TO "${fix.toUpperCase().slice(0, 28)}"`);
       if (text) { if (feedback.textContent !== text) say(text, "fix hint"); }
       else if (feedback.classList.contains("hint")) { feedback.textContent = ""; feedback.className = "feedback"; }
     };
@@ -3503,7 +3542,7 @@ function askAnswer(r, i, token, index) {
       audio.sfx.key();
       clearTimeout(prefetch);
       const value = input.value;
-      if (suggestion && normalize(value) !== suggestion.key) suggestion = null;
+      if (fixing && input.value !== fixing.res.display) cancelFix(); // a phone keyboard, which sends no keydown
       const res = value.trim().length >= 4 ? judge(index, value) : { tier: 0 };
       // typing hints only in regular (CLASSIC) races; GEARHEAD and HARD MODE show the fix after Enter
       if (liveHints) hint(value, res.tier > 0 && res.corrected && !res.partial ? res.display : null);

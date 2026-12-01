@@ -2158,3 +2158,9 @@ body.kb #s-race .ring span.race-clock { font-size: 8px; }
 .track-btn.locked { opacity: 0.45; cursor: not-allowed; }
 /* how far to the finish line (or the result): the race's key number, so it stays readable */
 #s-race .hud-best { font-size: 8px; color: #e8e8ee; letter-spacing: 0.5px; }
+
+/* REV & SHIFT: the tier ladder centred at the top of the road while the answer is shown (revshift.js) */
+.rs-ladder.centred { left: 50%; right: auto; transform: translate(-50%, -6px); }
+.rs-ladder.centred.show { transform: translate(-50%, 0); }
+/* an answer that's been autocorrected, on its way in */
+#answer.autofixed { color: #5dff8f; box-shadow: 0 0 0 2px #5dff8f, 0 0 14px rgba(93, 255, 143, 0.6); }

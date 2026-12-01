@@ -220,6 +220,14 @@ export function normalize(s) {
 
 // Map of normalized answer -> { tier (1..5), display }. If an answer appears twice,
 // the more common tier wins, so a typo in the data can never over-reward.
+// An answer's other names ("melon|cantaloupe|honeydew") show as the one you meant, unless it's just a
+// plural, a spacing or an add-on of the first name ("grapes", "passionfruit", "kiwifruit") or a short
+// abbreviation ("nyc"): then the first name shows.
+const flatName = (s) => normalize(s).replace(/ /g, "");
+function shownAs(form, first) {
+  const a = flatName(form), b = flatName(first);
+  return a === b || a.startsWith(b) || b.startsWith(a) || a.length <= 3 ? first : form;
+}
 export function buildIndex(question) {
   const index = new Map();
   index.strict = !!question.variant; // generated prompts must match the starting letter exactly
@@ -233,9 +241,11 @@ export function buildIndex(question) {
       const forms = entry.split("|");
       // the lists run most obvious first: the first two are CRAZY MODE's jackpot answers
       const top = i === 0 && pos < CRAZY_TOP;
+      const line = `${i}:${pos}`; // which answer it is (its other names share it)
       for (const form of forms) {
         const key = normalize(form);
-        if (key && !index.has(key)) index.set(key, top ? { tier: 1, display: forms[0], top: true } : { tier: i + 1, display: forms[0] });
+        const display = shownAs(form, forms[0]);
+        if (key && !index.has(key)) index.set(key, top ? { tier: 1, display, top: true, line, first: forms[0] } : { tier: i + 1, display, line, first: forms[0] });
       }
     });
   });
@@ -270,6 +280,11 @@ export const typoAllowance = (len) => (len >= 10 ? 2 : len >= 5 ? 1 : 0);
 // letter ("brocolli", "kiwii") or one vowel for another ("cantelope") is half a typo; a swap of two
 // neighbours one typo. Wrong letters cost subCost (2 for short words: only missing / extra letters).
 const VOWEL = /[aeiouy]/;
+// letters next to each other on a keyboard: hitting the one beside the one you meant is a slip
+const KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+const KEY_AT = {};
+KEY_ROWS.forEach((row, r) => [...row].forEach((c, x) => { KEY_AT[c] = [r, x + r * 0.5]; }));
+export const nearKeys = (a, b) => { const p = KEY_AT[a], q = KEY_AT[b]; return !!p && !!q && a !== b && Math.abs(p[0] - q[0]) <= 1 && Math.abs(p[1] - q[1]) <= 1; };
 export function typoDistance(a, b, max, subCost = 1, vowelCost = 0.5) {
   if (Math.abs(a.length - b.length) > max * 2) return max + 1;
   const n = a.length, m = b.length;
@@ -285,7 +300,8 @@ export function typoDistance(a, b, max, subCost = 1, vowelCost = 0.5) {
       const del = prev[j] + (i > 1 && ca === a[i - 2] ? 0.5 : 1);  // a letter of a's that doubles the one before
       const ins = cur[j - 1] + (j > 1 && cb === b[j - 2] ? 0.5 : 1);
       const sub = prev[j - 1] + (ca === cb ? 0 : (ca === "i" && cb === "y") || (ca === "y" && cb === "i") ? Math.min(1, vowelCost) // "egipt"
-        : VOWEL.test(ca) && VOWEL.test(cb) ? Math.min(vowelCost, subCost) : subCost);
+        : VOWEL.test(ca) && VOWEL.test(cb) ? Math.min(vowelCost, subCost)
+        : subCost === 1 && nearKeys(ca, cb) ? 0.5 : subCost); // the key next door: a slip, not a real typo
       let v = Math.min(del, ins, sub);
       if (prev2 && i > 1 && j > 1 && ca === b[j - 2] && a[i - 2] === cb) v = Math.min(v, prev2[j - 2] + 1);
       cur[j] = v;
@@ -394,20 +410,28 @@ export function judge(index, raw) {
   const max = len >= 14 ? 2.5 : len >= 10 ? 2 : len >= 8 ? 1.5 : len >= 5 ? 1 : 0;
   const subCost = len < 5 ? 2 : 1, vowelCost = len >= 7 ? 0.5 : 1; // short words: a vowel slip is a full typo // short words: a vowel slip is a full typo ("ball" isn't "bell")
   if (max) {
-    let best = null;
+    let best = null, rival = null; // rival: a different answer just as close and as common (too close to call)
     const keyS = soundsLike(key), keyJ = key.replace(/ /g, "");
+    const take = (d, hit) => {
+      if (!best || d < best.d || (d === best.d && hit.tier < best.hit.tier)) { best = { d, hit }; rival = null; }
+      else if (d === best.d && hit.tier === best.hit.tier && hit.line !== best.hit.line) rival = hit;
+    };
     for (const [cand, hit] of index) {
       if (cand.length < 4) continue;
       const candS = soundsLike(cand);
-      if (cand[0] !== key[0] && candS[0] !== keyS[0]) continue; // people rarely fumble the first letter
+      if (cand[0] !== key[0] && candS[0] !== keyS[0]) {
+        // people rarely fumble the first letter: only onto the key next door, on a longer word, the rest exact
+        if (len >= 6 && nearKeys(key[0], cand[0]) && key.slice(1) === cand.slice(1)) take(0.5, hit);
+        continue;
+      }
       // short words: only a missing letter, never an extra one, unless it just doubles a letter ("kiwii")
       if (len < 6 && cand.length < len && !doubledOnce(key, cand)) continue;
       const dj = typoDistance(keyJ, cand.replace(/ /g, ""), 1, subCost, vowelCost); // spaces in the wrong place: "pine aple"
       const d = Math.min(typoDistance(key, cand, max, subCost, vowelCost), typoDistance(keyS, candS, max, subCost, vowelCost), dj <= 1 ? dj : Infinity);
       const room = len < 8 && hit.tier >= 4 ? 0.5 : len < 7 && hit.tier >= 3 ? 0.5 : max; // short typos only reach rare answers when nearly exact
-      if (d <= room && (!best || d < best.d || (d === best.d && hit.tier < best.hit.tier))) best = { d, hit };
+      if (d <= room) take(d, hit);
     }
-    if (best) return capped({ ...best.hit, key: normalize(best.hit.display), corrected: true });
+    if (best && !rival) return capped({ ...best.hit, key: normalize(best.hit.display), corrected: true });
   }
   // Part of a longer answer: "eleanor" -> Eleanor Rigby, "mustang" -> Ford Mustang, "rigby" too.
   // Shown as a fix to confirm, and scores exactly like the full answer.
@@ -441,7 +465,7 @@ function wordIndex(index) {
   const words = new Map();
   for (const [key, hit] of index) {
     // only an answer's main name counts, so "bread" can't pick up "monkey bread", an alias of bouye
-    if (key !== normalize(hit.display)) continue;
+    if (key !== normalize(hit.first ?? hit.display)) continue;
     const ws = key.split(" ");
     if (ws.length < 2) continue;
     for (const w of new Set(ws)) {
@@ -483,7 +507,7 @@ function partialMatch(index, key) {
   if (ws.every((w) => STOP.has(w) || w.length < 3)) return null;
   const hits = [];
   for (const [cand, hit] of index) {
-    if (cand !== normalize(hit.display)) continue;
+    if (cand !== normalize(hit.first ?? hit.display)) continue;
     const c = " " + cand + " ";
     if (c.length > key.length + 2 && (c.includes(" " + key + " ") || c.startsWith(" " + key)) && !hits.includes(hit)) hits.push(hit);
   }
