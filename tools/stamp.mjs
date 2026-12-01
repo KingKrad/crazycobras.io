@@ -29,8 +29,9 @@ fs.writeFileSync(path.join(ROOT, "version.json"), JSON.stringify({ v: V }) + "\n
   const m = path.join(jsDir, "main.js");
   fs.writeFileSync(m, fs.readFileSync(m, "utf8").replace('const BUILD = "dev";', `const BUILD = ${JSON.stringify(V)};`));
 }
-// every script, including the prompt catalog in js/catalog (cached for a year too, so it must be tagged)
-for (const dir of [jsDir, path.join(jsDir, "catalog")]) {
+// every script, including the prompt catalog in js/catalog and TACH DIVE in js/tachdive (cached for a year
+// too, so they must be tagged)
+for (const dir of [jsDir, path.join(jsDir, "catalog"), path.join(jsDir, "tachdive")]) {
   for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".js"))) {
     const p = path.join(dir, f);
     fs.writeFileSync(p, stampJs(fs.readFileSync(p, "utf8")));

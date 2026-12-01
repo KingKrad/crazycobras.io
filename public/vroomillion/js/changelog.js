@@ -3,6 +3,18 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-01c",
+    date: "Dec 1, 2026",
+    title: "TACH DIVE",
+    items: [
+      "A brand new answer animation: dive into the rev counter and watch the needle climb to your rarity.",
+      "Rare answers fake you out at FAST LANE before surging into TURBO or the redline.",
+      "Then burst into the driver's seat for your boost.",
+      "Every mode has its own gauge and its own view: Santa's sleigh, the tour bus, the stadium, the drive-in and the world map.",
+      "Racing a friend? Their answers show on a mini tach on their card.",
+    ],
+  },
+  {
     id: "2026-12-01b",
     date: "Dec 1, 2026",
     title: "RACE YOUR FRIENDS LIVE",

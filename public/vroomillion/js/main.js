@@ -30,7 +30,7 @@ import { DriveInScene } from "./drivein.js";
 import { TourScene } from "./tour.js";
 import { SleighScene } from "./sleigh.js";
 import { flyover, presentCanvas } from "./presents.js";
-import { makeRig, makeReveal } from "./revshift.js";
+import { makeRig } from "./revshift.js";
 import { makeDive, miniTach } from "./tachdive/dive.js";
 import { povAt } from "./tachdive/timing.js";
 import { DAILY, XMAS, MILESTONES as QUEST_MILESTONES, questState, raceEvents, addEvents, progressOf, claimable } from "./quests.js";
@@ -2689,49 +2689,6 @@ function shiftFx(i, tier) {
   else if (r.car.megaFire) { scene.backfire(i); audio.audi.pop(tier); } // AUDI 5000: a fireball on every shift
   else if (tier >= 3) { scene.backfire(i); (r.car.electric ? audio.ev : audio.sfx).backfire(); }
 }
-// REV & SHIFT's full reveal, gear g of tier: the car re-launches a gear up, so the fire, sparks and sky
-// build with every shift instead of giving the tier away at the green light
-function shiftUp(i, g, tier, run) {
-  const r = race.racers[i];
-  if (g >= 2) {
-    const left = run ? Math.max(0.6, (run.dur - (performance.now() - run.t0)) / 1000) : 2;
-    const banners = scene.banners?.length;
-    scene.launch(i, g, left);
-    if (g < tier && scene.banners && scene.banners.length > banners) scene.banners.pop(); // one roadside banner per answer
-    musicBuild(g);
-    if (g >= 2) (r.car.electric ? audio.ev : r.car.reggae ? audio.reggae : audio.sfx).whoosh?.(g);
-  }
-  shiftFx(i, g);
-}
-
-// A rare answer takes over the screen: the world relights in the rarity colour (chase.js rare()), and a
-// big word slams into the middle with a shockwave. ONE IN A VROOMILLION adds confetti and a fanfare.
-function rareMoment(tier, crazy = false) {
-  scene.rare(tier);
-  const word = crazy ? ["", "", "", "OK!", "NICE!", "JACKPOT!"][tier] : ["", "", "", "RARE!", "TURBO!", "LEGENDARY!"][tier];
-  const sub = crazy ? (tier === 5 ? `CRAZY MODE · A TOP ${CRAZY_TOP} ANSWER` : "CRAZY MODE") : TIERS[tier].rarity;
-  // TURBO and up: the letters land one at a time
-  const wordEl = h("div", { class: "rare-word" });
-  if (tier >= 4) {
-    [...word].forEach((ch, i) => {
-      const l = h("span", { class: "ltr", text: ch });
-      l.style.setProperty("--d", (i * (tier === 5 ? 0.07 : 0.06)).toFixed(2) + "s");
-      wordEl.append(l);
-    });
-  } else wordEl.textContent = word;
-  const slam = h("div", { class: "rare-slam rs" + tier, "aria-hidden": "true" },
-    h("div", { class: "rare-ring" }), wordEl, h("div", { class: "rare-sub", text: sub }));
-  // up in the sky, just under the race header: clear of the cars and their "+720 M" pop-ups
-  const stageEl = document.querySelector(".stage"), head = document.querySelector("#s-race .race-top");
-  const hb = head?.getBoundingClientRect(), sb = stageEl?.getBoundingClientRect();
-  if (hb?.height && sb) slam.style.top = Math.round(hb.bottom - sb.top + 10) + "px";
-  document.body.classList.add("rare-on");
-  setTimeout(() => document.body.classList.remove("rare-on"), [0, 0, 0, 1900, 2900, 3800][tier]);
-  stageEl?.append(slam);
-  setTimeout(() => slam.remove(), [0, 0, 0, 1900, 2900, 3800][tier]);
-  if (tier === 5) { scene.confetti(); audio.sfx.win(); }
-}
-
 // "+720 M" bursting up from a car, sized by how rare the answer was.
 function popGain(i, metres, tier, crazy = false) {
   const at = scene.anchor(i);
@@ -3063,7 +3020,6 @@ async function runRace(token) {
     const runs = race.racers.map(() => null);
     // the round's biggest moment (the rarest answer, or the biggest payout in CRAZY MODE) gets the show once
     const topFx = effectTier(final[a].tier, race.crazy, final[a].top);
-    let fxShown = false;
     const startRun = (i) => {
       if (runs[i] || !alive() || !final[i]) return;
       const r = race.racers[i];
@@ -3075,7 +3031,6 @@ async function runRace(token) {
       if (i !== a) { r.mini?.set(tier); return; } // the ghost just drives (its rarity on its card's mini tach)
       musicBuild(first);
       if (!show) popGain(i, gain[i], tier, race.crazy);
-      if (topFx >= 3 && !fxShown && !show) { fxShown = true; rareMoment(topFx, race.crazy); }
       const sfx = r.car.electric ? audio.ev : r.car.reggae ? audio.reggae : audio.sfx; // an electric car fires lasers and plasma instead; ZIG'S WHIP is all reggae
       sfx.launch(first);
       if (first >= 2) sfx.whoosh(first);
@@ -3200,7 +3155,7 @@ async function runRace(token) {
       audio.sfx.bonk();
       await new Promise((r) => setTimeout(r, 450));
       startRun(a); if (ghost) startRun(gi);
-    } else await scene.smash(smashCards);
+    }
     inRound.forEach(showBadge);
     document.body.classList.remove("smashing");
     if (!alive()) return;
@@ -3435,7 +3390,6 @@ async function lookupOnline(index, value, k) {
 }
 const CHECK_WAIT_MS = 8000; // the longest GO waits on the live Wikidata check (the clock is paused meanwhile)
 let rigShow = null; // REV & SHIFT (js/revshift.js), made once
-let revealShow = null; // its full reveal over the road (solo road races), made once
 let diveShow = null; // TACH DIVE (js/tachdive/dive.js): the answer reveal, made once
 // An answer the game turned away, for the admin screen's MISSED list (counted without any player ID)
 function reportMissed(prompt, value) {
