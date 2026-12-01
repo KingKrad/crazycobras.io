@@ -1874,72 +1874,65 @@ body.xmas:is([data-screen="race"], [data-screen="christmas"], [data-screen="titl
 /* Santa never drops a present onto a race: the sleigh and a waiting present stay hidden until it's over */
 body[data-screen="race"] :is(.santa-sky, .santa-present) { visibility: hidden; pointer-events: none; }
 
-/* ---------- REV & SHIFT (js/revshift.js): the check between GO and the verdict ---------- */
+/* ---------- TACH DIVE's checking tach (js/revshift.js): the check between GO and the verdict ----------
+   Only transform and opacity move here; things entering ease out (a spring where something should bounce),
+   things leaving are quicker than things entering, and nothing animates a layout property. */
+:root {
+  --rs-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --rs-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 #s-race .answer-zone { position: relative; }
+/* the tips and the answer box step aside and come back softly instead of popping */
+#s-race .answer-zone :is(.turn, .feedback, .answer-row, .timer) { transition: opacity 0.2s ease-out; }
 .rs-rig { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px;
-  width: min(420px, 100%); height: 70px; padding: 8px 10px; background: rgba(11, 6, 24, 0.92); border: 3px solid var(--line); box-shadow: 0 0 0 3px #000;
-  transform: translate(-50%, 14px); opacity: 0; pointer-events: none; transition: transform 0.2s cubic-bezier(0.2, 1.2, 0.4, 1), opacity 0.16s; }
-.rs-rig.show { transform: translate(-50%, 0); opacity: 1; }
-
+  width: min(420px, 100%); height: 70px; padding: 8px 10px; border: 3px solid var(--line);
+  background: linear-gradient(rgba(26, 15, 52, 0.95), rgba(11, 6, 24, 0.95)); box-shadow: 0 0 0 3px #000, 0 8px 0 rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+  transform: translate(-50%, 18px); opacity: 0; pointer-events: none; transition: transform 0.16s ease-out, opacity 0.14s ease-out; }
+.rs-rig.show { transform: translate(-50%, 0); opacity: 1; transition: transform 0.32s var(--rs-spring), opacity 0.16s ease-out; }
+/* the plate: the answer flies in and stamps on, gleams when it's right, shakes and dims when it's not */
 .rs-plate { position: relative; justify-self: center; min-width: 0; max-width: 100%; height: 50px; padding: 13px 12px 0; overflow: hidden; text-align: center;
   background: linear-gradient(#fbfaff, #dcd8ec); border: 3px solid #111; box-shadow: 0 0 0 2px var(--pc, #fff), 0 4px 0 #000; color: #120a2a; }
 .rs-plate::before { content: "VROOMILLION"; position: absolute; top: 2px; left: 0; right: 0; font: 7px var(--font-title); letter-spacing: 0.2em; color: var(--pc, #7a6fb0); }
+.rs-plate::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, #8f8aa8 0 2px, transparent 2.5px) left 4px center / 6px 6px no-repeat, radial-gradient(circle, #8f8aa8 0 2px, transparent 2.5px) right 4px center / 6px 6px no-repeat; }
 .rs-plate b { display: block; max-width: 200px; overflow: hidden; font: 17px/1.1 var(--font-title); font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
-.rs-plate.land { animation: rs-land 0.32s cubic-bezier(0.2, 1.4, 0.4, 1); }
-@keyframes rs-land { 0% { transform: translateY(60px) scale(0.6) rotate(-6deg); opacity: 0; } 60% { transform: translateY(-4px) scale(1.06); opacity: 1; } 100% { transform: none; } }
-.rs-plate.good { animation: rs-good 0.35s ease-out; }
-@keyframes rs-good { 40% { transform: scale(1.08); } }
-.rs-plate.bad { animation: rs-bad 0.45s steps(6); filter: grayscale(0.7) brightness(0.8); }
-@keyframes rs-bad { 25% { transform: translateX(-6px) rotate(-3deg); } 50% { transform: translateX(6px) rotate(3deg); } 75% { transform: translateX(-3px) rotate(-1deg); } }
+.rs-plate.blank b { opacity: 0; }
+.rs-plate.stamp { animation: rs-thud 0.26s var(--rs-out); }
+.rs-plate.stamp b { animation: rs-stamp 0.26s var(--rs-out) both; }
+@keyframes rs-thud { 30% { transform: translateY(3px) scale(0.985); } 100% { transform: none; } }
+@keyframes rs-stamp { from { transform: scale(1.4); opacity: 0; } 50% { opacity: 1; } to { transform: none; opacity: 1; } }
+.rs-gloss, .rs-veil { position: absolute; inset: 0; pointer-events: none; }
+.rs-gloss { background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.85) 50%, transparent 62%); transform: translateX(-120%); }
+.rs-veil { background: rgba(70, 0, 24, 0.5); opacity: 0; transition: opacity 0.2s ease-out; }
+.rs-plate.good { animation: rs-good 0.42s var(--rs-out); }
+.rs-plate.good .rs-gloss { animation: rs-gloss 0.5s var(--rs-out); }
+@keyframes rs-good { 35% { transform: scale(1.07); } 65% { transform: scale(0.99); } 100% { transform: none; } }
+@keyframes rs-gloss { to { transform: translateX(120%); } }
+.rs-plate.bad { animation: rs-bad 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+.rs-plate.bad .rs-veil { opacity: 1; }
+@keyframes rs-bad { 15% { transform: translateX(-6px) rotate(-2deg); } 35% { transform: translateX(5px) rotate(1.5deg); } 55% { transform: translateX(-3px) rotate(-0.8deg); } 75% { transform: translateX(2px); } 100% { transform: none; } }
 .rs-tach { position: relative; width: 96px; height: 96px; margin: -34px 0 -8px; } /* the checking tach (js/revshift.js), the same gauge the dive grows */
 .rs-tach canvas { display: block; width: 100%; height: 100%; }
-
-@keyframes rs-final { 50% { transform: scale(1.12); } }
 .ring.paused .ring-fg { stroke: #ffb02e; }
-/* with the phone keyboard up there's little room: a slimmer rig, no ladder */
+/* with the phone keyboard up there's little room: a slimmer rig */
 body.kb .rs-rig { height: 52px; padding: 4px 8px; gap: 8px; }
-
 body.kb .rs-plate { height: 40px; padding-top: 11px; }
 body.kb .rs-plate b { font-size: 14px; }
 body.kb .rs-tach { width: 62px; height: 62px; margin: -14px 0 -6px; }
-
-/* the full reveal (solo road races): the answer flies to the plate, a distance readout on the ladder, then
-   over the road a flash, letterbox bars, gear callouts, the background effects and the tier's road sign */
-.rs-flyer { position: fixed; z-index: 60; pointer-events: none; font: 17px var(--font-body, system-ui); color: #fff; white-space: nowrap; transition: transform 0.28s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.28s; }
-#answer.rs-lifted { color: transparent; }
-
-.stage #scene, .stage #scene-hi { transform-origin: 50% 62%; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); }
-
-@keyframes rs-kick { 33% { transform: translate(-3px, 2px); } 66% { transform: translate(3px, -1px); } }
-
-@keyframes rs-streak { to { transform: translateY(40px); } }
-
-@keyframes rs-flash { 0% { opacity: 0.85; } 100% { opacity: 0; } }
-
-@keyframes rs-callout { 0% { opacity: 0; transform: translateX(120px); } 18% { opacity: 1; transform: translateX(0); } 72% { opacity: 1; transform: translateX(-10px); } 100% { opacity: 0; transform: translateX(-140px); } }
-
-@keyframes rs-spark { to { transform: translate(var(--x), var(--y)); opacity: 0; } }
-
-@keyframes rs-spin { to { transform: rotate(360deg); } }
-
-@keyframes rs-drop { 0% { transform: translateY(-300px) rotate(0); } 38% { transform: translateY(8px) rotate(-7deg); } 56% { transform: translateY(0) rotate(5deg); } 72% { transform: rotate(-2.5deg); } 86% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
-
-@keyframes rs-shine { to { transform: translateX(120%); } }
-
-@keyframes rs-flip { 0% { opacity: 0; transform: rotateX(90deg) translateY(-6px); } 100% { opacity: 1; transform: none; } }
-
-@keyframes rs-chase { to { background-position: 16px 0, -8px 100%; } }
-
-@keyframes rs-neon { 0% { opacity: 0; } 20% { opacity: 1; } 35% { opacity: 0.2; } 55% { opacity: 1; } 70% { opacity: 0.5; } 100% { opacity: 1; } }
-
-@keyframes rs-throb { 50% { filter: brightness(1.18); } }
+/* the answer flies from the input to the plate (js/revshift.js); the typed text hides while its copy is in the air, then fades back */
+.rs-flyer { position: fixed; z-index: 60; pointer-events: none; white-space: nowrap; line-height: 1; transform: translateY(-50%); }
+#s-race #answer.rs-lifted { color: transparent; transition: none; }
+#s-race #answer.rs-unlift { transition: color 0.4s ease-out; }
 /* during the reveal the answer box waits (the rig stays up) and the race's tips step aside */
 #s-race .answer-zone:has(.rs-rig.show) :is(.turn, .feedback:not(.bad):not(.checking)) { opacity: 0; }
 /* during the reveal only the rig shows: the answer box, clock, GO and SKIP step out of the way */
 #s-race .answer-zone.rs-busy .answer-row, #s-race .answer-zone.rs-busy .timer, #s-race .answer-zone.rs-busy .turn, #s-race .answer-zone.rs-busy .feedback { opacity: 0; visibility: hidden; pointer-events: none; }
-
-html[data-season="xmas"] .rs-rig { background: rgba(5, 20, 11, 0.92); border-color: #ffd23a; }
-@media (prefers-reduced-motion: reduce) { .rs-plate.land, .rs-plate.good, .rs-plate.bad { animation: none; }  }
+html[data-season="xmas"] .rs-rig { background: rgba(5, 20, 11, 0.94); border-color: #ffd23a; }
+/* reduced motion: opacity only (the rig fades, the plate just appears; the needle is critically damped in js/revshift.js) */
+@media (prefers-reduced-motion: reduce) {
+  .rs-rig, .rs-rig.show { transform: translate(-50%, 0); transition: opacity 0.2s ease-out; }
+  .rs-plate.stamp, .rs-plate.stamp b, .rs-plate.good, .rs-plate.good .rs-gloss, .rs-plate.bad { animation: none; }
+}
 .admin-approve { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .admin-actions.row .admin-approve .btn.small { width: auto; padding-left: 8px; padding-right: 8px; }
 

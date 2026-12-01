@@ -29,6 +29,7 @@ SKINS.geo = {
 };
 // BOX OFFICE: a projector reel, spokes in the hub and film running round the rim
 SKINS.film = {
+  animated: true, // its reel turns, so the checking tach redraws the whole face each frame
   name: "REEL", rim: "#3a2a12", rim2: "#8a6a2a", face: "#140d05", tick: "#d8b878", needle: "#ff3b5c", ink: "#fff1d0",
   decor(g, cx, cy, R, t = 0) {
     g.fillStyle = "#0a0602";

@@ -43,7 +43,15 @@ function arcText(g, text, cx, cy, r, a, px, fill, maxArc = Infinity) {
 }
 
 // The gauge: rim, face, the five bands (lit[b] 0..1), labels, ticks, the needle at v, the gear and plate.
+// It's two halves so a small, mostly still gauge (the checking tach) can cache the face and redraw only the needle:
+// drawFace = everything up to the plate, drawNeedle = the needle, hub, cracks and the glint on the glass.
+// Optional: s.gearPop (scale of the gear number, 1 = none), s.plateA (the plate's opacity, 1 = solid).
 export function drawGauge(g, cx, cy, R, s) {
+  drawFace(g, cx, cy, R, s);
+  drawNeedle(g, cx, cy, R, s);
+}
+
+export function drawFace(g, cx, cy, R, s) {
   const sk = s.skin, labels = s.labels;
   g.save();
   // rim and face
@@ -82,15 +90,26 @@ export function drawGauge(g, cx, cy, R, s) {
   }
   // the gear, the scale's name, the plate with the answer in the gap at the bottom
   g.textAlign = "center"; g.textBaseline = "middle";
-  g.font = font(R * 0.2); inked(g, String(s.gear), cx, cy + R * 0.33, s.band ? TIER_HEX[s.band] : sk.ink, "#0b0618", R * 0.03);
+  const gp = s.gearPop || 1, gy = cy + R * 0.33;
+  g.save(); g.translate(cx, gy); g.scale(gp, gp); g.translate(-cx, -gy);
+  g.font = font(R * 0.2); inked(g, String(s.gear), cx, gy, s.band ? TIER_HEX[s.band] : sk.ink, "#0b0618", R * 0.03);
+  g.restore();
   g.font = body(R * 0.06); g.fillStyle = sk.tick; g.fillText(sk.name, cx, cy + R * 0.48);
   if (s.plate) {
+    g.save(); g.globalAlpha *= s.plateA ?? 1;
     g.font = font(clamp(R * 0.085, 9, 20));
     const w = Math.min(R * 1.5, g.measureText(s.plate).width + R * 0.2), h = R * 0.17, py = cy + R * 0.8;
     g.fillStyle = "#f4f0ff"; g.fillRect(cx - w / 2, py - h / 2, w, h);
     g.strokeStyle = "#0b0618"; g.lineWidth = Math.max(2, R * 0.02); g.strokeRect(cx - w / 2, py - h / 2, w, h);
     g.fillStyle = "#0b0618"; g.fillText(s.plate, cx, py + 1, w - R * 0.08);
+    g.restore();
   }
+  g.restore();
+}
+
+export function drawNeedle(g, cx, cy, R, s) {
+  const sk = s.skin;
+  g.save();
   // the needle
   const a = ang(s.v);
   g.strokeStyle = "rgba(0,0,0,0.45)"; g.lineWidth = R * 0.05; g.lineCap = "round";
@@ -155,7 +174,7 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
     }
     if (R0) {
       const dt = Math.min(0.05, (now - R0.last) / 1000);
-      R0.last = now;
+      R0.last = now; R0.dt = dt;
       if (!R0.o.alive()) { finish(); return; }
       if (!R0.done) R0.t += dt;
       else R0.flash += dt;
@@ -163,7 +182,7 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
       const t = Math.min(R0.t, tl.end);
       // the beats, each once (a skip jumps over the clicks, never the stamp or the launch)
       for (const c of tl.clicks) if (!c.fired && t >= c.at) { c.fired = true; if (!R0.skipped) { o.onClick?.(c.band); R0.kick = 0.09; } }
-      if (!R0.stamped && t >= tl.stampAt) { R0.stamped = true; R0.stampT = R0.t; o.onStamp?.(); if (fx === 5 && !R0.calm) { R0.cracks = makeCracks(needleAt(tl, fx, tl.end)); R0.kick = 0.25; } }
+      if (!R0.stamped && t >= tl.stampAt) { R0.stamped = true; R0.stampT = R0.t; o.onStamp?.(); R0.kick = fx >= 4 ? 0.2 : 0.12; if (fx === 5 && !R0.calm) { R0.cracks = makeCracks(needleAt(tl, fx, tl.end)); R0.kick = 0.25; } }
       if (!R0.done && R0.t >= tl.end) { R0.done = true; R0.flash = 0; o.onLaunch?.(); R0.resolve(); }
       draw(R0, t, W, H);
       if (R0.done && R0.flash > 0.24) endRun();
@@ -172,58 +191,106 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
   }
   const kickLoop = () => { cv.classList.add("on"); if (!raf) raf = requestAnimationFrame(frame); };
 
+  // One frame of the dive. Everything that moves eases or springs (band lights, the gear number, the needle's
+  // last bit of ring, the stamp, the shake) and runs on elapsed time, so it looks the same at 60 and 120 fps.
   function draw(R0, t, W, H) {
-    const { o, tl, fx, calm } = R0;
-    const col = TIER_HEX[fx];
-    if (!R0.done) {
-      // dive in: from the checking tach (or the middle) to a big dial
-      const d = calm ? 1 : easeOut(tl.dive ? R0.t / tl.dive : 1);
-      const R1 = Math.min(W * 0.42, H * 0.3), cx1 = W / 2, cy1 = H * 0.46;
-      const f = o.from;
-      const cx0 = f ? f.x + f.width / 2 : cx1, cy0 = f ? f.y + f.height / 2 : cy1, Rs = f ? Math.max(12, f.height * 0.55) : R1 * 0.3;
-      let cx = cx0 + (cx1 - cx0) * d, cy = cy0 + (cy1 - cy0) * d;
-      const R = Rs + (R1 - Rs) * d;
-      if (R0.kick > 0 && !calm) { R0.kick -= 1 / 60; cx += (Math.random() - 0.5) * R * 0.05; cy += (Math.random() - 0.5) * R * 0.05; }
-      g.globalAlpha = calm ? clamp(R0.t / 0.15, 0, 1) : 1;
-      g.fillStyle = `rgba(6,3,14,${0.62 * d})`; g.fillRect(0, 0, W, H);
-      // light spilling from the lit band behind the dial
-      const v = needleAt(tl, fx, t, { calm });
-      const band = Math.min(fx, Math.max(0, Math.floor((v - BAND_LO) / BAND_W) + 1));
-      if (band && !R0.lite) {
-        const gr = g.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 2);
-        gr.addColorStop(0, mix("#000000", TIER_HEX[band], 0.5).replace("rgb", "rgba").replace(")", ",0.55)")); gr.addColorStop(1, "rgba(0,0,0,0)");
-        g.fillStyle = gr; g.fillRect(0, 0, W, H);
-      }
-      const lit = [0, 0, 0, 0, 0, 0];
-      for (let b = 1; b <= 5; b++) if (v >= BAND_LO + (b - 1) * BAND_W) lit[b] = b === band ? 1 : 0.55;
-      if (R0.stamped) for (let b = 1; b < fx; b++) lit[b] = 0.4;
-      const faking = tl.fake && t >= tl.fake.at && t < tl.surge.at;
-      const gear = band ? String(band) : "N";
-      drawGauge(g, cx, cy, R, { skin: R0.skin, labels: R0.labels, lit, band, v, gear, plate: o.plate, t: R0.t, rainbow: R0.stamped && fx === 5 ? 1 : 0, cracks: R0.cracks, lite: R0.lite });
-      // the fake-out: FAST LANE starts to stamp... then it's swept away
-      if (faking && !calm) {
-        const k = (t - tl.fake.at) / tl.fake.dur;
-        g.globalAlpha = 0.5 * Math.sin(Math.PI * Math.min(1, k * 1.4));
-        stamp(cx, cy, R, 3, "", "", "", 0.85);
-        g.globalAlpha = 1;
-      }
-      if (R0.stamped) {
-        const k = clamp((R0.t - R0.stampT) / 0.14, 0, 1);
-        const sc = calm ? 1 : 1.7 - 0.7 * easeOut(k);
-        g.globalAlpha = calm ? k : 1;
-        stamp(cx, cy, R, fx, o.title, o.rarity, o.metres, sc, o.half);
-        g.globalAlpha = 1;
-      }
-      g.globalAlpha = 1;
-    } else {
-      // the white-out: a flash in the band's colour, fading as the boost takes over
-      const k = clamp(R0.flash / 0.24, 0, 1);
-      g.fillStyle = mix(col, "#ffffff", 0.55); g.globalAlpha = (1 - k) * (calm ? 0.35 : 0.9); g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+    if (!R0.done) return drawDial(R0, t, W, H, 1);
+    // the white-out: a flash in the band's colour that drops away fast, then the boost takes over
+    const k = clamp(R0.flash / 0.24, 0, 1);
+    if (R0.calm) drawDial(R0, R0.tl.end, W, H, 1 - k); // reduced motion: the dial fades out instead of cutting
+    g.fillStyle = mix(TIER_HEX[R0.fx], "#ffffff", 0.55); g.globalAlpha = (1 - k) ** 2 * (R0.calm ? 0.35 : 0.9); g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+  }
+
+  function drawDial(R0, t, W, H, fade) {
+    const { o, tl, fx, calm } = R0, dt = R0.dt, col = TIER_HEX[fx];
+    const A = (calm ? clamp(R0.t / 0.15, 0, 1) : 1) * fade;
+    // dive in: from the checking tach (or the middle) to a big dial. It starts exactly the tach's size so nothing pops.
+    const d = calm ? 1 : easeOut(tl.dive ? R0.t / tl.dive : 1);
+    const R1 = Math.min(W * 0.42, H * 0.3), cx1 = W / 2, cy1 = H * 0.46;
+    const f = o.from;
+    const cx0 = f ? f.x + f.width / 2 : cx1, cy0 = f ? f.y + f.height / 2 : cy1, Rs = f ? Math.max(12, Math.min(f.width, f.height) * 0.42) : R1 * 0.3;
+    let cx = cx0 + (cx1 - cx0) * d, cy = cy0 + (cy1 - cy0) * d;
+    const R = Rs + (R1 - Rs) * d;
+    // a shake: an energy that decays, a fixed wobble (no random jitter), so it never looks different per frame rate
+    if (R0.kick > 0.002) {
+      if (!calm) { const a = Math.min(0.06, R0.kick * 0.4) * R; cx += Math.sin(R0.t * 83) * a; cy += Math.sin(R0.t * 61 + 1.3) * a * 0.8; }
+      R0.kick *= Math.exp(-dt * 14);
     }
+    g.globalAlpha = A;
+    g.fillStyle = `rgba(6,3,14,${0.62 * d})`; g.fillRect(0, 0, W, H);
+    // light spilling from the lit band behind the dial
+    let v = needleAt(tl, fx, t, { calm });
+    const band = Math.min(fx, Math.max(0, Math.floor((v - BAND_LO) / BAND_W) + 1));
+    if (band && !R0.lite) {
+      const gr = g.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 2);
+      gr.addColorStop(0, mix("#000000", TIER_HEX[band], 0.5).replace("rgb", "rgba").replace(")", ",0.55)")); gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    }
+    // a band's light eases up (and down) instead of switching
+    const want = [0, 0, 0, 0, 0, 0];
+    for (let b = 1; b <= 5; b++) if (v >= BAND_LO + (b - 1) * BAND_W) want[b] = b === band ? 1 : 0.55;
+    if (R0.stamped) for (let b = 1; b < fx; b++) want[b] = 0.4;
+    const ease = Math.min(1, dt * 16);
+    for (let b = 1; b <= 5; b++) R0.lit[b] += (want[b] - R0.lit[b]) * ease;
+    // the gear number pops each time it changes
+    const gear = band ? String(band) : "N";
+    if (gear !== R0.gear) { R0.gear = gear; R0.gearAt = R0.t; }
+    const gearPop = calm ? 1 : 1 + 0.45 * Math.exp(-(R0.t - R0.gearAt) / 0.07);
+    // follow-through: once it arrives the needle rings a little (a slam into the redline bounces back)
+    if (!calm) {
+      const settle = tl.surge ? tl.surge.at + tl.surge.dur : tl.climbEnd;
+      if (t > settle) { const q = t - settle; v += (fx >= 5 ? -0.035 : 0.02) * Math.exp(-9 * q) * Math.sin(24 * q); }
+    }
+    drawGauge(g, cx, cy, R, { skin: R0.skin, labels: R0.labels, lit: R0.lit, band, v: clamp(v, 0, 1.05), gear, gearPop, plate: o.plate, plateA: calm ? 1 : d, t: R0.t, rainbow: R0.stamped && fx === 5 ? 1 : 0, cracks: R0.cracks, lite: R0.lite });
+    // the fake-out: FAST LANE starts to stamp... then it's swept away
+    const faking = tl.fake && t >= tl.fake.at && t < tl.surge.at;
+    if (faking && !calm) {
+      const k = (t - tl.fake.at) / tl.fake.dur;
+      g.globalAlpha = A * 0.5 * Math.sin(Math.PI * Math.min(1, k * 1.4));
+      stamp(cx, cy, R, 3, "", "", "", 0.85);
+    }
+    if (R0.stamped) {
+      const q = R0.t - R0.stampT;
+      // the stamp slams in with a spring (a little under, a little over, settled), a ring shoots out of it
+      const sc = calm ? 1 : 1 + 0.7 * Math.exp(-14 * q) * Math.cos(20 * q);
+      g.globalAlpha = A * (calm ? clamp(q / 0.14, 0, 1) : clamp(q / 0.05, 0, 1));
+      stamp(cx, cy, R, fx, o.title, o.rarity, countUp(o.metres, calm ? 1 : easeOut(q / 0.4)), sc, o.half, o.metres);
+      if (!calm && q < 0.45) {
+        const rk = q / 0.45;
+        g.globalAlpha = A * 0.8 * (1 - rk); g.strokeStyle = col; g.lineWidth = Math.max(2, R * 0.06 * (1 - rk));
+        g.beginPath(); g.arc(cx, cy - R * 0.06, R * (0.9 + 1.3 * easeOut(rk)), 0, Math.PI * 2); g.stroke();
+      }
+      if (!R0.sparked) { R0.sparked = true; if (!calm && !R0.lite) R0.parts = sparks(5 + fx * 5, col); }
+      if (R0.parts?.length) {
+        for (const p of R0.parts) {
+          p.life += dt; p.vy += 2.6 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          const k = p.life / p.max;
+          if (k >= 1) continue;
+          const sz = Math.max(2, p.s * R * (1 - k * 0.5));
+          g.globalAlpha = A * (1 - k); g.fillStyle = p.c; g.fillRect(cx + p.x * R - sz / 2, cy + p.y * R - sz / 2, sz, sz);
+        }
+        R0.parts = R0.parts.filter((p) => p.life < p.max);
+      }
+    }
+    g.globalAlpha = 1;
+  }
+
+  // sparks off the stamp, in dial radii (so they scale with it): out fast, then gravity pulls them down
+  function sparks(n, hex) {
+    return Array.from({ length: n }, () => {
+      const a = Math.random() * Math.PI * 2, sp = 0.7 + Math.random() * 1.5;
+      return { x: 0, y: -0.06, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.8 - 0.5, life: 0, max: 0.6 + Math.random() * 0.5, s: 0.02 + Math.random() * 0.03, c: Math.random() < 0.3 ? "#ffffff" : hex };
+    });
+  }
+  // "+720 M" counting up from 0 (k 0..1): the digits change, the text keeps its place (stamp() lays it out from the full width)
+  function countUp(str, k) {
+    const m = /^(\+?)([\d,]+)(.*)$/.exec(str || "");
+    if (!m || k >= 1) return str;
+    return m[1] + Math.round(parseInt(m[2].replace(/,/g, ""), 10) * k).toLocaleString("en-US") + m[3];
   }
 
   // the band's name, huge, across the middle of the dial
-  function stamp(cx, cy, R, fx, title, rarity, metres, sc = 1, half = false) {
+  function stamp(cx, cy, R, fx, title, rarity, metres, sc = 1, half = false, metresFull = metres) {
     const col = TIER_HEX[fx];
     const text = title || ["", "TRAFFIC JAM", "CRUISING", "FAST LANE", "TURBO", "ONE IN A VROOMILLION"][fx];
     g.save(); g.translate(cx, cy - R * 0.06); g.scale(sc, sc);
@@ -241,7 +308,9 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
     if (rarity) {
       g.font = body(Math.max(10, px * 0.42));
       g.fillStyle = "#ffffff";
-      g.fillText(rarity + (metres ? "  ·  " + metres : ""), 0, px * 0.95);
+      const line = rarity + (metres ? "  ·  " + metres : ""), full = rarity + (metresFull ? "  ·  " + metresFull : "");
+      if (line === full) g.fillText(line, 0, px * 0.95);
+      else { g.textAlign = "left"; g.fillText(line, -g.measureText(full).width / 2, px * 0.95); g.textAlign = "center"; } // counting up: pinned to where the full line sits
     }
     if (half) { g.font = body(Math.max(9, px * 0.32)); g.fillStyle = "#ffb3b3"; g.fillText("SAID SECOND · HALF", 0, px * 1.5); }
     g.restore();
@@ -291,7 +360,8 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
         o: { alive: () => true, ...opts, plate: String(opts.answer || "").toUpperCase().slice(0, 22) },
         tl: { ...tl, clicks: tl.clicks.map((c) => ({ ...c })) },
         fx, calm, lite: !!sc?.lite, skin: skinFor(opts.skin), labels: bandLabels(!!opts.crazy),
-        t: 0, last: performance.now(), done: false, stamped: false, flash: 0, kick: 0, resolve,
+        t: 0, last: performance.now(), dt: 0, done: false, stamped: false, flash: 0, kick: 0, resolve,
+        lit: [0, 0, 0, 0, 0, 0], gear: "N", gearAt: -9, parts: null, sparked: false,
         armed: performance.now() + 250,
       };
       addEventListener("pointerdown", onTap, true);
