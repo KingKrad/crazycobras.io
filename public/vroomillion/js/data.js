@@ -2,6 +2,7 @@
 //   [0] TRAFFIC  [1] CRUISING  [2] FAST LANE  [3] DEEP CUT  [4] ONE IN A VROOMILLION
 // "a|b" means b is an accepted alias of a (a is what gets displayed).
 // VROOMILLION lists are deliberately short and hand-picked; everything else obscure is a DEEP CUT.
+// (In play only ONE answer a prompt is a Vroomillion, its rarest: see rankedLists in logic.js. The others score DEEP CUT.)
 // deck: "car" = GEARHEAD mode only, "both" = CLASSIC and GEARHEAD, missing = CLASSIC only.
 
 import { POP_QUESTIONS } from "./data-pop.js";

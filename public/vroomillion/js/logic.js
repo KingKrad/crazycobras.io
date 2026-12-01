@@ -214,6 +214,15 @@ export const canRace = (save, today, kind = {}, freePlay = FREE_PLAY) =>
   freePlay || !!save.unlimited || (!!kind.daily && kind.daily <= DAILY_RACES && !(kind.daily in dailyDone(save, today)));
 export const markDaily = (save, today, n, metres = 0) => ({ day: today, done: { ...dailyDone(save, today), [n]: Math.round(metres) } });
 
+// The post-race offer, in the player's own numbers: how many more races like the one they just finished it takes
+// to afford a car they want (the prize that race paid, against what the car costs and the cash they have).
+// null when there is nothing to say: already affordable, no prize, or so far off that a count would only discourage.
+export function racesToAfford(price, cash, prize, max = 60) {
+  if (!(price > cash) || !(prize > 0)) return null;
+  const n = Math.ceil((price - cash) / prize);
+  return n <= max ? n : null;
+}
+
 // "a" or "an" by the sound of what follows, for showing a prompt (the catalog's own wording is kept as
 // it is, as an answer file's name comes from it): "an NFL team", "a US state", "a one-hit wonder".
 const SAID_AS_A_WORD = new Set(["NASCAR", "UNESCO", "LEGO", "SZA", "NATO", "NASA", "FIFA", "UEFA", "OPEC", "SWAT", "SCUBA", "NERF"]);
@@ -247,6 +256,39 @@ export function normalize(s) {
     .replace(/\s+/g, " ");
 }
 
+// ONE IN A VROOMILLION: every prompt has exactly one, the rarest answer it accepts. The lists run most
+// obvious first, so that is the last answer of the rarest list that has any. Any other answer a list had
+// down as a Vroomillion is a TURBO (tier 4) instead, and a prompt with no Vroomillion list yet promotes its
+// own rarest answer. Worked out here, once per answer list, so every place that reads a prompt's lists
+// (judging, the results peek, the rare-answer hint) agrees and the answer files stay as they were built.
+const rankedCache = new WeakMap();
+export function rankedLists(lists) {
+  if (!Array.isArray(lists)) return [[], [], [], [], []];
+  const hit = rankedCache.get(lists);
+  if (hit) return hit;
+  const out = [0, 1, 2, 3, 4].map((i) => [...(lists[i] || [])]);
+  let top = 4;
+  while (top >= 0 && !out[top].length) top--;
+  // (a prompt whose answers are all TRAFFIC has nothing rare to promote)
+  if (top >= 1) {
+    const one = out[top].pop();
+    if (top === 4) out[3].push(...out[4]);
+    out[4] = [one];
+  }
+  rankedCache.set(lists, out);
+  return out;
+}
+
+// What an answer the live check found (not on any list) scores: its place by how widely covered it is, on the
+// prompt's own scale, or the tier the admin approved it at. Never ONE IN A VROOMILLION: that is only the
+// prompt's one listed answer, so an answer found online is at most TURBO.
+export function onlineTier(hit) {
+  if (Number.isInteger(hit.tier) && hit.tier >= 1 && hit.tier <= 4) return hit.tier; // approved on the admin screen
+  const [t2, t3] = Array.isArray(hit.tiers) ? hit.tiers : [70, 25];
+  return hit.n >= t2 ? 2 : hit.n >= t3 ? 3 : 4;
+}
+const NOT_TOP = (hit) => (hit.tier > 4 ? { ...hit, tier: 4 } : hit); // the long tail never reaches tier 5
+
 // Map of normalized answer -> { tier (1..5), display }. If an answer appears twice,
 // the more common tier wins, so a typo in the data can never over-reward.
 // An answer's other names ("melon|cantaloupe|honeydew") show as the one you meant, unless it's just a
@@ -266,7 +308,7 @@ export function buildIndex(question) {
   index.cats = new Set(said.flatMap((w) => [w, w.replace(/s$/, ""), w + "s", w === "flavour" ? "flavor" : w === "flavor" ? "flavour" : w, w === "colour" ? "color" : w]));
   if (index.cats.has("dessert")) ["cake", "pie", "cookie", "biscuit"].forEach((w) => index.cats.add(w));
   if (index.cats.has("drink") || index.cats.has("cocktail")) ["drink", "cocktail"].forEach((w) => index.cats.add(w));
-  question.a.forEach((list, i) => {
+  rankedLists(question.a).forEach((list, i) => {
     list.forEach((entry, pos) => {
       const forms = entry.split("|");
       // the lists run most obvious first: the first two are CRAZY MODE's jackpot answers
@@ -454,7 +496,8 @@ export function judge(index, raw) {
       if (tail.length < 2) continue;
       if (!letterOk || !plainPrefix(index, ws.slice(0, i))) continue; // "dung beetle" isn't a kind of VW Beetle
       const hit = lookup(index, tail, false);
-      if (hit) return { ...hit, key: normalize(hit.display), display: String(raw).trim().replace(/\s+/g, " ").slice(0, 40) };
+      // (not the answer itself, so never ONE IN A VROOMILLION: "red araza" is a TURBO at most)
+      if (hit) return NOT_TOP({ ...hit, key: normalize(hit.display), display: String(raw).trim().replace(/\s+/g, " ").slice(0, 40) });
     }
   }
   // The long tail (deep.js): every matching thing on Wikidata. Exact names only, never autocorrected to,
@@ -462,7 +505,7 @@ export function judge(index, raw) {
   if (index.deep) {
     for (const k of [key, trimmed.join(" "), key.endsWith("s") ? key.slice(0, -1) : null]) {
       const hit = k && index.deep.get(k);
-      if (hit && !(index.letter && normalize(hit.display)[0] !== index.letter)) return modifierCap(index, k, { ...hit, key: normalize(hit.display), deep: true });
+      if (hit && !(index.letter && normalize(hit.display)[0] !== index.letter)) return modifierCap(index, k, NOT_TOP({ ...hit, key: normalize(hit.display), deep: true }));
     }
   }
   // Autocorrect: snap to the closest real answer. On a tie, pick the more common one.
@@ -517,7 +560,7 @@ function deepTypo(index, key) {
     const d = editDistance(key, cand, max, 1);
     if (d <= max && (!best || d < best.d || (d === best.d && hit.tier < best.hit.tier))) best = { d, hit };
   }
-  return best && best.hit;
+  return best && NOT_TOP(best.hit);
 }
 
 // Words too common to point at one answer on their own.
@@ -637,11 +680,11 @@ export function soloPayout(distance, car, tiers) {
   return { base, bonus, total: base + bonus, rate };
 }
 
-// A rare-but-not-top answer to show after a round (never a Vroomillion answer).
+// A rare-but-not-top answer to show after a round (never the Vroomillion answer).
 // With the prompt's index, only one that really scores its tier (modifierCap can score it lower).
 export function exampleAnswer(question, tier = 4, rng = Math.random, index = null) {
   for (let t = tier; t >= 1; t--) {
-    const list = question.a[t - 1] || [];
+    const list = rankedLists(question.a)[t - 1] || [];
     const start = list.length ? Math.floor(rng() * list.length) : 0;
     for (let k = 0; k < Math.min(list.length, 12); k++) {
       const pick = list[(start + k) % list.length].split("|")[0];

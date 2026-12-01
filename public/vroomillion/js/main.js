@@ -1,7 +1,7 @@
 import { CARS, CLASSES, GIFT_CARS, EVENT_CARS, carById, carSprite, painted, paintsFor, rarityOf, rarityClass, RARITIES, COLLECTION, PREMIUM, premiumFor, fairCar } from "./cars.js";
 import {
-  TIERS, ROUNDS, ANSWER_SECONDS, buildIndex, judge, metresFor, applyFenderBender, effectTier, EQUAL_CAR, CRAZY_METRES, tossWinner, roundMetres,
-  payout, soloPayout, exampleAnswer, article, withArticle,
+  TIERS, ROUNDS, ANSWER_SECONDS, buildIndex, judge, rankedLists, onlineTier, metresFor, applyFenderBender, effectTier, EQUAL_CAR, CRAZY_METRES, tossWinner, roundMetres,
+  payout, soloPayout, exampleAnswer, article, withArticle, racesToAfford,
   dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
@@ -916,13 +916,28 @@ async function logOut() {
 // distance, so it isn't buried under the answers. (A themed mode's race sells that mode instead.)
 const keepRacingShown = () => !FREE_PLAY && !unlimitedNow() && !!race && !race.themed && !race.online && !nextDaily(save, dday())
   && !canRace(me(), dayKey(), { mode: race.solo ? "solo" : "versus", deck: save.deck });
-function keepRacingCard() {
+// What a free player gets for the $5, in plain words (the same list the paywall shows)
+const UNLIMITED_PERKS = ["Race as much as you like, every day", "Every race type: CLASSIC, GEARHEAD, HARD MODE and 2 players"];
+// The cheapest car this player can't afford yet, and how many races like the one they just ran it would take:
+// their own cash, that race's prize and the car's price, so the offer says what the $5 is for
+function keepRacingGoal(prize) {
+  const want = COLLECTION.filter((c) => c.price > 0 && !c.exclusive && !save.owned.includes(c.id) && dealPrice(c) > save.cash).sort((a, b) => dealPrice(a) - dealPrice(b))[0];
+  const races = want && racesToAfford(dealPrice(want), save.cash, prize);
+  if (!races) return null;
+  const price = dealPrice(want);
+  return h("div", { class: "kr-goal" },
+    h("div", { class: "kr-line", text: `That race paid ${money(prize)}. You're ${money(price - save.cash)} short of the ${want.name} (${money(price)}): ${races === 1 ? "one more race" : `about ${races} more races`} like that.` }),
+    h("div", { class: "kr-line kr-sub", text: `Free players get one race a day, so ${races === 1 ? "that's tomorrow" : `that's about ${races} days`}. With Unlimited you can race ${races === 1 ? "it" : "them"} now.` }));
+}
+function keepRacingCard(prize = 0) {
   if (!keepRacingShown()) return null;
   return h("div", { class: "keep-racing" },
     h("div", { class: "kr-kicker", text: "THAT WAS TODAY'S FREE RACE" }),
-    h("div", { class: "kr-line", text: "Want another? Go Unlimited and race as much as you like, every day." }),
+    keepRacingGoal(prize) || h("div", { class: "kr-line", text: "Want another? Go Unlimited and race as much as you like, every day." }),
+    h("ul", { class: "kr-perks" }, ...UNLIMITED_PERKS.map((t) => h("li", { text: t }))),
     h("button", { class: "btn big unlock-cta", type: "button", text: "KEEP RACING — $5", onclick: () => { audio.sfx.click(); openPaywall("used"); } }),
-    h("div", { class: "note", text: `ONE PAYMENT, YOURS FOREVER · OR COME BACK IN ${timeLeft()} FOR TOMORROW'S FREE RACE` }));
+    h("div", { class: "note", text: "$5 ONCE · NO SUBSCRIPTION · YOURS ON EVERY DEVICE" }),
+    h("div", { class: "note", text: `OR COME BACK IN ${timeLeft()} FOR TOMORROW'S FREE RACE` }));
 }
 
 let paywallReason = "used"; // "used" (no free races left) or "mode" (a mode free players don't get)
@@ -937,7 +952,7 @@ function renderPaywall() {
   const perks = $("pay-perks");
   if (perks) {
     perks.textContent = "";
-    perks.append(...["Race as much as you like, every day", "Every race type: CLASSIC, GEARHEAD, HARD MODE and 2 players",
+    perks.append(...[...UNLIMITED_PERKS,
       modeOpen("xmas") ? "The CHRISTMAS mode, and a shot at Santa's sleigh" : null, modeOpen("xmas") ? "Santa visits with presents twice as often" : null,
       "Pay once, keep it forever, on every device"].filter(Boolean).map((t) => h("li", { text: t })));
   }
@@ -1308,7 +1323,7 @@ function sendRoundStats() {
 // COMMON up to ONE IN A VROOMILLION, with the tier you landed in marked.
 const PEEK_SHOWN = 8; // answers listed per rarity
 function rarityPeek(row, q, mine) {
-  const lists = q?.a || [];
+  const lists = rankedLists(q?.a);
   if (!lists.some((l) => l?.length)) return row;
   const btn = h("button", { class: "link peek-link", type: "button", "aria-expanded": "false", text: "SEE EVERY RARITY ▾" });
   let panel = null;
@@ -3396,12 +3411,7 @@ function reportMissed(prompt, value) {
   if (!prompt || value.trim().length < 3) return;
   fetch("/api/vroomillion/missed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt, answer: value.trim().slice(0, 60) }), keepalive: true }).catch(() => {});
 }
-// Found online = not on our lists = rare. Never a One in a Vroomillion (those are hand-picked).
-function onlineTier(hit) {
-  if (Number.isInteger(hit.tier) && hit.tier >= 1 && hit.tier <= 4) return hit.tier; // approved on the admin screen
-  const [t2, t3] = Array.isArray(hit.tiers) ? hit.tiers : [70, 25];
-  return hit.n >= t2 ? 2 : hit.n >= t3 ? 3 : 4;
-}
+// Found online = not on our lists: scored by onlineTier (logic.js), never a One in a Vroomillion.
 
 // Shows the input for one human and resolves with what they typed.
 // Only a right answer, a SKIP or the race clock running out ends the turn. The race clock (r.ms used of
@@ -4087,7 +4097,7 @@ function finish(token) {
         h("div", { class: "hud-name", text: r.name }),
         h("div", { class: "dist", text: r.result.finished ? `${r.result.prompts} PROMPT${r.result.prompts > 1 ? "S" : ""}` : race.solo || r.ms >= RACE_SECONDS * 1000 ? "DNF" : `${Math.round(race.track.length - r.dist).toLocaleString("en-US")} M SHORT` }),
         h("div", { class: "note", text: r.result.finished ? `FINISHED IN ${clockText(r.result.ms)}` + (race.track.name ? ` · ${race.track.name}` : "") : `${resultText(r.result).replace(/^DNF · /, "")}` })))),
-    keepRacingCard(),
+    keepRacingCard(pay.total + streakBonus),
     trackCard ? trackResult(trackCard) : null,
     race.themed === "xmas" && !sleighNow && !save.owned.includes(SLEIGH.id) && modeOpen("xmas") ? h("div", { class: "payout xm-progress" },
       h("div", { text: "SANTA'S SLEIGH" }),

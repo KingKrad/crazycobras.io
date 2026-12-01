@@ -4,7 +4,7 @@ import { QUESTIONS } from "../public/vroomillion/js/data.js";
 import { carById } from "../public/vroomillion/js/cars.js";
 import {
   DESTINATIONS, destinationFor, TRACKS, TRACK_LENGTH, DAILY_LENGTH, racePower, tracksFor, raceResult, compareResults, medalFor, resultText,
-  TIERS, ROUNDS, classRank, blockedBy, carReach, tunedCar, normalize, buildIndex, judge, metresFor, applyFenderBender,
+  TIERS, ROUNDS, classRank, blockedBy, carReach, tunedCar, normalize, buildIndex, judge, metresFor, applyFenderBender, rankedLists, onlineTier, racesToAfford,
   payout, soloPayout, dayKey, msUntilTomorrow, canRace, markDaily, dailyLeft, nextDaily, DAILY_RACES,
 } from "../public/vroomillion/js/logic.js";
 
@@ -30,8 +30,9 @@ test("judge ranks obvious answers low and niche answers high", () => {
   assert.equal(judge(fruit, "Apple").tier, 1);
   assert.equal(judge(fruit, "kiwi").tier, 2);
   assert.ok(judge(fruit, "durian").tier >= 2, "famous for a 'rare' fruit, so tools/rescale-rarity.mjs may move it down");
-  assert.equal(judge(fruit, "Jabuticaba").tier, 5);
-  assert.equal(judge(fruit, "jabuticba").tier, 5, "a fixed typo of a Vroomillion answer is still a Vroomillion");
+  assert.equal(judge(fruit, "Araza").tier, 5, "the prompt's one Vroomillion answer: its rarest");
+  assert.equal(judge(fruit, "arazza").tier, 5, "a fixed typo of the Vroomillion answer is still a Vroomillion");
+  assert.equal(judge(fruit, "Jabuticaba").tier, 4, "the other old Vroomillion answers are TURBO now");
   assert.equal(judge(fruit, "jabuticba").corrected, true);
   assert.equal(judge(fruit, "spanner").tier, 0);
   assert.equal(judge(fruit, "").tier, 0);
@@ -333,10 +334,11 @@ test("an answer with a word in front of a common answer is never much rarer than
 
 test("the rare-answer hint only suggests answers that really score their tier", async () => {
   const { exampleAnswer } = await import("../public/vroomillion/js/logic.js");
-  const q = { q: "Name a tree", a: [["oak", "pine"], [], [], ["huon pine", "wollemi"], []] };
+  const q = { q: "Name a tree", a: [["oak", "pine"], [], [], ["huon pine", "wollemi", "kauri"], ["bristlecone"]] };
   const idx = buildIndex(q);
   assert.equal(judge(idx, "huon pine").tier, 2, "capped by modifierCap");
-  for (let i = 0; i < 20; i++) assert.equal(exampleAnswer(q, 4, Math.random, idx), "wollemi");
+  // never the prompt's one Vroomillion answer, never one that scores lower than its tier
+  for (let i = 0; i < 30; i++) assert.ok(["wollemi", "kauri"].includes(exampleAnswer(q, 4, Math.random, idx)));
   assert.equal(exampleAnswer({ q: "x", a: [[], [], [], [], []] }, 4), "", "nothing to show when the answers didn't load");
 });
 
@@ -369,7 +371,8 @@ test("hand-picked top answers fix Wikidata-built prompts", () => {
   assert.equal(tier("Name a butterfly", "monarch"), 1);
   assert.equal(tier("Name an airport", "jfk"), 1);
   assert.equal(tier("Name a type of pancake", "blueberry"), 1);
-  assert.equal(tier("Name a US state capital", "pierre"), 5);
+  assert.equal(tier("Name a US state capital", "montpelier"), 5, "the rarest of its Vroomillion answers is the one");
+  assert.equal(tier("Name a US state capital", "pierre"), 4, "the rest of them are TURBO");
   for (const q of QUESTIONS) assert.ok(q.a.every((l) => l.length), q.q + " has an empty tier");
 });
 
@@ -858,4 +861,106 @@ test("FENDER BENDER on one screen: the same answer as the rival's to that prompt
   assert.equal(firstSaid(durian, apple).half, undefined, "a different answer");
   assert.equal(firstSaid(durian, null).half, undefined, "no rival answer");
   assert.equal(firstSaid(durian, { tier: 0, key: "durian" }).half, undefined, "the rival stalled");
+});
+
+// ---- ONE IN A VROOMILLION: exactly one per prompt, its rarest accepted answer ----
+const vroomOf = (q) => rankedLists(q.a)[4];
+const entries = (lists) => lists.flatMap((l, t) => l.map((e) => [t, e]));
+
+test("every prompt has exactly one ONE IN A VROOMILLION answer, and it is the rarest one it accepts", async () => {
+  const fs = await import("node:fs");
+  const dir = new URL("../public/vroomillion/answers/", import.meta.url);
+  const all = [...QUESTIONS, ...fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(new URL(f, dir), "utf8")))];
+  assert.ok(all.length > 4000);
+  for (const q of all) {
+    const lists = rankedLists(q.a);
+    assert.equal(lists.length, 5, q.q);
+    // (a prompt whose list is only its obvious answers has nothing rare to name: the rest is checked live)
+    const onlyObvious = q.a.slice(1).every((l) => !l.length);
+    assert.equal(lists[4].length, onlyObvious ? 0 : 1, `${q.q}: ${lists[4].length} Vroomillion answers`);
+    if (onlyObvious) continue;
+    // nothing is lost or invented: every answer is still accepted, in the same order of rarity or one tier down
+    assert.deepEqual(new Set(entries(lists).map(([, e]) => e)), new Set(entries(q.a).map(([, e]) => e)), q.q);
+    // it is the last entry of the rarest list that has anything (the lists run most obvious first)
+    const rarest = q.a.map((l) => l.at(-1)).filter(Boolean).at(-1);
+    assert.equal(lists[4][0], rarest, q.q);
+    // nobody moved up more than the one answer, nobody moved down more than one tier
+    for (const [t, e] of entries(lists)) {
+      const was = entries(q.a).filter(([, x]) => x === e).map(([w]) => w); // (an answer can be written in two tiers)
+      if (!was.includes(t)) assert.ok(e === lists[4][0] || (was.includes(4) && t === 3), `${q.q}: ${e} went ${was.map((w) => w + 1)} -> ${t + 1}`);
+    }
+  }
+});
+
+test("the rest of a prompt's old Vroomillion answers score TURBO, and only the one answer scores 5", () => {
+  const q = QUESTIONS.find((x) => x.q === "Name a fruit");
+  const idx = buildIndex(q);
+  assert.deepEqual(vroomOf(q), ["araza"]);
+  assert.equal(judge(idx, "araza").tier, 5);
+  for (const old of ["jabuticaba", "cupuacu", "keppel fruit", "safou", "grumichama"]) assert.equal(judge(idx, old).tier, 4, old);
+  assert.equal(judge(idx, "arazaa").tier, 5, "a fixed typo of that one answer is still that answer");
+  assert.equal(judge(idx, "jabuticba").tier, 4);
+});
+
+test("a prompt with no Vroomillion list yet gets its rarest accepted answer as the one", () => {
+  const q = { q: "x", a: [["a1", "a2"], ["b1", "b2"], ["c1", "c2"], ["d1", "d2", "d3"], []] };
+  const lists = rankedLists(q.a);
+  assert.deepEqual(lists, [["a1", "a2"], ["b1", "b2"], ["c1", "c2"], ["d1", "d2"], ["d3"]]);
+  assert.deepEqual(q.a[3], ["d1", "d2", "d3"], "the data itself is left alone");
+  assert.equal(rankedLists(q.a), lists, "worked out once per list");
+  const idx = buildIndex(q);
+  assert.equal(judge(idx, "d3").tier, 5);
+  assert.equal(judge(idx, "d2").tier, 4);
+  // already one: nothing moves; an empty prompt and a single list stay as they are
+  assert.deepEqual(rankedLists([["a"], ["b"], ["c"], ["d"], ["e"]]), [["a"], ["b"], ["c"], ["d"], ["e"]]);
+  assert.deepEqual(rankedLists([[], [], [], [], []]), [[], [], [], [], []]);
+  assert.deepEqual(rankedLists([["a", "b"], [], [], [], []]), [["a", "b"], [], [], [], []], "never promote an obvious answer");
+});
+
+test("Wikidata matches and answers outside the lists never earn ONE IN A VROOMILLION", () => {
+  const q = QUESTIONS.find((x) => x.q === "Name a fruit");
+  const idx = buildIndex(q);
+  // the long tail (deep/) and the live check score at most TURBO, whatever tier they claim
+  idx.deep = new Map([["zorbaberry", { tier: 5, display: "zorbaberry" }], ["quincefruit", { tier: 4, display: "quincefruit" }]]);
+  assert.equal(judge(idx, "zorbaberry").tier, 4);
+  assert.equal(judge(idx, "zorbaberri").tier, 4, "a typo of a long-tail answer too");
+  // an answer made by putting words in front of the one answer is not that answer
+  assert.equal(judge(idx, "araza").tier, 5);
+  assert.equal(judge(idx, "red araza").tier, 4);
+  assert.equal(judge(idx, "wild araza").tier, 4);
+  // a category word on the end, a plural, a typo and a fix to confirm are the same answer
+  assert.equal(judge(idx, "araza fruit").tier, 5);
+  // nothing outside the lists can reach 5 on any prompt
+  for (const x of QUESTIONS.slice(0, 400)) {
+    const i = buildIndex(x);
+    i.deep = new Map([["qwxz nonsense", { tier: 5, display: "qwxz nonsense" }]]);
+    const one = rankedLists(x.a)[4][0].split("|").map(normalize);
+    for (const tried of ["qwxz nonsense", "super " + one[0], "dark " + one[0], "qwxz nonsensee"]) {
+      const r = judge(i, tried);
+      if (r.tier === 5) assert.ok(one.includes(normalize(tried)) || r.corrected, `${x.q}: "${tried}" scored 5`);
+    }
+  }
+});
+
+test("the live-check tier is never above TURBO", () => {
+  // by how widely covered it is: CRUISING, FAST LANE or TURBO, whatever the count
+  assert.equal(onlineTier({ n: 1e9, tiers: [70, 25] }), 2);
+  assert.equal(onlineTier({ n: 30, tiers: [70, 25] }), 3);
+  assert.equal(onlineTier({ n: 0, tiers: [70, 25] }), 4);
+  assert.equal(onlineTier({ n: 1e9, tiers: [0, 0] }), 2);
+  // an answer the admin approved keeps its tier, but a 5 (or nonsense) falls back to the coverage rule
+  assert.equal(onlineTier({ tier: 3, n: 1 }), 3);
+  for (const tier of [5, 6, 0, -1, 2.5, "5", null]) assert.ok(onlineTier({ tier, n: 1 }) <= 4, String(tier));
+});
+
+test("the post-race offer counts the races to a car from the player's own cash and that race's prize", () => {
+  assert.equal(racesToAfford(3200, 1000, 1150), 2, "2,200 short at 1,150 a race");
+  assert.equal(racesToAfford(3200, 2100, 1150), 1);
+  assert.equal(racesToAfford(3200, 3200, 1150), null, "already affordable: nothing to sell");
+  assert.equal(racesToAfford(3200, 5000, 1150), null);
+  assert.equal(racesToAfford(3200, 1000, 0), null, "no prize, no count");
+  assert.equal(racesToAfford(3200, 1000, NaN), null);
+  assert.equal(racesToAfford(500000, 0, 1000), null, "500 races away is not a useful number");
+  assert.equal(racesToAfford(61000, 0, 1000), null);
+  assert.equal(racesToAfford(60000, 0, 1000), 60);
 });
