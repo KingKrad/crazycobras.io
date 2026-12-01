@@ -131,6 +131,8 @@ export class SideScene {
       for (const c of this.cards) this.planLeg(c);
     });
   }
+  // TACH DIVE shows the answer: just pick each racer's next stop (smash's work, without the card)
+  prepare(cards) { for (const [i, c] of cards.entries()) this.planLeg({ ...c, fx: c.fx ?? c.tier, i: c.i ?? i }); }
   // the next stop: a city not visited lately (a rarer answer, a bigger venue / a longer flight)
   planLeg(c) {
     const r = this.racers[c.i];

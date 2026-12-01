@@ -179,6 +179,8 @@ export class WorldScene {
       for (const c of this.cards) this.planLeg(c);
     });
   }
+  // TACH DIVE shows the answer: just plan where each racer heads (smash's work, without the card)
+  prepare(cards) { for (const [i, c] of cards.entries()) this.planLeg({ ...c, fx: c.fx ?? c.tier, i: c.i ?? i }); }
   planLeg(c) {
     const r = this.racers[c.i];
     if (!r) return;

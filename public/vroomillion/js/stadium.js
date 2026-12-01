@@ -83,6 +83,7 @@ export class StadiumScene {
       this.cardsDone = resolve;
     });
   }
+  prepare() {} // TACH DIVE shows the answer; the laps need no planning
   launch(i, tier, secs) {
     const r = this.racers[i]; if (!r) return;
     if (!tier) { r.stalled = 1.2; this.puff(r, 8, "#c9c4d6"); return; }

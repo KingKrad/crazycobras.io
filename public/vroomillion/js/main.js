@@ -3013,10 +3013,10 @@ async function runRace(token) {
     const final = results;
     const bumped = !!res.bump;
 
-    // TACH DIVE: every right answer on the road dives into the tach (themed scenes: their cards, for now)
-    const show = !!(final[a] && final[a].tier > 0 && scene === chaseScene);
-    // a stall (out of time, a skip) on the road: no card and no dive, the engine just coughs
-    const stallOnly = !!(final[a] && !final[a].tier && scene === chaseScene);
+    // TACH DIVE: every right answer dives into the tach, in every mode
+    const show = !!(final[a] && final[a].tier > 0);
+    // a stall (out of time, a skip): no card and no dive, the engine just coughs
+    const stallOnly = !!(final[a] && !final[a].tier);
     // reveal: everything else fades, the answer slams into the middle and the car smashes through it
     if (!show) {
       $("answer-zone").classList.add("hidden");
@@ -3165,6 +3165,7 @@ async function runRace(token) {
     });
     if (show) {
       // TACH DIVE: into the tach, the needle climbs to the rarity, its name stamps, and off you go
+      scene.prepare?.(smashCards); // where the run will take you (WORLD TOUR's place, ON TOUR's city...)
       diveShow ||= makeDive(stage, { scene: () => scene });
       const res = final[a], fx = topFx;
       const tachEl = document.querySelector("#answer-zone .rs-tach");
@@ -3187,6 +3188,7 @@ async function runRace(token) {
       $("answer-zone").classList.add("hidden");
       $("q-hint").classList.add("hidden");
     } else if (stallOnly) {
+      scene.prepare?.(smashCards);
       rigShow?.hide();
       $("answer-zone").classList.add("hidden");
       showBadge(a);

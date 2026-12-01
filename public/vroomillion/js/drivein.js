@@ -77,6 +77,11 @@ export class DriveInScene {
       this.cardsDone = resolve;
     });
   }
+  // TACH DIVE shows the answer: the trailer still plays on the big screen (smash's work, without the card)
+  prepare(cards) {
+    const cs = cards.map((c, i) => ({ ...c, fx: c.fx ?? c.tier, build: 0, i: c.i ?? i, t: 0, phase: "done", revealed: true }));
+    if (cs.some((c) => c.tier > 0)) this.show = { t: 0, cards: cs };
+  }
   launch(i, tier, secs) {
     const r = this.racers[i]; if (!r) return;
     r.roll = tier ? (0.6 + tier * 0.55) : 0;

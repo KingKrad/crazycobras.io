@@ -803,6 +803,7 @@ export class ChaseScene {
     if (tier === 5) this.warp = Math.max(this.warp, tier === 5 ? 1.6 : 0.9);
   }
 
+  prepare() {} // TACH DIVE shows the answer; the road needs no planning
   // REV & SHIFT's red light: the engine stalls on the line in a puff of black smoke (no run, no cheer)
   stall(i) {
     const r = this.racers[i];
