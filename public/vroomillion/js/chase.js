@@ -14,6 +14,7 @@ import { drawClouds, drawSkyLife, skyShow, drawSkyShow, drawFireworks, MOUNTAINS
 import { SECTION_ZONES, TRACK_SECTIONS, SECTION_LABELS, POSTER, sectionAt, BASE_SKIES, NO_TRAFFIC, lookOf, sectionSkyline, sectionLandmark, sectionRoadside, sectionOverhead, SECTION_GROUND, SECTION_MOUNTAINS, sectionBits } from "./trackscape.js";
 import "./track-art.js"; // each track section's skyline, landmark, roadside and sprites
 import { pixelText } from "./scene.js";
+import { povCamera, needleTarget, BAND_LO, BAND_W } from "./tachdive/timing.js";
 
 const SEG = 200; // length of one road segment (world units)
 const ROAD = 2000; // road width (world units)
@@ -49,6 +50,7 @@ function rgb(hex) {
 const css = (c, a = 1) => (a >= 1 ? `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})` : `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`);
 const mixC = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const mix = (a, b, t) => css(mixC(rgb(a), rgb(b), t));
+const shade = (c, k) => mix("#000000", c, k); // k of the colour, the rest black
 
 // The track is endless and the same every time: bends come in sections that ease
 // in and out, with straights between; hills are two slow waves.
@@ -641,6 +643,9 @@ export class ChaseScene {
     this.wg = this.layer.getContext("2d");
     this.racers = [];
     this.camZ = 0;
+    // TACH DIVE: 0 = the chase camera, 1 = the driver's eyes (main.js sets it during a boost), with the
+    // tier on the dash tach (povFx) and whose car you're in (povRacer)
+    this.pov = 0; this.povFx = 0; this.povRacer = 0;
     this.bgX = 0;
     this.speed = 0.3; // 0..1 overall sense of speed, set by the race
     this.parked = false; // the title screen: the car waits on the line, the road doesn't move
@@ -739,6 +744,7 @@ export class ChaseScene {
     this.slowmo = 0;
     this.rareFx = null;
     this.zoom = 0;
+    this.pov = 0; this.povFx = 0;
     if (this.smashDone) { this.smashDone(); this.smashDone = null; }
     if (keepWorld) { this.progress = 0; this.arrival = null; } else this.resetWorld();
   }
@@ -1424,7 +1430,8 @@ export class ChaseScene {
     }
 
     // a rare answer: the camera pushes in on the cars for a moment
-    if (this.zoom > 0 && !this.calm) {
+    const pv = this.calm ? 0 : clamp(this.pov || 0, 0, 1);
+    if (this.zoom > 0 && !this.calm && !pv) {
       const z = 1 + 0.16 * smooth(Math.min(1, this.zoom));
       g.translate(W / 2, this.carBottom);
       g.scale(z, z);
@@ -1435,6 +1442,10 @@ export class ChaseScene {
     const k = W / 2;
     const playerZ = (depth * CAM_H * k) / Math.max(20, this.carBottom - this.horizon);
     this.playerZ = playerZ;
+    // TACH DIVE's in-car camera: low, forward at your car, across to its lane
+    const pr = pv > 0 ? this.racers[this.povRacer] || this.racers[0] : null;
+    const pcam = pr ? povCamera(pv, { camH: CAM_H, playerZ: playerZ + ((pr.gap || 0) + Math.min(7, (pr.boost || 0) * 2.2) + (pr.charge || 0)) * SEG, laneX: (pr.lane + (pr.dodge || 0)) * (ROAD / 2) }) : null;
+    const camDz = pcam ? pcam.dz : 0;
 
     this.drawSky(g);
 
@@ -1446,11 +1457,11 @@ export class ChaseScene {
     this.drawSkyline(wg);
 
     // ---- project the road ----
-    const base = Math.floor(this.camZ / SEG);
-    const off = this.camZ - base * SEG;
-    const camY = hillAt(base) + (hillAt(base + 1) - hillAt(base)) * (off / SEG) + CAM_H;
+    const base = Math.floor((this.camZ + camDz) / SEG);
+    const off = this.camZ + camDz - base * SEG;
+    const camY = hillAt(base) + (hillAt(base + 1) - hillAt(base)) * (off / SEG) + (pcam ? pcam.camH : CAM_H);
     const pts = [];
-    let x = 0;
+    let x = pcam ? -pcam.x : 0;
     let dx = -curveAt(base) * (off / SEG);
     for (let n = 0; n <= DRAW + 1; n++) {
       const i = base + n;
@@ -1607,12 +1618,13 @@ export class ChaseScene {
     }
     // traffic to overtake
     for (const t of this.traffic) {
-      const rel = t.z - this.camZ;
+      const rel = t.z - this.camZ - camDz;
       if (rel > SEG * 1.5 && rel < SEG * DRAW) items.push({ z: rel, traffic: t });
     }
     this.racers.forEach((r, idx) => {
       const lunge = Math.min(7, r.boost * 2.2);
-      items.push({ z: playerZ + (r.gap + lunge + r.charge) * SEG, car: true, r, idx });
+      if (pr === r && pv > 0.85) { r.box = null; return; } // you're inside it
+      items.push({ z: playerZ + (r.gap + lunge + r.charge) * SEG - camDz, car: true, r, idx });
     });
     items.sort((p, q) => q.z - p.z);
 
@@ -1762,6 +1774,7 @@ export class ChaseScene {
     const camera = g.getTransform();
     g.restore();
     this.post(g);
+    if (pv > 0.01) this.drawDash(g, pv, pr);
     // the answer cards go on top of the glow and blur, on the full-resolution layer when there is one,
     // so their lettering is smooth and sharp
     const hg = this.hiG;
@@ -2703,6 +2716,79 @@ export class ChaseScene {
   }
 
   // headlight beams up the road at night, tail lights that glow when boosting or in the dark
+  // TACH DIVE: the inside of your car, over the road while you boost in first person
+  drawDash(g, pv, r) {
+    const { W, H, u } = this;
+    const k = smooth(pv);
+    const car = r?.car || {};
+    const body = car.color || "#d8203f";
+    const fx = this.povFx || 0;
+    const tierCol = TIER_COL[fx] || "#ffffff";
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.imageSmoothingEnabled = false;
+    g.globalAlpha = k;
+    const dy = Math.round((1 - k) * H * 0.35); // it rises into view as the camera drops into the seat
+    const shake = this.calm ? 0 : Math.round((Math.random() - 0.5) * u * Math.min(1, this.kick) * 2);
+    g.translate(shake, dy);
+    const dark = "#0b0816";
+    const trim = shade(body, 0.32), lip = shade(body, 0.55);
+    // the roof edge and the two pillars
+    g.fillStyle = dark;
+    g.fillRect(0, 0, W, Math.round(H * 0.05));
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(W * 0.08, 0); g.lineTo(W * 0.015, H * 0.58); g.lineTo(0, H * 0.6); g.fill();
+    g.beginPath(); g.moveTo(W, 0); g.lineTo(W * 0.92, 0); g.lineTo(W * 0.985, H * 0.58); g.lineTo(W, H * 0.6); g.fill();
+    // the mirror, catching the glow of the boost behind you
+    const mw = Math.round(W * 0.2), mh = Math.round(H * 0.07), mx = Math.round(W / 2 - mw / 2), my = Math.round(Math.max(H * 0.05, (this.povTop || 0) + 3 * u)); // under the race header
+    g.fillStyle = "#1b1532"; g.fillRect(mx - u, my, mw + 2 * u, mh + u);
+    g.fillStyle = fx >= 2 ? shade(tierCol, 0.75) : "#5b6aa8"; g.fillRect(mx, my + u, mw, mh - u);
+    g.fillStyle = "#3b3552"; g.beginPath(); g.moveTo(mx + mw * 0.2, my + mh); g.lineTo(mx + mw * 0.47, my + mh * 0.45); g.lineTo(mx + mw * 0.53, my + mh * 0.45); g.lineTo(mx + mw * 0.8, my + mh); g.fill();
+    g.fillStyle = "rgba(255,255,255,0.25)"; g.fillRect(mx, my + u, mw, Math.max(1, Math.round(u)));
+    // the dashboard
+    const top = H * 0.8;
+    g.fillStyle = trim;
+    g.beginPath(); g.moveTo(0, top + H * 0.03); g.quadraticCurveTo(W / 2, top - H * 0.07, W, top + H * 0.03); g.lineTo(W, H + 2); g.lineTo(0, H + 2); g.fill();
+    g.fillStyle = lip;
+    g.beginPath(); g.moveTo(0, top + H * 0.03); g.quadraticCurveTo(W / 2, top - H * 0.07, W, top + H * 0.03); g.lineTo(W, top + H * 0.03 + 2 * u); g.quadraticCurveTo(W / 2, top - H * 0.07 + 2 * u, 0, top + H * 0.03 + 2 * u); g.fill();
+    // the dash tach, holding at the rarity
+    const tr = Math.round(Math.min(W, H) * 0.07), tx = Math.round(W / 2), ty = Math.round(H * 0.915); // behind the wheel
+    g.fillStyle = "#05040b"; g.beginPath(); g.arc(tx, ty, tr, 0, Math.PI * 2); g.fill();
+    const A0 = (135 * Math.PI) / 180, SW = (255 * Math.PI) / 180;
+    const v = fx ? needleTarget(fx) + (this.calm ? 0 : Math.sin(this.time * 40) * 0.01) : 0.1;
+    for (let b = 1; b <= 5; b++) {
+      g.strokeStyle = b <= fx ? TIER_COL[b] || "#fff" : "#2a2440"; g.lineWidth = Math.max(1, Math.round(u * 1.5));
+      g.beginPath(); g.arc(tx, ty, tr * 0.8, A0 + (BAND_LO + (b - 1) * BAND_W) * SW, A0 + (BAND_LO + b * BAND_W) * SW - 0.05); g.stroke();
+    }
+    g.strokeStyle = "#ff3b5c"; g.lineWidth = Math.max(1, Math.round(u));
+    g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx + Math.cos(A0 + v * SW) * tr * 0.75, ty + Math.sin(A0 + v * SW) * tr * 0.75); g.stroke();
+    // the shift lights: one per rarity band, lit up to yours (they flash at the top)
+    const lr = Math.max(2, Math.round(W * 0.016)), lgap = lr * 3, lx0 = Math.round(W / 2 - lgap * 2), ly = Math.round(H * 0.795); // along the top of the dash
+    g.fillStyle = "#05040b"; g.fillRect(lx0 - lr * 2, ly - lr * 2, lgap * 4 + lr * 4, lr * 4);
+    for (let b = 1; b <= 5; b++) {
+      const on = b <= fx && (fx < 5 || this.calm || Math.floor(this.time * 10) % 2 === 0 || b < 5);
+      g.fillStyle = on ? TIER_COL[b] : "#2a2440";
+      g.fillRect(lx0 + (b - 1) * lgap - lr, ly - lr, lr * 2, lr * 2);
+    }
+    // the wheel and your hands
+    const steer = this.calm ? 0 : clamp((r?.dodge || 0) * 1.5, -0.25, 0.25) + Math.sin(this.time * 2.3) * 0.02;
+    g.save(); g.translate(W / 2, H * 1.04); g.rotate(steer);
+    const wr = W * 0.28, wh = H * 0.2;
+    g.strokeStyle = "#15121f"; g.lineWidth = Math.max(5, Math.round(W * 0.035));
+    g.beginPath(); g.ellipse(0, 0, wr, wh, 0, Math.PI, Math.PI * 2); g.stroke();
+    g.strokeStyle = "#2f2945"; g.lineWidth = Math.max(1, Math.round(u));
+    g.beginPath(); g.ellipse(0, -u * 1.5, wr, wh, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+    const skin = car.gloves || "#e7b88f";
+    for (const sd of [-1, 1]) {
+      const hx = sd * wr * 0.86, hy = -wh * 0.5;
+      const hw = Math.round(W * 0.075), hh = Math.round(W * 0.065);
+      g.fillStyle = shade(skin, 0.7); g.fillRect(hx - hw / 2, hy - hh / 2, hw, hh);
+      g.fillStyle = skin; g.fillRect(hx - hw / 2, hy - hh / 2, hw, hh * 0.72);
+      g.fillStyle = shade(skin, 0.82); for (let f = 1; f < 4; f++) g.fillRect(hx - hw / 2 + (f * hw) / 4, hy - hh / 2, Math.max(1, u), hh * 0.45); // knuckles
+    }
+    g.restore();
+    g.restore();
+  }
+
   drawLights(g, lights, night) {
     const { u } = this;
     for (const L of lights) {

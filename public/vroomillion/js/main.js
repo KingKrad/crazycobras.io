@@ -32,6 +32,7 @@ import { SleighScene } from "./sleigh.js";
 import { flyover, presentCanvas } from "./presents.js";
 import { makeRig, makeReveal } from "./revshift.js";
 import { makeDive } from "./tachdive/dive.js";
+import { povAt } from "./tachdive/timing.js";
 import { DAILY, XMAS, MILESTONES as QUEST_MILESTONES, questState, raceEvents, addEvents, progressOf, claimable } from "./quests.js";
 import { StadiumScene } from "./stadium.js";
 // The prompt catalog (racepick.js and js/catalog, about 760 KB) is only needed to pick a race, so it
@@ -3065,7 +3066,7 @@ async function runRace(token) {
       const r = race.racers[i];
       const tier = effectTier(final[i].tier, race.crazy, final[i].top); // the size of the effects: the payout, not the rarity, in CRAZY MODE
       const dur = BOOST_MS[tier];
-      runs[i] = { t0: performance.now(), dur, b0: scene.racers[i].boost || 0, peak: (gain[i] / 1500) * 3, gears: 2 + tier, gear: 0, tier, show: false };
+      runs[i] = { t0: performance.now(), dur, b0: scene.racers[i].boost || 0, peak: (gain[i] / 1500) * 3, gears: 2 + tier, gear: 0, tier, show: false, dived: show && i === a };
       const first = tier; // TACH DIVE has already shown the rarity: launch at full power
       scene.launch(i, first, dur / 1000);
       if (i !== a) return; // the ghost just drives
@@ -3080,6 +3081,11 @@ async function runRace(token) {
       if (r.car.v12) audio.v12.scream(tier); // NICO'S CRAZY CAR
       if (r.car.megaFire) audio.audi.launch(tier); // AUDI 5000's recorded revs
       if (!stage.classList.contains("launch")) stage.classList.add("launch", "launch-t" + topTier);
+      // TACH DIVE: where the race header ends, so the in-car mirror sits under it
+      if (runs[i].dived && "pov" in scene) {
+        const hb = document.querySelector("#s-race .race-top")?.getBoundingClientRect(), sb = stage.getBoundingClientRect();
+        scene.povTop = hb?.height && sb.height ? ((hb.bottom - sb.top) / sb.height) * scene.H : 0;
+      }
     };
     scene.onEvent = (type, card) => {
       // a rare one: drumroll while the card builds up, then its own sound on the reveal
@@ -3094,10 +3100,21 @@ async function runRace(token) {
       else if (type === "bonk") { audio.sfx.bonk(); setTimeout(() => startRun(card.i), 450); if (ghost) startRun(gi); }
     };
     let smashed = false;
+    // a tap during the boost skips to its end (once: the distance always lands on the gain)
+    let skippedRun = false;
+    const skipRun = () => {
+      if (skippedRun || !runs[a]) return;
+      skippedRun = true;
+      const now = performance.now();
+      for (const R of runs) if (R) R.t0 = Math.min(R.t0, now - R.dur);
+    };
+    const onRunTap = (e) => { if (runs[a] && !e.target.closest?.("button, a, input")) skipRun(); };
+    addEventListener("pointerdown", onRunTap, true);
+    const endPov = () => { if ("pov" in scene) scene.pov = 0; };
     const run = new Promise((done) => {
       let last = performance.now();
       const step = (now) => {
-        if (!alive()) return done();
+        if (!alive()) { endPov(); return done(); }
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         let top = 0;
@@ -3120,6 +3137,8 @@ async function runRace(token) {
           if (i === a) setText(r.elLeft, toGo(r));
           r.elBar.style.width = Math.min(100, (r.dist / race.track.length) * 100).toFixed(1) + "%";
           if (i !== a) continue;
+          // TACH DIVE: the boost from the driver's seat, gliding back out at the end
+          if (R.dived && "pov" in scene) { scene.pov = scene.calm ? 0 : povAt(now - R.t0, R.dur); scene.povFx = R.tier; scene.povRacer = a; }
           setText(r.elSpeed, (r.car.unlimited && !race.daily && !race.online ? "∞" : Math.round(40 + Math.min(4.5, b) * 85 * Math.min(r.power, 12))) + " KM/H");
           // climb through the gears; Fast Lane and up backfire on each shift (the full reveal shifts on its own beat)
           const gr = Math.min(R.gears - 1, Math.floor(e * R.gears));
@@ -3178,6 +3197,8 @@ async function runRace(token) {
       setTimeout(() => { if (alive()) overlay(""); }, 900);
     }
     await run;
+    removeEventListener("pointerdown", onRunTap, true);
+    endPov();
     scene.onEvent = null;
     stage.classList.remove("launch", "launch-t" + topTier);
     if (!alive()) return;
