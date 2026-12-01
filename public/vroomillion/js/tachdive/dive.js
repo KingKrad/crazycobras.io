@@ -2,7 +2,7 @@
 // rarity band (TURBO and VROOMILLION fake you out at FAST LANE first), the band's name stamps huge, and a
 // flash in its colour bursts you out into the boost. One canvas over the stage; main.js says when.
 // Timing lives in timing.js (tested); the look of each mode's gauge in skins.js.
-import { diveTimeline, needleAt, bandLabels, BAND_LO, BAND_W } from "./timing.js";
+import { diveTimeline, needleAt, bandLabels, BAND_LO, BAND_W, povAt } from "./timing.js";
 import { skinFor } from "./skins.js";
 
 export const TIER_HEX = ["#b9b2d6", "#c9c4d6", "#5dff8f", "#4fd1ff", "#ff4fd8", "#ffd23a"];
@@ -129,6 +129,7 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
   stageEl.appendChild(cv);
   const g = cv.getContext("2d");
   let run = null; // the play in progress
+  let povRun = null; // a themed mode's first-person view during the boost
   let raf = 0;
 
   function fit() {
@@ -141,28 +142,37 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
 
   function frame(now) {
     raf = 0;
-    const R0 = run;
-    if (!R0) { clear(); return; }
-    const dt = Math.min(0.05, (now - R0.last) / 1000);
-    R0.last = now;
-    if (!R0.o.alive()) { finish(); return; }
-    if (!R0.done) R0.t += dt;
-    else R0.flash += dt;
-    const { o, tl, fx } = R0;
-    const t = Math.min(R0.t, tl.end);
-    // the beats, each once (a skip fires the ones it jumps over that matter: the stamp, the launch)
-    for (const c of tl.clicks) if (!c.fired && t >= c.at) { c.fired = true; if (!R0.skipped) { o.onClick?.(c.band); R0.kick = 0.09; } }
-    if (!R0.stamped && t >= tl.stampAt) { R0.stamped = true; R0.stampT = R0.t; o.onStamp?.(); if (fx === 5 && !R0.calm) { R0.cracks = makeCracks(needleAt(tl, fx, tl.end)); R0.kick = 0.25; } }
-    if (!R0.done && R0.t >= tl.end) { R0.done = true; R0.flash = 0; o.onLaunch?.(); R0.resolve(); }
-    draw(R0, t, dt);
-    if (R0.done && R0.flash > 0.24) { finish(); return; }
-    raf = requestAnimationFrame(frame);
-  }
-
-  function draw(R0, t) {
+    const R0 = run, P = povRun;
+    if (!R0 && !P) { clear(); cv.classList.remove("on"); return; }
     const { W, H } = fit();
     clear();
     g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    // the themed first-person view, under the white-out
+    if (P) {
+      const e = now - P.t0;
+      if (!P.alive() || e >= P.dur) povRun = null;
+      else { g.save(); g.globalAlpha = povAt(e, P.dur); P.sk.pov(g, W, H, e / 1000, P.fx); g.restore(); }
+    }
+    if (R0) {
+      const dt = Math.min(0.05, (now - R0.last) / 1000);
+      R0.last = now;
+      if (!R0.o.alive()) { finish(); return; }
+      if (!R0.done) R0.t += dt;
+      else R0.flash += dt;
+      const { o, tl, fx } = R0;
+      const t = Math.min(R0.t, tl.end);
+      // the beats, each once (a skip jumps over the clicks, never the stamp or the launch)
+      for (const c of tl.clicks) if (!c.fired && t >= c.at) { c.fired = true; if (!R0.skipped) { o.onClick?.(c.band); R0.kick = 0.09; } }
+      if (!R0.stamped && t >= tl.stampAt) { R0.stamped = true; R0.stampT = R0.t; o.onStamp?.(); if (fx === 5 && !R0.calm) { R0.cracks = makeCracks(needleAt(tl, fx, tl.end)); R0.kick = 0.25; } }
+      if (!R0.done && R0.t >= tl.end) { R0.done = true; R0.flash = 0; o.onLaunch?.(); R0.resolve(); }
+      draw(R0, t, W, H);
+      if (R0.done && R0.flash > 0.24) endRun();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  const kickLoop = () => { cv.classList.add("on"); if (!raf) raf = requestAnimationFrame(frame); };
+
+  function draw(R0, t, W, H) {
     const { o, tl, fx, calm } = R0;
     const col = TIER_HEX[fx];
     if (!R0.done) {
@@ -237,15 +247,21 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
     g.restore();
   }
 
-  function finish() {
+  // the dial's over (the first-person view may carry on)
+  function endRun() {
     const R0 = run;
     run = null;
+    removeEventListener("pointerdown", onTap, true);
+    if (R0 && !R0.done) { R0.done = true; R0.resolve(); }
+  }
+  // everything off, now
+  function finish() {
+    endRun();
+    povRun = null;
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-    removeEventListener("pointerdown", onTap, true);
     clear();
     cv.classList.remove("on");
-    if (R0 && !R0.done) { R0.done = true; R0.resolve(); }
   }
 
   function onTap(e) {
@@ -278,13 +294,22 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
         t: 0, last: performance.now(), done: false, stamped: false, flash: 0, kick: 0, resolve,
         armed: performance.now() + 250,
       };
-      cv.classList.add("on");
       addEventListener("pointerdown", onTap, true);
-      raf = requestAnimationFrame(frame);
+      kickLoop();
     });
   }
 
-  return { play, skip, stop: finish, get playing() { return !!run && !run.done; } };
+  // A themed mode's first-person view for the boost (durMs), drawn by its skin, fading back out at the end.
+  function pov(skinId, durMs, fx, alive = () => true) {
+    const sk = skinFor(skinId);
+    if (!sk.pov) return;
+    povRun = { sk, t0: performance.now(), dur: durMs, fx: clamp(fx || 1, 1, 5), alive };
+    kickLoop();
+  }
+  // a tap skipped the boost: fade the view out now
+  function povSkip() { if (povRun) povRun.dur = Math.min(povRun.dur, performance.now() - povRun.t0 + 600); }
+
+  return { play, skip, pov, povSkip, stop: finish, get playing() { return !!run && !run.done; } };
 }
 
 // The other player's answers, on a little tach on their HUD card: the needle swings to their band

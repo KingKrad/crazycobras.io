@@ -5,6 +5,7 @@
 // Your car rolls forward through the rows towards the screen; rarer answers roll it further, faster.
 // Same interface as the road (chase.js) and WORLD TOUR (world.js) for main.js.
 import { rearSprite } from "./cars.js";
+import { cockpitFrame } from "./tachdive/skins.js";
 
 const TIER_COL = ["#6f6a80", "#c4c1d4", "#5dff8f", "#4f9dff", "#c070ff", "#ffd23f"];
 const BUILD = [0, 0, 0, 0.75, 1.1, 1.6];
@@ -54,12 +55,23 @@ export class DriveInScene {
     // over from the old size would never be redrawn and smears into streaks
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; } this.u = Math.max(1, Math.min(w, h * 0.7) / 320); this.bottom = carBottom || h * 0.82; }
   // the big screen: the top of the play area, under the question card
+  // TACH DIVE: 0 = the lot from above, 1 = from your seat, the big screen through the windscreen
+  povXf(ctx) {
+    const k = this.calm ? 0 : Math.min(1, this.pov || 0);
+    if (k <= 0) return;
+    const e = k * k * (3 - 2 * k), b = this.screenBox();
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2, z = 1 + 0.12 * e;
+    ctx.translate(this.W / 2, cy + (this.H * 0.36 - cy) * e);
+    ctx.scale(z, z);
+    ctx.translate(-cx, -cy);
+  }
   screenBox() {
     const W = this.W, top = this.H * 0.44, sw = Math.min(W * 0.86, (this.bottom - top) * 1.25), sh = sw * 0.42;
     return { x: (W - sw) / 2, y: top + 4 * this.u, w: sw, h: sh };
   }
   coverTop() { return this.H * 0.44 - 6 * this.u; }
   setRacers(list) {
+    this.pov = 0; this.povFx = 0;
     if (!list.some((r) => r.label === "")) this.lobby = false;
     this.racers = list.map((r, i) => ({ ...r, dist: 0, boost: 0, roll: 0, lane: list.length > 1 ? (i ? 0.58 : 0.42) : 0.5, honk: 0 }));
     this.rows = 0; this.cards = []; this.particles = []; this.show = null; this.fin = null;
@@ -204,6 +216,7 @@ export class DriveInScene {
     g.save();
     g.imageSmoothingEnabled = false;
     if (this.shake > 0 && !this.calm) g.translate((Math.random() - 0.5) * 6 * u * this.shake, (Math.random() - 0.5) * 6 * u * this.shake);
+    this.povXf(g);
     g.drawImage(this.bg, 0, 0);
     const b = this.screenBox(), hz = b.y + b.h + 30 * u, lotTop = hz, lotH = H - hz;
     const R = (x, y, w, h) => g.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
@@ -272,6 +285,14 @@ export class DriveInScene {
     if (this.flash > 0 && !this.calm) { g.globalAlpha = Math.min(0.4, this.flash); g.fillStyle = this.flashColor; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
     g.restore();
     this.drawHi();
+    // from your seat: the windscreen, the dash and the wheel, over the lot
+    if (this.hiG && this.pov > 0.01 && !this.calm) {
+      const hg = this.hiG, R = this.hiScale || 1, k = Math.min(1, this.pov);
+      hg.setTransform(R, 0, 0, R, 0, 0); hg.globalAlpha = k * k * (3 - 2 * k);
+      hg.translate(0, (1 - k) * H * 0.3);
+      cockpitFrame(hg, W, H, { fx: this.povFx || 1, t: this.time, tint: "#1a1424" });
+      hg.globalAlpha = 1; hg.setTransform(R, 0, 0, R, 0, 0);
+    }
   }
   // a little snack bar with a striped awning, lit windows and the projection booth on its roof
   drawSnackBar(g, cx, base) {
@@ -401,6 +422,7 @@ export class DriveInScene {
     const hg = this.hiG; if (!hg) return;
     const R = this.hiScale || 1, css = this.cssPx || 1, px = (n) => n / css;
     hg.setTransform(1, 0, 0, 1, 0, 0); hg.clearRect(0, 0, hg.canvas.width, hg.canvas.height); hg.setTransform(R, 0, 0, R, 0, 0);
+    this.povXf(hg);
     hg.textAlign = "center"; hg.textBaseline = "middle";
     for (const r of this.racers) { hg.font = `${px(9)}px ${TITLE_FONT}`; hg.fillStyle = "#0b0618"; hg.fillText(r.label || "", r.lane * this.W, this.bottom - 54.5 * this.u); }
     // the neon words on the sign and the snack bar

@@ -3108,6 +3108,7 @@ async function runRace(token) {
     const skipRun = () => {
       if (skippedRun || !runs[a]) return;
       skippedRun = true;
+      diveShow?.povSkip();
       const now = performance.now();
       for (const R of runs) if (R) R.t0 = Math.min(R.t0, now - R.dur);
     };
@@ -3181,7 +3182,11 @@ async function runRace(token) {
         alive,
         onClick: (band) => { shiftFx(a, band); if (band >= 2) (race.racers[a].car.electric ? audio.ev : audio.sfx).whoosh?.(band); },
         onStamp: () => { showBadge(a); audio.sfx.tier(fx); if (fx >= 3) scene.rare(fx); if (fx === 5) { scene.confetti(); audio.sfx.win(); } },
-        onLaunch: () => { startRun(a); if (ghost) startRun(gi); },
+        onLaunch: () => {
+          startRun(a); if (ghost) startRun(gi);
+          // a themed mode with no camera of its own: its first-person view goes over the scene
+          if (race.themed && !("pov" in scene) && !scene.calm) diveShow.pov(race.themed, BOOST_MS[fx], fx, alive);
+        },
       });
       rigShow?.hide();
       $("answer-zone").classList.remove("rs-busy");
