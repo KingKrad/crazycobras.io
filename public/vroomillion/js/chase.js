@@ -895,7 +895,7 @@ export class ChaseScene {
       // the finish line: a chequered gantry just ahead, and the section you're in carries on
       const zone = this.zones[this.zones.length - 1].zone;
       const camSeg = Math.floor(this.camZ / SEG);
-      this.zones.push({ zone, start: camSeg + 30, weather: this.zones[this.zones.length - 1].weather, label: "FINISH", finish: true });
+      this.zones.push({ zone, start: camSeg + 50, weather: this.zones[this.zones.length - 1].weather, label: "FINISH", finish: true }); // reached just before the result card
       this.arrival = { zone, t: 0 };
       return;
     }

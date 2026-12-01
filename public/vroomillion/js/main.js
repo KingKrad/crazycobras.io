@@ -5,7 +5,7 @@ import {
   dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
-  levelLooks, raceTrackFor, cityOpen, recordTrack, CLASS_ORDER, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
+  levelLooks, raceTrackFor, cityOpen, recordTrack, updateRecords, CLASS_ORDER, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
 } from "./logic.js";
 
 // ---- the race to the finish line: how results and medals read ----
@@ -100,6 +100,7 @@ const tidy = (s) => {
   if (!s.paint || typeof s.paint !== "object") s.paint = {};
   if (!s.passport || typeof s.passport !== "object") s.passport = {};
   if (!s.tracks || typeof s.tracks !== "object" || Array.isArray(s.tracks)) s.tracks = {};
+  if (!s.records || typeof s.records !== "object" || Array.isArray(s.records)) s.records = {};
   for (const [id, p] of Object.entries(s.tracks)) if (!p || !Number.isInteger(p.prompts) || !Number.isFinite(p.ms)) delete s.tracks[id];
   cleanCounts(s); // "$NaN" from a damaged save
   if (!s.owned.includes(s.car)) s.car = s.owned[0] || "rustbucket";
@@ -3696,6 +3697,7 @@ function renderPassport() {
     makers.push(() => page("pp-visas", h("div", { class: "pp-head", text: `CLASS ${cls} · ${(TRACK_LENGTH[cls] / 1000).toFixed(1)} KM` }),
       h("div", { class: "pp-stamps" }, ...list.map((t) => ppSticker(t, TRACKS.indexOf(t), got)))));
   }
+  makers.push(() => ppRecordsPage(page));
   // the old passport's stamps (by distance), kept as a souvenir
   if (old) for (let k = 0; k < DESTINATIONS.length; k += 2) {
     makers.push(() => page("pp-visas classic", h("div", { class: "pp-head", text: "CLASSIC PASSPORT" }),
@@ -3804,6 +3806,23 @@ function ppIdPage(got, page) {
     field("VROOMILLIONS", String(save.vrooms || 0)),
     h("div", { class: "pp-mrz", text: mrz }),
     h("div", { class: "pp-mrz", text: `${String(save.races || 0).padStart(6, "0")}<${String(got)}VRM<<<<<<<<<<<<<<<<<<<<`.slice(0, 30) }));
+}
+
+// the RECORDS page: your bests, and how many races you've finished
+function ppRecordsPage(page) {
+  const r = save.records || {};
+  const field = (k, v, sub) => h("div", { class: "pp-field rec" }, h("span", { class: "pp-k", text: k }), h("span", { class: "pp-v", text: v }), sub ? h("span", { class: "pp-sub", text: sub }) : null);
+  const trackName = (id) => TRACKS.find((t) => t.id === id)?.name || "";
+  const fin = (x) => `${x.prompts} PROMPT${x.prompts > 1 ? "S" : ""} · ${clockText(x.ms)}`;
+  const medals = (m) => Object.values(save.tracks || {}).filter((p) => p.medal === m).length;
+  return page("pp-visas pp-records",
+    h("div", { class: "pp-head", text: "RECORDS" }),
+    field("BEST FINISH", r.best ? fin(r.best) : "—", r.best ? trackName(r.best.track) : "FEWEST PROMPTS ON ANY TRACK"),
+    field("FASTEST FINISH", r.fastest ? clockText(r.fastest.ms) : "—", r.fastest ? `${trackName(r.fastest.track)} · ${r.fastest.prompts} PROMPTS` : "THE QUICKEST CLOCK"),
+    field("BEST DAILY RACE", r.daily ? fin(r.daily) : "—", r.daily ? new Date(r.daily.day + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).toUpperCase() : "EVERY CAR EQUAL"),
+    field("RAREST ANSWER", r.rarest ? r.rarest.answer.toUpperCase().slice(0, 26) : "—", r.rarest ? `${TIERS[r.rarest.tier].rarity} · ${r.rarest.q.toUpperCase().slice(0, 34)}` : ""),
+    field("RACES FINISHED", String(r.finishes || 0), r.dnfs ? `${r.dnfs} DID NOT FINISH` : ""),
+    field("MEDALS", `${MEDAL_ICON.gold} ${medals("gold")}  ${MEDAL_ICON.silver} ${medals("silver")}  ${MEDAL_ICON.bronze} ${medals("bronze")}`, `${Object.keys(save.tracks || {}).length} OF ${TRACKS.length} TRACKS STAMPED`));
 }
 
 // a finished track is a sticker you can tap (with its medal and best result); one you haven't finished
@@ -3963,6 +3982,12 @@ function finish(token) {
     const ev = raceEvents({ daily: !!race.daily, themed: !!race.themed, xmas: race.themed === "xmas", won: !race.solo && winner === mine, tiers: me.tiers, result: me.result });
     if (sleighNow) ev.sleigh = 1;
     questJustDone = questEvents(ev, false);
+    // the passport's RECORDS page: your own races (solo, or your side of an online race; not a shared screen).
+    // Best and fastest finishes come from solo track races; the daily race has its own record.
+    if (race.solo || race.online) save.records = updateRecords(save.records, {
+      result: me.result, track: race.solo && !race.daily && !race.themed ? race.track.id : null, daily: race.daily ? dday() : null,
+      crazy: race.crazy, log: me.log.map((row) => ({ q: withArticle(row.q), answer: row.answer, tier: row.tier })),
+    });
   }
   persist();
 

@@ -114,6 +114,35 @@ export function recordTrack(tracks, id, result) {
   const better = !old || compareResults({ ...result }, { finished: true, prompts: old.prompts, ms: old.ms }) < 0;
   return better ? { ...(tracks || {}), [id]: { prompts: result.prompts, ms: result.ms, medal: medalFor(result) } } : tracks;
 }
+// The passport's RECORDS page (save.records): your best finish (fewest prompts, then clock) and fastest
+// finish on any track, your best daily race, your rarest answer ever, and races finished and not.
+// race: { result, track (a track id) | daily (its day), crazy, log: [{ q, answer, tier }] }. A CRAZY MODE
+// race counts as finished or not but sets no records.
+const finishOf = (r) => ({ finished: true, prompts: r.prompts, ms: r.ms });
+export function updateRecords(records, { result, track = null, daily = null, crazy = false, log = [] }) {
+  const out = { finishes: 0, dnfs: 0, ...(records || {}) };
+  if (result.finished) out.finishes++; else out.dnfs++;
+  if (crazy) return out;
+  if (result.finished && daily) {
+    if (!out.daily || compareResults(finishOf(result), finishOf(out.daily)) < 0) out.daily = { prompts: result.prompts, ms: result.ms, day: daily };
+  } else if (result.finished && track) {
+    const rec = { prompts: result.prompts, ms: result.ms, track };
+    if (!out.best || compareResults(finishOf(result), finishOf(out.best)) < 0) out.best = rec;
+    if (!out.fastest || result.ms < out.fastest.ms) out.fastest = rec;
+  }
+  for (const row of log) if (row.tier > 0 && row.answer && (!out.rarest || row.tier > out.rarest.tier)) out.rarest = { q: row.q, answer: row.answer, tier: row.tier };
+  return out;
+}
+function mergeRecords(a = {}, b = {}) {
+  const pick = (x, y, better) => (!x ? y : !y ? x : better(x, y) ? x : y);
+  const fewer = (x, y) => compareResults(finishOf(x), finishOf(y)) <= 0;
+  const out = { finishes: Math.max(a.finishes || 0, b.finishes || 0), dnfs: Math.max(a.dnfs || 0, b.dnfs || 0) };
+  for (const [k, better] of [["best", fewer], ["daily", fewer], ["fastest", (x, y) => x.ms <= y.ms], ["rarest", (x, y) => x.tier >= y.tier]]) {
+    const v = pick(a[k], b[k], better);
+    if (v) out[k] = v;
+  }
+  return out;
+}
 const betterPage = (a, b) => (!a ? b : !b ? a : compareResults({ finished: true, ...a }, { finished: true, ...b }) <= 0 ? a : b);
 export const clockText = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 const km = (m) => (Math.max(0, m) / 1000).toFixed(1);
@@ -616,6 +645,7 @@ export function mergeProgress(local, remote) {
   out.passport = { ...(other.passport || {}) };
   for (const [k, v] of Object.entries(base.passport || {})) out.passport[k] = Math.max(out.passport[k] || 0, v || 0);
   for (const k of ["best", "vrooms", "deep", "wins", "races", "unlRaces"]) out[k] = Math.max(base[k] || 0, other[k] || 0);
+  out.records = mergeRecords(base.records, other.records);
   out.tracks = { ...(other.tracks || {}) };
   for (const [id, page] of Object.entries(base.tracks || {})) out.tracks[id] = betterPage(page, out.tracks[id]);
   out.carXp = { ...(other.carXp || {}) };

@@ -11,6 +11,7 @@ export const CHANGELOG = [
       "Three new tracks look like themselves: Desert Canyon's slot canyon, Neon Skyway above the clouds, and Comet Highway out in space.",
       "Autocorrect now shows what it changed your answer to before it goes in. Start typing to keep your own words.",
       "Once your answer is in, the prompt steps aside and the show is in the middle of the screen.",
+      "A RECORDS page in your passport: your best and fastest finishes, best daily race and rarest answer.",
     ],
   },
   {

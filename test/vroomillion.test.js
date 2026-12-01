@@ -783,3 +783,35 @@ test("autocorrect, more accurate: the name you meant, and no guessing between tw
   assert.equal(judge(tie, "bitter").tier, 0, "batter or butter? too close to call, so neither");
   assert.equal(judge(tie, "buttr").display, "butter");
 });
+
+test("records: best and fastest finishes, the best daily, the rarest answer, finishes and DNFs", async () => {
+  const { updateRecords, mergeProgress } = await import("../public/vroomillion/js/logic.js");
+  const fin = (prompts, ms) => raceResult({ dist: 3000, length: 2800, prompts, ms });
+  let r = updateRecords({}, { result: fin(6, 90000), track: "town", log: [{ q: "Name a fruit", answer: "Durian", tier: 4 }] });
+  assert.deepEqual(r.best, { prompts: 6, ms: 90000, track: "town" });
+  assert.deepEqual(r.fastest, { prompts: 6, ms: 90000, track: "town" });
+  assert.deepEqual(r.rarest, { q: "Name a fruit", answer: "Durian", tier: 4 });
+  assert.equal(r.finishes, 1);
+  r = updateRecords(r, { result: fin(7, 40000), track: "beach", log: [{ q: "Name a colour", answer: "Vermilion", tier: 5 }] });
+  assert.equal(r.best.track, "town", "fewer prompts is the best finish");
+  assert.equal(r.fastest.track, "beach", "the quickest clock is the fastest");
+  assert.equal(r.rarest.answer, "Vermilion");
+  r = updateRecords(r, { result: raceResult({ dist: 900, length: 2800, prompts: 12, ms: 170000 }), track: "town", log: [] });
+  assert.equal(r.dnfs, 1);
+  assert.equal(r.finishes, 2);
+  r = updateRecords(r, { result: raceResult({ dist: 2500, length: 2400, prompts: 4, ms: 70000 }), daily: "2026-12-05", log: [] });
+  assert.deepEqual(r.daily, { prompts: 4, ms: 70000, day: "2026-12-05" });
+  assert.equal(r.best.track, "town", "the daily race has its own record");
+  r = updateRecords(r, { result: fin(3, 1000), track: "town", crazy: true, log: [{ q: "x", answer: "y", tier: 5 }] });
+  assert.equal(r.best.prompts, 6, "CRAZY MODE sets no records");
+  assert.equal(r.finishes, 4, "but it's a race finished");
+  // two devices: the better of each record, and the counts kept
+  const a = { owned: ["rustbucket"], races: 9, records: r };
+  const b = { owned: ["rustbucket"], races: 2, records: { best: { prompts: 5, ms: 99000, track: "moon" }, finishes: 7, dnfs: 0, rarest: { q: "q", answer: "z", tier: 3 } } };
+  for (const m of [mergeProgress(a, b), mergeProgress(b, a)]) {
+    assert.equal(m.records.best.track, "moon");
+    assert.equal(m.records.fastest.track, "beach");
+    assert.equal(m.records.rarest.answer, "Vermilion");
+    assert.equal(m.records.finishes, 7);
+  }
+});
