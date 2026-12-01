@@ -114,6 +114,9 @@ async function main() {
     const tiersText = HAND[q] || ["", "", "", "", ""];
     const a = tiersText.map((t) => t.split(",").map((x) => x.trim()).filter(Boolean));
     if (f.top) a[0] = [...new Set([...f.top, ...a[0]])];
+    // an answer written in two tiers counts once, in the more common one
+    const seen = new Set();
+    for (let t = 0; t < a.length; t++) a[t] = a[t].filter((x) => { const ks = x.split("|").map(normalize); if (ks.some((k) => seen.has(k))) return false; ks.forEach((k) => seen.add(k)); return true; });
     fs.writeFileSync(new URL(answerSlug(q) + ".json", DIR), JSON.stringify({ q, a, tiers: [999999, 999999], fam: f.id, hand: true }));
   }
   if (thinHand.length) console.log("hand families without answers in catalog/hand.js:", thinHand.length, thinHand.slice(0, 10).join(", "));

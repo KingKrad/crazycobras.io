@@ -458,6 +458,14 @@ h3 { font-weight: normal; }
 .log-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; background: var(--panel); border: 2px solid var(--line); padding: 10px; }
 .log-q { grid-column: 1 / -1; font-size: 8px; color: var(--dim); }
 .log-a { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; font-size: 8px; }
+.peekable { cursor: pointer; }
+.peek-link { grid-column: 1 / -1; justify-self: start; font-size: 8px; }
+.peek { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; cursor: default; }
+.peek-tier { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: start; padding: 6px; background: #0b0620; border: 2px solid #3b2d70; font-size: 8px; line-height: 1.6; }
+.peek-tier.mine { border-color: var(--cyan); }
+.peek-head { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.peek-you { color: var(--cyan); }
+.peek-list { overflow-wrap: anywhere; color: var(--dim); }
 .log-a .rr { align-self: stretch; padding-bottom: 12px; }
 .log-text { overflow-wrap: anywhere; }
 .log-a.p1 .log-text { color: var(--cyan); }

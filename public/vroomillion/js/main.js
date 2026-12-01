@@ -1210,6 +1210,34 @@ function sendRoundStats() {
   if (rounds.length > 7) api("round-stats", { method: "POST", body: JSON.stringify({ rounds: rounds.slice(7, 14) }) }).catch(() => {});
 }
 
+// Results screen: tap an answer row to see what would have been in every rarity for that prompt, from
+// COMMON up to ONE IN A VROOMILLION, with the tier you landed in marked.
+const PEEK_SHOWN = 8; // answers listed per rarity
+function rarityPeek(row, q, mine) {
+  const lists = q?.a || [];
+  if (!lists.some((l) => l?.length)) return row;
+  const btn = h("button", { class: "link peek-link", type: "button", "aria-expanded": "false", text: "SEE EVERY RARITY ▾" });
+  let panel = null;
+  const toggle = () => {
+    audio.sfx.click();
+    if (panel) { panel.remove(); panel = null; btn.textContent = "SEE EVERY RARITY ▾"; btn.setAttribute("aria-expanded", "false"); return; }
+    panel = h("div", { class: "peek" }, ...[5, 4, 3, 2, 1].map((t) => {
+      const list = (lists[t - 1] || []).map((x) => x.split("|")[0]);
+      return h("div", { class: "peek-tier c" + t + (mine?.tier === t ? " mine" : "") },
+        h("div", { class: "peek-head" }, tierBadge(t, "span", true), mine?.tier === t ? h("span", { class: "peek-you", text: "← YOU" }) : null),
+        h("div", { class: "peek-list", text: list.length ? list.slice(0, PEEK_SHOWN).join(", ").toUpperCase() + (list.length > PEEK_SHOWN ? ` · +${list.length - PEEK_SHOWN} MORE` : "") : "—" }));
+    }));
+    row.append(panel);
+    btn.textContent = "HIDE ▴";
+    btn.setAttribute("aria-expanded", "true");
+  };
+  btn.addEventListener("click", toggle);
+  row.classList.add("peekable");
+  row.append(btn);
+  row.addEventListener("click", (e) => { if (e.target === row || e.target.closest(".log-q, .log-text")) toggle(); });
+  return row;
+}
+
 // "REPORT" beside each answer on the results screen: tell us a tier or answer is wrong.
 function reportLink(prompt, entry) {
   const btn = h("button", { class: "link report-link", type: "button", text: "REPORT", "aria-label": `Report the answer ${entry.answer} for ${prompt}` });
@@ -3807,13 +3835,13 @@ function finish(token) {
       h("div", { text: dailyLeft(save, dday()) > 0 ? "TODAY'S DAILY RACE IS STILL WAITING" : `NEW DAILY RACE IN ${timeLeft()}` }),
       h("button", { class: "btn big unlock-cta", type: "button", text: "GO UNLIMITED — $5", onclick: () => { audio.sfx.click(); openPaywall("used"); } })),
     h("div", { class: "log" },
-      ...a.log.map((row, i) => h("div", { class: "log-row" },
+      ...a.log.map((row, i) => rarityPeek(h("div", { class: "log-row" },
         h("div", { class: "log-q", text: `${i + 1}. ${row.q.toUpperCase()}` }),
         ...race.racers.map((r, pi) => h("div", { class: `log-a p${pi + 1}` },
           h("span", { class: "log-text", text: r.log[i].answer.toUpperCase() }),
           race.crazy && isJackpot(r.log[i]) ? h("span", { class: "badge t5", text: "JACKPOT" }) : tierBadge(r.log[i].tier, "span", true),
           reportLink(row.q, r.log[i]),
-          rarityRoad(r, r.log[i], { whenSeen: true })))))),
+          rarityRoad(r, r.log[i], { whenSeen: true })))), race.questions[i], a.log[i]))),
   ].filter(Boolean));
   const paid = canRace(me(), dayKey(), { mode: race.solo ? "solo" : "versus", deck: save.deck });
   const dailyNext = race.daily && !paid ? nextDaily(save, dday()) : 0;
