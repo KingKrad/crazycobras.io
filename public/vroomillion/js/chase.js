@@ -2770,7 +2770,7 @@ export class ChaseScene {
       g.fillStyle = on ? TIER_COL[b] : "#2a2440";
       g.fillRect(lx0 + (b - 1) * lgap - lr, ly - lr, lr * 2, lr * 2);
     }
-    // the wheel and your hands
+    // the wheel (no hands on it)
     const steer = this.calm ? 0 : clamp((r?.dodge || 0) * 1.5, -0.25, 0.25) + Math.sin(this.time * 2.3) * 0.02;
     g.save(); g.translate(W / 2, H * 1.04); g.rotate(steer);
     const wr = W * 0.28, wh = H * 0.2;
@@ -2778,14 +2778,6 @@ export class ChaseScene {
     g.beginPath(); g.ellipse(0, 0, wr, wh, 0, Math.PI, Math.PI * 2); g.stroke();
     g.strokeStyle = "#2f2945"; g.lineWidth = Math.max(1, Math.round(u));
     g.beginPath(); g.ellipse(0, -u * 1.5, wr, wh, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
-    const skin = car.gloves || "#e7b88f";
-    for (const sd of [-1, 1]) {
-      const hx = sd * wr * 0.86, hy = -wh * 0.5;
-      const hw = Math.round(W * 0.075), hh = Math.round(W * 0.065);
-      g.fillStyle = shade(skin, 0.7); g.fillRect(hx - hw / 2, hy - hh / 2, hw, hh);
-      g.fillStyle = skin; g.fillRect(hx - hw / 2, hy - hh / 2, hw, hh * 0.72);
-      g.fillStyle = shade(skin, 0.82); for (let f = 1; f < 4; f++) g.fillRect(hx - hw / 2 + (f * hw) / 4, hy - hh / 2, Math.max(1, u), hh * 0.45); // knuckles
-    }
     g.restore();
     g.restore();
   }

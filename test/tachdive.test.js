@@ -5,20 +5,20 @@ import { BAND_LO, BAND_W, bandLabels, needleTarget, diveTimeline, needleAt, band
 const near = (a, b, e = 0.02) => assert.ok(Math.abs(a - b) <= e, `${a} ≉ ${b}`);
 
 test("dial totals match the spec", () => {
-  [1.0, 1.2, 1.45, 2.25, 2.4].forEach((want, i) => near(diveTimeline(i + 1).end, want));
+  [1.0, 1.2, 1.45, 2.25, 2.4].forEach((want, i) => near(diveTimeline(i + 1).end, want * 1.6, 0.03)); // the spec's totals at PACE 1.6
 });
 test("only TURBO and VROOMILLION fake out, at FAST LANE", () => {
   for (const fx of [1, 2, 3]) assert.equal(diveTimeline(fx).fake, null);
   for (const fx of [4, 5]) {
     const tl = diveTimeline(fx);
-    near(tl.fake.dur, 0.5); near(tl.surge.dur, fx === 4 ? 0.25 : 0.35);
+    near(tl.fake.dur, 0.5 * 1.6); near(tl.surge.dur, (fx === 4 ? 0.25 : 0.35) * 1.6);
     near(needleAt(tl, fx, tl.fake.at + 0.25), BAND_LO + 3 * BAND_W, 0.03);
     assert.equal(bandOf(needleAt(tl, fx, tl.fake.at + 0.25)), 3);
   }
 });
 test("the needle ends in the answer's band, VROOMILLION past the redline", () => {
   for (let fx = 1; fx <= 5; fx++) { const tl = diveTimeline(fx); assert.equal(bandOf(needleAt(tl, fx, tl.end)), fx); }
-  assert.ok(needleAt(diveTimeline(5), 5, 2.4) > 1);
+  assert.ok(needleAt(diveTimeline(5), 5, 2.4 * 1.6) > 1);
 });
 test("one click per band climbed, in order", () => {
   const tl = diveTimeline(5);

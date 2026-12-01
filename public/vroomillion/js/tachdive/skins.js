@@ -94,7 +94,7 @@ function streaks(g, W, H, cx, cy, t, fx) {
   }
   g.globalAlpha /= 0.6;
 }
-// the inside of a car: pillars, dash, the shift lights lit up to the rarity, the wheel and hands
+// the inside of a car: pillars, dash, the shift lights lit up to the rarity, the wheel
 export function cockpitFrame(g, W, H, { fx = 1, t = 0, tint = "#3a2a5a", bus = false } = {}) {
   g.fillStyle = "#0b0816";
   if (bus) { g.fillRect(0, 0, W, H * 0.08); g.fillRect(0, 0, W * 0.05, H); g.fillRect(W * 0.95, 0, W * 0.05, H); }
@@ -111,7 +111,6 @@ export function cockpitFrame(g, W, H, { fx = 1, t = 0, tint = "#3a2a5a", bus = f
   const wr = W * (bus ? 0.34 : 0.28), wh = H * (bus ? 0.12 : 0.2);
   g.strokeStyle = "#15121f"; g.lineWidth = Math.max(6, W * 0.035); g.beginPath(); g.ellipse(0, 0, wr, wh, 0, Math.PI, Math.PI * 2); g.stroke();
   g.strokeStyle = "#2f2945"; g.lineWidth = 2; g.beginPath(); g.ellipse(0, -3, wr, wh, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
-  for (const sd of [-1, 1]) { const hw = W * 0.075, hh = W * 0.065, hx = sd * wr * 0.86, hy = -wh * 0.5; g.fillStyle = "#b98a66"; g.fillRect(hx - hw / 2, hy - hh / 2, hw, hh); g.fillStyle = "#e7b88f"; g.fillRect(hx - hw / 2, hy - hh / 2, hw, hh * 0.72); }
   g.restore();
 }
 
@@ -174,7 +173,6 @@ SKINS.xmas.pov = (g, W, H, t, fx) => {
   g.strokeStyle = "#8a1a1a"; g.lineWidth = 3; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(W / 2 + sd * W * 0.1, H * 0.9); g.quadraticCurveTo(W / 2 + sd * W * 0.12, H * 0.7, W / 2 + sd * W * 0.05, H * 0.45); g.stroke(); }
   g.fillStyle = "#b0101e"; g.beginPath(); g.moveTo(0, H * 0.86); g.quadraticCurveTo(W / 2, H * 0.78, W, H * 0.86); g.lineTo(W, H); g.lineTo(0, H); g.fill();
   g.fillStyle = "#ffd23a"; g.beginPath(); g.moveTo(0, H * 0.86); g.quadraticCurveTo(W / 2, H * 0.78, W, H * 0.86); g.lineTo(W, H * 0.875); g.quadraticCurveTo(W / 2, H * 0.795, 0, H * 0.875); g.fill();
-  for (const sd of [-1, 1]) { g.fillStyle = "#f4f0ff"; g.fillRect(W / 2 + sd * W * 0.12 - W * 0.04, H * 0.9, W * 0.08, W * 0.06); } // Santa's gloves
   // snow streaming at you
   g.fillStyle = "#ffffff";
   for (let i = 0; i < 50; i++) { const k = (hash(i) + t * (0.5 + fx * 0.2)) % 1, a = hash(i + 1) * Math.PI * 2, r = k * k * W * 0.8; g.fillRect(W / 2 + Math.cos(a) * r, H * 0.4 + Math.sin(a) * r * 0.6, 1 + k * 3, 1 + k * 3); }

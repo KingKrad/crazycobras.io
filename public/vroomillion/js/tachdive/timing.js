@@ -7,11 +7,14 @@
 export const BAND_LO = 0.08;
 export const BAND_W = 0.184;
 
-const DIVE = 0.25;
-const CLIMB = [0, 0.3, 0.5, 0.7, 0.7, 0.7];
-const HOLD = [0, 0.45, 0.45, 0.5, 0.55, 0.6];
-const FAKE_S = 0.5;
-const SURGE = [0, 0, 0, 0, 0.25, 0.35];
+// PACE stretches every beat of the dial by the same amount (1 = the original, too-quick timing), so the rhythm
+// stays and the whole thing just breathes: the dive in, each click up the bands, the fake-out and the stamp's hold.
+const PACE = 1.6;
+const DIVE = 0.25 * PACE;
+const CLIMB = [0, 0.3, 0.5, 0.7, 0.7, 0.7].map((x) => x * PACE);
+const HOLD = [0, 0.45, 0.45, 0.5, 0.55, 0.6].map((x) => x * PACE);
+const FAKE_S = 0.5 * PACE;
+const SURGE = [0, 0, 0, 0, 0.25, 0.35].map((x) => x * PACE);
 const FAKE_V = BAND_LO + 3 * BAND_W - 0.016; // just under the top of FAST LANE (the wobble stays in it)
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
