@@ -3,6 +3,17 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-01a",
+    date: "Dec 1, 2026",
+    title: "NEW TRACK SCENERY",
+    items: [
+      "Every track has its own scenery the whole way, in three parts: drive through the tunnel in Monaco, over the bridge in Big City, past a giant junk robot on Rust Ridge, and up to the crater rim of the Volcano.",
+      "Three new tracks look like themselves: Desert Canyon's slot canyon, Neon Skyway above the clouds, and Comet Highway out in space.",
+      "Autocorrect now shows what it changed your answer to before it goes in. Start typing to keep your own words.",
+      "Once your answer is in, the prompt steps aside and the show is in the middle of the screen.",
+    ],
+  },
+  {
     id: "2026-11-30b",
     date: "Nov 30, 2026",
     title: "RACE TO THE FINISH",
