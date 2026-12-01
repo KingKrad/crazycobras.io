@@ -149,10 +149,10 @@ gmountc/mexico | 2 | geo | g:peaks | Name a mountain in Mexico | geo autotop=12 
 gmountc/canada | 2 | geo | g:peaks | Name a mountain in Canada | geo autotop=12 max=800 min=3 minans=10 w:{ ?i wdt:P31 wd:Q8502. } UNION { ?i wdt:P31 wd:Q207326. } ?i wdt:P17 wd:Q16. FILTER NOT EXISTS { ?i wdt:P576 [] } |
 gmountc/switzerland | 2 | geo | g:peaks | Name a mountain in Switzerland | geo autotop=12 max=800 min=3 minans=10 w:{ ?i wdt:P31 wd:Q8502. } UNION { ?i wdt:P31 wd:Q207326. } ?i wdt:P17 wd:Q39. FILTER NOT EXISTS { ?i wdt:P576 [] } |
 gpeak/range | 1 | geo | g:peaks | Name a mountain range | geo autotop=12 max=800 min=30 minans=20 w:?i wdt:P31/wdt:P279* wd:Q46831. FILTER NOT EXISTS { ?i wdt:P576 [] } |
-gpeak/mountain | 1 | geo | g:peaks | Name a famous mountain | geo autotop=12 max=800 min=50 minans=20 w:{ ?i wdt:P31 wd:Q8502. } UNION { ?i wdt:P31 wd:Q207326. } FILTER NOT EXISTS { ?i wdt:P576 [] } |
+gpeak/mountain | 1 | geo | g:peaks | Name a famous mountain | geo autotop=12 max=800 min=50 minans=20 w:{ ?i wdt:P31 wd:Q8502. } UNION { ?i wdt:P31 wd:Q207326. } FILTER NOT EXISTS { ?i wdt:P576 [] } | mount everest, kilimanjaro, mount fuji, k2, mont blanc, matterhorn, denali, mount olympus, mount rushmore, mount vesuvius, etna, mount st. helens
 # places
 // islands
-gislc/france | 2 | geo | g:islands | Name an island that belongs to France | geo autotop=12 max=800 min=3 minans=8 w:?i wdt:P31/wdt:P279* wd:Q23442. ?i wdt:P17 wd:Q142. FILTER NOT EXISTS { ?i wdt:P576 [] } |
+gislc/france | 2 | geo | g:islands | Name an island that belongs to France | geo autotop=12 max=800 min=3 minans=8 w:?i wdt:P31/wdt:P279* wd:Q23442. ?i wdt:P17 wd:Q142. FILTER NOT EXISTS { ?i wdt:P576 [] } | corsica, tahiti, réunion, martinique, guadeloupe, mayotte, bora bora, new caledonia, saint martin, moorea, île de ré
 gislc/unitedstates | 1 | geo | g:islands | Name an island that belongs to the United States | geo autotop=12 max=800 min=3 minans=8 w:?i wdt:P31/wdt:P279* wd:Q23442. ?i wdt:P17 wd:Q30. FILTER NOT EXISTS { ?i wdt:P576 [] } |
 gislc/russia | 2 | geo | g:islands | Name an island that belongs to Russia | geo autotop=12 max=800 min=3 minans=8 w:?i wdt:P31/wdt:P279* wd:Q23442. ?i wdt:P17 wd:Q159. FILTER NOT EXISTS { ?i wdt:P576 [] } |
 gislc/japan | 2 | geo | g:islands | Name an island that belongs to Japan | geo autotop=12 max=800 min=3 minans=8 w:?i wdt:P31/wdt:P279* wd:Q23442. ?i wdt:P17 wd:Q17. FILTER NOT EXISTS { ?i wdt:P576 [] } |

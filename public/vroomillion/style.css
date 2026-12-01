@@ -81,6 +81,10 @@ button { cursor: pointer; touch-action: manipulation; }
   border: var(--px) solid #1f5a33;
   color: var(--green);
   min-width: 96px;
+  max-width: 46vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-align: right;
   transition: transform 0.15s;
 }
@@ -200,7 +204,6 @@ button { cursor: pointer; touch-action: manipulation; }
 .gain-pop.gp5 { color: #fff; font-size: clamp(14px, 4.4vw, 34px); animation: pop-rise 1.8s cubic-bezier(0.2, 1.4, 0.4, 1) both, rainbow-text 0.4s steps(4) infinite; }
 .gain-tag { font-size: 0.55em; color: inherit; }
 .gain-pop.gp5 .gain-tag { color: var(--t5); }
-.gain-tag.nitro { color: var(--cyan); }
 
 /* ---------- screens ---------- */
 main { overflow-x: clip; } /* slam-in animations start oversized */
@@ -311,7 +314,8 @@ h3 { font-weight: normal; }
 .bar { width: 56px; height: 8px; background: #000; border: 2px solid var(--line); display: inline-block; }
 .bar-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--yellow), var(--red)); background-size: 52px 100%; }
 .num { color: var(--ink); font-variant-numeric: tabular-nums; }
-.n2o { color: var(--cyan); }
+.lv-tag { color: var(--cyan); font-size: 8px; }
+.lv-tag.maxed { color: #ffd23a; }
 
 
 .versus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
@@ -365,7 +369,6 @@ h3 { font-weight: normal; }
 .dist-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 .speedo { font-size: 8px; color: var(--green); font-variant-numeric: tabular-nums; }
 .hud-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-.hud-foot .n2o { font-size: 7px; }
 
 .pips { display: flex; gap: 4px; flex: 1; }
 .pip { width: 12px; height: 12px; background: #000; border: 2px solid var(--line); }
@@ -413,8 +416,7 @@ h3 { font-weight: normal; }
 .feedback.checking { color: var(--t1); animation: blink 0.6s steps(2) infinite; }
 .feedback.pop { animation: slam 0.25s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 #answer.shake { animation: shake 0.35s steps(6) both; border-color: var(--red); }
-.btn.nitro { margin-top: 4px; width: 100%; background: #10325c; border-color: var(--cyan); color: var(--cyan); font-size: 10px; }
-.btn.nitro.armed { background: var(--orange); border-color: #fff; color: #000; animation: throb 0.4s steps(2) infinite; }
+.btn.skip { margin-top: 4px; width: 100%; background: #2a2a3c; border-color: #8f8aa8; color: #e8e8ee; font-size: 10px; }
 
 .reveal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .reveal-card {
@@ -625,7 +627,7 @@ body[data-screen="race"] .stage.launch-t5::after { animation: glow-in 0.25s ease
 #s-race #answer::placeholder { color: #5f6f86; text-transform: none; font-size: 11px; }
 #s-race .btn.go { min-height: 54px; padding: 0 18px; background: #c2185b; border-color: #ffd3ea; }
 #s-race .btn.go:hover { background: #e0246e; }
-#s-race .btn.nitro { width: auto; margin: 0; min-height: 54px; padding: 0 12px; font-size: 8px; }
+#s-race .btn.skip { width: auto; margin: 0; min-height: 54px; padding: 0 12px; font-size: 8px; }
 #s-race .timer { height: 4px; border: 0; background: rgba(0, 0, 0, 0.5); margin: 8px 0 0; }
 #s-race .timer-fill { background: var(--cyan); }
 #s-race #btn-next { width: min(760px, 100%); }
@@ -705,7 +707,7 @@ a.btn { display: inline-block; text-decoration: none; }
   .round-box { grid-column: 1 / -1; grid-row: 2; }
   #s-race .hud-card { flex: 1 1 0; }
   #s-race .answer-row { grid-template-columns: auto minmax(0, 1fr) auto; }
-  #s-race .btn.nitro { grid-column: 1 / -1; min-height: 40px; }
+  #s-race .btn.skip { grid-column: 1 / -1; min-height: 40px; }
   .ring { width: 48px; height: 48px; }
   .race-buttons { flex-direction: column; }
 }
@@ -822,7 +824,7 @@ ol.board li.me { color: #7df9ff; }
 
 /* ---------- phones: keyboard up during a race ----------
    The whole road keeps playing behind everything; the prompt floats over the top of it and one tidy
-   answer bar (timer, box, GO, N2O) sits right on the keyboard, like a messaging app. */
+   answer bar (clock, box, GO, SKIP) sits right on the keyboard, like a messaging app. */
 body.kb[data-screen="race"] .stage { inset: var(--vvtop, 0px) 0 auto 0; height: var(--vvh, 100dvh); }
 body.kb #s-race.active { inset: var(--vvtop, 0px) 0 auto 0; height: var(--vvh, 100dvh); padding: 8px 10px 8px; gap: 6px; grid-template-rows: minmax(0, 1fr) auto; }
 body.kb #s-race .race-top { display: none; }
@@ -836,7 +838,7 @@ body.kb #s-race .ring { width: 40px; height: 40px; }
 body.kb #s-race .ring span { font-size: 11px; }
 body.kb #s-race #answer { min-height: 44px; padding: 8px 10px; }
 body.kb #s-race .btn.go { min-height: 44px; padding: 0 12px; font-size: 11px; }
-body.kb #s-race .btn.nitro { grid-column: auto; min-height: 44px; padding: 0 8px; font-size: 7px; }
+body.kb #s-race .btn.skip { grid-column: auto; min-height: 44px; padding: 0 8px; font-size: 7px; }
 body.kb #s-race .timer { margin-top: 6px; }
 body.kb #s-race .feedback { margin-bottom: 4px; }
 
@@ -1084,7 +1086,7 @@ ol.board li .link { padding: 0 4px; font-size: 7px; }
 .coin-toss.landed .coin-result { animation: slam 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 
 /* rare answers: a big word slams into the middle of the road with a shockwave ring */
-.rare-slam { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; pointer-events: none; --rc: var(--t3); }
+.rare-slam { position: absolute; left: 0; right: 0; top: 18%; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding-top: 6px; pointer-events: none; --rc: var(--t3); }
 .rare-slam.rs4 { --rc: var(--t4); }
 .rare-slam.rs5 { --rc: var(--t5); }
 /* (one soft glow, and its own compositing layer: big blurred text re-painted while it scales was slow on phones) */
@@ -1144,7 +1146,8 @@ ol.board li .link { padding: 0 4px; font-size: 7px; }
 .rr-tick { position: absolute; left: var(--x); top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: #4a4466; }
 .rr-label { position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); font-size: 5px; color: #6f6a88; white-space: nowrap; }
 .rr-tick.end .rr-label { left: auto; right: -2px; transform: none; }
-.rr-tick.hit { animation: rr-ping 0.35s ease-out; }
+.rr-tick::before { content: ""; position: absolute; inset: 0; background: inherit; }
+.rr-tick.hit::before { animation: rr-ping 0.35s ease-out; }
 .rr-tick.hit.c1 { background: var(--t1); } .rr-tick.hit.c1 .rr-label { color: var(--t1); }
 .rr-tick.hit.c2 { background: var(--t2); } .rr-tick.hit.c2 .rr-label { color: var(--t2); }
 .rr-tick.hit.c3 { background: var(--t3); } .rr-tick.hit.c3 .rr-label { color: var(--t3); }
@@ -1161,7 +1164,7 @@ ol.board li .link { padding: 0 4px; font-size: 7px; }
 /* STALLED: the car never leaves the line */
 .rr.stalled.arrived .rr-car { animation: rr-cough 0.5s steps(4) 2; }
 @keyframes rr-cough { 25% { transform: translateX(-46%); } 75% { transform: translateX(-54%); } }
-@media (prefers-reduced-motion: reduce) { .rr .rr-car, .rr .rr-fill, .rr-tick { animation: none !important; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rr .rr-car, .rr .rr-fill, .rr-tick, .rr-tick::before { animation: none !important; transition: none; } }
 
 /* a car only an admin can gift */
 .car-card.gift { border-color: var(--t5); box-shadow: 0 0 22px rgba(255, 210, 63, 0.45); }
@@ -1429,7 +1432,7 @@ body.launching .title-bottom, body.launching .corner-btn, body.launching .title-
   #s-race .hud-card { padding: 5px 8px; border-width: 2px; }
   #s-race .hud-card .dist { font-size: 14px; }
   #s-race .hud-foot { margin-top: 3px; }
-  #s-race .hud-best { display: none; }
+  #s-race .hud-best { margin-top: 2px; }
   .race-buttons { flex-direction: row; gap: 6px; }
   #s-race .race-buttons .icon-btn { padding: 6px 8px; font-size: 8px; min-height: 34px; }
   .round-box { gap: 3px; padding-top: 0; }
@@ -1465,7 +1468,7 @@ body[data-place="reststop"] .screen.active { border-color: #7a5228; background: 
 body[data-place="billboard"] .screen.active { border: 6px solid #e9e6d8; background: linear-gradient(180deg, rgba(42, 17, 96, 0.95), rgba(60, 14, 60, 0.95)); box-shadow: 0 0 0 3px #000, 0 0 30px rgba(255, 210, 58, 0.3); }
 
 /* ---------- type: pixel titles, clean sentences ---------- */
-.btn, h1, h2, h3, .logo, .mode-link, .drawer-item, .drawer-head, .step-label, .admin-tab, .corner-btn, .sub-title, .daily-status,
+.btn, h1, h2, h3, .logo, .mode-link, .drawer-item, .drawer-head, .step-label, .admin-tab, .corner-btn, .sub-title, .daily-status, .daily-meta,
 .hud-name, .dist, .question, .q-kicker, .q-lead, .q-twist, .badge, .tier-name, .acct-tab, .fs-title, .news-line, .round-label, .mode-tag,
 .overlay-text, .gain-pop, .signed-in, .cash, .icon-btn, .tagline, .result-title, .payout-total, .daily-line, .admin-n, .race-code,
 .brand, .rule-name, .rare-word, .rare-sub, .soon-tag, .log-title, .log-head, .pp-cover-title, .arrive-kicker, .next-car-name, .car-name, .admin-row-tags {
@@ -1476,7 +1479,7 @@ body[data-place="billboard"] .screen.active { border: 6px solid #e9e6d8; backgro
 .drawer-item span, .btn .btn-sub, .rule-note { font-family: var(--font-body); font-size-adjust: 0.56; letter-spacing: 0.01em; }
 p, li, .note, label, input, select, textarea { letter-spacing: 0.01em; }
 @media (min-width: 641px) {
-  #s-race .round-label, #s-race .mode-tag, #s-race .hud-card .hud-car, #s-race .hud-foot .n2o, #s-race .q-hint { font-size: 10px; }
+  #s-race .round-label, #s-race .mode-tag, #s-race .hud-card .hud-car, #s-race .q-hint { font-size: 10px; }
   #s-race .hud-card .hud-name { font-size: 11px; }
 }
 
@@ -1959,7 +1962,7 @@ body.kb .rs-ladder { display: none; }
 .rs-flash.go { animation: rs-flash 0.45s ease-out; }
 @keyframes rs-flash { 0% { opacity: 0.85; } 100% { opacity: 0; } }
 .rs-callout { position: absolute; left: 0; right: 0; top: 33%; text-align: center; opacity: 0; }
-.rs-callout b { display: inline-block; font: clamp(26px, 8vw, 40px) var(--font-title); font-weight: 400; color: var(--c); -webkit-text-stroke: 2px #000; text-shadow: 4px 4px 0 #000, 0 0 24px var(--c); transform: skewX(-12deg); white-space: nowrap; }
+.rs-callout b { display: inline-block; font: clamp(20px, 6.4vw, 40px) var(--font-title); font-weight: 400; color: var(--c); -webkit-text-stroke: 2px #000; text-shadow: 4px 4px 0 #000, 0 0 24px var(--c); transform: skewX(-12deg); white-space: nowrap; }
 .rs-callout small { display: block; margin-bottom: 2px; font: 11px var(--font-title); letter-spacing: 0.3em; color: #fff; text-shadow: 2px 2px 0 #000; }
 .rs-callout.run { animation: rs-callout 0.78s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
 @keyframes rs-callout { 0% { opacity: 0; transform: translateX(120px); } 18% { opacity: 1; transform: translateX(0); } 72% { opacity: 1; transform: translateX(-10px); } 100% { opacity: 0; transform: translateX(-140px); } }
@@ -2012,7 +2015,8 @@ body.kb .rs-ladder { display: none; }
 @keyframes rs-throb { 50% { filter: brightness(1.18); } }
 /* during the reveal the answer box waits (the rig stays up) and the race's tips step aside */
 #s-race .answer-zone:has(.rs-rig.show) :is(.turn, .feedback:not(.bad):not(.checking)) { opacity: 0; }
-#s-race .answer-zone.rs-busy .answer-row, #s-race .answer-zone.rs-busy .timer, #s-race .answer-zone.rs-busy .turn, #s-race .answer-zone.rs-busy .feedback { opacity: 0.35; pointer-events: none; }
+/* during the reveal only the rig shows: the answer box, clock, GO and SKIP step out of the way */
+#s-race .answer-zone.rs-busy .answer-row, #s-race .answer-zone.rs-busy .timer, #s-race .answer-zone.rs-busy .turn, #s-race .answer-zone.rs-busy .feedback { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .rs-sign.show, .rs-sign.t5.show { animation: none; }
   .rs-sign.show .rs-board b span { animation: none; opacity: 1; }
@@ -2055,3 +2059,120 @@ body:not([data-screen="race"]) .screen.active { animation: screen-in 0.18s cubic
 .crowd-p { flex: none; color: var(--cyan); }
 .crowd-you { margin-top: 6px; font-size: 9px; color: #fff; }
 body.kb .crowd { display: none; }
+
+/* QUEST DONE toast: fixed above everything (menus, the tab bar, Santa's pop-ups), never behind the dimmed race stage */
+.quest-toast { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; z-index: 1100; transform: translateX(-50%);
+  width: max-content; max-width: min(92vw, 520px); padding: 10px 16px 9px; text-align: center; pointer-events: none;
+  background: #140b2e; border: 3px solid var(--yellow); box-shadow: 4px 4px 0 #000, 0 0 22px rgba(255, 210, 58, 0.35); }
+.quest-toast.in { animation: qt-in 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; pointer-events: auto; cursor: pointer; }
+.qt-btn { display: block; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: center; cursor: inherit; }
+.qt-btn > span { display: block; }
+.qt-btn:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+.quest-toast.out { animation: qt-out 0.3s ease-in both; }
+.qt-kicker { font-family: var(--font-title); font-size: 15px; color: var(--yellow); text-shadow: 2px 2px 0 #000; letter-spacing: 0.04em; }
+.qt-text { margin-top: 4px; font-size: 14px; color: #fff; line-height: 1.3; }
+.qt-hint { margin-top: 4px; font-size: 11px; color: #a99fd0; }
+@keyframes qt-in { from { transform: translate(-50%, -140%); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+@keyframes qt-out { to { transform: translate(-50%, -140%); opacity: 0; } }
+
+/* ---------- home, daily first: the daily race is the one big thing; everything else is small ---------- */
+/* today's race number and the streak, right under the big button (STREAK 0 shows too) */
+.daily-meta { margin: -2px 0 2px; font-size: 10px; letter-spacing: 0.14em; color: #cfe9ff; text-shadow: 2px 2px 0 #000, 0 0 10px rgba(0, 0, 0, 0.9); }
+#s-title .daily-status:empty { display: none; }
+#s-title .daily-status { line-height: 1.7; }
+/* after the daily: today's result in the big spot, tap for the leaderboard */
+.daily-result { display: grid; justify-items: center; gap: 4px; width: 100%; padding: 12px 10px 10px; font: inherit; color: #fff; cursor: pointer;
+  background: rgba(13, 7, 32, 0.92); border: 3px solid #5dff8f; box-shadow: 0 0 0 2px #000, 0 0 22px rgba(93, 255, 143, 0.3); }
+.daily-result.hidden { display: none; }
+.daily-result .dr-kicker { font-family: var(--font-title); font-size: 11px; color: #5dff8f; letter-spacing: 0.08em; }
+.daily-result .dr-m { font-family: var(--font-title); font-size: clamp(26px, 8vw, 38px); line-height: 1.1; color: #fff; text-shadow: 3px 3px 0 #000; }
+.daily-result .dr-next { font-family: var(--font-title); font-size: 10px; color: #ffd23a; letter-spacing: 0.06em; }
+.daily-result .dr-link { font-size: 11px; color: #7cf9ff; }
+.daily-result:hover, .daily-result:focus-visible { outline: none; border-color: #fff; }
+/* once it's done, RACE AGAIN is a smaller button under the result */
+#s-title .btn.daily-hero.done { padding: 11px 10px; font-size: clamp(12px, 3.4vw, 16px); }
+/* the other ways to play: one row of small outlined buttons */
+#s-title .home-tiles { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#s-title .home-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 4px; min-height: 44px;
+  background: rgba(13, 7, 32, 0.55); border: 2px solid rgba(207, 233, 255, 0.45); box-shadow: none; }
+#s-title .home-tile svg { width: 14px; height: 14px; }
+#s-title .home-tile span { display: none; }
+#s-title .home-tile b { font-size: clamp(8px, 2.5vw, 12px); line-height: 1.25; letter-spacing: 0.06em; }
+.tile-modes { border-color: rgba(255, 210, 58, 0.7); }
+.tile-new { top: -8px; right: -4px; font-size: 8px; padding: 2px 4px; }
+html[data-season="xmas"] #s-title .home-tile { background: rgba(6, 26, 15, 0.6); border-color: rgba(185, 216, 196, 0.45); }
+html[data-season="xmas"] #s-title .home-tile.tile-modes { border-color: rgba(255, 210, 58, 0.7); }
+/* a limited-time event: a slim outlined bar with a tag, above the daily race (not a second big banner) */
+#s-title .xmas-banner { position: relative; margin: 10px 0 0; padding: 13px 12px 8px; border-radius: 0; background: rgba(13, 7, 32, 0.85); border: 2px solid #ffd23a; box-shadow: 0 0 0 2px #000; }
+html[data-season="xmas"] #s-title .xmas-banner { background: rgba(6, 26, 15, 0.88); box-shadow: 0 0 0 2px #000; }
+.xmas-banner b { font-size: 13px; }
+.xmas-banner span { font-size: 11px; color: #f3e9c8; }
+.xmas-banner .ev-tag { position: absolute; top: -9px; left: 10px; font-style: normal; font-family: var(--font-title); font-size: 8px; letter-spacing: 0.1em;
+  padding: 2px 6px; color: #120a2a; background: #ffd23a; border: 2px solid #000; }
+@media (max-height: 760px) { #s-title .xmas-banner { margin: 9px 0 0; padding: 11px 10px 5px; } .xmas-banner b { font-size: 12px; } }
+@media (orientation: landscape) and (max-height: 500px) { #s-title .daily-meta, #s-title .daily-result .dr-link { display: none; } .daily-result { padding: 6px; gap: 2px; } }
+/* short phones (iPhone SE): the new-player steps sit higher and replace the line above the button, and
+   the result card is tighter, so the small buttons stay above the tab bar */
+@media (max-height: 760px) {
+  #s-title .first-steps { margin-top: 140px; }
+  #s-title .first-steps:not(.hidden) + .title-bottom .daily-status { display: none; }
+  .daily-result { padding: 8px 8px 7px; gap: 2px; }
+  .daily-result .dr-m { font-size: 26px; }
+}
+/* WORD PLAY: its card on GAME MODES is a row of letter tiles, and its tag and switch are pink */
+.mode-card.mc-words { border-color: #ff4fd8; box-shadow: 0 0 0 3px #000, 0 0 20px rgba(255, 79, 216, 0.3); }
+.mc-view.v-words { display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: repeating-linear-gradient(90deg, rgba(255, 79, 216, 0.08) 0 2px, transparent 2px 22px), linear-gradient(#1a0830, #2a0f3f); }
+.mc-view.v-words span { display: grid; place-items: center; width: 46px; height: 52px; font-family: var(--font-title); font-size: 28px; color: #2a1206;
+  background: linear-gradient(#ffe9b8, #f3cf86); border: 3px solid #000; box-shadow: 3px 3px 0 #000; }
+.mc-view.v-words span:nth-child(odd) { transform: translateY(-5px) rotate(-3deg); }
+.mc-view.v-words span:nth-child(even) { transform: translateY(4px) rotate(3deg); }
+.mode-card.mc-words .mc-tag { border-color: #ff4fd8; color: #ff4fd8; }
+.mode-words[aria-pressed="true"] { border-color: #ff4fd8; }
+.mode-tag.mode-words { color: #ff4fd8; }
+/* four prompt sets (CLASSIC, GEARHEAD, HARD MODE, WORD PLAY): a row of four, or two by two on phones */
+.modes:has(> .mode-words) { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 520px) { .modes:has(> .mode-words) { grid-template-columns: 1fr 1fr; } }
+/* the tier ladder: a little tighter, so it clears the prompt card above it on phones */
+@media (max-width: 600px) { .rs-ladder { gap: 3px; padding: 5px 6px; } }
+/* short screens (iPhone SE): the ladder as one row, 1 to 5, with the distance under it */
+.rs-ladder.compact { grid-template-columns: repeat(5, auto); gap: 3px; padding: 5px; }
+.rs-ladder.compact div { justify-content: center; gap: 0; }
+.rs-ladder.compact div span { display: none; }
+.rs-ladder.compact div[data-t="1"] { order: 1; } .rs-ladder.compact div[data-t="2"] { order: 2; } .rs-ladder.compact div[data-t="3"] { order: 3; }
+.rs-ladder.compact div[data-t="4"] { order: 4; } .rs-ladder.compact div[data-t="5"] { order: 5; }
+.rs-ladder.compact .rs-odo { order: 6; grid-column: 1 / -1; margin-top: 1px; padding-top: 3px; font-size: 13px; }
+.rs-ladder.compact .rs-odo small { display: none; }
+/* while RARE! / TURBO! / LEGENDARY! is up, the pop-ups by the cars show only the distance (the slam says the rest) */
+body.rare-on .gain-pop .gain-tag { display: none; }
+
+/* the race to the finish line: a bar from the start to the chequered flag */
+.hud-line { position: relative; height: 4px; margin: 3px 0 2px; background: rgba(255,255,255,0.15); }
+.hud-line::after { content: ""; position: absolute; right: -3px; top: -3px; width: 6px; height: 10px; background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / 4px 4px; }
+.hud-line-fill { display: block; height: 100%; width: 0; background: var(--cyan); }
+.hud-card.p2 .hud-line-fill { background: #ff4fd8; }
+.race-clock { font-variant-numeric: tabular-nums; }
+/* the race clock (3:00) needs more room in the ring than the old 25-second count */
+.ring span.race-clock { font-size: 9px; letter-spacing: -0.5px; }
+body.kb #s-race .ring span.race-clock { font-size: 8px; }
+
+/* the solo track choice */
+.track-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 6px 0 10px; }
+.track-btn { display: grid; grid-template-columns: auto 1fr; gap: 2px 6px; align-items: center; text-align: left; padding: 7px 8px; background: #141428; border: 2px solid #2d2d4a; color: #e8e8ee; font: inherit; cursor: pointer; }
+.track-btn .track-cls { grid-row: span 2; font-size: 14px; color: var(--cyan); }
+.track-btn .track-name { font-size: 9px; }
+.track-btn .track-why { font-size: 8px; color: #9a96b4; }
+.track-btn.on { border-color: var(--cyan); background: #10325c; }
+.track-btn.locked { opacity: 0.45; cursor: not-allowed; }
+/* how far to the finish line (or the result): the race's key number, so it stays readable */
+#s-race .hud-best { font-size: 8px; color: #e8e8ee; letter-spacing: 0.5px; }
+
+/* REV & SHIFT: the tier ladder centred at the top of the road while the answer is shown (revshift.js) */
+.rs-ladder.centred { left: 50%; right: auto; transform: translate(-50%, -6px); }
+.rs-ladder.centred.show { transform: translate(-50%, 0); }
+/* an answer that's been autocorrected, on its way in */
+#answer.autofixed { color: #5dff8f; box-shadow: 0 0 0 2px #5dff8f, 0 0 14px rgba(93, 255, 143, 0.6); }
+/* the passport's RECORDS page */
+.pp-records .pp-field.rec { display: grid; gap: 1px; margin: 0 0 9px; }
+.pp-records .pp-field.rec .pp-v { font-size: 13px; }
+.pp-records .pp-sub { font-size: 7px; letter-spacing: 0.05em; opacity: 0.7; }

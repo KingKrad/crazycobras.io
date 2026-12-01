@@ -57,13 +57,14 @@ const playerView = (u, env) => {
     races: Number(u.unl_races) || 0,
     freeResetAt: u.free_reset_at || 0,
     gifts: parseGifts(u.gifts),
+    uncapped: u.uncapped === 1,
     cars: parseCars(u.cars),
     modes: parseModes(u.modes),
   };
 };
 
 // the player list: columns it needs (not progress or seen prompts, which are big), filters and sorts
-const LIST_COLS = "id, email, (pw_hash <> '') AS has_pw, google_sub, apple_sub, unlimited, paid_session, paid_at, created_at, last_seen, nickname, streak, streak_day, unl_races, free_reset_at, gifts, cars, modes";
+const LIST_COLS = "id, email, (pw_hash <> '') AS has_pw, google_sub, apple_sub, unlimited, paid_session, paid_at, created_at, last_seen, nickname, streak, streak_day, unl_races, free_reset_at, gifts, uncapped, cars, modes";
 const PAGE_SIZES = [25, 50, 100, 200];
 const PLAYER_SORTS = {
   new: "created_at DESC",
@@ -103,7 +104,7 @@ const perDay = (stamps, days) => {
 //   players { q?, filter?, sort?, limit?, offset? }  a page of players, with counts per filter
 //   players-csv { q?, filter?, sort? } the same list as a CSV file (up to 10,000 rows)
 //   lookup { email }                  one player
-//   set-unlimited { email, unlimited } | gift-car { email, car, give } | gift-mode { email, mode, give } | reset-free { email } | delete-player { email, confirm: email }
+//   set-unlimited { email, unlimited } | gift-car { email, car, give } | set-uncapped { email, uncapped } | gift-mode { email, mode, give } | reset-free { email } | delete-player { email, confirm: email }
 //   daily { day? }                    both daily races: players, average and top distance, every score
 //   remove-score { day, race, email } | reset-nickname { email }
 //   prompts                           most played, most stalled, best answers per prompt
@@ -203,10 +204,10 @@ export async function handleAdmin(request, env) {
     const races = [];
     for (const race of [1, 2]) {
       const s = await one("SELECT COUNT(*) AS n, AVG(metres) AS avg, MAX(metres) AS top FROM daily_scores WHERE day = ? AND race = ?", d, race);
-      const scores = await all(`SELECT d.metres, d.at, u.email, u.nickname, u.id FROM daily_scores d JOIN users u ON u.id = d.user_id
-        WHERE d.day = ? AND d.race = ? ORDER BY d.metres DESC LIMIT 100`, d, race);
+      const scores = await all(`SELECT d.metres, d.prompts, d.ms, d.finished, d.at, u.email, u.nickname, u.id FROM daily_scores d JOIN users u ON u.id = d.user_id
+        WHERE d.day = ? AND d.race = ? ORDER BY COALESCE(d.rank_key, 200000000 - d.metres) ASC, d.at ASC LIMIT 100`, d, race);
       races.push({ race, players: s.n, avg: Math.round(s.avg || 0), top: s.top || 0,
-        scores: scores.map((r) => ({ metres: r.metres, at: r.at, email: r.email, nickname: r.nickname || "RACER " + String(r.id).replace(/[^a-z0-9]/gi, "").slice(0, 4).toUpperCase() })) });
+        scores: scores.map((r) => ({ metres: r.metres, prompts: r.prompts ?? null, ms: r.ms ?? null, finished: !!r.finished, at: r.at, email: r.email, nickname: r.nickname || "RACER " + String(r.id).replace(/[^a-z0-9]/gi, "").slice(0, 4).toUpperCase() })) });
     }
     const history = await all("SELECT day, race, COUNT(*) AS n FROM daily_scores WHERE day >= ? GROUP BY day, race", lastDays(14)[0]);
     const streaks = await all(`SELECT streak, COUNT(*) AS n FROM users WHERE streak_day IN (?, ?) AND streak > 0 GROUP BY streak ORDER BY streak`, utcDay(), utcDay(now - DAY_MS));
@@ -299,6 +300,12 @@ export async function handleAdmin(request, env) {
     const now = new Set(parseGifts(player.gifts));
     if (body.give) now.add(body.car); else now.delete(body.car);
     await db.prepare("UPDATE users SET gifts = ? WHERE id = ?").bind(JSON.stringify([...now]), player.id).run();
+    return json(playerView(await find(), env));
+  }
+  if (action === "set-uncapped") {
+    // gift cars are capped to the best class X car on tracks (so medals stay earned) unless an admin uncaps the player
+    if (typeof body.uncapped !== "boolean") return json({ error: "Bad request." }, 400);
+    await db.prepare("UPDATE users SET uncapped = ? WHERE id = ?").bind(body.uncapped ? 1 : 0, player.id).run();
     return json(playerView(await find(), env));
   }
   if (action === "gift-mode") {

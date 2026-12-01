@@ -3,10 +3,12 @@
 //      then the ones you had longest ago come back first
 //   2. seven different topics, and never two families from the same group
 //   3. at most one "one artist / one show" style prompt
-//   4. at most one word game (rhymes, "starts with", "means"...)
+//   4. no word games (rhymes, "starts with", "means"...) in CLASSIC: they have their own mode, WORD PLAY,
+//      which mixes the kinds instead (a rhyme, a "starts with", a "means"...)
 // The history is a list of family ids ("F:<id>"), oldest first.
 import { FAMILIES, TOPICS } from "./catalog/index.js";
 import { DAILY_START, DAILY_ORDER } from "./catalog/daily-order.js";
+import { DAILY_EXTRA } from "./catalog/daily-extra.js";
 import { RETIRED } from "./catalog/retired.js";
 
 export const FAM_PREFIX = "F:";
@@ -17,8 +19,8 @@ const byPrompt = new Map(FAMILIES.flatMap((f) => f.prompts.map((p) => [p, f])));
 export const familyOf = (prompt) => byPrompt.get(prompt) || null;
 
 // which families a mode draws from, and how the topics are counted there
-const POOL = { classic: "main", car: "car", hard: "hard", daily: "daily", geo: "geo", film: "film", music: "music", sport: "sport", xmas: "xmas" };
-const topicOf = (f, pool) => (pool === "car" ? f.carTopic || f.topic : f[pool + "Topic"] || f.topic); // each mode its own topics
+const POOL = { classic: "main", car: "car", hard: "hard", daily: "daily", geo: "geo", film: "film", music: "music", sport: "sport", xmas: "xmas", words: "words" };
+const topicOf = (f, pool) => (pool === "words" ? wordKind(f) : pool === "car" ? f.carTopic || f.topic : f[pool + "Topic"] || f.topic); // each mode its own topics
 // word games: rhymes, letters, prefixes, synonyms. One a race is fun; three is a spelling test.
 const WORD_GAME = /\b(rhymes? with|starts? with|begins? with|ends? (in|with)|contains?|spelled|sounds like a letter|letters?|a word that means|word that)\b/i;
 const wordCache = new Map();
@@ -26,12 +28,28 @@ export const isWordGame = (f) => {
   if (!wordCache.has(f.id)) wordCache.set(f.id, f.prompts.some((p) => WORD_GAME.test(p)));
   return wordCache.get(f.id);
 };
+// WORD PLAY's "topics": the kind of word game, so a race mixes them
+export const wordKind = (f) => {
+  const p = f.prompts[0];
+  if (/rhymes? with/i.test(p)) return "rhyme";
+  if (/\bmeans?\b/i.test(p)) return "means";
+  if (/\bcontains?\b/i.test(p)) return "contains";
+  if (!/\bword\b/i.test(p)) return "letter"; // "an animal that starts with B"
+  if (/(starts?|begins?) with/i.test(p)) return "starts";
+  if (/ends? (in|with)/i.test(p)) return "ends";
+  return "other";
+};
+// WORD PLAY draws from every word game except those already set for a daily race (catalog/daily-order.js),
+// so it never spoils a day that's coming up
+const DAILY_PLACED = new Set(DAILY_ORDER.flatMap((r) => r.split(",")));
+const wordPlay = (f) => isWordGame(f) && (f.pools.includes("main") || f.pools.includes("daily")) && !DAILY_PLACED.has(f.id);
 // Unlimited skips retired families (only a short hand-written list can check them: tools/retire.mjs);
 // the daily races and CHRISTMAS keep every prompt
 const KEEPS_ALL = new Set(["daily", "xmas"]);
 export const poolFamilies = (mode, fams = FAMILIES) => {
   const pool = POOL[mode] || "main";
-  return fams.filter((f) => f.pools.includes(pool) && (KEEPS_ALL.has(pool) || !RETIRED.has(f.id)));
+  if (pool === "words") return fams.filter((f) => wordPlay(f) && !RETIRED.has(f.id));
+  return fams.filter((f) => f.pools.includes(pool) && (KEEPS_ALL.has(pool) || !RETIRED.has(f.id)) && !(pool === "main" && isWordGame(f)));
 };
 
 // seen: the history list; returns families in play order, each with the prompt text to ask
@@ -42,13 +60,20 @@ export function pickRace(mode, seen, n = 7, rng = Math.random, opts = {}) {
   if ((pool === "geo" || pool === "film" || pool === "music" || pool === "sport" || pool === "xmas") && !opts.oneTrack && n > 1) {
     const all = poolFamilies(mode, opts.families);
     const lv = (f) => f[pool + "Level"] || f.level; // a mode can play an older prompt at its own level
-    const easy = pickRace(mode, seen, n - 1, rng, { ...opts, oneTrack: true, families: all.filter((f) => lv(f) === 1) });
+    // (once every level-1 family has been had, fresh harder ones fill the easy track before any repeat)
+    const easy = pickRace(mode, seen, n - 1, rng, { ...opts, oneTrack: true, families: all, prefer: (f) => lv(f) === 1 });
     const taken = new Set(easy.map((x) => x.family.group));
     // the tricky one: a topic the race hasn't had yet, if there is one
     const topics = new Set(easy.map((x) => topicOf(x.family, pool)));
     const harder = all.filter((f) => lv(f) > 1 && !taken.has(f.group));
     const fresh = harder.filter((f) => !topics.has(topicOf(f, pool)));
-    const hard = pickRace(mode, [...(seen || []), ...easy.map((x) => famKey(x.family))], 1, rng, { ...opts, oneTrack: true, families: fresh.length ? fresh : harder });
+    // a repeat only once nothing fresh is left: then a new topic or a new group gives way first
+    const hist = [...(seen || []), ...easy.map((x) => famKey(x.family))];
+    const had = new Set(hist);
+    const usable = (f) => !had.has(famKey(f)) && (!opts.has || f.prompts.some(opts.has));
+    const anyHarder = all.filter((f) => lv(f) > 1 && !easy.some((x) => x.family === f));
+    const from = [fresh, harder, anyHarder].find((l) => l.some(usable)) || (fresh.length ? fresh : harder);
+    const hard = pickRace(mode, hist, 1, rng, { ...opts, oneTrack: true, families: from });
     const out = [...easy];
     if (hard.length) out.splice(Math.max(Math.floor(n / 2), out.length - Math.floor(rng() * 3)), 0, { ...hard[0], tricky: true });
     return out.slice(0, n);
@@ -66,7 +91,7 @@ export function pickRace(mode, seen, n = 7, rng = Math.random, opts = {}) {
     const t = topicOf(f, pool);
     if (picked.some((p) => p.group === f.group || famKey(p) === famKey(f))) return false;
     if (f.single && picked.some((p) => p.single)) return false;
-    if (isWordGame(f) && picked.some(isWordGame)) return false;
+    if (pool !== "words" && isWordGame(f) && picked.some(isWordGame)) return false;
     if (strict && picked.some((p) => topicOf(p, pool) === t)) return false;
     return true;
   };
@@ -88,7 +113,11 @@ export function pickRace(mode, seen, n = 7, rng = Math.random, opts = {}) {
       picked.push(open.get(topics[Math.floor(rng() * topics.length)]));
     }
   };
-  fill(shuffled, true); fill(shuffled, false); fill(shuffled, false, false, true);
+  // opts.prefer: fresh families that pass it go first (a themed mode's easy prompts), then the other fresh ones
+  const first = opts.prefer ? shuffled.filter(opts.prefer) : shuffled;
+  const rest = opts.prefer ? shuffled.filter((f) => !opts.prefer(f)) : [];
+  fill(first, true); fill(first, false); fill(first, false, false, true);
+  fill(rest, true); fill(rest, false); fill(rest, false, false, true);
   fill(stale, true, true); fill(stale, false, true); fill(stale, false, true, true);
   return picked.map((f) => ({ family: f, prompt: choosePrompt(f, rng, opts.has) }));
 }
@@ -165,7 +194,8 @@ export function dailyRace(day, fams = FAMILIES) {
       }
     }
     const rng = seeded("vroomillion-daily-words-" + idx);
-    return race.map((f) => ({ family: f, prompt: choosePrompt(f, rng) }));
+    const saved = race.map((f) => ({ family: f, prompt: choosePrompt(f, rng) }));
+    return [...saved, ...dailyExtras(idx, race)];
   }
   if (!layout || fams !== FAMILIES) layout = dailyLayout(fams);
   const races = layout;
@@ -174,10 +204,29 @@ export function dailyRace(day, fams = FAMILIES) {
   const rng = seeded("vroomillion-daily-words-" + idx);
   return races[idx].map((f) => ({ family: f, prompt: choosePrompt(f, rng) }));
 }
+// A race to the finish line can use up to 12 prompts: after a day's saved seven come five extras
+// (catalog/daily-extra.js, written by tools/daily-order.mjs, a line per day that never changes). A day
+// whose extras line is missing or short is filled the same way for everyone. Own random streams, so the
+// saved seven's wording never changes.
+export const DAILY_EXTRAS = 5;
+export const extraFits = (f, race) => !race.some((p) => p === f || p.group === f.group || famKey(p) === famKey(f) || (p.single && f.single)) && !isWordGame(f);
+function dailyExtras(idx, race) {
+  const all = [...race];
+  const extras = (DAILY_EXTRA[idx] || "").split(",").map((id) => byId.get(id)).filter((f) => f && extraFits(f, all) && all.push(f));
+  if (extras.length < DAILY_EXTRAS) {
+    const rng = seeded("vroomillion-daily-extra-fill-" + idx);
+    for (const f of shuffle(poolFamilies("classic"), rng)) {
+      if (extras.length >= DAILY_EXTRAS) break;
+      if (!DAILY_PLACED.has(f.id) && extraFits(f, all)) { extras.push(f); all.push(f); }
+    }
+  }
+  const rng = seeded("vroomillion-daily-extra-words-" + idx);
+  return extras.slice(0, DAILY_EXTRAS).map((f) => ({ family: f, prompt: choosePrompt(f, rng) }));
+}
 // "2026-11-21" -> days since 1 Jan 2026
 export const dayNumber = (day) => Math.round((Date.parse(day + "T00:00:00Z") - Date.parse("2026-01-01T00:00:00Z")) / 86400000);
 
-function seeded(text) {
+export function seeded(text) {
   let h = 1779033703 ^ text.length;
   for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
   return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };

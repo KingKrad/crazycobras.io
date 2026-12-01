@@ -142,7 +142,7 @@ export class WorldScene {
     const s = STARTS[Math.floor(Math.random() * STARTS.length)];
     this.racers = list.map((r, i) => {
       const [x, y] = toWorld(s);
-      return { ...r, dist: 0, boost: 0, nitro: false, x: x + (i ? 6 : 0), y: y + (i ? 4 : 0), heading: Math.PI / 2, leg: null, trail: [], pins: [], kind: "car", stalled: 0 };
+      return { ...r, dist: 0, boost: 0, x: x + (i ? 6 : 0), y: y + (i ? 4 : 0), heading: Math.PI / 2, leg: null, trail: [], pins: [], kind: "car", stalled: 0 };
     });
     const r0 = this.racers[0];
     this.cam = { x: r0.x, y: r0.y, z: this.fitZ(260) };
@@ -172,7 +172,7 @@ export class WorldScene {
       const n = cards.length;
       this.cards = cards.map((c, i) => {
         const fx = c.fx ?? c.tier;
-        return { ...c, fx, build: BUILD[fx] || 0, i, t: 0, phase: "slam", revealed: !(BUILD[fx] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5, done: false };
+        return { ...c, fx, build: BUILD[fx] || 0, i: c.i ?? i, t: 0, phase: "slam", revealed: !(BUILD[fx] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5, done: false };
       });
       this.cardsDone = resolve;
       // where each racer heads: the place they named (or, without coordinates, a hop east by rarity)
@@ -201,11 +201,11 @@ export class WorldScene {
     r.pending = { x0: r.x, y0: r.y, x1: tx, y1: ty, kind: tripKind(c.tier, wet), tier: c.tier, label: c.at ? (c.answer || "").toUpperCase() : "", color: c.color };
   }
   // the race starts racer i's run: from here its distance climbs from d0 to d0 + gain
-  launch(i, tier, nitro, secs) {
+  launch(i, tier, secs) {
     const r = this.racers[i];
     if (!r) return;
     if (!tier || !r.pending) { r.stalled = 1.2; this.puff(r, 10, "#c9c4d6"); return; }
-    r.leg = { ...r.pending, d0: r.dist, t: 0, secs: Math.max(1, secs), nitro };
+    r.leg = { ...r.pending, d0: r.dist, t: 0, secs: Math.max(1, secs) };
     r.pending = null;
     r.kind = r.leg.kind;
     this.puff(r, 8 + tier * 4, tier >= 4 ? "#ffd23a" : "#ffffff");

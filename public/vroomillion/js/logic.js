@@ -36,9 +36,121 @@ export const blockedBy = (metres, car) => DESTINATIONS.find((d) => metres >= d.m
 export const carReach = (car) => [...DESTINATIONS].reverse().find((d) => canReach(d, car));
 export const EXCLUSIVE_CAR = "vroomillionaire";
 
+// ---- the race to the finish line ----
+// Every race has a finish line. A track's length is set so an average car of its class needs about
+// TRACK_PROMPTS answers of about AVG_ANSWER_M (before power) to get there. Your result is how many prompts
+// you needed (a SKIP counts as one), with the race clock breaking ties. Run out of clock or prompts first
+// and it's DID NOT FINISH.
+export const TRACK_PROMPTS = 6;
+export const AVG_ANSWER_M = 400;
+export const RACE_SECONDS = 180;
+export const MAX_PROMPTS = 12;
+export const TRACK_LENGTH = { D: 2800, C: 4100, B: 5800, A: 7700, S: 9700, X: 12100 };
+export const DAILY_LENGTH = TRACK_PROMPTS * AVG_ANSWER_M; // the daily race (and EQUAL CARS): everyone at x1
+// Two tracks a class. zone: the scenery in chase.js.
+export const TRACKS = [
+  { id: "scrapyard", name: "THE SCRAPYARD", cls: "D", zone: "scrap", blurb: "Rust, tyres and a dog that won't stop barking." },
+  { id: "town", name: "SLEEPY TOWN", cls: "D", zone: "town", blurb: "One traffic light, and it's always green." },
+  { id: "beach", name: "BEACH BOARDWALK", cls: "C", zone: "beach", blurb: "Sun, sand and ice cream on the dashboard." },
+  { id: "city", name: "BIG CITY", cls: "C", zone: "city", blurb: "Bright lights, tall towers, nowhere to park." },
+  { id: "monaco", name: "MONACO HARBOUR", cls: "B", zone: "monaco", blurb: "Yachts, a casino and a very expensive coffee." },
+  { id: "canyon", name: "DESERT CANYON", cls: "B", zone: "desert", blurb: "Red rock, tumbleweed and not a petrol station for miles." },
+  { id: "summit", name: "MOUNTAIN SUMMIT", cls: "A", zone: "summit", blurb: "Top of the world. Mind the hairpins." },
+  { id: "volcano", name: "THE VOLCANO", cls: "A", zone: "volcano", blurb: "Hot tarmac. Very, very hot tarmac." },
+  { id: "moon", name: "THE MOON", cls: "S", zone: "moon", blurb: "One small drive for a car, one giant lap for car-kind." },
+  { id: "skyway", name: "NEON SKYWAY", cls: "S", zone: "neon", blurb: "A motorway in the clouds, lit up like an arcade." },
+  { id: "comet", name: "COMET HIGHWAY", cls: "X", zone: "moon", blurb: "A road across the stars. Don't look down." },
+  { id: "vroomcity", name: "VROOMILLION CITY", cls: "X", zone: "gold", exclusive: true, blurb: "Streets of gold. Hardly anyone ever gets here." },
+];
+export const trackById = (id) => TRACKS.find((t) => t.id === id) || null;
+// the tracks a car can race: its own class and every class below
+export const tracksFor = (car) => TRACKS.filter((t) => classRank(t.cls) <= classRank(car?.cls || "D"));
+// The most power a car races with on a track: the best car of that class, fully levelled (class X: THE
+// VROOMILLIONAIRE at level 10). Keeps lower tracks fair, and caps the gift cars unless an admin uncaps them.
+const CLASS_TOP = { D: 1.3, C: 1.95, B: 2.7, A: 3.5, S: 4.4, X: 6.0 };
+export const powerCap = (cls) => CLASS_TOP[cls] * 1.225;
+export function racePower(car, track, { uncapped = false } = {}) {
+  if (!track) return car.power;
+  if (car.giftOnly && uncapped) return car.power;
+  if (car.cls === track.cls && !car.giftOnly) return car.power;
+  return Math.min(car.power, powerCap(track.cls));
+}
+// The track a race is on, with its finish line (length) and whether everyone races at x1 (equal).
+// daily: a new track look each day, everyone at x1. equal: a 1v1 with EQUAL CARS. themed: the mode's own
+// scene, as long as the car's class track. Otherwise the chosen track if the car can race it (VROOMILLION
+// CITY only once cityOpen), else the first track of the best car's class.
+const OPEN_TRACKS = TRACKS.filter((t) => !t.exclusive);
+const dayIndex = (day) => Math.floor(Date.parse(day + "T00:00:00Z") / 86400000);
+export function raceTrackFor({ daily = false, themed = false, equal = false, cars = [], chosen = null, day = "2026-01-01", cityOpen = false } = {}) {
+  const best = cars.reduce((a, c) => (classRank(c?.cls || "D") > classRank(a) ? c.cls : a), "D");
+  const home = OPEN_TRACKS.find((t) => t.cls === best);
+  if (daily) {
+    const n = OPEN_TRACKS.length;
+    return { ...OPEN_TRACKS[((dayIndex(day) % n) + n) % n], length: DAILY_LENGTH, equal: true };
+  }
+  if (equal) return { ...home, length: DAILY_LENGTH, equal: true };
+  if (themed) return { id: null, name: "", cls: best, zone: null, length: TRACK_LENGTH[best], equal: false };
+  const pick = trackById(chosen);
+  const ok = pick && cars.length === 1 && classRank(pick.cls) <= classRank(best) && (!pick.exclusive || cityOpen);
+  const t = ok ? pick : home;
+  return { ...t, length: TRACK_LENGTH[t.cls], equal: false };
+}
+// VROOMILLION CITY opens once both class S tracks have GOLD (tracks: save.tracks, a page per track)
+export const cityOpen = (tracks) => TRACKS.filter((t) => t.cls === "S").every((t) => tracks?.[t.id]?.medal === "gold");
+export const raceResult = ({ dist, length, prompts, ms }) => ({ finished: dist >= length, prompts, ms: Math.round(ms), dist: Math.round(dist), length });
+// best first: finishers by prompts then clock, then DNFs by how far they got
+export function compareResults(a, b) {
+  if (a.finished !== b.finished) return a.finished ? -1 : 1;
+  if (a.finished) return a.prompts - b.prompts || a.ms - b.ms;
+  return b.dist - a.dist || a.ms - b.ms;
+}
+export const MEDALS = [["gold", 4], ["silver", 5], ["bronze", 6]];
+export const medalFor = (r) => (r?.finished ? (MEDALS.find(([, n]) => r.prompts <= n) || [null])[0] : null);
+// A track's passport page: stamped on its first finish, keeping the best result and its medal
+// (tracks: save.tracks, { [trackId]: { prompts, ms, medal } })
+export function recordTrack(tracks, id, result) {
+  if (!result?.finished) return tracks;
+  const old = tracks?.[id];
+  const better = !old || compareResults({ ...result }, { finished: true, prompts: old.prompts, ms: old.ms }) < 0;
+  return better ? { ...(tracks || {}), [id]: { prompts: result.prompts, ms: result.ms, medal: medalFor(result) } } : tracks;
+}
+// The passport's RECORDS page (save.records): your best finish (fewest prompts, then clock) and fastest
+// finish on any track, your best daily race, your rarest answer ever, and races finished and not.
+// race: { result, track (a track id) | daily (its day), crazy, log: [{ q, answer, tier }] }. A CRAZY MODE
+// race counts as finished or not but sets no records.
+const finishOf = (r) => ({ finished: true, prompts: r.prompts, ms: r.ms });
+export function updateRecords(records, { result, track = null, daily = null, crazy = false, log = [] }) {
+  const out = { finishes: 0, dnfs: 0, ...(records || {}) };
+  if (result.finished) out.finishes++; else out.dnfs++;
+  if (crazy) return out;
+  if (result.finished && daily) {
+    if (!out.daily || compareResults(finishOf(result), finishOf(out.daily)) < 0) out.daily = { prompts: result.prompts, ms: result.ms, day: daily };
+  } else if (result.finished && track) {
+    const rec = { prompts: result.prompts, ms: result.ms, track };
+    if (!out.best || compareResults(finishOf(result), finishOf(out.best)) < 0) out.best = rec;
+    if (!out.fastest || result.ms < out.fastest.ms) out.fastest = rec;
+  }
+  for (const row of log) if (row.tier > 0 && row.answer && (!out.rarest || row.tier > out.rarest.tier)) out.rarest = { q: row.q, answer: row.answer, tier: row.tier };
+  return out;
+}
+function mergeRecords(a = {}, b = {}) {
+  const pick = (x, y, better) => (!x ? y : !y ? x : better(x, y) ? x : y);
+  const fewer = (x, y) => compareResults(finishOf(x), finishOf(y)) <= 0;
+  const out = { finishes: Math.max(a.finishes || 0, b.finishes || 0), dnfs: Math.max(a.dnfs || 0, b.dnfs || 0) };
+  for (const [k, better] of [["best", fewer], ["daily", fewer], ["fastest", (x, y) => x.ms <= y.ms], ["rarest", (x, y) => x.tier >= y.tier]]) {
+    const v = pick(a[k], b[k], better);
+    if (v) out[k] = v;
+  }
+  return out;
+}
+const betterPage = (a, b) => (!a ? b : !b ? a : compareResults({ finished: true, ...a }, { finished: true, ...b }) <= 0 ? a : b);
+export const clockText = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const km = (m) => (Math.max(0, m) / 1000).toFixed(1);
+export const resultText = (r) => (r.finished ? `FINISHED IN ${r.prompts} · ${clockText(r.ms)}` : `DNF · ${km(r.dist)} OF ${km(r.length)} KM`);
+
 // ---- car levels ----
 // The car you drive earns XP from the distance you race in it. Levels 1 to 10: each level adds 2.5%
-// power, levels 5 and 10 add a nitro charge, and levels 3, 6 and 9 unlock a new paint colour.
+// power, level 5 adds an exhaust trail, level 10 gold trim, and levels 3, 6 and 9 unlock a new paint colour.
 // Levels never change a car's class, so a better class is still needed to reach new places.
 export const MAX_LEVEL = 10;
 export const PAINT_LEVELS = [1, 3, 6, 9]; // paint 0 is the factory colour
@@ -49,11 +161,14 @@ export function levelFor(xp) {
   while (level < MAX_LEVEL && (Number(xp) || 0) >= xpForLevel(level + 1)) level++;
   return level;
 }
-// the car as it races: power and nitro with its level
+// the car as it races: power with its level
 export function tunedCar(car, carXp) {
   const level = levelFor(carXp?.[car.id]);
-  return { ...car, level, power: Math.round(car.power * (1 + 0.025 * (level - 1)) * 100) / 100, nitro: car.nitro + (level >= 5 ? 1 : 0) + (level >= 10 ? 1 : 0) };
+  const { nitro, ...rest } = car;
+  return { ...rest, level, power: Math.round(car.power * (1 + 0.025 * (level - 1)) * 100) / 100 };
 }
+// what a car's level shows on the road: an exhaust trail from level 5, gold trim at level 10
+export const levelLooks = (level) => ({ trail: level >= 5, gold: level >= MAX_LEVEL });
 // the old ENGINE / NITRO upgrades become levels (each upgrade bought is worth two levels)
 export function migrateUpgrades(save) {
   if (!save.upgrades || typeof save.upgrades !== "object") return save;
@@ -68,7 +183,6 @@ export function migrateUpgrades(save) {
 
 export const ROUNDS = 7;
 export const ANSWER_SECONDS = 25;
-export const NITRO_BOOST = 1.5;
 
 // ---- daily free run ----
 // Local calendar day, e.g. "2026-11-17".
@@ -100,6 +214,26 @@ export const canRace = (save, today, kind = {}, freePlay = FREE_PLAY) =>
   freePlay || !!save.unlimited || (!!kind.daily && kind.daily <= DAILY_RACES && !(kind.daily in dailyDone(save, today)));
 export const markDaily = (save, today, n, metres = 0) => ({ day: today, done: { ...dailyDone(save, today), [n]: Math.round(metres) } });
 
+// "a" or "an" by the sound of what follows, for showing a prompt (the catalog's own wording is kept as
+// it is, as an answer file's name comes from it): "an NFL team", "a US state", "a one-hit wonder".
+const SAID_AS_A_WORD = new Set(["NASCAR", "UNESCO", "LEGO", "SZA", "NATO", "NASA", "FIFA", "UEFA", "OPEC", "SWAT", "SCUBA", "NERF"]);
+export function article(subject) {
+  const s = String(subject).trim();
+  if (/^'?(8|11(?!\d)|18(?!\d)|18\d\d(?!\d))/.test(s)) return "an"; // "an '80s band", "an 8-bit game", "an 1800s painter"
+  if (/^['\d]/.test(s)) return "a";
+  // letters said one by one ("NFL", "F1", "X-Men", "R&B"): what the first letter's name sounds like
+  const caps = s.match(/^([A-Z][A-Z0-9&]*)(?![a-z])/);
+  if (caps && (caps[1].length > 1 || /^[A-Z][-\d]/.test(s)) && !SAID_AS_A_WORD.has(caps[1])) return /^[AEFHILMNORSX]/.test(s) ? "an" : "a";
+  if (/^(hour|honest|honou?r|heir)/i.test(s)) return "an";
+  if (/^(uni(?!n)|use|usu|ura|uri|uro|ure|uru|ute|uti|ubiq|uga|ukr|uku|unesco|uefa|eu|ewe|one\b|one-|once|ouija)/i.test(s)) return "a";
+  return /^[aeiou]/i.test(s) ? "an" : "a";
+}
+// a whole prompt with its article put right ("Name a Adam Sandler movie" -> "Name an Adam Sandler movie")
+export const withArticle = (prompt) => String(prompt).replace(/^(name) (an?) (?=\S)/i, (m, name, a, off, all) => {
+  const want = article(all.slice(m.length));
+  return `${name} ${a[0] === "A" ? want.toUpperCase() : want} `;
+});
+
 export function normalize(s) {
   return String(s)
     .toLowerCase()
@@ -115,6 +249,14 @@ export function normalize(s) {
 
 // Map of normalized answer -> { tier (1..5), display }. If an answer appears twice,
 // the more common tier wins, so a typo in the data can never over-reward.
+// An answer's other names ("melon|cantaloupe|honeydew") show as the one you meant, unless it's just a
+// plural, a spacing or an add-on of the first name ("grapes", "passionfruit", "kiwifruit") or a short
+// abbreviation ("nyc"): then the first name shows.
+const flatName = (s) => normalize(s).replace(/ /g, "");
+function shownAs(form, first) {
+  const a = flatName(form), b = flatName(first);
+  return a === b || a.startsWith(b) || b.startsWith(a) || a.length <= 3 ? first : form;
+}
 export function buildIndex(question) {
   const index = new Map();
   index.strict = !!question.variant; // generated prompts must match the starting letter exactly
@@ -128,9 +270,11 @@ export function buildIndex(question) {
       const forms = entry.split("|");
       // the lists run most obvious first: the first two are CRAZY MODE's jackpot answers
       const top = i === 0 && pos < CRAZY_TOP;
+      const line = `${i}:${pos}`; // which answer it is (its other names share it)
       for (const form of forms) {
         const key = normalize(form);
-        if (key && !index.has(key)) index.set(key, top ? { tier: 1, display: forms[0], top: true } : { tier: i + 1, display: forms[0] });
+        const display = shownAs(form, forms[0]);
+        if (key && !index.has(key)) index.set(key, top ? { tier: 1, display, top: true, line, first: forms[0] } : { tier: i + 1, display, line, first: forms[0] });
       }
     });
   });
@@ -165,6 +309,11 @@ export const typoAllowance = (len) => (len >= 10 ? 2 : len >= 5 ? 1 : 0);
 // letter ("brocolli", "kiwii") or one vowel for another ("cantelope") is half a typo; a swap of two
 // neighbours one typo. Wrong letters cost subCost (2 for short words: only missing / extra letters).
 const VOWEL = /[aeiouy]/;
+// letters next to each other on a keyboard: hitting the one beside the one you meant is a slip
+const KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+const KEY_AT = {};
+KEY_ROWS.forEach((row, r) => [...row].forEach((c, x) => { KEY_AT[c] = [r, x + r * 0.5]; }));
+export const nearKeys = (a, b) => { const p = KEY_AT[a], q = KEY_AT[b]; return !!p && !!q && a !== b && Math.abs(p[0] - q[0]) <= 1 && Math.abs(p[1] - q[1]) <= 1; };
 export function typoDistance(a, b, max, subCost = 1, vowelCost = 0.5) {
   if (Math.abs(a.length - b.length) > max * 2) return max + 1;
   const n = a.length, m = b.length;
@@ -180,7 +329,8 @@ export function typoDistance(a, b, max, subCost = 1, vowelCost = 0.5) {
       const del = prev[j] + (i > 1 && ca === a[i - 2] ? 0.5 : 1);  // a letter of a's that doubles the one before
       const ins = cur[j - 1] + (j > 1 && cb === b[j - 2] ? 0.5 : 1);
       const sub = prev[j - 1] + (ca === cb ? 0 : (ca === "i" && cb === "y") || (ca === "y" && cb === "i") ? Math.min(1, vowelCost) // "egipt"
-        : VOWEL.test(ca) && VOWEL.test(cb) ? Math.min(vowelCost, subCost) : subCost);
+        : VOWEL.test(ca) && VOWEL.test(cb) ? Math.min(vowelCost, subCost)
+        : subCost === 1 && nearKeys(ca, cb) ? 0.5 : subCost); // the key next door: a slip, not a real typo
       let v = Math.min(del, ins, sub);
       if (prev2 && i > 1 && j > 1 && ca === b[j - 2] && a[i - 2] === cb) v = Math.min(v, prev2[j - 2] + 1);
       cur[j] = v;
@@ -191,6 +341,8 @@ export function typoDistance(a, b, max, subCost = 1, vowelCost = 0.5) {
   }
   return prev[m];
 }
+// a with one letter doubled is b: "kiwii" / "kiwi"
+const doubledOnce = (a, b) => a.length === b.length + 1 && [...a].some((c, i) => i > 0 && c === a[i - 1] && a.slice(0, i) + a.slice(i + 1) === b);
 // how a word sounds, roughly: so "sacksophone" meets saxophone and "chiuaua" meets chihuahua
 export const soundsLike = (s) => s.replace(/ph/g, "f").replace(/ck/g, "k").replace(/x/g, "ks").replace(/q(u)?/g, "kw").replace(/([aeiou])h/g, "$1").replace(/c([aou])/g, "k$1").replace(/z/g, "s");
 
@@ -287,19 +439,28 @@ export function judge(index, raw) {
   const max = len >= 14 ? 2.5 : len >= 10 ? 2 : len >= 8 ? 1.5 : len >= 5 ? 1 : 0;
   const subCost = len < 5 ? 2 : 1, vowelCost = len >= 7 ? 0.5 : 1; // short words: a vowel slip is a full typo // short words: a vowel slip is a full typo ("ball" isn't "bell")
   if (max) {
-    let best = null;
+    let best = null, rival = null; // rival: a different answer just as close and as common (too close to call)
     const keyS = soundsLike(key), keyJ = key.replace(/ /g, "");
+    const take = (d, hit) => {
+      if (!best || d < best.d || (d === best.d && hit.tier < best.hit.tier)) { best = { d, hit }; rival = null; }
+      else if (d === best.d && hit.tier === best.hit.tier && hit.line !== best.hit.line) rival = hit;
+    };
     for (const [cand, hit] of index) {
       if (cand.length < 4) continue;
       const candS = soundsLike(cand);
-      if (cand[0] !== key[0] && candS[0] !== keyS[0]) continue; // people rarely fumble the first letter
-      if (len < 6 && cand.length < len) continue; // short words: only a missing letter, never an extra one
+      if (cand[0] !== key[0] && candS[0] !== keyS[0]) {
+        // people rarely fumble the first letter: only onto the key next door, on a longer word, the rest exact
+        if (len >= 6 && nearKeys(key[0], cand[0]) && key.slice(1) === cand.slice(1)) take(0.5, hit);
+        continue;
+      }
+      // short words: only a missing letter, never an extra one, unless it just doubles a letter ("kiwii")
+      if (len < 6 && cand.length < len && !doubledOnce(key, cand)) continue;
       const dj = typoDistance(keyJ, cand.replace(/ /g, ""), 1, subCost, vowelCost); // spaces in the wrong place: "pine aple"
       const d = Math.min(typoDistance(key, cand, max, subCost, vowelCost), typoDistance(keyS, candS, max, subCost, vowelCost), dj <= 1 ? dj : Infinity);
       const room = len < 8 && hit.tier >= 4 ? 0.5 : len < 7 && hit.tier >= 3 ? 0.5 : max; // short typos only reach rare answers when nearly exact
-      if (d <= room && (!best || d < best.d || (d === best.d && hit.tier < best.hit.tier))) best = { d, hit };
+      if (d <= room) take(d, hit);
     }
-    if (best) return capped({ ...best.hit, key: normalize(best.hit.display), corrected: true });
+    if (best && !rival) return capped({ ...best.hit, key: normalize(best.hit.display), corrected: true });
   }
   // Part of a longer answer: "eleanor" -> Eleanor Rigby, "mustang" -> Ford Mustang, "rigby" too.
   // Shown as a fix to confirm, and scores exactly like the full answer.
@@ -333,7 +494,7 @@ function wordIndex(index) {
   const words = new Map();
   for (const [key, hit] of index) {
     // only an answer's main name counts, so "bread" can't pick up "monkey bread", an alias of bouye
-    if (key !== normalize(hit.display)) continue;
+    if (key !== normalize(hit.first ?? hit.display)) continue;
     const ws = key.split(" ");
     if (ws.length < 2) continue;
     for (const w of new Set(ws)) {
@@ -375,7 +536,7 @@ function partialMatch(index, key) {
   if (ws.every((w) => STOP.has(w) || w.length < 3)) return null;
   const hits = [];
   for (const [cand, hit] of index) {
-    if (cand !== normalize(hit.display)) continue;
+    if (cand !== normalize(hit.first ?? hit.display)) continue;
     const c = " " + cand + " ";
     if (c.length > key.length + 2 && (c.includes(" " + key + " ") || c.startsWith(" " + key)) && !hits.includes(hit)) hits.push(hit);
   }
@@ -388,15 +549,15 @@ function partialMatch(index, key) {
 export const CRAZY_TOP = 2;
 export const CRAZY_METRES = [1000, 720, 480, 280, 120, 60];
 export const isJackpot = (res) => !!res && res.tier === 1 && !!res.top;
-export function metresFor(tier, power, nitro, crazy = false, top = false) {
+export function metresFor(tier, power, crazy = false, top = false) {
   const base = !tier ? 0 : crazy ? CRAZY_METRES[tier === 1 && top ? 0 : tier] : TIERS[tier].metres;
-  return Math.round(base * power * (nitro ? NITRO_BOOST : 1));
+  return Math.round(base * power);
 }
 // how big the effects are for a scored answer: the rarity normally, the payout in CRAZY MODE
 // (only a jackpot gets the full show)
 export const effectTier = (tier, crazy = false, top = false) => (!crazy || !tier ? tier : tier === 1 && top ? 5 : Math.max(1, 5 - tier));
-// "cars don't matter" in a 1v1: everyone drives like a x1 car with 2 nitro charges
-export const EQUAL_CAR = { power: 1, nitro: 2 };
+// "cars don't matter" in a 1v1: everyone drives like a x1 car
+export const EQUAL_CAR = { power: 1 };
 
 // Two racers giving the same answer rub doors: a FENDER BENDER. A coin toss decides who keeps the
 // points; the loser of the toss gets half. winner: 0 or 1 (see tossWinner).
@@ -406,6 +567,9 @@ export function applyFenderBender(a, b, winner = 0) {
   }
   return [a, b];
 }
+// FENDER BENDER, said first wins: a right answer the rival had already given to the same prompt scores
+// half (on one screen player 1 has always answered first; online the server decides who was first).
+export const firstSaid = (res, rival) => (res?.tier > 0 && rival?.tier > 0 && res.key && res.key === rival.key ? { ...res, bump: true, half: true } : res);
 // The coin. Online both games must land the same way, so it's worked out from text both sides know
 // (the room code and the round); on one screen it's just random.
 export function tossWinner(seedText = null) {
@@ -415,7 +579,7 @@ export function tossWinner(seedText = null) {
   return (h >>> 0) % 2;
 }
 // distance for a round, with the fender-bender halving for the loser of the toss
-export const roundMetres = (res, power, nitro, crazy = false) => Math.round(metresFor(res.tier, power, nitro, crazy, res.top) * (res.half ? 0.5 : 1));
+export const roundMetres = (res, power, crazy = false) => Math.round(metresFor(res.tier, power, crazy, res.top) * (res.half ? 0.5 : 1));
 
 // 2P: the winner's prize. tiers = the tier this racer hit each round.
 export function payout(prize, won, tiers) {
@@ -439,19 +603,39 @@ export function soloPayout(distance, car, tiers) {
 }
 
 // A rare-but-not-top answer to show after a round (never a Vroomillion answer).
-export function exampleAnswer(question, tier = 4, rng = Math.random) {
+// With the prompt's index, only one that really scores its tier (modifierCap can score it lower).
+export function exampleAnswer(question, tier = 4, rng = Math.random, index = null) {
   for (let t = tier; t >= 1; t--) {
-    const list = question.a[t - 1];
-    if (list.length) return list[Math.floor(rng() * list.length)].split("|")[0];
+    const list = question.a[t - 1] || [];
+    const start = list.length ? Math.floor(rng() * list.length) : 0;
+    for (let k = 0; k < Math.min(list.length, 12); k++) {
+      const pick = list[(start + k) % list.length].split("|")[0];
+      if (!index || judge(index, pick).tier === t) return pick;
+    }
   }
   return "";
+}
+
+// A damaged save (a number stored as text, NaN, a negative count) would show "$NaN" everywhere and
+// turn cash into text on the next race: such counts go back to 0. Fixes the save in place.
+const COUNTS = ["cash", "races", "wins", "vrooms", "deep", "best", "unlRaces"];
+export function cleanCounts(s) {
+  for (const k of COUNTS) {
+    if (!(k in s)) continue;
+    const n = typeof s[k] === "number" ? s[k] : NaN;
+    s[k] = Number.isFinite(n) && n > 0 ? n : 0;
+  }
+  if (!Array.isArray(s.owned)) s.owned = [];
+  s.owned = s.owned.filter((id) => typeof id === "string");
+  if (!s.owned.length) s.owned = ["rustbucket"];
+  return s;
 }
 
 // Account progress meets a device's save (logging in, or opening the game on another device).
 // The save with more races played is the base (it's the one that's been played on most recently);
 // nothing earned on either side is lost: cars, upgrades, stamps, bests and rare-answer counts combine.
 // Prompt history and settings stay the device's own.
-const isFreshSave = (s) => !s || (!(s.races > 0) && !(s.cash > 0) && (s.owned || []).length <= 1 && !Object.keys(s.passport || {}).length);
+const isFreshSave = (s) => !s || (!(s.races > 0) && !(s.cash > 0) && (s.owned || []).length <= 1 && !Object.keys(s.passport || {}).length && !Object.keys(s.tracks || {}).length);
 export function mergeProgress(local, remote) {
   if (!remote || !Array.isArray(remote.owned)) return local;
   if (isFreshSave(remote)) return local;
@@ -464,6 +648,9 @@ export function mergeProgress(local, remote) {
   out.passport = { ...(other.passport || {}) };
   for (const [k, v] of Object.entries(base.passport || {})) out.passport[k] = Math.max(out.passport[k] || 0, v || 0);
   for (const k of ["best", "vrooms", "deep", "wins", "races", "unlRaces"]) out[k] = Math.max(base[k] || 0, other[k] || 0);
+  out.records = mergeRecords(base.records, other.records);
+  out.tracks = { ...(other.tracks || {}) };
+  for (const [id, page] of Object.entries(base.tracks || {})) out.tracks[id] = betterPage(page, out.tracks[id]);
   out.carXp = { ...(other.carXp || {}) };
   for (const [car, xp] of Object.entries(base.carXp || {})) out.carXp[car] = Math.max(out.carXp[car] || 0, Number(xp) || 0);
   out.collect = [...new Set([...(base.collect || []), ...(other.collect || [])])];

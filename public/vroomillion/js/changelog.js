@@ -3,6 +3,61 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-01b",
+    date: "Dec 1, 2026",
+    title: "RACE YOUR FRIENDS LIVE",
+    items: [
+      "Online 1v1: you each race at your own pace, and your friend's car drives up your road the moment they answer.",
+      "2 players on one screen: take turns, and the second player races the first one's ghost.",
+      "FENDER BENDER: whoever says an answer first keeps it, and the other gets half. No more coin toss.",
+    ],
+  },
+  {
+    id: "2026-12-01a",
+    date: "Dec 1, 2026",
+    title: "NEW TRACK SCENERY",
+    items: [
+      "Every track has its own scenery the whole way, in three parts: drive through the tunnel in Monaco, over the bridge in Big City, past a giant junk robot on Rust Ridge, and up to the crater rim of the Volcano.",
+      "Three new tracks look like themselves: Desert Canyon's slot canyon, Neon Skyway above the clouds, and Comet Highway out in space.",
+      "Autocorrect now shows what it changed your answer to before it goes in. Start typing to keep your own words.",
+      "Once your answer is in, the prompt steps aside and the show is in the middle of the screen.",
+      "A RECORDS page in your passport: your best and fastest finishes, best daily race and rarest answer.",
+    ],
+  },
+  {
+    id: "2026-11-30b",
+    date: "Nov 30, 2026",
+    title: "RACE TO THE FINISH",
+    items: [
+      "Every race has a finish line now: the fewest prompts to get there wins, and the race clock breaks a tie.",
+      "One 3:00 race clock for the whole race, and a SKIP button for prompts you're stuck on (a skip counts as a prompt).",
+      "12 tracks, two for each car class, and a new passport: stamp a track by finishing it, and win GOLD, SILVER or BRONZE.",
+      "Nitro is gone. Car levels 5 and 10 now add an exhaust trail and gold trim.",
+      "In the daily race every car has equal power (×1), so only your answers count.",
+    ],
+  },
+  {
+    id: "2026-11-30a",
+    date: "Nov 30, 2026",
+    title: "WORD PLAY mode",
+    items: [
+      "New mode: WORD PLAY, with rhymes, letters and words (\"a word that starts with sun\"). Find it in GAME MODES.",
+      "CLASSIC races are all trivia now, with no word games mixed in.",
+      "The home screen puts today's race first, and shows your distance and streak once you've raced.",
+    ],
+  },
+  {
+    id: "2026-11-29a",
+    date: "Nov 29, 2026",
+    title: "New daily prompts",
+    items: [
+      "The daily race has about 165 new prompts that spell out what counts: rivers over 1,000 km, films that won an Oscar, bands from Sweden, cheeses from France and more.",
+      "Every real answer counts on daily prompts now, not just the obvious ones, so a deep cut always gets you somewhere.",
+      "RACE AGAIN now gives you seven fresh prompts, and themed modes no longer repeat prompts while fresh ones are left.",
+      "Quitting the daily race asks first, since it uses up your free race.",
+    ],
+  },
+  {
     id: "2026-11-27e",
     date: "Nov 27, 2026",
     title: "Millions more answers",

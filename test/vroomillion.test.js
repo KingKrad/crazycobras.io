@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { QUESTIONS } from "../public/vroomillion/js/data.js";
 import { carById } from "../public/vroomillion/js/cars.js";
 import {
-  DESTINATIONS, destinationFor,
+  DESTINATIONS, destinationFor, TRACKS, TRACK_LENGTH, DAILY_LENGTH, racePower, tracksFor, raceResult, compareResults, medalFor, resultText,
   TIERS, ROUNDS, classRank, blockedBy, carReach, tunedCar, normalize, buildIndex, judge, metresFor, applyFenderBender,
   payout, soloPayout, dayKey, msUntilTomorrow, canRace, markDaily, dailyLeft, nextDaily, DAILY_RACES,
 } from "../public/vroomillion/js/logic.js";
@@ -40,11 +40,11 @@ test("judge ranks obvious answers low and niche answers high", () => {
 test("CRAZY MODE flips the ladder: obvious answers score most, a stall is still nothing", async () => {
   const { metresFor, effectTier, CRAZY_METRES } = await import("../public/vroomillion/js/logic.js");
   // CRAZY MODE: only the jackpot (a top-2 answer) scores 1000; other common answers 720, down to 60
-  assert.equal(metresFor(1, 1, false, true, true), 1000);
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map((t) => metresFor(t, 1, false, true)), [0, 720, 480, 280, 120, 60]);
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map((t) => metresFor(t, 1, false)), [0, 120, 280, 480, 720, 1000]);
-  assert.equal(metresFor(5, 1, false, false, true), 1000, "top only matters in CRAZY MODE");
-  assert.equal(metresFor(1, 2, true, true, true), Math.round(CRAZY_METRES[0] * 2 * 1.5));
+  assert.equal(metresFor(1, 1, true, true), 1000);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((t) => metresFor(t, 1, true)), [0, 720, 480, 280, 120, 60]);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((t) => metresFor(t, 1)), [0, 120, 280, 480, 720, 1000]);
+  assert.equal(metresFor(5, 1, false, true), 1000, "top only matters in CRAZY MODE");
+  assert.equal(metresFor(1, 2, true, true), Math.round(CRAZY_METRES[0] * 2));
   assert.deepEqual([0, 1, 2, 5].map((t) => effectTier(t, true)), [0, 4, 3, 1]);
   assert.equal(effectTier(1, true, true), 5);
   // the first two answers on a prompt's list are the jackpot ones, with all their spellings
@@ -53,7 +53,7 @@ test("CRAZY MODE flips the ladder: obvious answers score most, a stall is still 
   assert.deepEqual(["lab", "poodle", "beagle", "pug", "labradr"].map((x) => isJackpot(judge(idx, x))), [true, true, false, false, true]);
 });
 
-test("typo forgiveness: none under 5 letters, one for 5-9, two for 10+", async () => {
+test("long-tail typo fix: none under 5 letters, one for 5-9, two for 10+", async () => {
   const { typoAllowance } = await import("../public/vroomillion/js/logic.js");
   assert.deepEqual([3, 4, 5, 9, 10, 20].map(typoAllowance), [0, 0, 1, 1, 2, 2]);
 });
@@ -82,21 +82,30 @@ test("autocorrect snaps close misspellings to the real answer", () => {
   assert.equal(judge(music, "violn").display, "violin");
 });
 
+test("a doubled letter on a short answer is offered as a fix, the way the comment says (\"kiwii\")", () => {
+  const idx = buildIndex({ q: "Name a fruit", a: [["kiwi", "pear", "plum"], [], [], [], []] });
+  assert.equal(judge(idx, "kiwii").display, "kiwi");
+  assert.equal(judge(idx, "kiwii").corrected, true);
+  assert.equal(judge(idx, "pearr").display, "pear");
+  assert.equal(judge(idx, "kiwiz").tier, 0, "any other extra letter on a short word is still no");
+});
+
 test("a duplicated answer keeps its most common tier", () => {
   const idx = buildIndex({ q: "x", a: [["alpha"], [], [], [], ["alpha", "omega"]] });
   assert.equal(judge(idx, "alpha").tier, 1);
   assert.equal(judge(idx, "omega").tier, 5);
 });
 
-test("distance scales with tier, car power and nitro", () => {
-  assert.equal(metresFor(0, 1.5, true), 0);
-  assert.equal(metresFor(5, 1, false), 1000);
-  assert.equal(metresFor(5, 1.2, true), 1800);
+test("distance scales with tier and car power (no nitro)", () => {
+  assert.equal(metresFor(0, 1.5), 0);
+  assert.equal(metresFor(5, 1), 1000);
+  assert.equal(metresFor(3, 2), 960);
+  assert.equal(metresFor(5, 1.2), 1200);
   for (let t = 1; t < TIERS.length; t++) assert.ok(TIERS[t].metres > TIERS[t - 1].metres);
 });
 
 test("a niche answer in a starter car still beats an obvious one in the best car", () => {
-  assert.ok(metresFor(3, 1.0, false) > metresFor(2, 1.55, false));
+  assert.ok(metresFor(3, 1.0) > metresFor(2, 1.55));
 });
 
 test("matching answers cause a fender bender: a coin toss, and the loser gets half", async () => {
@@ -108,8 +117,8 @@ test("matching answers cause a fender bender: a coin toss, and the loser gets ha
   assert.ok(x.bump && y.bump);
   assert.equal(x.toss, "lost");
   assert.equal(y.toss, "won");
-  assert.equal(roundMetres(x, 1, false), Math.round(metresFor(a.tier, 1, false) / 2), "the loser of the toss gets half");
-  assert.equal(roundMetres(y, 1, false), metresFor(a.tier, 1, false));
+  assert.equal(roundMetres(x, 1), Math.round(metresFor(a.tier, 1) / 2), "the loser of the toss gets half");
+  assert.equal(roundMetres(y, 1), metresFor(a.tier, 1));
   const [p, q] = applyFenderBender(judge(fruit, "apple"), judge(fruit, "pear"));
   assert.equal(p.bump, undefined);
   assert.equal(q.tier, 1);
@@ -215,7 +224,7 @@ test("part of a longer answer is fixed to the full answer and scores the same", 
   assert.equal(judge(fruit, "dragon").display, "dragon fruit");
 });
 
-test("destinations get further away, need better cars, and the last one is exclusive and very hard", () => {
+test("CLASSIC PASSPORT places get further away and need better cars; the last one is exclusive", () => {
   for (let i = 1; i < DESTINATIONS.length; i++) {
     assert.ok(DESTINATIONS[i].min > DESTINATIONS[i - 1].min);
     assert.ok(classRank(DESTINATIONS[i].cls) >= classRank(DESTINATIONS[i - 1].cls), "never an easier car further on");
@@ -230,13 +239,10 @@ test("destinations get further away, need better cars, and the last one is exclu
   const top = DESTINATIONS.at(-1);
   assert.ok(top.exclusive);
   // the same great answers go much further in a better car
-  const great = metresFor(4, 1, false) * 7;
-  assert.ok(metresFor(4, hyper.power, false) * 7 > 4 * great);
-  // all Deep Cuts in the best buyable car aren't enough; mostly Vroomillions with nitro are
-  assert.ok(metresFor(4, legend.power, false) * 7 < top.min);
-  assert.ok(metresFor(5, legend.power, false) * 4 + metresFor(5, legend.power, true) * 3 >= top.min);
+  const great = metresFor(4, 1) * 7;
+  assert.ok(metresFor(4, hyper.power) * 7 > 4 * great);
   // starter car: about 3 races of average answers buys the first class C car
-  const avg = soloPayout(metresFor(2, 1, false) * 4 + metresFor(3, 1, false) * 3, beater, [2, 2, 2, 2, 3, 3, 3]).total;
+  const avg = soloPayout(metresFor(2, 1) * 4 + metresFor(3, 1) * 3, beater, [2, 2, 2, 2, 3, 3, 3]).total;
   assert.ok(avg * 4 > carById("wrangler").price);
 });
 
@@ -265,7 +271,7 @@ test("long-tail (deep) answers count instantly, and long typos snap to them only
   assert.equal(judge(index, "mayochup").tier, 0, "starting-with twists still need the letter");
 });
 
-test("car levels add power and nitro but never change the class; old upgrades become levels", async () => {
+test("car levels add power (no nitro) but never change the class; old upgrades become levels", async () => {
   const { levelFor, xpForLevel, migrateUpgrades, MAX_LEVEL } = await import("../public/vroomillion/js/logic.js");
   const car = carById("rustbucket");
   assert.equal(levelFor(0), 1);
@@ -274,7 +280,7 @@ test("car levels add power and nitro but never change the class; old upgrades be
   const t = tunedCar(car, { rustbucket: xpForLevel(10) });
   assert.equal(t.level, 10);
   assert.equal(t.power, Math.round(car.power * 1.225 * 100) / 100);
-  assert.equal(t.nitro, car.nitro + 2);
+  assert.equal(t.nitro, undefined);
   assert.equal(t.cls, "D");
   assert.equal(destinationFor(30000, t).id, "beach", "still can't leave the beach");
   assert.equal(tunedCar(car, {}).power, car.power);
@@ -291,6 +297,37 @@ test("an answer with a word in front of a common answer is never much rarer than
   assert.equal(judge(pancake, "blueberry pancakes").tier, 1);
   pancake.deep = new Map([["chocolate chip banana pancake", { tier: 4, display: "chocolate chip banana pancake" }]]);
   assert.ok(judge(pancake, "chocolate chip banana pancake").tier <= 2, "the long tail too");
+});
+
+test("the rare-answer hint only suggests answers that really score their tier", async () => {
+  const { exampleAnswer } = await import("../public/vroomillion/js/logic.js");
+  const q = { q: "Name a tree", a: [["oak", "pine"], [], [], ["huon pine", "wollemi"], []] };
+  const idx = buildIndex(q);
+  assert.equal(judge(idx, "huon pine").tier, 2, "capped by modifierCap");
+  for (let i = 0; i < 20; i++) assert.equal(exampleAnswer(q, 4, Math.random, idx), "wollemi");
+  assert.equal(exampleAnswer({ q: "x", a: [[], [], [], [], []] }, 4), "", "nothing to show when the answers didn't load");
+});
+
+test("a prompt is shown with the right a / an", async () => {
+  const { article, withArticle } = await import("../public/vroomillion/js/logic.js");
+  const cases = { "NFL team": "an", "F1 driver": "an", "R&B singer": "an", "X-Men movie": "an", "HBO show": "an", "US state": "a", "U2 song": "a",
+    "UNESCO World Heritage Site": "a", "NASCAR driver": "a", "LEGO set": "a", "SZA song": "a", "university": "a", "unit of time": "a", "one-hit wonder": "a",
+    "One Direction song": "a", "Euphoria character": "a", "'80s band": "an", "'90s band": "a", "8-bit game": "an", "Adam Sandler movie": "an", "ugly animal": "an",
+    "hour of the day": "an", "Usher song": "an", "Italian dish": "an", "Hogwarts house": "a", "2000s pop star": "a" };
+  for (const [subject, want] of Object.entries(cases)) assert.equal(article(subject), want, subject);
+  assert.equal(withArticle("Name a Adam Sandler movie"), "Name an Adam Sandler movie");
+  assert.equal(withArticle("Name an One Direction song"), "Name a One Direction song");
+  assert.equal(withArticle("Name a fruit"), "Name a fruit");
+  assert.equal(withArticle("Name another fruit"), "Name another fruit");
+});
+
+test("a damaged save's counts go back to numbers (no \"$NaN\")", async () => {
+  const { cleanCounts } = await import("../public/vroomillion/js/logic.js");
+  const s = cleanCounts({ cash: "abc", best: NaN, races: null, wins: -3, vrooms: 2, deep: Infinity, owned: [] });
+  assert.deepEqual([s.cash, s.best, s.races, s.wins, s.vrooms, s.deep], [0, 0, 0, 0, 2, 0]);
+  assert.deepEqual(s.owned, ["rustbucket"], "never an empty garage");
+  assert.equal(cleanCounts({ cash: 1234, owned: ["rustbucket", 5, "zippy"] }).cash, 1234);
+  assert.deepEqual(cleanCounts({ owned: ["rustbucket", 5, "zippy"] }).owned, ["rustbucket", "zippy"]);
 });
 
 test("hand-picked top answers fix Wikidata-built prompts", () => {
@@ -359,6 +396,23 @@ test("races: no family twice, no group twice, at most one single, seven topics w
   assert.equal(new Set(race.map((x) => x.family.topic)).size, 7);
 });
 
+test("themed modes: no repeat while fresh prompts are left, even after the easy ones run out", () => {
+  let x = 7;
+  const rng = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648);
+  for (const mode of ["geo", "film", "music", "sport", "xmas"]) {
+    const keys = new Set(poolFamilies(mode).map(famKey));
+    let seen = [];
+    for (let r = 0; keys.size - new Set(seen).size >= 7; r++) {
+      const race = pickRace(mode, seen, 7, rng);
+      assert.equal(race.length, 7);
+      const had = new Set(seen);
+      const rep = race.filter((p) => had.has(famKey(p.family))).map((p) => p.family.id);
+      assert.deepEqual(rep, [], `${mode} race ${r + 1} repeats with ${keys.size - had.size} fresh left`);
+      for (const p of race) seen = [...seen.filter((k) => k !== famKey(p.family)), famKey(p.family)];
+    }
+  }
+});
+
 test("races: once everything is used, the oldest-seen families come back first", () => {
   const fams = parseTiny();
   const seen = fams.map((f) => famKey(f)); // all seen, first ones oldest
@@ -391,10 +445,12 @@ test("daily order: fixed, every daily family at most once, seven groups a race, 
   }
   // nearly every listed family still exists, and nearly every daily family is listed (run tools/daily-order.mjs)
   assert.ok([...seen].filter((id) => !byId.has(id)).length < 20);
-  // (word games beyond one a race wait for more prompts)
-  assert.ok(poolFamilies("daily").filter((f) => !seen.has(f.id) && !isWordGame(f)).length < 50, "run node tools/daily-order.mjs");
+  // (word games and one-artist prompts beyond one a race wait for more prompts; a family with only its dozen obvious answers stays
+  // out of new daily races: tools/daily-order.mjs dailyCheckable)
+  const { dailyCheckable } = await import("../tools/daily-order.mjs");
+  assert.ok(poolFamilies("daily").filter((f) => !seen.has(f.id) && !isWordGame(f) && !f.single && dailyCheckable(f)).length < 50, "run node tools/daily-order.mjs");
   // the start day gets the first line
-  assert.deepEqual(dailyRace(DAILY_START).map((x) => x.family.id), DAILY_ORDER[0].split(","));
+  assert.deepEqual(dailyRace(DAILY_START).slice(0, 7).map((x) => x.family.id), DAILY_ORDER[0].split(","));
 });
 
 test("catalog: every family has answers (built into the game, or an answers/<prompt>.json file)", async () => {
@@ -459,7 +515,7 @@ test("DEAN'S MAZZY: gift-only, and the best car in the game by a big margin", as
   assert.equal(mazzy.cls, "X");
   const next = Math.max(...CARS.filter((c) => !c.giftOnly).map((c) => c.power));
   assert.ok(mazzy.power >= next * 1.4, `${mazzy.power} vs ${next}`);
-  assert.ok(mazzy.nitro > Math.max(...CARS.filter((c) => !c.giftOnly).map((c) => c.nitro)));
+  assert.equal(mazzy.nitro, undefined, "no nitro charges any more");
 });
 
 test("the car collection: about 80 to earn, rarities, premium cars no faster than their class", async () => {
@@ -483,8 +539,8 @@ test("quests: three daily quests a day, only ones the player can do, progress an
   for (const id of a) { const q = DAILY.find((d) => d.id === id); assert.ok(!q.unl && !q.xmas, id + " needs something a free player hasn't got"); }
   const save = { races: 12, owned: ["rustbucket"] };
   const q = questState(save, "2026-12-01", { unlimited: true, xmas: true });
-  const ev = raceEvents({ daily: true, themed: "xmas", xmas: true, won: false, tiers: [1, 3, 4, 0, 2, 5, 1], dist: 3200 });
-  assert.equal(ev.right, 6); assert.equal(ev.tier4, 2); assert.equal(ev.clean, 0); assert.equal(ev.far, 1); assert.equal(ev.xmcity, 6);
+  const ev = raceEvents({ daily: true, themed: "xmas", xmas: true, won: false, tiers: [1, 3, 4, 0, 2, 5, 1], result: { finished: false, prompts: 7 } });
+  assert.equal(ev.right, 6); assert.equal(ev.tier4, 2); assert.equal(ev.clean, 0); assert.equal(ev.six, 0); assert.equal(ev.xmcity, 6);
   addEvents(q, ev, { xmasOn: true });
   assert.equal(q.prog["x-races"], 1);
   addEvents(q, { xmcity: 50 }, { xmasOn: true });
@@ -505,4 +561,269 @@ test("the Christmas cars: event cars outside the garage collection, four from pr
   assert.equal(EVENT_CARS.filter((c) => c.drop).length, 4);
   assert.ok(EVENT_CARS.some((c) => c.id === "sleigh26" && !c.drop));
   for (const c of EVENT_CARS) { assert.ok(!COLLECTION.includes(c), c.id); assert.ok(c.power > 1, c.id + " power"); assert.equal(rarityOf(c), "CHRISTMAS '26", c.id); }
+});
+
+test("CLASSIC has no word games; WORD PLAY mixes them and never takes a daily race's prompt", async () => {
+  const { DAILY_ORDER } = await import("../public/vroomillion/js/catalog/daily-order.js");
+  const { wordKind } = await import("../public/vroomillion/js/racepick.js");
+  assert.equal(poolFamilies("classic").filter(isWordGame).length, 0);
+  const words = poolFamilies("words");
+  assert.ok(words.length >= 200, "word play has " + words.length);
+  assert.ok(words.every(isWordGame));
+  const placed = new Set(DAILY_ORDER.flatMap((r) => r.split(",")));
+  assert.ok(words.every((f) => !placed.has(f.id)), "a daily race's prompt in WORD PLAY");
+  const seen = [];
+  for (let i = 0; i < 20; i++) {
+    const race = pickRace("words", seen);
+    assert.equal(race.length, 7);
+    assert.ok(new Set(race.map((x) => wordKind(x.family))).size >= 4, "a race of one kind");
+    seen.push(...race.map((x) => famKey(x.family)));
+    assert.equal(pickRace("classic", seen).filter((x) => isWordGame(x.family)).length, 0);
+  }
+  assert.equal(new Set(seen).size, seen.length, "a repeat before the pool ran out");
+});
+
+test("no word games in the daily races from Dec 1, 2026 (they're in WORD PLAY)", async () => {
+  const { DAILY_ORDER, DAILY_START } = await import("../public/vroomillion/js/catalog/daily-order.js");
+  const { dayNumber } = await import("../public/vroomillion/js/racepick.js");
+  const byId = new Map(FAMILIES.map((f) => [f.id, f]));
+  const from = dayNumber("2026-12-01") - dayNumber(DAILY_START);
+  DAILY_ORDER.slice(from).forEach((line, i) => {
+    const words = line.split(",").filter((id) => byId.has(id) && isWordGame(byId.get(id)));
+    assert.deepEqual(words, [], `race ${from + i + 1}`);
+  });
+});
+
+test("tracks: two per class, lengths sized for about six prompts", () => {
+  assert.equal(TRACKS.length, 12);
+  for (const c of ["D", "C", "B", "A", "S", "X"]) assert.equal(TRACKS.filter((t) => t.cls === c).length, 2);
+  assert.deepEqual(TRACK_LENGTH, { D: 2800, C: 4100, B: 5800, A: 7700, S: 9700, X: 12100 });
+  assert.equal(DAILY_LENGTH, 2400);
+  assert.ok(TRACKS.find((t) => t.id === "vroomcity").exclusive);
+  assert.equal(new Set(TRACKS.map((t) => t.id)).size, 12);
+});
+
+test("power is capped on lower tracks and for gift cars unless uncapped", () => {
+  const d = TRACKS.find((t) => t.cls === "D"), x = TRACKS.find((t) => t.cls === "X" && !t.exclusive);
+  assert.equal(racePower({ power: 4.0, cls: "S" }, d), 1.3 * 1.225);
+  assert.equal(racePower({ power: 1.2, cls: "D" }, d), 1.2);
+  assert.equal(racePower({ power: 5.4, cls: "X" }, x), 5.4);
+  assert.equal(racePower({ power: 1000, cls: "X", giftOnly: true }, x), 6.0 * 1.225);
+  assert.equal(racePower({ power: 1000, cls: "X", giftOnly: true }, x, { uncapped: true }), 1000);
+  assert.deepEqual(tracksFor({ cls: "C" }).map((t) => t.cls), ["D", "D", "C", "C"]);
+});
+
+test("results: prompts first, clock breaks ties, DNFs last by distance", () => {
+  const a = raceResult({ dist: 2500, length: 2400, prompts: 6, ms: 102000 });
+  const b = raceResult({ dist: 2900, length: 2400, prompts: 6, ms: 130000 });
+  const c = raceResult({ dist: 2000, length: 2400, prompts: 12, ms: 150000 });
+  const d = raceResult({ dist: 2300, length: 2400, prompts: 9, ms: 180000 });
+  assert.equal(a.finished, true);
+  assert.equal(c.finished, false);
+  assert.deepEqual([c, b, d, a].sort(compareResults), [a, b, d, c]);
+  assert.equal(resultText(a), "FINISHED IN 6 · 1:42");
+  assert.equal(resultText(c), "DNF · 2.0 OF 2.4 KM");
+});
+
+test("medals: gold in 4 or fewer, silver 5, bronze 6, none after that or for a DNF", () => {
+  const r = (p, fin = true) => raceResult({ dist: fin ? 3000 : 100, length: 2800, prompts: p, ms: 60000 });
+  assert.deepEqual([1, 4, 5, 6, 7].map((p) => medalFor(r(p))), ["gold", "gold", "silver", "bronze", null]);
+  assert.equal(medalFor(r(3, false)), null);
+});
+
+test("car levels 5 and 10 add looks instead of nitro", async () => {
+  const { levelLooks } = await import("../public/vroomillion/js/logic.js");
+  assert.deepEqual(levelLooks(4), { trail: false, gold: false });
+  assert.deepEqual(levelLooks(5), { trail: true, gold: false });
+  assert.deepEqual(levelLooks(10), { trail: true, gold: true });
+});
+
+test("nitro is gone from the game (only old-save migration mentions it)", async () => {
+  const fs = await import("node:fs");
+  const dir = new URL("../public/vroomillion/js/", import.meta.url);
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".js") && !f.startsWith("data") && f !== "changelog.js").map((f) => ["js/" + f, fs.readFileSync(new URL(f, dir), "utf8")]);
+  files.push(["index.html", fs.readFileSync(new URL("../public/vroomillion/index.html", import.meta.url), "utf8")]);
+  files.push(["style.css", fs.readFileSync(new URL("../public/vroomillion/style.css", import.meta.url), "utf8")]);
+  for (const [name, text] of files) {
+    const lines = text.split("\n").filter((l) => /nitro|N2O/i.test(l) && !/migrat|old save|old ENGINE|ups\?\.nitro|const \{ nitro/i.test(l));
+    assert.deepEqual(lines, [], name);
+  }
+});
+
+test("daily race: the saved seven first, then five extras, twelve in all, the same for everyone", async () => {
+  const { DAILY_START, DAILY_ORDER } = await import("../public/vroomillion/js/catalog/daily-order.js");
+  const { DAILY_EXTRA } = await import("../public/vroomillion/js/catalog/daily-extra.js");
+  const { dailyRace: race, famKey: fk } = await import("../public/vroomillion/js/racepick.js");
+  assert.equal(DAILY_EXTRA.length, DAILY_ORDER.length, "an extras line for every daily race");
+  const placed = new Set(DAILY_ORDER.flatMap((l) => l.split(",")));
+  const used = new Set();
+  for (const line of DAILY_EXTRA) for (const id of line.split(",")) {
+    assert.ok(!placed.has(id), "an extra is never one of the saved seven of any day: " + id);
+    assert.ok(!used.has(id), "an extra is used once: " + id);
+    used.add(id);
+  }
+  for (const day of [DAILY_START, "2026-12-01", "2027-02-14"]) {
+    const r = race(day);
+    assert.equal(r.length, 12, day);
+    assert.equal(new Set(r.map((x) => x.family.id)).size, 12, "no family twice " + day);
+    assert.equal(new Set(r.map((x) => fk(x.family))).size, 12, "no twins " + day);
+    assert.deepEqual(race(day).map((x) => x.prompt), r.map((x) => x.prompt), "the same for everyone");
+  }
+  assert.deepEqual(race(DAILY_START).slice(0, 7).map((x) => x.family.id), DAILY_ORDER[0].split(","));
+});
+
+test("which track a race is on: daily rotates at x1, solo your pick if your car can race it, 1v1 the best car's class", async () => {
+  const { raceTrackFor, TRACKS: T, DAILY_LENGTH: DL } = await import("../public/vroomillion/js/logic.js");
+  const d = { cls: "D" }, s = { cls: "S" }, x = { cls: "X" };
+  const daily1 = raceTrackFor({ daily: true, cars: [s], day: "2026-12-01" });
+  assert.equal(daily1.length, DL);
+  assert.equal(daily1.equal, true);
+  assert.ok(!daily1.exclusive);
+  assert.notEqual(raceTrackFor({ daily: true, cars: [s], day: "2026-12-02" }).id, daily1.id, "a new track look each day");
+  assert.equal(raceTrackFor({ cars: [s], chosen: "town" }).id, "town", "a lower track is fine");
+  assert.equal(raceTrackFor({ cars: [d], chosen: "moon" }).id, "scrapyard", "a class D car can't race the Moon: its own class instead");
+  assert.equal(raceTrackFor({ cars: [s], chosen: null }).id, "moon");
+  assert.equal(raceTrackFor({ cars: [s], chosen: null }).length, 9700);
+  assert.equal(raceTrackFor({ cars: [x], chosen: "vroomcity" }).id, "comet", "VROOMILLION CITY is locked");
+  assert.equal(raceTrackFor({ cars: [x], chosen: "vroomcity", cityOpen: true }).id, "vroomcity");
+  assert.equal(raceTrackFor({ cars: [d, s] }).cls, "S");
+  const eq = raceTrackFor({ equal: true, cars: [d, s] });
+  assert.equal(eq.length, DL);
+  assert.equal(eq.equal, true);
+  const th = raceTrackFor({ themed: true, cars: [s] });
+  assert.equal(th.length, 9700);
+  assert.equal(th.id, null);
+  assert.ok(T.length === 12);
+});
+
+test("VROOMILLION CITY opens with GOLD on both class S tracks", async () => {
+  const { cityOpen } = await import("../public/vroomillion/js/logic.js");
+  assert.equal(cityOpen({}), false);
+  assert.equal(cityOpen({ moon: { medal: "gold" }, skyway: { medal: "silver" } }), false);
+  assert.equal(cityOpen({ moon: { medal: "gold" }, skyway: { medal: "gold" } }), true);
+});
+
+test("track pages keep the better result and its medal", async () => {
+  const { recordTrack } = await import("../public/vroomillion/js/logic.js");
+  const r = (prompts, ms, finished = true) => raceResult({ dist: finished ? 3000 : 1000, length: 2800, prompts, ms });
+  let t = recordTrack({}, "town", r(6, 90000));
+  assert.deepEqual(t.town, { prompts: 6, ms: 90000, medal: "bronze" });
+  t = recordTrack(t, "town", r(7, 20000));
+  assert.deepEqual(t.town, { prompts: 6, ms: 90000, medal: "bronze" }, "a worse result doesn't replace it");
+  t = recordTrack(t, "town", r(4, 120000));
+  assert.deepEqual(t.town, { prompts: 4, ms: 120000, medal: "gold" });
+  assert.equal(recordTrack(t, "beach", r(12, 1000, false)).beach, undefined, "a DNF doesn't stamp a page");
+  assert.equal(recordTrack({}, "town", r(9, 1000)).town.medal, null, "finished, no medal: still stamped");
+});
+
+test("account progress merges track pages, keeping the better result on each", async () => {
+  const { mergeProgress } = await import("../public/vroomillion/js/logic.js");
+  const a = { owned: ["rustbucket"], races: 10, tracks: { town: { prompts: 5, ms: 1000, medal: "silver" }, beach: { prompts: 6, ms: 1, medal: "bronze" } } };
+  const b = { owned: ["rustbucket"], races: 3, tracks: { town: { prompts: 4, ms: 9000, medal: "gold" }, moon: { prompts: 8, ms: 5, medal: null } } };
+  for (const m of [mergeProgress(a, b), mergeProgress(b, a)]) {
+    assert.deepEqual(m.tracks, { town: { prompts: 4, ms: 9000, medal: "gold" }, beach: { prompts: 6, ms: 1, medal: "bronze" }, moon: { prompts: 8, ms: 5, medal: null } });
+  }
+});
+
+test("quests for the finish line: six prompts or fewer, no stalls or skips, stamping track pages", async () => {
+  const { DAILY, raceEvents, MILESTONES } = await import("../public/vroomillion/js/quests.js");
+  const fin = (prompts) => ({ finished: true, prompts });
+  assert.equal(raceEvents({ tiers: [3, 3, 3, 3, 3, 3], result: fin(6) }).six, 1);
+  assert.equal(raceEvents({ tiers: [3, 3, 3, 3, 3, 3, 1], result: fin(7) }).six, 0);
+  assert.equal(raceEvents({ tiers: [3, 0, 3], result: { finished: false, prompts: 12 } }).six, 0);
+  assert.equal(raceEvents({ tiers: [3, 0, 3, 3], result: fin(4) }).clean, 0, "a skip (0 m) isn't clean");
+  assert.match(DAILY.find((d) => d.id === "d-far").text, /6 prompts or fewer/i);
+  const stamps = MILESTONES.find((m) => m.id === "m-stamps");
+  assert.match(stamps.text, /track pages/i);
+  assert.equal(stamps.stat({ tracks: { town: {}, beach: {} }, passport: { a: 1, b: 1, c: 1 } }), 2);
+});
+
+test("HOW TO PLAY explains the finish line (no more seven prompts or nitro)", async () => {
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../public/vroomillion/index.html", import.meta.url), "utf8");
+  const how = html.slice(html.indexOf('id="s-how"'), html.indexOf("</section>", html.indexOf('id="s-how"')));
+  assert.match(how, /finish line/i);
+  assert.match(how, /SKIP/);
+  assert.doesNotMatch(how, /7 prompts|seven prompts/i);
+  assert.doesNotMatch(html, /Seven prompts a race|Same 7 prompts/);
+});
+
+test("every track has three scenery sections, each a real zone, and the race moves through them in thirds", async () => {
+  const { TRACK_SECTIONS, SECTION_ZONES, sectionAt, POSTER } = await import("../public/vroomillion/js/trackscape.js");
+  const known = new Set(["city", "coast", "desert", "alpine", "neon", "scrap", "town", "beach", "monaco", "summit", "volcano", "moon", "gold", ...SECTION_ZONES.map((z) => z.id)]);
+  for (const t of TRACKS) {
+    const secs = TRACK_SECTIONS[t.id];
+    assert.equal(secs?.length, 3, t.id);
+    for (const z of secs) assert.ok(known.has(z), `${t.id}: ${z}`);
+    assert.ok(secs.includes(POSTER[t.id]), "the passport picture is one of its sections: " + t.id);
+  }
+  for (const z of SECTION_ZONES) {
+    assert.ok(z.name && z.verge?.length === 2 && z.road?.length === 2 && z.rumble?.length === 2 && z.line && z.weather?.length, z.id);
+    assert.equal(z.sky?.sky?.length, 4, "a sky for " + z.id);
+  }
+  assert.deepEqual([0, 0.2, 0.34, 0.66, 0.67, 0.99, 1.5].map(sectionAt), [0, 0, 1, 1, 2, 2, 2]);
+});
+
+test("autocorrect, more powerful: neighbouring-key slips cost less, and a fumbled first letter on a longer word", () => {
+  assert.equal(judge(fruit, "mulbwrrt").display, "mulberry", "two slips onto neighbouring keys");
+  assert.equal(judge(fruit, "mulbwrrt").corrected, true);
+  assert.equal(judge(fruit, "vanana").display, "banana", "v is next to b, and the rest is exact");
+  assert.equal(judge(fruit, "nectsrine").display, "nectarine");
+  for (const junk of ["spanner", "zzzz", "keyboard", "car", "bread", "honey", "manila"]) assert.equal(judge(fruit, junk).tier, 0, junk);
+});
+
+test("autocorrect, more accurate: the name you meant, and no guessing between two equally close answers", () => {
+  assert.equal(judge(fruit, "cantaloupw").display, "cantaloupe", "not 'melon', the first name on its line");
+  assert.equal(judge(fruit, "clementine").display, "clementine");
+  assert.equal(judge(fruit, "pitaya").display, "pitaya");
+  assert.equal(judge(fruit, "grapes").display, "grape", "a plural shows the plain answer");
+  assert.equal(judge(fruit, "passionfruit").display, "passion fruit", "so does a spacing variant");
+  assert.equal(judge(fruit, "cantaloupe").tier, judge(fruit, "melon").tier, "it scores the same as the line's answer");
+  const tie = buildIndex({ q: "Name a spread", a: [["batter", "butter"], ["x1"], ["x2"], ["x3"], ["x4"]] });
+  assert.equal(judge(tie, "bitter").tier, 0, "batter or butter? too close to call, so neither");
+  assert.equal(judge(tie, "buttr").display, "butter");
+});
+
+test("records: best and fastest finishes, the best daily, the rarest answer, finishes and DNFs", async () => {
+  const { updateRecords, mergeProgress } = await import("../public/vroomillion/js/logic.js");
+  const fin = (prompts, ms) => raceResult({ dist: 3000, length: 2800, prompts, ms });
+  let r = updateRecords({}, { result: fin(6, 90000), track: "town", log: [{ q: "Name a fruit", answer: "Durian", tier: 4 }] });
+  assert.deepEqual(r.best, { prompts: 6, ms: 90000, track: "town" });
+  assert.deepEqual(r.fastest, { prompts: 6, ms: 90000, track: "town" });
+  assert.deepEqual(r.rarest, { q: "Name a fruit", answer: "Durian", tier: 4 });
+  assert.equal(r.finishes, 1);
+  r = updateRecords(r, { result: fin(7, 40000), track: "beach", log: [{ q: "Name a colour", answer: "Vermilion", tier: 5 }] });
+  assert.equal(r.best.track, "town", "fewer prompts is the best finish");
+  assert.equal(r.fastest.track, "beach", "the quickest clock is the fastest");
+  assert.equal(r.rarest.answer, "Vermilion");
+  r = updateRecords(r, { result: raceResult({ dist: 900, length: 2800, prompts: 12, ms: 170000 }), track: "town", log: [] });
+  assert.equal(r.dnfs, 1);
+  assert.equal(r.finishes, 2);
+  r = updateRecords(r, { result: raceResult({ dist: 2500, length: 2400, prompts: 4, ms: 70000 }), daily: "2026-12-05", log: [] });
+  assert.deepEqual(r.daily, { prompts: 4, ms: 70000, day: "2026-12-05" });
+  assert.equal(r.best.track, "town", "the daily race has its own record");
+  r = updateRecords(r, { result: fin(3, 1000), track: "town", crazy: true, log: [{ q: "x", answer: "y", tier: 5 }] });
+  assert.equal(r.best.prompts, 6, "CRAZY MODE sets no records");
+  assert.equal(r.finishes, 4, "but it's a race finished");
+  // two devices: the better of each record, and the counts kept
+  const a = { owned: ["rustbucket"], races: 9, records: r };
+  const b = { owned: ["rustbucket"], races: 2, records: { best: { prompts: 5, ms: 99000, track: "moon" }, finishes: 7, dnfs: 0, rarest: { q: "q", answer: "z", tier: 3 } } };
+  for (const m of [mergeProgress(a, b), mergeProgress(b, a)]) {
+    assert.equal(m.records.best.track, "moon");
+    assert.equal(m.records.fastest.track, "beach");
+    assert.equal(m.records.rarest.answer, "Vermilion");
+    assert.equal(m.records.finishes, 7);
+  }
+});
+
+test("FENDER BENDER on one screen: the same answer as the rival's to that prompt, said second, gets half", async () => {
+  const { firstSaid, roundMetres: rm } = await import("../public/vroomillion/js/logic.js");
+  const durian = judge(fruit, "durian"), apple = judge(fruit, "apple");
+  const second = firstSaid(durian, durian);
+  assert.equal(second.half, true);
+  assert.equal(second.bump, true);
+  assert.equal(rm(second, 1), Math.round(rm(durian, 1) / 2));
+  assert.equal(firstSaid(durian, apple).half, undefined, "a different answer");
+  assert.equal(firstSaid(durian, null).half, undefined, "no rival answer");
+  assert.equal(firstSaid(durian, { tier: 0, key: "durian" }).half, undefined, "the rival stalled");
 });

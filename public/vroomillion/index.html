@@ -51,7 +51,7 @@
           <g class="neon-layer tube"><text x="500" y="114" text-anchor="middle" textLength="900" lengthAdjust="spacingAndGlyphs"><tspan class="na">V</tspan><tspan class="na">R</tspan><tspan class="na">O</tspan><tspan class="na">O</tspan><tspan class="na">M</tspan><tspan class="nb">I</tspan><tspan class="nb">L</tspan><tspan class="nb flick">L</tspan><tspan class="nb">I</tspan><tspan class="nb">O</tspan><tspan class="nb">N</tspan></text></g>
           <g class="neon-layer core"><text x="500" y="114" text-anchor="middle" textLength="900" lengthAdjust="spacingAndGlyphs"><tspan class="na">V</tspan><tspan class="na">R</tspan><tspan class="na">O</tspan><tspan class="na">O</tspan><tspan class="na">M</tspan><tspan class="nb">I</tspan><tspan class="nb">L</tspan><tspan class="nb flick">L</tspan><tspan class="nb">I</tspan><tspan class="nb">O</tspan><tspan class="nb">N</tspan></text></g>
         </svg>
-        <p class="tagline">THE NICHER THE ANSWER, THE FASTER THE CAR</p>
+        <p class="tagline">THE DAILY TRIVIA RACE</p>
       </div>
     </div>
 
@@ -74,15 +74,17 @@
         </div>
         <div class="first-steps hidden" id="first-steps"></div>
         <div class="title-bottom">
+          <button class="xmas-banner hidden" id="btn-xmas" type="button" data-go="christmas"><i class="ev-tag">LIMITED TIME</i><b>★ CHRISTMAS ★</b><span>Earn Santa's sleigh ›</span></button>
+          <button class="daily-result hidden" id="daily-result" type="button"></button>
           <p class="daily-status" id="daily-status"></p>
-          <button class="btn big daily-hero" id="btn-daily" type="button">▶ PLAY TODAY'S DAILY RACE</button>
+          <button class="btn big daily-hero" id="btn-daily" type="button">▶ HIT THE GAS</button>
+          <p class="daily-meta" id="daily-meta"></p>
           <div class="home-tiles">
             <button class="home-tile" id="btn-1p" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10l1 3v3h-1.5v-1h-9v1H2V9zM4.2 7l-.6 2h8.8l-.6-2zM4 12.5a1.2 1.2 0 1 0 2.4 0zM9.6 12.5a1.2 1.2 0 1 0 2.4 0z"/></svg><b>QUICK RACE</b><span>Straight into a race</span></button>
             <button class="home-tile tile-modes" type="button" data-go="modes"><i class="tile-new">NEW</i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg><b>GAME MODES</b><span>World Tour &amp; more</span></button>
             <button class="home-tile" data-act="2p" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3v1h1v3H6v1H3V6H2V3h1zM10 2h3v1h1v3h-1v1h-3V6H9V3h1zM1 9h7v1h1v4H0v-4h1zM8 9h7v1h1v4H8z"/></svg><b>2 PLAYERS</b><span>On this screen</span></button>
             <button class="home-tile" data-act="online" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H9l-3 3v-3H2zM4 5v1h8V5zM4 7v1h6V7z"/></svg><b>RACE A FRIEND</b><span>Send them a link</span></button>
           </div>
-          <button class="xmas-banner hidden" id="btn-xmas" type="button" data-go="christmas"><b>★ CHRISTMAS ★</b><span>A free race every day · earn Santa's sleigh</span></button>
           <div class="daily" id="daily"></div>
         </div>
         <!-- the slide-out menu: every screen, with clear labels -->
@@ -130,19 +132,20 @@
         <h2>HOW TO PLAY</h2>
         <h3 class="sub-title">THE BASICS</h3>
         <ul class="how">
-          <li>Every race is <b>7 prompts</b>, each with lots of right answers. Type one: the <b>more niche</b> it is, the further your car blasts down the road.</li>
-          <li><b>Almost anything real counts.</b> Not on our list? We check it while the clock runs (Wikipedia, or our AI referee), so Mayochup counts as a condiment. Wrong? Keep guessing until the timer runs out.</li>
+          <li>Every race has a <b>finish line</b>. Each prompt has lots of right answers: type one, and the <b>more niche</b> it is, the further your car blasts down the road. <b>Fewest prompts to the line wins</b>; the race clock breaks a tie.</li>
+          <li>One <b>3:00 race clock</b> for the whole race (it stops while answers are checked and shown). Stuck? <b>SKIP</b> to the next prompt, but a skip counts as a prompt. Up to 12 prompts: run out of clock or prompts first and it's <b>DNF</b>.</li>
+          <li><b>Almost anything real counts.</b> Not on our list? We check it while the clock runs (Wikipedia, or our AI referee), so Mayochup counts as a condiment. Wrong? Keep guessing (the clock keeps running).</li>
           <li>Small typo? We show the fix in the box; press <b>GO</b> again to use it. It scores the same as the real answer.</li>
-          <li>Your <b>car</b> multiplies your distance (a beater ×1, the best hypercars ×5). Hit <b>NITRO</b> before you answer for 1.5×. Race a car to <b>level it up</b> (more power, nitro and new paint) and collect them all in the <b>GARAGE</b>: new deals every day.</li>
-          <li>Your total distance takes you somewhere, from the scrapyard to the Moon. Each new place is a <b>passport</b> stamp, and the further ones need a better car class.</li>
+          <li>Your <b>car</b> multiplies your distance (a beater ×1, the best hypercars ×5). Race a car to <b>level it up</b> (more power, new paint, an exhaust trail at level 5 and gold trim at 10) and collect them all in the <b>GARAGE</b>: new deals every day.</li>
+          <li><b>12 tracks</b>, two for each car class, from the Scrapyard to the Moon (and VROOMILLION CITY, for those who earn it). A better car opens longer tracks; on a lower track its power is capped, so it's still fair. Finish a track to stamp its page in your <b>passport</b>: <b>GOLD</b> in 4 prompts or fewer, <b>SILVER</b> 5, <b>BRONZE</b> 6.</li>
           <li><b>No repeats:</b> you never see a prompt twice, in any mode, until you've played them all.</li>
         </ul>
         <h3 class="sub-title">MODES &amp; RULES</h3>
         <ul class="how">
-          <li><b>Daily race:</b> free, once a day, the same seven prompts for everyone, with a leaderboard.</li>
+          <li><b>Daily race:</b> free, once a day, the same prompts for everyone and every car equal (×1), with a leaderboard.</li>
           <li><b>Unlimited</b> ($5, once): as many races as you like, plus 2P, ONLINE 1V1, <b>GEARHEAD</b> (cars and how they work) and <b>HARD MODE</b> (niche stuff).</li>
-          <li><b>2P and online 1v1:</b> same prompts for both of you. Same answer? <b>FENDER BENDER</b>: a coin toss decides who keeps the points, and the loser gets half. Online, the host sends a code or link and the friend joins free.</li>
-          <li><b>CRAZY MODE</b> flips the scoring: the more obvious, the further you go, and only the 2 most obvious answers to each prompt hit the JACKPOT (just for fun: no best runs or stamps). <b>EQUAL CARS</b> makes cars not matter in a 1v1.</li>
+          <li><b>2P and online 1v1:</b> the same prompts and the same track. <b>Online</b>, you each race at your own pace and see your friend's car on your road; the host sends a code or link and the friend joins free. <b>On one screen</b>, you take turns: the second player races the first one's ghost. Fewest prompts wins, the clock breaks a tie. Same answer to a prompt? <b>FENDER BENDER</b>: whoever said it first keeps it, the other gets half.</li>
+          <li><b>CRAZY MODE</b> flips the scoring: the more obvious, the further you go, and only the 2 most obvious answers to each prompt hit the JACKPOT (just for fun: no passport pages or medals). <b>EQUAL CARS</b> makes cars not matter in a 1v1.</li>
           <li><b>REDO THIS RACE</b> on the results screen replays the same prompts.</li>
         </ul>
         <div class="tiers" id="tier-legend"></div>
@@ -155,12 +158,14 @@
         <div class="menu row">
           <button class="btn big" id="btn-start-1p" type="button">START RACE</button>
         </div>
-        <p class="note">Seven prompts a race. Go as far as you can. Your best: <span id="best-solo">—</span></p>
+        <p class="note">Race to the finish line in as few prompts as you can. <span id="best-solo"></span></p>
         <h3 class="sub-title">RACE SETTINGS</h3>
         <div class="modes" id="mode-solo" role="group" aria-label="Question mode"></div>
         <p class="prompts-left" id="left-solo" role="status"></p>
         <div id="rules-solo"></div>
         <div class="picker" id="picker-solo"></div>
+        <h3 class="sub-title">TRACK</h3>
+        <div class="track-pick" id="track-solo" role="group" aria-label="Track"></div>
         <button class="btn small archive-btn" id="btn-archive" data-go="archive" type="button">RACE ARCHIVE</button>
         <h3 class="sub-title">TODAY'S DAILY RACE</h3>
         <div class="daily-races" id="daily-solo"></div>
@@ -326,7 +331,7 @@
 
       <section class="screen" id="s-passport">
         <h2>PASSPORT</h2>
-        <p class="note">Each race's total distance takes you somewhere. Go further to reach cooler places. <span id="passport-count"></span></p>
+        <p class="note">A page for every track. Finish one to stamp it; fewer prompts win medals. <span id="passport-count"></span></p>
         <div class="passport-grid" id="passport-grid"></div>
         <button class="btn" data-go="title" type="button">BACK</button>
       </section>
@@ -370,7 +375,7 @@
 
       <section class="screen" id="s-garage">
         <h2>GARAGE &amp; SHOWROOM</h2>
-        <p class="note">PWR multiplies your distance and each class reaches further: C the city, B Monaco, A the mountains, S the Moon, X Vroomillion City. Race a car to level it up (power, nitro, paint). Collect them all for GARAGE % rewards.</p>
+        <p class="note">PWR multiplies your distance, and each class opens two longer tracks: D the Scrapyard and Sleepy Town, C the beach and the city, B Monaco and the canyon, A the mountains and the volcano, S the Moon and the Neon Skyway, X the Comet Highway. Race a car to level it up (power, paint, an exhaust trail at 5, gold trim at 10). Collect them all for GARAGE % rewards.</p>
         <div id="garage-list"></div>
         <button class="btn sticky" data-go="title" type="button">BACK</button>
       </section>
@@ -416,11 +421,11 @@
             <div class="answer-row">
               <div class="ring" aria-hidden="true">
                 <svg viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="19"></circle><circle class="ring-fg" id="ring-fg" cx="22" cy="22" r="19" pathLength="100"></circle></svg>
-                <span id="secs">25</span>
+                <span id="secs" class="race-clock">3:00</span>
               </div>
               <input id="answer" type="text" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="type one answer…" aria-label="Your answer">
               <button class="btn go" id="btn-go" type="button">GO!</button>
-              <button class="btn nitro" id="btn-nitro" type="button">NITRO</button>
+              <button class="btn skip hidden" id="btn-skip" type="button">SKIP</button>
             </div>
             <div class="timer"><div class="timer-fill" id="timer-fill"></div></div>
           </div>
@@ -449,6 +454,9 @@
       <button class="tab" type="button" data-tab="board"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h4v12H6zM1 8h4v7H1zM11 6h4v9h-4z"/></svg><span>RANKS</span></button>
       <button class="tab" type="button" data-tab="account"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h4v1h1v4h-1v1H6V7H5V3h1zM3 10h10v1h1v3H2v-3h1z"/></svg><span>ME</span></button>
     </nav>
+
+    <!-- a quest just got done: pinned above every screen and pop-up, so it is never hidden behind one -->
+    <div class="quest-toast hidden" id="quest-toast" role="status" aria-live="polite"></div>
 
     <footer>An 8-bit trivia racer. Not affiliated with any car maker. · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:support@vroomillion.com">Support</a></footer>
   </div>

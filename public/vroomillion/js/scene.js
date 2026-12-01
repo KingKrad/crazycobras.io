@@ -53,7 +53,7 @@ export class Scene {
   setRacers(list) {
     this.racers = list.map((r, i) => ({
       ...r, sprite: carSprite(r.car, 0), frames: [carSprite(r.car, 0), carSprite(r.car, 1)], wheel: 0,
-      dist: 0, lane: r.lane ?? i, boost: 0, nitro: false, x: 0, trail: [], launchT: 0, tilt: 0, tier: 0,
+      dist: 0, lane: r.lane ?? i, boost: 0, x: 0, trail: [], launchT: 0, tilt: 0, tier: 0,
     }));
     this.kick = 0;
     this.warp = 0;
@@ -65,7 +65,7 @@ export class Scene {
   }
 
   // Fire a racer off the line. Bigger tiers get bigger effects.
-  launch(i, tier, nitro) {
+  launch(i, tier) {
     const { W, H, HORIZON, ROAD_TOP, ROAD_BOT, LANES, SCALE } = this; // eslint-disable-line no-unused-vars
     const r = this.racers[i];
     if (!r) return;
@@ -78,7 +78,7 @@ export class Scene {
       for (let k = 0; k < 14; k++) this.particles.push({ x: r.x + 2, y: ground - 8, vx: -20 - Math.random() * 30, vy: -10 - Math.random() * 15, life: 1.2, size: 3, grow: 4, color: "#2b2633", g: 0 });
       return;
     }
-    const power = [0, 0.25, 0.4, 0.6, 0.85, 1.2][tier] + (nitro ? 0.35 : 0);
+    const power = [0, 0.25, 0.4, 0.6, 0.85, 1.2][tier];
     this.kick = Math.max(this.kick, power);
     if (!this.calm) this.shake = Math.max(this.shake, power * 0.7);
     // tyre smoke off the rear wheel
@@ -95,7 +95,7 @@ export class Scene {
       this.flash = Math.max(this.flash, tier === 5 ? 0.7 : 0.35);
       this.flashColor = tier === 5 ? "rainbow" : "#ffb02e";
     }
-    if (tier === 5 || nitro) this.warp = Math.max(this.warp, tier === 5 ? 1.6 : 0.9);
+    if (tier === 5) this.warp = Math.max(this.warp, tier === 5 ? 1.6 : 0.9);
   }
 
   // Where a racer is on screen, as fractions of the canvas, for DOM pop-ups.
@@ -155,12 +155,12 @@ export class Scene {
         if (this.revT > 0 && Math.random() < 0.5) {
           this.particles.push({ x: r.x + 1, y: LANES[r.lane] - 9, vx: -20 - Math.random() * 20, vy: -6 - Math.random() * 8, life: 0.5, size: 2, grow: 3, color: "#8f8aa8", g: 0 });
         }
-        // exhaust + nitro flames
+        // exhaust, and (car level 5 and up) flames
         const y = LANES[r.lane] - 8;
         if (r.boost > 0.05 && Math.random() < r.boost * 0.9) {
           this.particles.push({ x: r.x + 2, y: y + Math.random() * 4, vx: -60 - r.boost * 140, vy: -6 - Math.random() * 10, life: 0.5, size: 2 + (Math.random() * 2 | 0), color: "#cfd3e6", g: 0 });
         }
-        if (r.nitro && r.boost > 0.05) {
+        if (r.levelTrail && r.boost > 0.05) {
           for (let i = 0; i < 2; i++) {
             this.particles.push({ x: r.x + 3, y: y + 1 + Math.random() * 4, vx: -160 - Math.random() * 120, vy: (Math.random() - 0.5) * 20, life: 0.22, size: 3, color: Math.random() < 0.5 ? "#4fd1ff" : "#ffb02e", g: 0 });
           }
@@ -330,8 +330,8 @@ export class Scene {
         g.drawImage(frame, Math.round(tx + lunge * 0.5 - (k + 1) * 10), y, sw, sh);
       });
       g.globalAlpha = 1;
-      // nitro flame out the back
-      if (r.nitro && r.boost > 0.05) {
+      // car level 5 and up: a flame out the back
+      if (r.levelTrail && r.boost > 0.05) {
         const fl = 8 + Math.random() * 10 + r.boost * 10;
         const fy = LANES[r.lane] - 10;
         g.fillStyle = "#ff8a2e";

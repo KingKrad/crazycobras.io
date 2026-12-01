@@ -1,14 +1,25 @@
 // Daily races: scores, the leaderboard and streaks. Everyone gets the same two daily races each UTC day.
-//   POST /api/vroomillion/daily { race: 1 | 2, metres, tiers: [7 tiers] } -> { rank, streak }
-//     a logged-in player's score; the first one sent for each race counts
-//   GET  /api/vroomillion/daily-board?race=1 -> { day, race, top: [{ name, metres }], me: { rank, metres } | null }
+//   POST /api/vroomillion/daily { race: 1 | 2, prompts, ms, finished, metres, tiers: [a tier per prompt] }
+//     -> { rank, streak, prompts, ms, finished, metres }: a logged-in player's result in the race to the
+//     finish line; the first one sent for each race counts
+//   GET  /api/vroomillion/daily-board?race=1 -> { day, race, top: [{ name, prompts, ms, finished, metres }],
+//     me: { rank, ... } | null }. Finishers first by prompts then clock, then DNFs by distance.
 //   POST /api/vroomillion/nickname { nickname } -> { nickname }   the name shown on the leaderboard
 import { json, currentUser, ensureSchema, readForm, siteOrigin, clientIp, underLimit } from "./accounts.js";
 
 export const utcDay = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10);
 const prevDay = (day) => utcDay(Date.parse(day + "T00:00:00Z") - 86400000);
-// the most any race can score: 7 rounds of 1,000 m in the best tuned car (x7.1), all on nitro
-export const MAX_METRES = 80000;
+// The daily race: everyone at x1 to a line 2,400 m away, a 3:00 clock, up to 12 prompts
+export const DAILY_LENGTH = 2400;
+export const RACE_MS = 180000;
+export const MAX_PROMPTS = 12;
+const TIER_M = [0, 120, 280, 480, 720, 1000];
+// one number to rank by, lowest best: finishers by prompts then clock, then DNFs by distance
+export const rankKey = ({ finished, prompts, ms, metres }) => (finished ? prompts * 1e6 + ms : 1e8 - metres);
+// a score sent before the finish line has no rank_key: it ranks after every new result, furthest first
+const KEY = (t = "") => `COALESCE(${t}rank_key, 200000000 - ${t}metres)`;
+const keyOf = (r) => r.rank_key ?? 2e8 - r.metres;
+const ORDER = `${KEY("d.")} ASC, d.at ASC`;
 const BOARD = 10;
 
 // Leaderboard names never show an email: a chosen nickname, or "RACER" plus a few letters of the account id.
@@ -28,6 +39,10 @@ export async function ensureDailySchema(db) {
   for (const col of ["nickname TEXT", "streak INTEGER", "streak_day TEXT"]) {
     try { await db.prepare(`ALTER TABLE users ADD COLUMN ${col}`).run(); } catch { /* already there */ }
   }
+  // the race to the finish line's result (scores sent before it have none and rank last)
+  for (const col of ["prompts INTEGER", "ms INTEGER", "finished INTEGER", "rank_key INTEGER"]) {
+    try { await db.prepare(`ALTER TABLE daily_scores ADD COLUMN ${col}`).run(); } catch { /* already there */ }
+  }
 }
 
 export async function handleDailyScore(request, env) {
@@ -40,15 +55,21 @@ export async function handleDailyScore(request, env) {
   const body = await readForm(request, 500);
   const race = body.race === 1 || body.race === 2 ? body.race : 0;
   const metres = Number.isInteger(body.metres) ? body.metres : -1;
+  const prompts = Number.isInteger(body.prompts) ? body.prompts : -1;
+  const ms = Number.isInteger(body.ms) ? body.ms : -1;
+  const finished = body.finished === true;
   const tiers = Array.isArray(body.tiers) ? body.tiers : [];
-  const tiersOk = tiers.length === 7 && tiers.every((t) => Number.isInteger(t) && t >= 0 && t <= 5);
-  // a race can't go further than its answers allow: 1,000 m a round, times the best car, on nitro
-  const most = tiersOk ? tiers.reduce((m, t) => m + [0, 120, 280, 480, 720, 1000][t], 0) * 7.1 * 1.5 : 0;
-  if (!race || metres < 0 || metres > MAX_METRES || !tiersOk || metres > most + 1) return json({ error: "Bad request." }, 400);
+  const tiersOk = tiers.length === prompts && tiers.every((t) => Number.isInteger(t) && t >= 0 && t <= 5);
+  // a result has to fit its answers: everyone races at x1, so no further than the answers' distances,
+  // and past the line is a finish
+  const most = tiersOk ? tiers.reduce((m, t) => m + TIER_M[t], 0) : 0;
+  const ok = race && tiersOk && prompts >= 1 && prompts <= MAX_PROMPTS && ms >= 0 && ms <= RACE_MS && metres >= 0 && metres <= most && finished === metres >= DAILY_LENGTH;
+  if (!ok) return json({ error: "Bad request." }, 400);
   await ensureDailySchema(env.DB);
   const day = utcDay();
-  await env.DB.prepare("INSERT OR IGNORE INTO daily_scores (day, race, user_id, metres, at) VALUES (?, ?, ?, ?, ?)")
-    .bind(day, race, user.id, metres, Date.now()).run();
+  const key = rankKey({ finished, prompts, ms, metres });
+  await env.DB.prepare("INSERT OR IGNORE INTO daily_scores (day, race, user_id, metres, at, prompts, ms, finished, rank_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(day, race, user.id, metres, Date.now(), prompts, ms, finished ? 1 : 0, key).run();
   // streak: days in a row with a daily race
   const fresh = await env.DB.prepare("SELECT streak, streak_day FROM users WHERE id = ?").bind(user.id).first();
   let streak = Number(fresh?.streak) || 0;
@@ -56,9 +77,16 @@ export async function handleDailyScore(request, env) {
     streak = fresh?.streak_day === prevDay(day) ? streak + 1 : 1;
     await env.DB.prepare("UPDATE users SET streak = ?, streak_day = ? WHERE id = ?").bind(streak, day, user.id).run();
   }
-  const mine = await env.DB.prepare("SELECT metres FROM daily_scores WHERE day = ? AND race = ? AND user_id = ?").bind(day, race, user.id).first();
-  const better = await env.DB.prepare("SELECT COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ? AND metres > ?").bind(day, race, mine.metres).first();
-  return json({ rank: better.n + 1, metres: mine.metres, streak, day });
+  const mine = await env.DB.prepare("SELECT * FROM daily_scores WHERE day = ? AND race = ? AND user_id = ?").bind(day, race, user.id).first();
+  return json({ rank: await rankOf(env.DB, day, race, mine), ...resultOf(mine), streak, day });
+}
+
+const resultOf = (r) => ({ prompts: r.prompts ?? null, ms: r.ms ?? null, finished: !!r.finished, metres: r.metres });
+async function rankOf(db, day, race, mine) {
+  const key = keyOf(mine);
+  const better = await db.prepare(`SELECT COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ? AND (${KEY()} < ? OR (${KEY()} = ? AND at < ?))`)
+    .bind(day, race, key, key, mine.at).first();
+  return better.n + 1;
 }
 
 export async function handleDailyBoard(request, env) {
@@ -69,17 +97,14 @@ export async function handleDailyBoard(request, env) {
   const race = url.searchParams.get("race") === "2" ? 2 : 1;
   await ensureDailySchema(env.DB);
   const day = utcDay();
-  const rows = (await env.DB.prepare(`SELECT d.metres, d.user_id, u.nickname FROM daily_scores d JOIN users u ON u.id = d.user_id
-    WHERE d.day = ? AND d.race = ? ORDER BY d.metres DESC, d.at ASC LIMIT ?`).bind(day, race, BOARD).all()).results || [];
-  const top = rows.map((r) => ({ name: r.nickname || defaultName(r.user_id), metres: r.metres }));
+  const rows = (await env.DB.prepare(`SELECT d.*, u.nickname FROM daily_scores d JOIN users u ON u.id = d.user_id
+    WHERE d.day = ? AND d.race = ? ORDER BY ${ORDER} LIMIT ?`).bind(day, race, BOARD).all()).results || [];
+  const top = rows.map((r) => ({ name: r.nickname || defaultName(r.user_id), ...resultOf(r) }));
   let me = null;
   const user = await currentUser(request, env);
   if (user) {
-    const mine = await env.DB.prepare("SELECT metres FROM daily_scores WHERE day = ? AND race = ? AND user_id = ?").bind(day, race, user.id).first();
-    if (mine) {
-      const better = await env.DB.prepare("SELECT COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ? AND metres > ?").bind(day, race, mine.metres).first();
-      me = { rank: better.n + 1, metres: mine.metres, name: user.nickname || defaultName(user.id) };
-    }
+    const mine = await env.DB.prepare("SELECT * FROM daily_scores WHERE day = ? AND race = ? AND user_id = ?").bind(day, race, user.id).first();
+    if (mine) me = { rank: await rankOf(env.DB, day, race, mine), ...resultOf(mine), name: user.nickname || defaultName(user.id) };
   }
   const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ?").bind(day, race).first();
   const out = json({ day, race, top, me, players: total.n });

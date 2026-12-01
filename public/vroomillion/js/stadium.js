@@ -68,7 +68,7 @@ export class StadiumScene {
   }
   setRacers(list) {
     if (!list.some((r) => r.label === "")) this.lobby = false;
-    this.racers = list.map((r, i) => ({ ...r, dist: 0, boost: 0, nitro: false, p: 0, lane: list.length > 1 ? (i ? 2.2 : 0.8) : 1.5, roll: 0, rollT: 0, rollSecs: 1, from: 0, stalled: 0 }));
+    this.racers = list.map((r, i) => ({ ...r, dist: 0, boost: 0, p: 0, lane: list.length > 1 ? (i ? 2.2 : 0.8) : 1.5, roll: 0, rollT: 0, rollSecs: 1, from: 0, stalled: 0 }));
     this.cards = []; this.particles = []; this.wave = 0; this.trophy = 0; this.fin = null;
   }
   anchor(i) {
@@ -79,14 +79,14 @@ export class StadiumScene {
   smash(cards) {
     return new Promise((resolve) => {
       const n = cards.length;
-      this.cards = cards.map((c, i) => ({ ...c, fx: c.fx ?? c.tier, build: BUILD[c.fx ?? c.tier] || 0, i, t: 0, phase: "slam", revealed: !(BUILD[c.fx ?? c.tier] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5 }));
+      this.cards = cards.map((c, i) => ({ ...c, fx: c.fx ?? c.tier, build: BUILD[c.fx ?? c.tier] || 0, i: c.i ?? i, t: 0, phase: "slam", revealed: !(BUILD[c.fx ?? c.tier] > 0), cx: n > 1 ? (i ? 0.74 : 0.26) : 0.5 }));
       this.cardsDone = resolve;
     });
   }
-  launch(i, tier, nitro, secs) {
+  launch(i, tier, secs) {
     const r = this.racers[i]; if (!r) return;
     if (!tier) { r.stalled = 1.2; this.puff(r, 8, "#c9c4d6"); return; }
-    r.from = r.p; r.roll = LAPS[tier] * (nitro ? 1.3 : 1); r.rollT = 0; r.rollSecs = Math.max(1, secs);
+    r.from = r.p; r.roll = LAPS[tier]; r.rollT = 0; r.rollSecs = Math.max(1, secs);
     this.cheer = Math.max(this.cheer, 0.4 + tier * 0.25);
     if (tier >= 3) { this.wave = 1; this.waveA = Math.PI / 2; }
     if (tier >= 5) this.trophy = 4;

@@ -45,7 +45,7 @@ function clouds() {
   return CLOUDS;
 }
 // how cloudy each area is (0..1) and how high the clouds sit
-const CLOUDINESS = { city: 0.5, coast: 0.8, desert: 0.15, alpine: 0.7, neon: 0.25, scrap: 0.6, town: 0.9, beach: 0.7, monaco: 0.45, summit: 0.6, volcano: 0, moon: 0, gold: 0.3 };
+export const CLOUDINESS = { city: 0.5, coast: 0.8, desert: 0.15, alpine: 0.7, neon: 0.25, scrap: 0.6, town: 0.9, beach: 0.7, monaco: 0.45, summit: 0.6, volcano: 0, moon: 0, gold: 0.3 };
 
 export function drawClouds(s, g, zone, tod, near = false) {
   const amt = CLOUDINESS[zone] ?? 0.4;
@@ -73,9 +73,9 @@ export function drawClouds(s, g, zone, tod, near = false) {
 }
 
 // ---------- life in the sky: birds, planes, a blimp, balloons, shooting stars, satellites ----------
-const BIRDS = ["coast", "town", "beach", "alpine", "summit", "monaco", "scrap"];
-const BLIMP = ["city", "neon", "gold", "monaco"];
-const BALLOON = ["town", "summit", "desert"];
+export const BIRDS = ["coast", "town", "beach", "alpine", "summit", "monaco", "scrap"];
+export const BLIMP = ["city", "neon", "gold", "monaco"];
+export const BALLOON = ["town", "summit", "desert"];
 export function drawSkyLife(s, g, zone, tod) {
   const { W, u } = s;
   const hz = s.horizon;

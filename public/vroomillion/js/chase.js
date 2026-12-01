@@ -11,6 +11,8 @@
 // more detail) plus soft shading on the cars.
 import { rearSprite } from "./cars.js";
 import { drawClouds, drawSkyLife, skyShow, drawSkyShow, drawFireworks, MOUNTAINS, drawLandmark, bits, GROUND, updateTraffic, trafficSprite } from "./scenery.js";
+import { SECTION_ZONES, TRACK_SECTIONS, SECTION_LABELS, POSTER, sectionAt, BASE_SKIES, NO_TRAFFIC, lookOf, sectionSkyline, sectionLandmark, sectionRoadside, sectionOverhead, SECTION_GROUND, SECTION_MOUNTAINS, sectionBits } from "./trackscape.js";
+import "./track-art.js"; // each track section's skyline, landmark, roadside and sprites
 import { pixelText } from "./scene.js";
 
 const SEG = 200; // length of one road segment (world units)
@@ -78,10 +80,12 @@ const ZONES = [
   { id: "moon", name: "THE MOON", verge: ["#8a8a94", "#7f7f89"], road: ["#3d3d45", "#44444d"], rumble: ["#f4f4f4", "#8a8a94"], line: "#ffffff", weather: ["clear"] },
   { id: "gold", name: "VROOMILLION CITY", verge: ["#b8860b", "#a87a0a"], road: ["#2a1f05", "#33260a"], rumble: ["#ffd23a", "#fff3a0"], line: "#fff3a0", weather: ["clear"] },
 ];
+// the track sections (trackscape.js): a track race drives through its own three
+for (const z of SECTION_ZONES) ZONES.push({ id: z.id, name: z.name, verge: z.verge, road: z.road, rumble: z.rumble, line: z.line, weather: z.weather });
 const BASE_ZONES = 5; // the ones a race passes through; the rest are destinations
 const zoneIndex = (id) => ZONES.findIndex((z) => z.id === id);
 // destination id (logic.js) -> zone id
-const DEST_ZONE = { scrapyard: "scrap", town: "town", beach: "beach", city: "city", monaco: "monaco", summit: "summit", volcano: "volcano", moon: "moon", vroomcity: "gold" };
+const DEST_ZONE = { scrapyard: "scrap", town: "town", beach: "beach", city: "city", monaco: "monaco", canyon: "desert", summit: "summit", volcano: "volcano", moon: "moon", skyway: "neon", comet: "moon", vroomcity: "gold" };
 // each destination has its own sky; null = the time of day it would be anyway
 const DEST_SKY = {
   scrap: { sky: ["#5b6680", "#7f8aa3", "#a9b2c4", "#d0d5df"], tint: ["#8a7a5a", 0.08], stars: 0, sun: 0.35, lamps: 0 },
@@ -94,6 +98,10 @@ const DEST_SKY = {
   moon: { sky: ["#000000", "#03030a", "#07071a", "#0c0c22"], tint: ["#2a2a50", 0.1], stars: 1, sun: -0.5, lamps: 0.7, noMoon: true },
   gold: { sky: ["#2a0b5e", "#8a1fa8", "#ff4fd8", "#ffd23a"], tint: ["#ffb000", 0.06], stars: 0.6, sun: -0.3, lamps: 1 },
 };
+for (const z of SECTION_ZONES) DEST_SKY[z.id] = z.sky;
+Object.assign(DEST_SKY, BASE_SKIES);
+const SKY_CACHE = new Map();
+const skyFor = (id) => { if (!DEST_SKY[id]) return null; if (!SKY_CACHE.has(id)) SKY_CACHE.set(id, skyOf(DEST_SKY[id])); return SKY_CACHE.get(id); };
 function mixTod(a, b, t) {
   return {
     sky: a.sky.map((c, i) => mixC(c, b.sky[i], t)),
@@ -118,7 +126,8 @@ const RARE_SKY = {
 // sand, the volcano's ash or the Moon)
 let FESTIVE = false;
 export const setFestive = (on) => { FESTIVE = !!on; };
-const fest = (w, zone) => (FESTIVE && (w === "clear" || w === "rain") && !["desert", "volcano", "moon"].includes(ZONES[zone]?.id) ? "snow" : w);
+const fest = (w, zone) => (FESTIVE && (w === "clear" || w === "rain") && !["desert", "volcano", "moon"].includes(lookOf(ZONES[zone]?.id)) && !NO_SNOW.has(ZONES[zone]?.id) ? "snow" : w);
+const NO_SNOW = new Set(["tunnel", "bridge", "skyclouds", "skyholo", "skystorm"]); // under a roof, on a river, or above the clouds
 const FOG = { clear: "#c8b8d8", fog: "#cfd5e2", rain: "#606a86", snow: "#e6ecf7", sand: "#e3a965", ash: "#5a3a30" };
 
 // Time of day keyframes along the race: sunrise → day → sunset → night (→ sunrise again on very long runs).
@@ -156,7 +165,7 @@ function pixelCanvas(rows, pal) {
   const cv = document.createElement("canvas");
   cv.width = rows[0].length;
   cv.height = rows.length;
-  const g = cv.getContext("2d");
+  const g = cv.getContext("2d", { willReadFrequently: true });
   rows.forEach((row, y) => [...row].forEach((ch, x) => {
     if (!pal[ch]) return;
     g.fillStyle = pal[ch];
@@ -662,6 +671,9 @@ export class ChaseScene {
   resize(w, h, carBottom = h - 12, glide = false) {
     w = Math.max(160, Math.round(w));
     h = Math.max(110, Math.round(h));
+    // a collapsed window (an iframe at height 0) asks for a car above the top: keep it on the road, so
+    // the horizon (and the sun drawn from it) never goes negative
+    carBottom = Math.min(h, Math.max(h * 0.42, carBottom));
     if (glide && w === this.W && h === this.H && this.carBottom) { this.glideTo = Math.round(carBottom); return; }
     const same = w === this.W && h === this.H;
     if (same && Math.round(carBottom) === this.carBottom) return;
@@ -693,6 +705,7 @@ export class ChaseScene {
     this.prevZone = first;
     this.wx = { rain: 0, snow: 0, sand: 0, fog: 0, ash: 0 };
     this.arrival = null; // { zone, t }: the race is over and the road becomes its destination
+    this.track = null; // a track race: { id, length, secs, labels, at } (setTrack)
     this.drops = [];
     this.tod = timeOfDay(0);
     // scenery: banners left by rare answers stay for the race; traffic, crowds, sky shows
@@ -712,7 +725,7 @@ export class ChaseScene {
       ...r,
       frames: [rearSprite(r.car, 0), rearSprite(r.car, 1)],
       lane: list.length === 1 ? LANES.solo : LANES[i],
-      dist: 0, boost: 0, nitro: false, gap: 0, wheel: 0, lift: 0, drift: 0,
+      dist: 0, boost: 0, gap: 0, wheel: 0, lift: 0, drift: 0,
       trail: [], tier: 0, launchT: 0, box: null, charge: 0, chargeV: 0, fireTier: 0, fireT: 0, fireMax: 0, popT: 0, sputterT: 0,
     }));
     this.kick = 0;
@@ -735,7 +748,7 @@ export class ChaseScene {
   }
 
   // seconds: how long the boost lasts, so the exhaust fire burns for the whole run
-  launch(i, tier, nitro, seconds = 2.5) {
+  launch(i, tier, seconds = 2.5) {
     const r = this.racers[i];
     if (!r || !r.box) return;
     const { x, y, w } = r.box;
@@ -760,7 +773,7 @@ export class ChaseScene {
     if (tier === 3) this.glow = Math.max(this.glow, 1.3); // FAST LANE: the road edges light up
     // exhaust fire: none for TRAFFIC, a flicker for CRUISING, up to a huge blast for ONE IN A VROOMILLION
     if (tier >= 2) { r.fireTier = tier; r.fireT = seconds; r.fireMax = seconds; }
-    const power = [0, 0.25, 0.4, 0.6, 0.85, 1.2][tier] + (nitro ? 0.35 : 0);
+    const power = [0, 0.25, 0.4, 0.6, 0.85, 1.2][tier];
     this.kick = Math.max(this.kick, power);
     r.lift = Math.min(1, 0.4 + power * 0.5);
     if (!this.calm) this.shake = Math.max(this.shake, power * 0.7);
@@ -781,7 +794,7 @@ export class ChaseScene {
       this.glow = Math.max(this.glow, tier === 5 ? 3.2 : 2.2);
     }
     if (tier === 5) this.tunnel = Math.max(this.tunnel, 2.8);
-    if (tier === 5 || nitro) this.warp = Math.max(this.warp, tier === 5 ? 1.6 : 0.9);
+    if (tier === 5) this.warp = Math.max(this.warp, tier === 5 ? 1.6 : 0.9);
   }
 
   // REV & SHIFT's red light: the engine stalls on the line in a puff of black smoke (no run, no cheer)
@@ -862,7 +875,30 @@ export class ChaseScene {
   }
 
   // The race is over: the road turns into its destination (a DESTINATIONS id from logic.js).
+  // A track race (trackscape.js): the race drives through the track's three sections, by the leader's
+  // share of the track, with a gantry naming each one. keep the current road a moment and crossfade.
+  setTrack(trackId, length) {
+    const secs = TRACK_SECTIONS[trackId];
+    if (!secs) { this.track = null; return; }
+    this.track = { id: trackId, length, secs, labels: SECTION_LABELS[trackId], at: 0 };
+    const zone = zoneIndex(secs[0]);
+    const camSeg = Math.floor(this.camZ / SEG);
+    this.prevZone = this.zones[this.shown]?.zone ?? zone;
+    this.zones = [{ zone, start: -Infinity, weather: fest(ZONES[zone].weather[0], zone) },
+      { zone, start: camSeg + 14, weather: fest(ZONES[zone].weather[0], zone), label: this.track.labels[0] }];
+    this.shown = 0;
+    this.fade = this.prevZone === zone ? 1 : 0;
+  }
+
   arrive(destId) {
+    if (this.track) {
+      // the finish line: a chequered gantry just ahead, and the section you're in carries on
+      const zone = this.zones[this.zones.length - 1].zone;
+      const camSeg = Math.floor(this.camZ / SEG);
+      this.zones.push({ zone, start: camSeg + 50, weather: this.zones[this.zones.length - 1].weather, label: "FINISH", finish: true }); // reached just before the result card
+      this.arrival = { zone, t: 0 };
+      return;
+    }
     const zone = zoneIndex(DEST_ZONE[destId] || "city");
     const camSeg = Math.floor(this.camZ / SEG);
     this.zones.push({ zone, start: camSeg + 45, weather: fest(ZONES[zone].weather[0], zone) });
@@ -871,7 +907,9 @@ export class ChaseScene {
 
   // A still of a destination, for the passport.
   preview(destId) {
-    const zone = zoneIndex(DEST_ZONE[destId] || "city");
+    // a track's poster section; a section's own id works too
+    const id = POSTER[destId] || DEST_ZONE[destId] || destId;
+    const zone = Math.max(0, zoneIndex(id));
     this.zones = [{ zone, start: -Infinity, weather: fest(ZONES[zone].weather[0], zone) }];
     this.shown = 0;
     this.prevZone = zone;
@@ -889,7 +927,7 @@ export class ChaseScene {
   smash(cards) {
     return new Promise((resolve) => {
       const n = cards.length;
-      const maxW = Math.round(this.W * (n > 1 ? 0.46 : 0.88));
+      const maxW = Math.round(this.W * (n > 1 ? 0.42 : 0.88)); // two side by side: room for the reveal pop without touching
       const top = this.horizon + (this.carBottom - this.horizon) * 0.08;
       this.smashes = cards.map((c, i) => {
         const card = buildCard(c, maxW, this.cssPx, this.hiScale || 1);
@@ -902,7 +940,7 @@ export class ChaseScene {
         // the hidden face: the answer, but no tier yet
         const hiddenCard = build ? buildCard({ ...c, tier: 1, tierName: ". . .", gain: "? ? ?" }, maxW, this.cssPx, this.hiScale || 1) : null;
         const hidden = hiddenCard?.lo || null;
-        return { ...c, fx, build, i, img, hidden, hiImg: card.hi, hiHidden: hiddenCard?.hi || null, cx, cy, t: 0, phase: "slam", dy: 0, vy: 0, alpha: 1, cracks: [], hitT: 0, revealed: !build, pop: 0 };
+        return { ...c, fx, build, i: c.i ?? i, img, hidden, hiImg: card.hi, hiHidden: hiddenCard?.hi || null, cx, cy, t: 0, phase: "slam", dy: 0, vy: 0, alpha: 1, cracks: [], hitT: 0, revealed: !build, pop: 0 };
       });
       this.smashDone = resolve;
     });
@@ -1039,7 +1077,7 @@ export class ChaseScene {
       if (s.phase === "broken" || s.alpha <= 0) continue;
       let sc = 1;
       if (s.phase === "slam") { const t = Math.min(1, s.t / 0.28); sc = 1 + 1.6 * (1 - t) * (1 - t); }
-      if (s.pop > 0) { s.pop = Math.max(0, s.pop - 1 / 60); sc *= 1 + s.pop * 0.6; }
+      if (s.pop > 0) { s.pop = Math.max(0, s.pop - 1 / 60); sc *= 1 + s.pop * (this.smashes.length > 1 ? 0.3 : 0.6); }
       let jx = 0;
       let jy = 0;
       // the build-up: shaking harder and harder until the reveal
@@ -1154,7 +1192,7 @@ export class ChaseScene {
       const side = Math.random() < 0.5 ? Math.random() * this.W * 0.22 : this.W * (0.78 + Math.random() * 0.22);
       this.particles.push({ x: side, y: this.horizon + Math.random() * (this.H - this.horizon) * 0.7, vx: 0, vy: -(20 + Math.random() * 40) * u, life: 0.9, size: Math.max(1, u), color: Math.random() < 0.6 ? TIER_COL[this.worldFx.tier] : "#ffffff", g: 0 });
     }
-    updateTraffic(this, dt, this.camZ, SEG, DRAW, ZONES[this.zones[this.shown]?.zone]?.id);
+    { const z = ZONES[this.zones[this.shown]?.zone]?.id; updateTraffic(this, dt, this.camZ, SEG, DRAW, NO_TRAFFIC.has(z) ? "moon" : z); }
     this.steer(dt);
     const segsPerSec = this.parked ? 0 : 4 + this.speed * 46;
     this.camZ += SEG * segsPerSec * dt;
@@ -1166,7 +1204,18 @@ export class ChaseScene {
     if (this.racers.length) {
       this.progress = Math.max(...this.racers.map((r) => r.dist / (r.car?.power || 1)));
     }
-    const want = Math.floor(this.progress / ZONE_M);
+    if (this.track) {
+      const lead = Math.max(0, ...this.racers.map((r) => r.dist || 0));
+      const want = sectionAt(lead / this.track.length);
+      while (!this.arrival && this.track.at < want) {
+        const prev = this.zones[this.zones.length - 1];
+        this.track.at++;
+        const zone = zoneIndex(this.track.secs[this.track.at]);
+        const opts = FESTIVE ? ["snow", "clear"] : ZONES[zone].weather;
+        this.zones.push({ zone, start: Math.max(camSeg + DRAW - 4, prev.start + 40), weather: fest(opts[Math.floor(hash(this.seed + this.track.at * 3.3) * opts.length)], zone), label: this.track.labels[this.track.at] });
+      }
+    }
+    const want = this.track ? -1 : Math.floor(this.progress / ZONE_M);
     while (!this.arrival && this.zones.length - 1 < want) {
       const prev = this.zones[this.zones.length - 1];
       const n = this.zones.length;
@@ -1188,11 +1237,15 @@ export class ChaseScene {
       this.wx[k] += clamp(target - this.wx[k], -dt * 0.45, dt * 0.45);
     }
     let goal = timeOfDay(this.todBase + this.progress / DAY_M);
-    if (this.arrival) {
+    if (this.track) {
+      // each section has its own light; crossfade as you drive from one into the next
+      const cur = skyFor(ZONES[this.zones[this.shown].zone].id), prev = skyFor(ZONES[this.prevZone].id);
+      if (cur) goal = prev && this.fade < 1 ? mixTod(prev, cur, smooth(this.fade)) : cur;
+    } else if (this.arrival) {
       this.arrival.t += dt;
       const sky = DEST_SKY[ZONES[this.arrival.zone].id];
       if (sky) goal = mixTod(goal, skyOf(sky), smooth(Math.min(1, this.arrival.t / 2)));
-      if (ZONES[this.arrival.zone].id === "gold") {
+      if (lookOf(ZONES[this.arrival.zone].id) === "gold") {
         this.glow = Math.max(this.glow, 1.2); // the gold city's road is always lit
         if (Math.random() < dt * 30) this.particles.push({ x: Math.random() * this.W, y: Math.random() * this.horizon, vx: 0, vy: 8 * u, life: 0.8, size: Math.max(1, u), color: Math.random() < 0.5 ? "#fff3a0" : "#ffd23a", g: 0 });
       }
@@ -1460,6 +1513,8 @@ export class ChaseScene {
       maxY = b.sy;
     }
 
+    // over the road: a tunnel's ceiling, a bridge's cables, a canyon's walls (trackscape)
+    sectionOverhead(this, wg, pts, ZONES[this.zones[this.shown]?.zone]?.id);
     // ---- roadside scenery and cars, far to near ----
     const items = [];
     const spr = sprites();
@@ -1469,13 +1524,16 @@ export class ChaseScene {
       if (p.hidden) continue;
       const i = p.i;
       const zi = this.zoneAt(i);
-      const zone = ZONES[this.zones[zi].zone].id;
-      if (this.zones[zi].start === i && zi > 0) items.push({ z: p.z, p, gantry: ZONES[this.zones[zi].zone].name });
+      const zid = ZONES[this.zones[zi].zone].id; // a track section, or a base zone
+      const zone = lookOf(zid); // what it draws like where it has nothing of its own
+      if (this.zones[zi].start === i && zi > 0) items.push({ z: p.z, p, gantry: this.zones[zi].label || ZONES[this.zones[zi].zone].name, finish: !!this.zones[zi].finish });
       // ground detail on the verge (tufts, shells, cones...) so it's never just a flat colour
       const B = bits();
-      if (!this.lite && i % 2 === 0 && GROUND[zone]) {
-        const pick = GROUND[zone][Math.floor(hash(i * 6.7) * GROUND[zone].length)];
-        push(p, B[pick], (hash(i * 8.3) < 0.5 ? -1 : 1) * (1.18 + hash(i * 2.7) * 1.6));
+      const ground = SECTION_GROUND[zid] || GROUND[zone];
+      if (!this.lite && i % 2 === 0 && ground) {
+        const pick = ground[Math.floor(hash(i * 6.7) * ground.length)];
+        const img = B[pick] || sectionBits()[pick];
+        if (img) push(p, img, (hash(i * 8.3) < 0.5 ? -1 : 1) * (1.18 + hash(i * 2.7) * 1.6));
       }
       // crowds by the road, thicker where a new area starts; they react to your answers
       const nearGate = this.zones[zi].start > -Infinity && Math.abs(i - this.zones[zi].start) < 8;
@@ -1488,7 +1546,9 @@ export class ChaseScene {
       const side = hash(i * 7.7) < 0.5 ? -1 : 1;
       const far = hash(i * 5.3);
       const roll = hash(i * 3.1);
-      if (zone === "city") {
+      if (sectionRoadside(zid, { i, p, push, side, far, roll, spr, lite: this.lite })) {
+        // the section's own roadside (trackscape)
+      } else if (zone === "city") {
         if (i % 4 === 0) {
           const bi = Math.floor(hash(i * 1.9) * 6);
           push(p, spr.buildings[bi].img, -(1.9 + far * 0.6), { lit: spr.buildings[bi].lit });
@@ -1571,7 +1631,7 @@ export class ChaseScene {
     for (const it of items) {
       if (it.car) { this.drawCar(wg, it.r, interp(it.z), playerZ / it.z, lights); continue; }
       if (it.traffic) { this.drawTraffic(wg, it.traffic, interp(it.z), playerZ / it.z); continue; }
-      if (it.gantry) { this.drawGantry(wg, it.p, it.gantry); continue; }
+      if (it.gantry) { this.drawGantry(wg, it.p, it.gantry, it.finish); continue; }
       let sprite = it.img;
       let hop = 0;
       if (it.crowd) {
@@ -1962,7 +2022,7 @@ export class ChaseScene {
       g.fillRect(sx - R * 3.2, sy - R * 3.2, R * 6.4, R * 6.4);
     }
     const zid = ZONES[this.zones[this.shown]?.zone]?.id || "city";
-    drawClouds(this, g, zid, tod);
+    drawClouds(this, g, zid, tod); // (scenery.js CLOUDINESS: trackscape sets each section's)
     this.drawMountains(g, stops);
     drawSkyLife(this, g, zid, tod);
     drawClouds(this, g, zid, tod, true);
@@ -1989,7 +2049,7 @@ export class ChaseScene {
     const { W, u } = this;
     const hz = this.horizon;
     const low = stops[stops.length - 1];
-    for (const m of MOUNTAINS[zone] || []) {
+    for (const m of SECTION_MOUNTAINS[zone] || MOUNTAINS[zone] || MOUNTAINS[lookOf(zone)] || []) {
       const off = this.bgX * m.par;
       const step = 2 * u;
       const col = mixC(low, rgb(m.tone), m.mix);
@@ -2027,12 +2087,12 @@ export class ChaseScene {
       g.globalAlpha = 1 - this.fade;
       this.skyline(g, ZONES[this.prevZone].id, lit);
       g.globalAlpha = (1 - this.fade) * (lit || 1);
-      drawLandmark(this, g, ZONES[this.prevZone].id, lit);
+      if (!sectionLandmark(this, g, ZONES[this.prevZone].id, lit)) drawLandmark(this, g, lookOf(ZONES[this.prevZone].id), lit);
     }
     g.globalAlpha = this.fade;
     this.skyline(g, ZONES[cur].id, lit);
     g.globalAlpha = this.fade * (lit || 1);
-    drawLandmark(this, g, ZONES[cur].id, lit);
+    if (!sectionLandmark(this, g, ZONES[cur].id, lit)) drawLandmark(this, g, lookOf(ZONES[cur].id), lit);
     g.globalAlpha = 1;
   }
 
@@ -2050,6 +2110,8 @@ export class ChaseScene {
         g.fillRect(x, Math.round(hz - h), step, Math.round(h) + 2);
       }
     };
+    if (sectionSkyline(this, g, id, lit, ridge)) { g.globalAlpha = a; return; }
+    id = lookOf(id);
     if (id === "city") {
       const blocks = (par, bw, hMax, colour, winA, seed) => {
         const cs = (-this.bgX * par) / u;
@@ -2302,7 +2364,7 @@ export class ChaseScene {
     g.globalAlpha = a;
   }
 
-  drawGantry(g, p, name) {
+  drawGantry(g, p, name, finish = false) {
     const sw = p.sw;
     if (sw < 3) return;
     const post = Math.max(1, Math.round(sw * 0.05));
@@ -2318,6 +2380,19 @@ export class ChaseScene {
     const bh = (bw * txt.height) / txt.width;
     g.fillStyle = "#0b0618";
     g.fillRect(Math.round(left), Math.round(top), Math.round(right - left), Math.max(1, Math.round(bh * 0.25)));
+    if (finish) {
+      // the finish line: a chequered banner above the name, and chequers across the road
+      const sq = Math.max(2, Math.round(sw * 0.09)), rows = 2, y0 = Math.round(top - sq * rows);
+      for (let r = 0; r < rows; r++) for (let x = Math.round(left), k = 0; x < right; x += sq, k++) {
+        g.fillStyle = (k + r) % 2 ? "#111111" : "#f4f4f4";
+        g.fillRect(x, y0 + r * sq, Math.min(sq, Math.round(right) - x), sq);
+      }
+      const rq = Math.max(1, Math.round(sw * 0.06));
+      for (let r = 0; r < 2; r++) for (let x = Math.round(p.sx - sw), k = 0; x < p.sx + sw; x += rq, k++) {
+        g.fillStyle = (k + r) % 2 ? "#111111" : "#f4f4f4";
+        g.fillRect(x, Math.round(p.sy - rq * (r + 1)), rq, rq);
+      }
+    }
     g.drawImage(txt, Math.round(p.sx - bw / 2), Math.round(top), Math.round(bw), Math.round(bh));
   }
 
@@ -2466,7 +2541,14 @@ export class ChaseScene {
     g.drawImage(frame, Math.round(cx - w / 2), Math.round(bottom - h), Math.round(w), Math.round(h));
   }
 
+  // a ghost (the first player's run, on one screen) is see-through
   drawCar(g, r, p, rel, lights) {
+    if (!r.ghost) return this.drawCarSolid(g, r, p, rel, lights);
+    const a0 = g.globalAlpha;
+    g.globalAlpha = a0 * 0.5;
+    try { return this.drawCarSolid(g, r, p, rel, lights); } finally { g.globalAlpha = a0; }
+  }
+  drawCarSolid(g, r, p, rel, lights) {
     const { u } = this;
     if (!p || p.hidden) { r.box = null; return; }
     const frame = r.frames[Math.abs(Math.floor(r.wheel || 0)) % 2];
@@ -2565,8 +2647,8 @@ export class ChaseScene {
       const cols = r.fireTier === 5 ? [rgb(this.time * 540, 0.55), rgb(this.time * 540 + 90, 0.65), "#ffffff"] : FIRE[r.fireTier];
       for (const fx of [left + w * 0.2, left + w * 0.8]) this.drawFlame(g, fx, bottom - h * 0.2, Math.max(3, s * (3.2 + r.fireTier * 0.6)), len, cols, true);
     }
-    // nitro: long blue jets on top of the fire
-    if (r.nitro && r.boost > 0.05 && !this.calm) {
+    // car level 5 and up: long exhaust jets on top of the fire while it boosts
+    if (r.levelTrail && r.boost > 0.05 && !this.calm) {
       const len = h * (0.35 + Math.min(1.5, r.boost) * 0.2);
       for (const fx of [left + w * 0.2, left + w * 0.8]) this.drawFlame(g, fx, bottom - h * 0.18, Math.max(2, s * 1.8), len, elec(r) ? ["#8a1fd6", "#ff4fd8", "#ffffff"] : ["#2f6bff", "#4fd1ff", "#ffffff"]);
     }
@@ -2577,6 +2659,11 @@ export class ChaseScene {
     g.translate(cx, bottom);
     g.rotate(roll);
     g.drawImage(s >= 1.5 ? carArt(frame) : frame, Math.round(-w / 2), Math.round(-h), Math.round(w), Math.round(h));
+    // car level 10: gold trim along the sills
+    if (r.goldTrim) {
+      g.fillStyle = "#ffd23a";
+      g.fillRect(Math.round(-w * 0.42), Math.round(-h * 0.2), Math.round(w * 0.84), Math.max(1, Math.round(h * 0.035)));
+    }
     g.restore();
     // A-DOG'S HONDEEZY: the rocket booster fires straight at the camera while it boosts
     if (r.car?.rocket && !this.calm && (r.boost > 0.05 || r.fireT > 0)) {
