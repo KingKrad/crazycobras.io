@@ -200,6 +200,27 @@ test("a word in front that makes a different thing doesn't count as the answer",
   assert.ok(judge(insect, "dung beetle").tier > judge(insect, "beetle").tier);
   // plain describing words still leave the answer as it is
   assert.ok(judge(q("Name a car model"), "red beetle").tier > 0);
+  // a word from the end of another answer isn't a describing word: "triumph stag" doesn't make "stag beetle" a car
+  assert.equal(judge(q("Name a car model"), "stag beetle").tier, 0);
+});
+
+test("a category word at the end only drops off when it belongs to the prompt", () => {
+  assert.equal(judge(q("Name a mythical being"), "dragon fruit").tier, 0, "dragon fruit isn't a dragon");
+  assert.equal(judge(q("Name an animal that lives in the ocean"), "squid game").tier, 0, "squid game isn't a squid");
+  assert.equal(judge(q("Name a dessert"), "jelly fish").tier, 0, "a jellyfish isn't jelly");
+  assert.equal(judge(q("Name a farm animal"), "cat fish").tier, 0, "a catfish isn't a cat");
+  assert.ok(judge(q("Name an animal that lives in the ocean"), "salmon fish").tier > 0);
+  assert.ok(judge(q("Name a pizza topping"), "mozzarella cheese").tier > 0);
+  assert.ok(judge(q("Name a famous race track"), "monza circuit").tier > 0);
+});
+
+test("on a starts-with prompt, the answer as typed has to start with the letter", () => {
+  const bear = buildIndex({ q: "Name an animal that starts with B", a: [["bear", "bee"], [], [], [], []] });
+  assert.equal(judge(bear, "red bear").tier, 0);
+  assert.ok(judge(bear, "brown bear").tier > 0);
+  const bcm = buildIndex({ q: "Name a bug or insect that starts with B, C or M", a: [["beetle", "cricket", "moth"], [], [], [], []] });
+  assert.equal(judge(bcm, "dung beetle").tier, 0);
+  assert.ok(judge(bcm, "black beetle").tier > 0);
 });
 
 test("a trailing category word is ignored", () => {

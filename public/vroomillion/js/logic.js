@@ -260,6 +260,7 @@ function shownAs(form, first) {
 export function buildIndex(question) {
   const index = new Map();
   index.strict = !!question.variant; // generated prompts must match the starting letter exactly
+  index.starts = startLetters(question.base || question.q);
   // words of the prompt itself, so category words like "sauce" are only dropped where they fit
   const said = normalize((question.base || question.q).replace(/\(.*?\)/g, " ")).split(" ");
   index.cats = new Set(said.flatMap((w) => [w, w.replace(/s$/, ""), w + "s", w === "flavour" ? "flavor" : w === "flavor" ? "flavour" : w, w === "colour" ? "color" : w]));
@@ -384,12 +385,31 @@ const capped = (res) => res;
 // focus" makes "ford mustang" fine). Anything else makes a different thing: "dung beetle" isn't the
 // VW Beetle, and isn't Blue Beetle.
 const MODIFIERS = new Set(["a", "an", "the", "my", "super", "mega", "big", "small", "little", "large", "huge", "giant", "tiny", "mini", "baby", "young", "old", "new", "wild", "fresh", "hot", "cold", "dark", "light", "bright", "pale", "deep", "front", "back", "rear", "left", "right", "top", "bottom", "upper", "lower", "inner", "outer", "side", "classic", "vintage", "original", "real", "plain", "regular", "fake", "toy", "plastic", "wooden", "metal", "electric", "red", "blue", "green", "yellow", "orange", "purple", "pink", "black", "white", "brown", "grey", "gray", "golden", "gold", "silver"]);
+// (only words that come before another word in an answer: "ford" from "ford focus" yes, but not "stag"
+// from "triumph stag", so "stag beetle" isn't a car)
 function plainPrefix(index, words) {
   if (!index.vocab) {
     index.vocab = new Set();
-    for (const key of index.keys()) for (const w of key.split(" ")) index.vocab.add(w);
+    for (const key of index.keys()) { const ws = key.split(" "); for (const w of ws.slice(0, -1)) index.vocab.add(w); }
   }
   return words.every((w) => MODIFIERS.has(w) || index.vocab.has(w) || index.vocab.has(w.replace(/s$/, "")));
+}
+// A category word dropped from the end ("nile river", "salmon fish") must belong to the prompt: one of
+// its own words, or a word its answers end with ("clown fish", "puffer fish" let "salmon fish" through).
+// Otherwise the two words make something else: "dragon fruit" isn't a dragon, "squid game" isn't a
+// squid, "jelly fish" isn't a dessert.
+function fillerFits(index, w) {
+  if (index.cats?.has(w)) return true;
+  if (!index.ends) {
+    index.ends = new Map();
+    for (const key of index.keys()) { const ws = key.split(" "); if (ws.length > 1) index.ends.set(ws.at(-1), (index.ends.get(ws.at(-1)) || 0) + 1); }
+  }
+  return (index.ends.get(w) || 0) >= 2;
+}
+// "starts with B, C or M" prompts: the answer as typed must start with one of them, extra words included
+function startLetters(q) {
+  const m = /start(?:s|ing)? with (?:the letters? |an? )?"?([A-Z](?:"?,? "?[A-Z])*(?:"?,? or "?[A-Z])?)"?(?![a-z])/.exec(q || "");
+  return m ? new Set(m[1].match(/[A-Z]/g).map((c) => c.toLowerCase())) : null;
 }
 
 function modifierCap(index, key, res) {
@@ -416,11 +436,12 @@ export function judge(index, raw) {
   // "nile river", "monza circuit", "v8 engine": drop a trailing category word.
   const words = index.strict ? [key] : key.split(" ");
   const last = words[words.length - 1];
-  const fits = (w) => FILLER_ANY.has(w) || (FILLER.has(w) && (!index.cats || index.cats.has(w)));
+  const fits = (w) => (FILLER_ANY.has(w) && fillerFits(index, w)) || (FILLER.has(w) && (!index.cats || index.cats.has(w)));
+  const letterOk = !index.starts || index.starts.has(key[0]); // "red beetle" doesn't start with B
   const two = words.slice(-2).join(" ");
   const trimmed = words.length > 2 && FILLER2.has(two) && (!index.cats || two.split(" ").every((w) => index.cats.has(w))) ? words.slice(0, -2)
     : words.length > 1 && fits(last) ? words.slice(0, -1) : words;
-  if (trimmed !== words) {
+  if (trimmed !== words && letterOk) {
     const hit = lookup(index, trimmed.join(" "));
     if (hit) return { ...hit, key: normalize(hit.display) };
   }
@@ -431,7 +452,7 @@ export function judge(index, raw) {
     for (let i = 1; i < ws.length; i++) {
       const tail = ws.slice(i).join(" ");
       if (tail.length < 2) continue;
-      if (!plainPrefix(index, ws.slice(0, i))) continue; // "dung beetle" isn't a kind of VW Beetle
+      if (!letterOk || !plainPrefix(index, ws.slice(0, i))) continue; // "dung beetle" isn't a kind of VW Beetle
       const hit = lookup(index, tail, false);
       if (hit) return { ...hit, key: normalize(hit.display), display: String(raw).trim().replace(/\s+/g, " ").slice(0, 40) };
     }
