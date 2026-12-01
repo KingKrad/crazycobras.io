@@ -18,7 +18,7 @@ cuisine/canadian | 2 | daily | | Name a Canadian food | ${DISH("Q16")} | poutine
 cuisine/australian | 2 | daily | | Name an Australian food | ${DISH("Q408")} | vegemite, lamington, pavlova, meat pie, tim tam, anzac biscuit, fairy bread, sausage sizzle, chiko roll, damper
 cuisine/belgian | 2 | daily | | Name a Belgian or Dutch food | ${DISHES(["Q31", "Q55"])} | belgian waffle, french fries, stroopwafel, moules-frites, speculoos, bitterballen, poffertjes, stamppot, hagelslag, gouda
 cuisine/african | 2 | daily |  | Name an African dish |  | injera, jollof rice, fufu, bobotie, biltong, couscous, doro wat, suya, bunny chow, egusi soup
-food/oil | 2 | daily |  | Name a cooking oil or fat | min=3 l:cooking oil | olive oil, vegetable oil, canola oil, coconut oil, butter, lard, sesame oil, sunflower oil, avocado oil, peanut oil, ghee, corn oil
+food/oil | 2 | daily |  | Name a cooking oil or fat | min=3 exclude=turpentine|essential l:cooking oil | olive oil, vegetable oil, canola oil, coconut oil, butter, lard, sesame oil, sunflower oil, avocado oil, peanut oil, ghee, corn oil
 food/restaurant | 1 | main | =fastfood/fastfood | Name a sit-down restaurant chain | | olive garden, applebee's, chili's, red lobster, outback steakhouse, tgi fridays, cheesecake factory, texas roadhouse, ihop, denny's, cracker barrel, buffalo wild wings
 food/frozen | 1 | daily | | Name a frozen food | | pizza, ice cream, french fries, peas, waffles, fish sticks, chicken nuggets, tv dinner, popsicle, hot pockets, burritos, tater tots
 food/lunchbox | 1 | daily | | Name something in a lunch box | | sandwich, apple, chips, juice box, cookies, banana, yogurt, string cheese, carrot sticks, grapes, granola bar, pb&j, water bottle
