@@ -379,6 +379,19 @@ const capped = (res) => res;
 // "blueberry pancakes" is never much rarer than "pancakes": an answer that ends with a more common answer
 // from the same prompt scores at most one tier above it (the long-tail lists sometimes rank the
 // longer name as obscure).
+// Words that can go in front of a real answer and leave it the same answer ("dark green", "front
+// bumper", "baby shark"). Any word used in the prompt's own answers also counts ("ford" from "ford
+// focus" makes "ford mustang" fine). Anything else makes a different thing: "dung beetle" isn't the
+// VW Beetle, and isn't Blue Beetle.
+const MODIFIERS = new Set(["a", "an", "the", "my", "super", "mega", "big", "small", "little", "large", "huge", "giant", "tiny", "mini", "baby", "young", "old", "new", "wild", "fresh", "hot", "cold", "dark", "light", "bright", "pale", "deep", "front", "back", "rear", "left", "right", "top", "bottom", "upper", "lower", "inner", "outer", "side", "classic", "vintage", "original", "real", "plain", "regular", "fake", "toy", "plastic", "wooden", "metal", "electric", "red", "blue", "green", "yellow", "orange", "purple", "pink", "black", "white", "brown", "grey", "gray", "golden", "gold", "silver"]);
+function plainPrefix(index, words) {
+  if (!index.vocab) {
+    index.vocab = new Set();
+    for (const key of index.keys()) for (const w of key.split(" ")) index.vocab.add(w);
+  }
+  return words.every((w) => MODIFIERS.has(w) || index.vocab.has(w) || index.vocab.has(w.replace(/s$/, "")));
+}
+
 function modifierCap(index, key, res) {
   const ws = key.split(" ");
   for (let i = 1; i < ws.length; i++) {
@@ -418,6 +431,7 @@ export function judge(index, raw) {
     for (let i = 1; i < ws.length; i++) {
       const tail = ws.slice(i).join(" ");
       if (tail.length < 2) continue;
+      if (!plainPrefix(index, ws.slice(0, i))) continue; // "dung beetle" isn't a kind of VW Beetle
       const hit = lookup(index, tail, false);
       if (hit) return { ...hit, key: normalize(hit.display), display: String(raw).trim().replace(/\s+/g, " ").slice(0, 40) };
     }

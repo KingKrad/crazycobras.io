@@ -191,6 +191,17 @@ test("extra words in front of a real answer still count", () => {
   }
 });
 
+test("a word in front that makes a different thing doesn't count as the answer", () => {
+  // "dung beetle" isn't the VW Beetle or Blue Beetle
+  assert.equal(judge(q("Name a car model"), "dung beetle").tier, 0);
+  assert.equal(judge(q("Name a superhero"), "dung beetle").tier, 0);
+  // but it's a real insect, rarer than plain "beetle"
+  const insect = q("Name an insect");
+  assert.ok(judge(insect, "dung beetle").tier > judge(insect, "beetle").tier);
+  // plain describing words still leave the answer as it is
+  assert.ok(judge(q("Name a car model"), "red beetle").tier > 0);
+});
+
 test("a trailing category word is ignored", () => {
   assert.equal(judge(q("Name a river"), "Nile River").display, "nile");
   assert.equal(judge(q("Name a famous race track"), "Monza Circuit").display, "monza");
