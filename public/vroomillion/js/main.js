@@ -31,6 +31,7 @@ import { TourScene } from "./tour.js";
 import { SleighScene } from "./sleigh.js";
 import { flyover, presentCanvas } from "./presents.js";
 import { makeRig, makeReveal } from "./revshift.js";
+import { makeDive } from "./tachdive/dive.js";
 import { DAILY, XMAS, MILESTONES as QUEST_MILESTONES, questState, raceEvents, addEvents, progressOf, claimable } from "./quests.js";
 import { StadiumScene } from "./stadium.js";
 // The prompt catalog (racepick.js and js/catalog, about 760 KB) is only needed to pick a race, so it
@@ -3064,9 +3065,8 @@ async function runRace(token) {
       const r = race.racers[i];
       const tier = effectTier(final[i].tier, race.crazy, final[i].top); // the size of the effects: the payout, not the rarity, in CRAZY MODE
       const dur = BOOST_MS[tier];
-      const big = show && i === a; // the full reveal launches in 1st gear and builds up a gear at a time (shiftUp)
-      runs[i] = { t0: performance.now(), dur, b0: scene.racers[i].boost || 0, peak: (gain[i] / 1500) * 3, gears: 2 + tier, gear: 0, tier, show: big };
-      const first = big ? 1 : tier;
+      runs[i] = { t0: performance.now(), dur, b0: scene.racers[i].boost || 0, peak: (gain[i] / 1500) * 3, gears: 2 + tier, gear: 0, tier, show: false };
+      const first = tier; // TACH DIVE has already shown the rarity: launch at full power
       scene.launch(i, first, dur / 1000);
       if (i !== a) return; // the ghost just drives
       musicBuild(first);
@@ -3142,11 +3142,23 @@ async function runRace(token) {
       requestAnimationFrame(step);
     });
     if (show) {
-      revealShow ||= makeReveal(document.querySelector(".stage"), { tiers: TIERS, sfx: audio.sfx, scene: () => scene });
-      await revealShow.play({
-        tier: final[a].tier, answer: final[a].display, metres: gain[a], rig: rigShow, alive,
-        launch: () => { startRun(a); if (ghost) startRun(gi); },
-        onGear: (gr) => shiftUp(a, gr, final[a].tier, runs[a]),
+      // TACH DIVE: into the tach, the needle climbs to the rarity, its name stamps, and off you go
+      diveShow ||= makeDive(stage, { scene: () => scene });
+      const res = final[a], fx = topFx;
+      const tachEl = document.querySelector("#answer-zone .rs-tach");
+      const from = tachEl?.getBoundingClientRect(), sb = stage.getBoundingClientRect();
+      rigShow?.hide();
+      $("answer-zone").classList.add("hidden");
+      await diveShow.play({
+        fx, tier: res.tier, crazy: race.crazy, answer: res.display, half: !!res.half, skin: race.themed || "road",
+        title: race.crazy && isJackpot(res) ? "JACKPOT!" : TIERS[res.tier].name,
+        rarity: race.crazy ? (isJackpot(res) ? "TOP " + CRAZY_TOP + " ANSWER" : "CRAZY MODE") : TIERS[res.tier].rarity,
+        metres: `+${gain[a].toLocaleString("en-US")} M`,
+        from: from?.width ? { x: from.left - sb.left, y: from.top - sb.top, width: from.width, height: from.height } : null,
+        alive,
+        onClick: (band) => { shiftFx(a, band); if (band >= 2) (race.racers[a].car.electric ? audio.ev : audio.sfx).whoosh?.(band); },
+        onStamp: () => { showBadge(a); audio.sfx.tier(fx); if (fx >= 3) scene.rare(fx); if (fx === 5) { scene.confetti(); audio.sfx.win(); } },
+        onLaunch: () => { startRun(a); if (ghost) startRun(gi); },
       });
       rigShow?.hide();
       $("answer-zone").classList.remove("rs-busy");
@@ -3386,6 +3398,7 @@ async function lookupOnline(index, value, k) {
 const CHECK_WAIT_MS = 8000; // the longest GO waits on the live Wikidata check (the clock is paused meanwhile)
 let rigShow = null; // REV & SHIFT (js/revshift.js), made once
 let revealShow = null; // its full reveal over the road (solo road races), made once
+let diveShow = null; // TACH DIVE (js/tachdive/dive.js): the answer reveal, made once
 // An answer the game turned away, for the admin screen's MISSED list (counted without any player ID)
 function reportMissed(prompt, value) {
   if (!prompt || value.trim().length < 3) return;
