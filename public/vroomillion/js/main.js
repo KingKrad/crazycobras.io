@@ -33,8 +33,9 @@ import { TourScene } from "./tour.js";
 import { SleighScene } from "./sleigh.js";
 import { flyover, presentCanvas } from "./presents.js";
 import { makeRig } from "./revshift.js";
-import { makeDive, miniTach } from "./tachdive/dive.js";
-import { povAt } from "./tachdive/timing.js";
+import { makeDive, miniTach, hudTop } from "./tachdive/dive.js";
+import { povView } from "./tachdive/timing.js";
+import { povSlow } from "./tachdive/cabin.js";
 import { DAILY, XMAS, MILESTONES as QUEST_MILESTONES, questState, raceEvents, addEvents, progressOf, claimable } from "./quests.js";
 import { StadiumScene } from "./stadium.js";
 // The prompt catalog (racepick.js and js/catalog, about 760 KB) is only needed to pick a race, so it
@@ -237,6 +238,7 @@ places.tour = tourScene;
 const stadiumScene = new StadiumScene($("scene"));
 places.stadium = stadiumScene;
 const sleighScene = new SleighScene($("scene"));
+driveInScene.weak = () => !!(chaseScene.lite || chaseScene.trim) || povSlow(); // a slow phone: the first-person views drop their extras
 places.sleigh = sleighScene;
 // THEMED MODES: each has its own home screen (a "place"), its own race scene and a $5 one-time unlock.
 // ids: the prefix of its home screen's elements (index.html), e.g. wt-go, wt-status.
@@ -255,6 +257,8 @@ const THEMED = {
     ends: Date.parse("2027-01-02T10:00:00Z"), // the end of New Year's Day, even in Hawaii
     info: "45+ CHRISTMAS PROMPTS · SANTA'S ROUND THE WORLD", card: "Christmas trivia · fly Santa's sleigh round the world", tag: "LIMITED TIME" },
 };
+const POV_GLIDE_MS = 300; // after a tap skips the boost, how long the first-person view takes to glide back out
+const smoothstep = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const SLEIGH_RACES = 5;
 const SLEIGH = EVENT_CARS.find((c) => c.id === "sleigh26");
 // an event mode is open until it ends; the others always are
@@ -3103,6 +3107,7 @@ async function runRace(token) {
     const stage = document.querySelector(".stage");
     const BOOST_MS = [2300, 2400, 2600, 2900, 3400, 4200]; // rarer answers get a longer run
     const runs = race.racers.map(() => null);
+    let lastKmh = 0; // the HUD's speed, for the first-person views' readouts
     // the round's biggest moment (the rarest answer, or the biggest payout in CRAZY MODE) gets the show once
     const topFx = effectTier(final[a].tier, race.crazy, final[a].top);
     const startRun = (i) => {
@@ -3126,8 +3131,9 @@ async function runRace(token) {
       if (!stage.classList.contains("launch")) stage.classList.add("launch", "launch-t" + topTier);
       // TACH DIVE: where the race header ends, so the in-car mirror sits under it
       if (runs[i].dived && "pov" in scene) {
-        const hb = document.querySelector("#s-race .race-top")?.getBoundingClientRect(), sb = stage.getBoundingClientRect();
-        scene.povTop = hb?.height && sb.height ? ((hb.bottom - sb.top) / sb.height) * scene.H : 0;
+        const hud = hudTop(stage), sbh = stage.getBoundingClientRect().height;
+        scene.povTop = sbh ? (hud.top / sbh) * scene.H : 0;
+        scene.povCard = hud.card;
       }
     };
     scene.onEvent = (type, card) => {
@@ -3150,6 +3156,8 @@ async function runRace(token) {
       skippedRun = true;
       diveShow?.povSkip();
       const now = performance.now();
+      // the distance jumps to its end, but the first-person view glides back out from where it is (no snap)
+      if (runs[a] && "pov" in scene && scene.pov > 0.02) runs[a].povOut = { t0: now, from: scene.pov };
       for (const R of runs) if (R) R.t0 = Math.min(R.t0, now - R.dur);
     };
     const onRunTap = (e) => { if (runs[a] && !e.target.closest?.("button, a, input")) skipRun(); };
@@ -3182,8 +3190,10 @@ async function runRace(token) {
           r.elBar.style.width = Math.min(100, (r.dist / race.track.length) * 100).toFixed(1) + "%";
           if (i !== a) continue;
           // TACH DIVE: the boost from the driver's seat, gliding back out at the end
-          if (R.dived && "pov" in scene) { scene.pov = scene.calm ? 0 : povAt(now - R.t0, R.dur); scene.povFx = R.tier; scene.povRacer = a; }
-          setText(r.elSpeed, (r.car.unlimited && !race.daily && !race.online ? "∞" : Math.round(40 + Math.min(4.5, b) * 85 * Math.min(r.power, 12))) + " KM/H");
+          const kmh = r.car.unlimited && !race.daily && !race.online ? Infinity : Math.round(40 + Math.min(4.5, b) * 85 * Math.min(r.power, 12));
+          if (i === a) lastKmh = kmh;
+          if (R.dived && "pov" in scene) { scene.pov = scene.calm ? 0 : R.povOut ? R.povOut.from * (1 - smoothstep((now - R.povOut.t0) / POV_GLIDE_MS)) : povView(now - R.t0, R.dur); scene.povFx = R.tier; scene.povRacer = a; scene.povKmh = kmh; } // the same number the HUD card shows
+          setText(r.elSpeed, (kmh === Infinity ? "∞" : kmh) + " KM/H");
           // climb through the gears; Fast Lane and up backfire on each shift (the full reveal shifts on its own beat)
           const gr = Math.min(R.gears - 1, Math.floor(e * R.gears));
           if (gr > R.gear && b > 0.3 && !R.show) {
@@ -3199,6 +3209,7 @@ async function runRace(token) {
           scene.kick = Math.max(scene.kick, Math.min(1.3, top * 0.45));
           scene.stretch = Math.max(scene.stretch, Math.min(2, top * 0.7));
         }
+        if (finished && runs[a]?.povOut && now - runs[a].povOut.t0 < POV_GLIDE_MS) finished = false; // let the view glide out
         if (finished) done();
         else requestAnimationFrame(step);
       };
@@ -3207,7 +3218,7 @@ async function runRace(token) {
     if (show) {
       // TACH DIVE: into the tach, the needle climbs to the rarity, its name stamps, and off you go
       scene.prepare?.(smashCards); // where the run will take you (WORLD TOUR's place, ON TOUR's city...)
-      diveShow ||= makeDive(stage, { scene: () => scene });
+      diveShow ||= makeDive(stage, { scene: () => scene, lite: () => !!(chaseScene.lite || chaseScene.trim) });
       const res = final[a], fx = topFx;
       const tachEl = document.querySelector("#answer-zone .rs-tach");
       const from = tachEl?.getBoundingClientRect(), sb = stage.getBoundingClientRect();
@@ -3225,7 +3236,7 @@ async function runRace(token) {
         onLaunch: () => {
           startRun(a); if (ghost) startRun(gi);
           // a themed mode with no camera of its own: its first-person view goes over the scene
-          if (race.themed && !("pov" in scene) && !scene.calm) diveShow.pov(race.themed, BOOST_MS[fx], fx, alive);
+          if (race.themed && !("pov" in scene) && !scene.calm) diveShow.pov(race.themed, BOOST_MS[fx], fx, alive, { kmh: () => lastKmh, car: race.racers[a].car });
         },
       });
       rigShow?.hide();

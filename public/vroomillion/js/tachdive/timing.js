@@ -94,3 +94,23 @@ export function povCamera(pov, { camH, playerZ, laneX }) {
   const s = smooth(pov);
   return { camH: camH + (camH * 0.32 - camH) * s, dz: playerZ * s, x: laneX * s };
 }
+
+// The view eases IN over the white-out (0 → 1 in IN_MS) as well as out, so it never pops in on one frame.
+const POV_IN_MS = 260;
+export function povView(elapsedMs, durMs) {
+  return Math.min(povAt(elapsedMs, durMs), smooth(elapsedMs / POV_IN_MS));
+}
+
+// Mild cabin motion for the driver's seat, all of it smooth (no per-frame random jitter) and hard-capped so
+// the view stays comfortable: sway (leaning into a bend) at most 1.2% of the width, bob and squat at most
+// 1% of the height, shake at most 1.2 art pixels and only while the camera is kicked.
+// curve: the road's bend here (about -4.2..4.2), kick: 0..1+ launch punch, speed: 0..1. Returns art pixels.
+export const CABIN_CAP = { sway: 0.012, lift: 0.01, shake: 1.2 };
+export function cabinMotion({ t = 0, curve = 0, kick = 0, speed = 0, W = 640, H = 480, u = 2 } = {}) {
+  const k = clamp(kick, 0, 1), s = clamp(speed, 0, 1);
+  const sway = clamp(-curve / 4.2, -1, 1) * CABIN_CAP.sway * W;
+  const bob = Math.sin(t * 8.5) * 0.0025 * H * s;
+  const squat = smooth(k) * 0.007 * H;
+  const shake = (Math.sin(t * 61) + Math.sin(t * 97 + 1.3)) * 0.5 * CABIN_CAP.shake * u * k;
+  return { x: sway + shake, y: clamp(bob + squat, -CABIN_CAP.lift * H, CABIN_CAP.lift * H) + shake * 0.6 };
+}

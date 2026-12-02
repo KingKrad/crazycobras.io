@@ -3,6 +3,16 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-02b",
+    date: "Dec 2, 2026",
+    title: "A BETTER VIEW FROM THE SEAT",
+    items: [
+      "The driver's-seat view during your boost is rebuilt: a real dash with a speed readout, glowing shift lights, a mirror and a wheel.",
+      "Every car has its own cabin, and special cars light up the mirror: fireballs, flames, thrust and rainbows.",
+      "The drive-in, tour bus, stadium, sleigh and every WORLD TOUR trip get a proper view of their own, with things hanging from the mirror.",
+    ],
+  },
+  {
     id: "2026-12-02a",
     date: "Dec 2, 2026",
     title: "SCORE & THE CURVE",
