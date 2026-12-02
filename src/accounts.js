@@ -97,6 +97,14 @@ export async function ensureSchema(db) {
       n INTEGER NOT NULL,
       PRIMARY KEY (day, kind)
     )`),
+    // the buying funnel per day: how often the offer card was shown, the paywall opened and checkout started.
+    // Counts only, nothing about who.
+    db.prepare(`CREATE TABLE IF NOT EXISTS offer_counts (
+      day TEXT NOT NULL,
+      event TEXT NOT NULL,
+      n INTEGER NOT NULL,
+      PRIMARY KEY (day, event)
+    )`),
   ]);
   // Columns added after the first release; ignore "duplicate column" on databases that have them.
   for (const col of ["pending_checked_at INTEGER", "recovery_hash TEXT", "free_reset_at INTEGER", "seen_prompts TEXT", "unl_races INTEGER", "paid_at INTEGER", "last_seen INTEGER", "progress TEXT", "google_sub TEXT", "apple_sub TEXT", "gifts TEXT", "cars TEXT", "pending_car_session TEXT", "car_checked_at INTEGER", "modes TEXT", "pending_mode_session TEXT", "mode_checked_at INTEGER", "uncapped INTEGER"]) {

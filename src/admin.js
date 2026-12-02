@@ -1,5 +1,5 @@
 // The admin screen's API. Only accounts listed in the ADMIN_EMAILS secret can use it.
-// Also POST /race-start, which counts races for the stats.
+// Also POST /race-start, which counts races for the stats, and POST /offer-event, which counts the buying funnel.
 import { json, currentUser, ensureSchema, readForm, siteOrigin, clientIp, underLimit, isAdmin, normalizeEmail, GIFT_CARS, parseGifts, parseModes, GAME_MODE_IDS, inTrial, TRIAL_MS, TRIAL_OFFER_ENDS } from "./accounts.js";
 import { ensureDailySchema, utcDay, cleanNickname } from "./daily.js";
 import { parseCars } from "./premium.js";
@@ -7,6 +7,8 @@ import { ensureStatsSchema } from "./stats.js";
 import { cleanAnswer } from "./check.js";
 
 const KINDS = new Set(["solo-classic", "solo-car", "solo-hard", "versus"]);
+// the buying funnel: the offer card after the free race was shown, the paywall was opened, checkout was started
+const OFFER_EVENTS = ["offer-shown", "paywall-open", "checkout-start"];
 const day = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10); // UTC
 const DAY_MS = 86400000;
 const PRICE = 5; // dollars, one-time Unlimited
@@ -24,6 +26,21 @@ export async function handleRaceStart(request, env) {
   await ensureSchema(env.DB);
   await env.DB.prepare("INSERT INTO race_counts (day, kind, n) VALUES (?, ?, 1) ON CONFLICT (day, kind) DO UPDATE SET n = n + 1")
     .bind(day(), kind).run();
+  return json({ ok: true });
+}
+
+// POST /api/vroomillion/offer-event { event } -> counts one funnel event today. No personal data, like race-start.
+export async function handleOfferEvent(request, env) {
+  if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
+  if (!env.DB) return json({ ok: false }, 503);
+  if (!siteOrigin(request, env).ok) return json({ error: "Bad request." }, 403);
+  if (!(await underLimit(env, "offer-ip", clientIp(request, env), 60, 60))) return json({ ok: false }, 429);
+  const body = await readForm(request, 200);
+  const event = String(body.event || "");
+  if (!OFFER_EVENTS.includes(event)) return json({ error: "Bad request." }, 400);
+  await ensureSchema(env.DB);
+  await env.DB.prepare("INSERT INTO offer_counts (day, event, n) VALUES (?, ?, 1) ON CONFLICT (day, event) DO UPDATE SET n = n + 1")
+    .bind(day(), event).run();
   return json({ ok: true });
 }
 
@@ -155,7 +172,14 @@ export async function handleAdmin(request, env) {
       for (const r of rows) if (r.day === d) byKind[r.kind] = r.n;
       return { day: d, ...byKind, total: Object.values(byKind).reduce((a, b) => a + b, 0) };
     });
+    const offerRows = await all("SELECT day, event, n FROM offer_counts WHERE day >= ?", days[0]);
+    const offers = days.map((d) => {
+      const o = { day: d, ...Object.fromEntries(OFFER_EVENTS.map((e) => [e, 0])) };
+      for (const r of offerRows) if (r.day === d && r.event in o) o[r.event] = r.n;
+      return o;
+    });
     return json({
+      offers: [...offers].reverse(), // newest first, like races
       users: users.n, unlimited: unlimited.n, paid: paid.n, newToday: newToday.n,
       money: { price: PRICE, today: salesToday * PRICE, week: salesWeek * PRICE, allTime: paid.n * PRICE, sales: paid.n, perDay: perDay(sales, days).map((x) => ({ day: x.day, n: x.n * PRICE })) },
       activity: { accountsToday: activeToday.n, accountsWeek: activeWeek.n, devicesToday: devicesToday.n, devicesWeek: devicesWeek.n, devicesAll: devicesAll.n },

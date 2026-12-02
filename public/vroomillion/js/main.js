@@ -916,6 +916,9 @@ async function logOut() {
 // distance, so it isn't buried under the answers. (A themed mode's race sells that mode instead.)
 const keepRacingShown = () => !FREE_PLAY && !unlimitedNow() && !!race && !race.themed && !race.online && !nextDaily(save, dday())
   && !canRace(me(), dayKey(), { mode: race.solo ? "solo" : "versus", deck: save.deck });
+// The buying funnel, counted anonymously for the admin screen (a day's count per step, nothing about who;
+// fails quietly without a server): the offer card shown, the paywall opened, checkout started
+const countOffer = (event) => { api("offer-event", { method: "POST", body: JSON.stringify({ event }) }).catch(() => {}); };
 // What a free player gets for the $5, in plain words (the same list the paywall shows)
 const UNLIMITED_PERKS = ["Race as much as you like, every day", "Every race type: CLASSIC, GEARHEAD, HARD MODE and 2 players"];
 // The cheapest car this player can't afford yet, and how many races like the one they just ran it would take:
@@ -931,6 +934,7 @@ function keepRacingGoal(prize) {
 }
 function keepRacingCard(prize = 0) {
   if (!keepRacingShown()) return null;
+  countOffer("offer-shown");
   return h("div", { class: "keep-racing" },
     h("div", { class: "kr-kicker", text: "THAT WAS TODAY'S FREE RACE" }),
     keepRacingGoal(prize) || h("div", { class: "kr-line", text: "Want another? Go Unlimited and race as much as you like, every day." }),
@@ -941,7 +945,7 @@ function keepRacingCard(prize = 0) {
 }
 
 let paywallReason = "used"; // "used" (no free races left) or "mode" (a mode free players don't get)
-function openPaywall(reason) { paywallReason = reason; show("paywall"); }
+function openPaywall(reason) { paywallReason = reason; countOffer("paywall-open"); show("paywall"); }
 function renderPaywall() {
   $("pay-lead").textContent = paywallReason === "trial" ? "Your free day of Unlimited ends soon. Keep it forever, for one payment." : paywallReason === "mode"
     ? "2P VERSUS, GEARHEAD and HARD MODE are part of Unlimited." : paywallReason === "event"
@@ -1445,7 +1449,14 @@ async function adminOverview(body) {
     barChart("RACES STARTED PER DAY (14 DAYS)", [...o.races].reverse().map((r) => ({ day: r.day, n: r.total }))),
     h("table", { class: "admin-races" },
       h("tr", {}, ...["DAY", "1P", "GEAR", "HARD", "2P", "ALL"].map((t) => h("th", { text: t }))),
-      ...o.races.slice(0, 7).map((r) => h("tr", {}, ...[fmtDay(r.day), r["solo-classic"], r["solo-car"], r["solo-hard"], r.versus, r.total].map((v) => h("td", { text: String(v) }))))));
+      ...o.races.slice(0, 7).map((r) => h("tr", {}, ...[fmtDay(r.day), r["solo-classic"], r["solo-car"], r["solo-hard"], r.versus, r.total].map((v) => h("td", { text: String(v) }))))),
+    // the buying funnel, step by step: the offer after the free race, the paywall, checkout, and sales
+    h("div", { class: "step-label", text: "BUYING FUNNEL (LAST 7 DAYS)" }),
+    h("table", { class: "admin-races" },
+      h("tr", {}, ...["DAY", "OFFER SEEN", "PAYWALL OPEN", "CHECKOUT", "SALES"].map((t) => h("th", { text: t }))),
+      ...o.offers.slice(0, 7).map((f) => h("tr", {}, ...[fmtDay(f.day), f["offer-shown"], f["paywall-open"], f["checkout-start"],
+        Math.round(((o.money.perDay.find((m) => m.day === f.day) || {}).n || 0) / o.money.price)].map((v) => h("td", { text: String(v) }))))),
+    h("p", { class: "note", text: "Counts only, nothing about who. A paywall open is any time the paywall screen was shown (the offer after the free race, the home button, a locked mode)." }));
 }
 
 // The player list, built for lots of players: one compact line each, filter chips with counts,
@@ -1737,6 +1748,7 @@ function deleteAccountForm() {
 }
 
 async function buyUnlimited() {
+  countOffer("checkout-start");
   const btn = $("btn-buy");
   const msg = $("pay-msg");
   btn.disabled = true;

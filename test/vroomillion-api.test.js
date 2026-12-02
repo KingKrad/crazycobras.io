@@ -430,6 +430,39 @@ test("admins grant and remove Unlimited, give free races back, and see stats", a
   assert.equal(stats.races.length, 14);
 });
 
+// ---------- the buying funnel: anonymous counts of the offer, the paywall and checkout ----------
+
+test("offer events are counted per day with nothing about who, and the admin overview shows them", async () => {
+  const boss = await signup("boss@example.com");
+  const count = async (event, headers = {}) => worker.fetch(post("offer-event", { event }, headers), adminEnv());
+  for (const e of ["offer-shown", "offer-shown", "offer-shown", "paywall-open", "paywall-open", "checkout-start"]) assert.equal((await count(e)).status, 200, e);
+  // only the three known events, only from the site, only POST
+  assert.equal((await count("bogus")).status, 400);
+  assert.equal((await count("race-start")).status, 400);
+  assert.equal((await count("offer-shown", { origin: "https://evil.example" })).status, 403);
+  assert.equal((await worker.fetch(get("offer-event"), adminEnv())).status, 405);
+  // nothing identifying is stored: just a day, an event and a count
+  const cols = db.sql.prepare("PRAGMA table_info(offer_counts)").all().map((c) => c.name);
+  assert.deepEqual(cols.sort(), ["day", "event", "n"]);
+  const stats = await (await worker.fetch(post("admin", { action: "overview" }, { cookie: boss.cookie }), adminEnv())).json();
+  assert.equal(stats.offers.length, 14);
+  assert.equal(stats.offers[0]["offer-shown"], 3);
+  assert.equal(stats.offers[0]["paywall-open"], 2);
+  assert.equal(stats.offers[0]["checkout-start"], 1);
+  assert.equal(stats.offers[1]["offer-shown"], 0, "yesterday had none");
+  assert.equal(stats.offers[0].day, stats.races[0].day, "newest first, like the race counts");
+});
+
+test("offer events are rate limited per player like race starts", async () => {
+  const fire = () => worker.fetch(post("offer-event", { event: "paywall-open" }, { "cf-connecting-ip": "203.0.113.9" }), adminEnv());
+  assert.equal((await fire()).status, 200);
+  let last;
+  for (let i = 0; i < 70; i++) last = await fire();
+  assert.equal(last.status, 429, "past 60 a minute from one address");
+  const other = await worker.fetch(post("offer-event", { event: "paywall-open" }, { "cf-connecting-ip": "203.0.113.10" }), adminEnv());
+  assert.equal(other.status, 200, "another address is unaffected");
+});
+
 // ---------- seen prompts ----------
 
 test("seen prompts are kept on the account and follow it to other devices", async () => {
