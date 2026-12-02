@@ -1161,6 +1161,10 @@ body[data-screen="garage"] .stage { touch-action: pan-y; }
 .gift-kicker { font-size: 9px; color: var(--t5); }
 .gift-name { font-size: clamp(14px, 4.4vw, 20px); color: #fff; text-shadow: 3px 3px 0 #000; }
 .gift-box .btn { width: 100%; }
+.refund-pop { z-index: 1100; }
+.refund-title { font-size: clamp(18px, 6vw, 28px); color: var(--red); text-shadow: 3px 3px 0 #000; }
+.refund-text { font-size: 9px; line-height: 1.8; color: #fff; margin: 0; }
+.refund-text a { color: var(--yellow); }
 
 /* ---------- garage revamp: collection, rarity, deals, levels, paint, new-car reveal ---------- */
 .rar { display: inline-block; padding: 3px 6px; font-size: 6px; letter-spacing: 1px; border: 2px solid currentColor; background: #000; margin-bottom: 6px; }
@@ -1191,7 +1195,6 @@ body[data-screen="garage"] .stage { touch-action: pan-y; }
 .deal-price { font-size: 11px; color: var(--yellow); }
 .deal-price s { font-size: 8px; color: var(--dim); }
 .deal-buy { display: grid; gap: 8px; width: 100%; max-width: 320px; }
-.deal-agree { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 7px; color: var(--dim); }
 .deal .btn { width: 100%; }
 
 .lv { width: 100%; margin-top: 8px; display: grid; gap: 4px; text-align: left; }

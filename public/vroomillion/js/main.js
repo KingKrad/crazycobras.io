@@ -2396,10 +2396,8 @@ function renderGarage() {
     h("div", { class: "deal-tag", text: tag }), spriteCanvas(car, 3), h("div", { class: "car-name", text: car.name }),
     h("div", { class: "deal-meta" }, rarityBadge(car), h("span", { class: "cls", text: "CLASS " + car.cls })), priceEl, action);
   const premOwned = save.owned.includes(prem.id);
-  const agree = h("input", { type: "checkbox", "aria-label": "I understand this car is mine right away and non-refundable" });
   const premAction = premOwned ? h("div", { class: "tag equipped", text: "OWNED" }) : h("div", { class: "deal-buy" },
-    h("label", { class: "deal-agree" }, agree, h("span", { text: "Mine right away, non-refundable" })),
-    h("button", { class: "btn small buy", type: "button", text: "BUY · " + dollars(prem.premium), onclick: (e) => buyPremium(prem, agree.checked, e.currentTarget) }));
+    h("button", { class: "btn small buy", type: "button", text: "BUY · " + dollars(prem.premium), onclick: () => buyPremium(prem) }));
   root.append(h("h3", { class: "class-title deals-title", text: `TODAY'S DEALS · NEW IN ${timeLeft()}` }),
     h("div", { class: "deal-grid" },
       dealCard(prem, "★ PREMIUM · TODAY ONLY", h("div", { class: "deal-price", text: dollars(prem.premium) }), premAction),
@@ -2662,9 +2660,31 @@ async function buyMode(id, agreed, btn) {
 }
 
 // PREMIUM: today's car for real money (Stripe, like Unlimited). Needs an account so the car is kept.
-async function buyPremium(car, agreed, btn) {
+// buying a premium car: a big popup where you agree to the no-refunds policy first
+function buyPremium(car) {
   if (!account) { audio.sfx.deny(); overlay("LOG IN TO BUY", "small"); setTimeout(() => overlay(""), 1400); show("account"); return; }
-  if (!agreed) { audio.sfx.deny(); overlay("TICK THE BOX FIRST", "small"); setTimeout(() => current === "garage" && overlay(""), 1400); return; }
+  audio.sfx.click();
+  document.querySelector(".refund-pop")?.remove();
+  const esc = (e) => { if (e.key === "Escape") close(); };
+  const close = () => { pop.remove(); document.removeEventListener("keydown", esc); };
+  const label = "I UNDERSTAND · BUY " + dollars(car.premium);
+  const btn = h("button", { class: "btn big", type: "button", text: label, onclick: () => checkoutPremium(car, btn, label) });
+  const pop = h("div", { class: "gift-pop refund-pop", role: "dialog", "aria-modal": "true", "aria-label": "No refunds: confirm your purchase" },
+    h("div", { class: "gift-box" },
+      h("div", { class: "gift-kicker", text: "★ PREMIUM CAR ★" }),
+      spriteCanvas(car, 5),
+      h("div", { class: "gift-name", text: car.name + " · " + dollars(car.premium) }),
+      h("div", { class: "refund-title", text: "NO REFUNDS" }),
+      h("p", { class: "refund-text" }, "This car is yours the moment you pay, so the purchase is final and can't be refunded. See the ", h("a", { href: "terms.html", text: "Terms" }), "."),
+      btn,
+      h("button", { class: "link", type: "button", text: "Cancel", onclick: () => { audio.sfx.click(); close(); } })));
+  pop.addEventListener("click", (e) => { if (e.target === pop) close(); });
+  document.addEventListener("keydown", esc);
+  document.body.append(pop);
+  btn.focus();
+}
+
+async function checkoutPremium(car, btn, label) {
   btn.disabled = true;
   btn.textContent = "OPENING CHECKOUT…";
   try {
@@ -2674,7 +2694,7 @@ async function buyPremium(car, agreed, btn) {
   } catch (e) { overlay(e.message.toUpperCase(), "small"); }
   setTimeout(() => overlay(""), 2400);
   btn.disabled = false;
-  btn.textContent = "BUY · " + dollars(car.premium);
+  btn.textContent = label;
 }
 
 function renderLegend() {
