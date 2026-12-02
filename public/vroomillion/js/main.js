@@ -708,6 +708,15 @@ async function refreshAccount() {
   try {
     const { res, body } = await api("me");
     account = res.ok ? body : null;
+    // an admin reset this player's Unlimited races: drop this device's copy of the count and history first,
+    // or the next sync would send them straight back
+    if (account?.unlResetAt > (save.unlResetAt || 0)) {
+      save.unlResetAt = account.unlResetAt;
+      save.unlRaces = 0; save.acctSeen = null; save.seenMergedFor = account.email;
+      save.raceLog = {}; save.raceBest = {}; save.raceLogFilled = true;
+      accountSeen = null; accountRaces = null;
+      persist();
+    }
     syncSeen();
     applyGifts();
     // logged out: gift-only cars wait on the account (they come back on logging in)
@@ -1568,6 +1577,7 @@ async function adminPlayers(body, patch) {
       h("div", { class: "admin-actions row" },
         h("button", { class: "btn small", type: "button", text: p.unlimited ? "REMOVE UNLIMITED" : "GIVE UNLIMITED", onclick: () => act({ action: "set-unlimited", email: p.email, unlimited: !p.unlimited }, p.unlimited ? "Unlimited removed." : "Unlimited given.", refresh) }),
         h("button", { class: "btn small", type: "button", text: "GIVE TODAY'S DAILY RACES BACK", onclick: () => act({ action: "reset-free", email: p.email }, "Done. Their daily races come back next time they open the game while logged in.") }),
+        h("button", { class: "btn small", type: "button", text: "RESET UNLIMITED RACES", onclick: () => act({ action: "reset-races", email: p.email }, "Done. Their next Unlimited race is RACE #1, with fresh prompts, next time they open the game while logged in.", refresh) }),
         p.nickname ? h("button", { class: "btn small", type: "button", text: "RESET NICKNAME", onclick: () => act({ action: "reset-nickname", email: p.email }, "Nickname reset to the default.", refresh) }) : null),
       h("div", { class: "step-label", text: "GIFT CARS" }),
       h("div", { class: "admin-actions row" },

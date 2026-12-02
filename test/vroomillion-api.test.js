@@ -418,6 +418,12 @@ test("admins grant and remove Unlimited, give free races back, and see stats", a
   assert.equal((await (await call({ action: "set-unlimited", email: "racer@example.com", unlimited: false })).json()).unlimited, false);
   const reset = await (await call({ action: "reset-free", email: "racer@example.com" })).json();
   assert.ok(reset.freeResetAt > 0);
+  db.sql.prepare("UPDATE users SET unl_races = 12, seen_prompts = '[\"F:a\"]' WHERE email = 'racer@example.com'").run();
+  const restart = await (await call({ action: "reset-races", email: "racer@example.com" })).json();
+  assert.equal(restart.races, 0, "Unlimited races start over at RACE #1");
+  const row = db.sql.prepare("SELECT unl_races, seen_prompts, unl_reset_at FROM users WHERE email = 'racer@example.com'").get();
+  assert.equal(row.seen_prompts, "[]");
+  assert.ok(row.unl_reset_at > 0);
   assert.equal((await call({ action: "lookup", email: "nobody@example.com" })).status, 404);
 
   for (const kind of ["solo-classic", "solo-classic", "versus"]) await worker.fetch(post("race-start", { kind }), adminEnv());

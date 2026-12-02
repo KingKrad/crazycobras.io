@@ -121,7 +121,7 @@ const perDay = (stamps, days) => {
 //   players { q?, filter?, sort?, limit?, offset? }  a page of players, with counts per filter
 //   players-csv { q?, filter?, sort? } the same list as a CSV file (up to 10,000 rows)
 //   lookup { email }                  one player
-//   set-unlimited { email, unlimited } | gift-car { email, car, give } | set-uncapped { email, uncapped } | gift-mode { email, mode, give } | reset-free { email } | delete-player { email, confirm: email }
+//   set-unlimited { email, unlimited } | gift-car { email, car, give } | set-uncapped { email, uncapped } | gift-mode { email, mode, give } | reset-free { email } | reset-races { email } | delete-player { email, confirm: email }
 //   daily { day? }                    both daily races: players, average and top distance, every score
 //   remove-score { day, race, email } | reset-nickname { email }
 //   prompts                           most played, most stalled, best answers per prompt
@@ -342,6 +342,11 @@ export async function handleAdmin(request, env) {
   }
   if (action === "reset-free") {
     await db.prepare("UPDATE users SET free_reset_at = ? WHERE id = ?").bind(Date.now(), player.id).run();
+    return json(playerView(await find(), env));
+  }
+  if (action === "reset-races") {
+    // Unlimited races start over: the next one is RACE #1, and no prompt counts as played yet
+    await db.prepare("UPDATE users SET unl_races = 0, seen_prompts = '[]', unl_reset_at = ? WHERE id = ?").bind(Date.now(), player.id).run();
     return json(playerView(await find(), env));
   }
   if (action === "reset-nickname") {
