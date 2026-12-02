@@ -5,6 +5,7 @@ import { carById } from "../public/vroomillion/js/cars.js";
 import {
   DESTINATIONS, destinationFor, TRACKS, TRACK_LENGTH, DAILY_LENGTH, racePower, tracksFor, raceResult, compareResults, medalFor, resultText,
   TIERS, ROUNDS, classRank, blockedBy, carReach, tunedCar, normalize, buildIndex, judge, metresFor, applyFenderBender, rankedLists, onlineTier, racesToAfford,
+  scaleTrack, legCap, lengthFactor, classMidPower, roundMetres, MAX_LEG, MAX_PROMPTS, xpForLevel, raceTrackFor,
   payout, soloPayout, dayKey, msUntilTomorrow, canRace, markDaily, dailyLeft, nextDaily, DAILY_RACES,
 } from "../public/vroomillion/js/logic.js";
 
@@ -963,4 +964,56 @@ test("the post-race offer counts the races to a car from the player's own cash a
   assert.equal(racesToAfford(500000, 0, 1000), null, "500 races away is not a useful number");
   assert.equal(racesToAfford(61000, 0, 1000), null);
   assert.equal(racesToAfford(60000, 0, 1000), 60);
+});
+
+test("scaling: a car at or below its class's mid power keeps the line; a stronger one gets a longer, but still shorter-per-prompt, race", () => {
+  const t = (cls) => ({ ...TRACKS.find((x) => x.cls === cls && !x.exclusive), length: TRACK_LENGTH[cls] });
+  const mid = (cls) => classMidPower(cls);
+  for (const cls of ["D", "C", "B", "A", "S", "X"]) {
+    assert.equal(scaleTrack(t(cls), [mid(cls) * 0.8]).length, TRACK_LENGTH[cls], cls + " weaker than average: unchanged");
+    assert.equal(scaleTrack(t(cls), [mid(cls)]).length, TRACK_LENGTH[cls], cls + " average: unchanged");
+  }
+  assert.equal(lengthFactor("A", classMidPower("A") * 1.4) > 1, true);
+  // never cancelled out: at 400 m an answer a stronger car still needs fewer prompts than a weaker one
+  for (const cls of ["B", "X"]) {
+    const prompts = (pw) => scaleTrack(t(cls), [pw]).length / (400 * pw);
+    assert.ok(prompts(mid(cls) * 1.45) < prompts(mid(cls) * 1.2) && prompts(mid(cls) * 1.2) < prompts(mid(cls)), cls);
+  }
+  // the daily race and EQUAL CARS stay exactly as they were
+  const daily = raceTrackFor({ daily: true, cars: [carById("rustbucket")], day: "2026-12-01" });
+  assert.equal(scaleTrack(daily, [99]).length, DAILY_LENGTH);
+  assert.equal(legCap(daily), Infinity);
+  assert.equal(scaleTrack(raceTrackFor({ equal: true, cars: [carById("rustbucket")] }), [99]).length, DAILY_LENGTH);
+});
+
+test("scaling: one answer is capped, so even a maxed car never finishes in fewer than 3 prompts", () => {
+  const car = carById("vroomillionaire");
+  const power = tunedCar(car, { [car.id]: xpForLevel(10) }).power; // 6.0 x 1.225
+  const track = scaleTrack({ ...TRACKS.find((x) => x.id === "comet"), length: TRACK_LENGTH.X }, [power]);
+  assert.ok(track.length > TRACK_LENGTH.X, "the line moved back");
+  const cap = legCap(track);
+  const best = roundMetres({ tier: 5 }, power, false, cap); // a ONE IN A VROOMILLION answer
+  assert.equal(best, cap);
+  assert.ok(best < metresFor(5, power));
+  assert.ok(2 * best < track.length, "two perfect answers are not enough");
+  assert.ok(Math.ceil(1 / MAX_LEG) >= 3);
+  // an ordinary answer on a modest car is untouched by the cap
+  assert.equal(roundMetres({ tier: 3 }, 1.2, false, legCap({ length: 2800 })), metresFor(3, 1.2));
+});
+
+test("scaling: expected prompts by car and answer quality (never 1 or 2 for a maxed car)", () => {
+  // deterministic: every answer is worth the same tier; prompts = how many it takes to reach the line
+  const prompts = (car, level, tier) => {
+    const power = tunedCar(car, { [car.id]: xpForLevel(level) }).power;
+    const track = scaleTrack({ cls: car.cls, length: TRACK_LENGTH[car.cls] }, [power]);
+    const cap = legCap(track);
+    let d = 0, n = 0;
+    while (d < track.length && n < MAX_PROMPTS) { d += roundMetres({ tier }, power, false, cap); n++; }
+    return n;
+  };
+  const starter = carById("rustbucket"), maxed = carById("vroomillionaire");
+  assert.equal(prompts(starter, 1, 3), 6, "starter, RARE answers: 2800 m at 480 m a prompt (x1)");
+  for (const tier of [3, 4, 5]) assert.ok(prompts(maxed, 10, tier) >= 3, "maxed car, tier " + tier);
+  assert.ok(prompts(maxed, 10, 3) >= prompts(maxed, 10, 4), "rarer answers still finish sooner");
+  assert.ok(prompts(maxed, 10, 3) <= prompts(starter, 1, 3), "a better car never needs more prompts");
 });

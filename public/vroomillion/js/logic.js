@@ -97,6 +97,29 @@ export function raceTrackFor({ daily = false, themed = false, equal = false, car
 }
 // VROOMILLION CITY opens once both class S tracks have GOLD (tracks: save.tracks, a page per track)
 export const cityOpen = (tracks) => TRACKS.filter((t) => t.cls === "S").every((t) => tracks?.[t.id]?.medal === "gold");
+// ---- scaling the race to the car ----
+// TRACK_LENGTH is worked out for the AVERAGE car of a class (its mid power, TRACK_LENGTH / DAILY_LENGTH) and an
+// average answer, so it comes to about TRACK_PROMPTS prompts. A fully levelled best-in-class car is up to x1.46
+// that, and a skilled player's answers are worth well over AVG_ANSWER_M, so the line used to come in 2 or 3
+// prompts. Two small rules keep a strong car honest (neither touches the daily race, EQUAL CARS or a car
+// at or below its class's mid power):
+//   1. the finish line stretches with the power the car races at: length x (power / class mid power) ^ SCALE_EXP
+//      (SCALE_EXP < 1, so a stronger car still needs fewer prompts than a weaker one; the line only absorbs part of it)
+//   2. one answer can carry a car at most MAX_LEG of the track, so no race ends in fewer than 1 / MAX_LEG prompts
+export const SCALE_EXP = 0.6;
+export const MAX_LEG = 0.4;
+export const classMidPower = (cls) => TRACK_LENGTH[cls] / DAILY_LENGTH;
+export const lengthFactor = (cls, power) => Math.max(1, Math.pow(power / classMidPower(cls), SCALE_EXP));
+// The track with its length scaled to the strongest car racing it (powers: what each racer races with, from
+// racePower). A race at x1 (equal) and an UNLIMITED car keep their line.
+export function scaleTrack(track, powers) {
+  if (!track || track.equal || !track.length) return track;
+  const best = Math.max(0, ...powers.filter((p) => Number.isFinite(p)));
+  const f = lengthFactor(track.cls, best);
+  return f > 1 ? { ...track, length: Math.round((track.length * f) / 50) * 50, scale: Math.round(f * 100) / 100 } : track;
+}
+// the most one answer can add on this track
+export const legCap = (track) => (!track || track.equal ? Infinity : Math.round(track.length * MAX_LEG));
 export const raceResult = ({ dist, length, prompts, ms }) => ({ finished: dist >= length, prompts, ms: Math.round(ms), dist: Math.round(dist), length });
 // best first: finishers by prompts then clock, then DNFs by how far they got
 export function compareResults(a, b) {
@@ -657,7 +680,7 @@ export function tossWinner(seedText = null) {
   return (h >>> 0) % 2;
 }
 // distance for a round, with the fender-bender halving for the loser of the toss
-export const roundMetres = (res, power, crazy = false) => Math.round(metresFor(res.tier, power, crazy, res.top) * (res.half ? 0.5 : 1));
+export const roundMetres = (res, power, crazy = false, cap = Infinity) => Math.min(cap, Math.round(metresFor(res.tier, power, crazy, res.top) * (res.half ? 0.5 : 1)));
 
 // 2P: the winner's prize. tiers = the tier this racer hit each round.
 export function payout(prize, won, tiers) {

@@ -5,7 +5,7 @@ import {
   dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
-  levelLooks, raceTrackFor, cityOpen, recordTrack, updateRecords, firstSaid, CLASS_ORDER, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, raceResult, compareResults, resultText, clockText, medalFor,
+  levelLooks, raceTrackFor, cityOpen, recordTrack, updateRecords, firstSaid, CLASS_ORDER, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, scaleTrack, legCap, raceResult, compareResults, resultText, clockText, medalFor,
 } from "./logic.js";
 
 // ---- the race to the finish line: how results and medals read ----
@@ -1266,7 +1266,7 @@ function startOpponentFeed(token) {
     const key = normalize(hit.answer || "");
     const top = race.crazy && hit.tier === 1 && q ? !!buildIndex(q).get(key)?.top : false;
     const res = { tier: hit.tier, display: hit.answer || "", key, top, half: !!hit.half, bump: !!hit.half };
-    const gain = roundMetres(res, r.power, race.crazy);
+    const gain = roundMetres(res, r.power, race.crazy, race.leg);
     r.tiers.push(res.tier);
     r.log.push({ q: q?.q || "", answer: res.display || "—", tier: res.tier, top, gain, bump: res.bump });
     r.prompts++;
@@ -1988,7 +1988,8 @@ function trackPicker(mount) {
     const fits = classRank(t.cls) <= classRank(car.cls);
     const locked = !fits || (t.exclusive && !open);
     const page = save.tracks?.[t.id];
-    const why = !fits ? `NEEDS A CLASS ${t.cls} CAR` : locked ? "GOLD ON BOTH CLASS S TRACKS" : `${(TRACK_LENGTH[t.cls] / 1000).toFixed(1)} KM` + (page?.medal ? ` · ${MEDAL_ICON[page.medal]}` : page ? " · ✓" : "");
+    const len = fits && !car.unlimited ? scaleTrack({ ...t, length: TRACK_LENGTH[t.cls] }, [racePower(car, t)]).length : TRACK_LENGTH[t.cls]; // as it will race in this car
+    const why = !fits ? `NEEDS A CLASS ${t.cls} CAR` : locked ? "GOLD ON BOTH CLASS S TRACKS" : `${(len / 1000).toFixed(1)} KM` + (page?.medal ? ` · ${MEDAL_ICON[page.medal]}` : page ? " · ✓" : "");
     mount.append(h("button", {
       class: "track-btn" + (t.id === current.id ? " on" : "") + (locked ? " locked" : ""), type: "button", disabled: locked, "aria-pressed": String(t.id === current.id),
       onclick: () => { audio.sfx.click(); save.track = t.id; persist(); trackPicker(mount); },
@@ -2863,15 +2864,21 @@ function startRace(setup) {
   const themed = !daily && THEMED[deck] ? deck : null; // a themed mode races in its own scene
   const geo = themed === "geo"; // WORLD TOUR: the world map, and places on it
   // Where the finish line is, and how much power each car races with there (logic.js raceTrackFor)
-  const track = raceTrackFor({ daily: !!daily, themed: !!themed, equal: !solo && !!setup.equal, cars: racers.map((r) => r.car), chosen: solo ? save.track : null, day: dday(), cityOpen: cityOpen(save.tracks) });
+  let track = raceTrackFor({ daily: !!daily, themed: !!themed, equal: !solo && !!setup.equal, cars: racers.map((r) => r.car), chosen: solo ? save.track : null, day: dday(), cityOpen: cityOpen(save.tracks) });
   racers.forEach((r) => {
     r.power = track.equal ? EQUAL_CAR.power : themed ? r.power : racePower({ ...r.car, power: r.power }, track, { uncapped: !setup.online && !!account?.uncapped });
     Object.assign(r, { prompts: 0, ms: 0, done: false, result: null });
   });
+  // The finish line stretches with the strongest car racing (logic.js scaleTrack), and one answer can carry a car
+  // only part of the way (legCap), so a maxed car still needs a real race. Not in the daily race or EQUAL CARS
+  // (everyone at x1), and not for an UNLIMITED car, whose whole point is that nothing stops it.
+  const unlimitedCar = !daily && !setup.online && racers.some((r) => r.car.unlimited);
+  if (!unlimitedCar) track = scaleTrack(track, racers.map((r) => r.power));
+  const leg = unlimitedCar ? Infinity : legCap(track);
   // on one screen, players take turns (the first player alternates race to race); the second races the
   // first's ghost
   const turns = !solo && !setup.online ? (versusFirst = 1 - versusFirst, [versusFirst, 1 - versusFirst]) : null;
-  race = { token, solo, setup, racers, round: 0, questions, daily, label, online: setup.online || null, crazy, geo, themed, unlNo, replay: setup.replay || 0, track, turns };
+  race = { token, solo, setup, leg, racers, round: 0, questions, daily, label, online: setup.online || null, crazy, geo, themed, unlNo, replay: setup.replay || 0, track, turns };
 
   scene = themed ? THEMED[themed].scene() : chaseScene; // races use the behind-the-car view (themed modes: their own)
   if (THEMED[themed]?.track) { audio.music.play(THEMED[themed].track); audio.music.level(0); } else audio.music.stop();
@@ -3068,7 +3075,7 @@ async function runRace(token) {
     }
     const smashCards = [a].map((i) => {
       const res = final[i], r = race.racers[i];
-      const m = roundMetres(res, r.power, race.crazy);
+      const m = roundMetres(res, r.power, race.crazy, race.leg);
       return {
         i, // the car that smashes through it
         who: race.solo ? "" : r.name.toUpperCase(),
@@ -3085,7 +3092,7 @@ async function runRace(token) {
     // The boost starts the moment each car breaks through its card, from the speed it hit it at,
     // so the car never slows down between the crash and the run up the road.
     const from = race.racers.map((r) => r.dist);
-    const gain = race.racers.map((r, i) => (final[i] ? (final[i].ghost ? final[i].gain : roundMetres(final[i], r.power, race.crazy)) : 0));
+    const gain = race.racers.map((r, i) => (final[i] ? (final[i].ghost ? final[i].gain : roundMetres(final[i], r.power, race.crazy, race.leg)) : 0));
     const topTier = Math.max(...inRound.map((i) => final[i].tier));
     {
       const r = race.racers[a];
@@ -3388,7 +3395,7 @@ function revealCard(r, res, i) {
     h("div", { class: "reveal-who", text: r.name }),
     h("div", { class: "reveal-answer", text: (res.display || "(no answer)").toUpperCase() }),
     race.crazy && isJackpot(res) ? h("span", { class: "badge t5", text: "JACKPOT!" }) : tierBadge(res.tier),
-    h("div", { class: "reveal-gain", text: `+${roundMetres(res, r.power, race.crazy).toLocaleString("en-US")} M` + (res.half ? " · SAID SECOND, HALF" : "") }),
+    h("div", { class: "reveal-gain", text: `+${roundMetres(res, r.power, race.crazy, race.leg).toLocaleString("en-US")} M` + (res.half ? " · SAID SECOND, HALF" : "") }),
     rarityRoad(r, res));
 }
 
@@ -3854,7 +3861,7 @@ function renderPassport() {
   // a page per car class, with its two tracks
   for (const cls of CLASS_ORDER) {
     const list = TRACKS.filter((t) => t.cls === cls);
-    makers.push(() => page("pp-visas", h("div", { class: "pp-head", text: `CLASS ${cls} · ${(TRACK_LENGTH[cls] / 1000).toFixed(1)} KM` }),
+    makers.push(() => page("pp-visas", h("div", { class: "pp-head", text: `CLASS ${cls} · FROM ${(TRACK_LENGTH[cls] / 1000).toFixed(1)} KM` }),
       h("div", { class: "pp-stamps" }, ...list.map((t) => ppSticker(t, TRACKS.indexOf(t), got)))));
   }
   makers.push(() => ppRecordsPage(page));
