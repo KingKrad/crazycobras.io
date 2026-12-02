@@ -14,7 +14,8 @@ import { drawClouds, drawSkyLife, skyShow, drawSkyShow, drawFireworks, MOUNTAINS
 import { SECTION_ZONES, TRACK_SECTIONS, SECTION_LABELS, POSTER, sectionAt, BASE_SKIES, NO_TRAFFIC, lookOf, sectionSkyline, sectionLandmark, sectionRoadside, sectionOverhead, SECTION_GROUND, SECTION_MOUNTAINS, sectionBits } from "./trackscape.js";
 import "./track-art.js"; // each track section's skyline, landmark, roadside and sprites
 import { pixelText } from "./scene.js";
-import { povCamera, needleTarget, BAND_LO, BAND_W } from "./tachdive/timing.js";
+import { povCamera, needleTarget, cabinMotion, BAND_LO, BAND_W } from "./tachdive/timing.js";
+import { carCabin, cabinStyle, hslHex, layer, shiftLights, cluster, wheel, mirror, rainOnGlass, sheen } from "./tachdive/cabin.js";
 
 const SEG = 200; // length of one road segment (world units)
 const ROAD = 2000; // road width (world units)
@@ -645,7 +646,7 @@ export class ChaseScene {
     this.camZ = 0;
     // TACH DIVE: 0 = the chase camera, 1 = the driver's eyes (main.js sets it during a boost), with the
     // tier on the dash tach (povFx) and whose car you're in (povRacer)
-    this.pov = 0; this.povFx = 0; this.povRacer = 0;
+    this.pov = 0; this.povFx = 0; this.povRacer = 0; this.povKmh = null; this.povCard = false; this.povTop = 0; // povKmh: the dash's speed readout (null hides it, Infinity is an UNLIMITED car)
     this.bgX = 0;
     this.speed = 0.3; // 0..1 overall sense of speed, set by the race
     this.parked = false; // the title screen: the car waits on the line, the road doesn't move
@@ -744,7 +745,7 @@ export class ChaseScene {
     this.slowmo = 0;
     this.rareFx = null;
     this.zoom = 0;
-    this.pov = 0; this.povFx = 0;
+    this.pov = 0; this.povFx = 0; this.povKmh = null;
     if (this.smashDone) { this.smashDone(); this.smashDone = null; }
     if (keepWorld) { this.progress = 0; this.arrival = null; } else this.resetWorld();
   }
@@ -2716,69 +2717,68 @@ export class ChaseScene {
     g.restore();
   }
 
+  // What the mirror shows behind you: the rarity's glow, or the car's own quirk while it's firing (the AUDI 5000's
+  // fireballs, the crazy V12's flames, the Hondeezy's thrust, an electric car's arcs, a premium car's rainbow...).
+  mirrorGlow(r, fx) {
+    const car = r?.car || {}, t = this.time, live = (r?.boost || 0) > 0.05 || (r?.fireT || 0) > 0 || (r?.popT || 0) > 0;
+    const flick = (f) => 0.75 + 0.25 * Math.sin(t * f);
+    if (live && !this.calm) {
+      if (car.megaFire) return { col: "#ff7a1a", a: 0.95 * flick(31) };
+      if (car.v12) return { col: "#ffa030", a: 0.8 * flick(23) };
+      if (car.rocket) return { col: "#bfe4ff", a: 0.95 };
+      if (car.electric) return { col: Math.floor(t * 12) % 2 ? "#6a7bff" : "#5dfcff", a: 0.8 };
+      if (car.reggae) return { col: ["#2fa84f", "#ffd23a", "#e0202c"][Math.floor(t * 3) % 3], a: 0.7 };
+    }
+    if (car.fx === "rainbow" && fx >= 1) return { col: hslHex(this.calm ? 300 : t * 240, 1, 0.6), a: 0.6 };
+    if (car.fx === "neon" && car.accent && fx >= 1) return { col: car.accent, a: 0.55 };
+    if (car.fx === "sparkle" && fx >= 1) return { col: "#ffffff", a: 0.4 + 0.2 * Math.sin(t * 9) };
+    return { col: fx >= 2 ? TIER_COL[fx] : null, a: 0.55 };
+  }
+
   // headlight beams up the road at night, tail lights that glow when boosting or in the dark
-  // TACH DIVE: the inside of your car, over the road while you boost in first person
+  // TACH DIVE: the inside of your car, over the road while you boost in first person. The still parts (pillars,
+  // dash, hood) are one cached layer; the gauges, mirror, wheel and glass effects move on top. It sways a
+  // touch into bends and squats a touch on a launch (cabinMotion: smooth and capped), and the costly extras
+  // (glass drops, sheen, glows) are skipped on a slow device. Night dims the dash; rain beads on the glass.
   drawDash(g, pv, r) {
     const { W, H, u } = this;
     const k = smooth(pv);
-    const car = r?.car || {};
-    const body = car.color || "#d8203f";
+    const body = r?.car?.color || "#d8203f";
     const fx = this.povFx || 0;
-    const tierCol = TIER_COL[fx] || "#ffffff";
+    const weak = !!(this.lite || this.trim);
+    const night = Math.round(clamp(this.tod.lamps || 0, 0, 1) * 4) / 4; // quarter steps, so the cached dash redraws rarely
+    const m = this.calm ? { x: 0, y: 0 } : cabinMotion({ t: this.time, curve: curveAt(Math.floor(this.camZ / SEG)), kick: this.kick, speed: Math.min(1, this.speed), W, H, u });
+    const dy = Math.round((1 - k) * H * 0.35); // it rises into view as the camera drops into the seat
+    const padX = Math.ceil(W * 0.03), padY = Math.ceil(H * 0.02);
     g.save();
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.imageSmoothingEnabled = false;
     g.globalAlpha = k;
-    const dy = Math.round((1 - k) * H * 0.35); // it rises into view as the camera drops into the seat
-    const shake = this.calm ? 0 : Math.round((Math.random() - 0.5) * u * Math.min(1, this.kick) * 2);
-    g.translate(shake, dy);
-    const dark = "#0b0816";
-    const trim = shade(body, 0.32), lip = shade(body, 0.55);
-    // the roof edge and the two pillars
-    g.fillStyle = dark;
-    g.fillRect(0, 0, W, Math.round(H * 0.05));
-    g.beginPath(); g.moveTo(0, 0); g.lineTo(W * 0.08, 0); g.lineTo(W * 0.015, H * 0.58); g.lineTo(0, H * 0.6); g.fill();
-    g.beginPath(); g.moveTo(W, 0); g.lineTo(W * 0.92, 0); g.lineTo(W * 0.985, H * 0.58); g.lineTo(W, H * 0.6); g.fill();
+    // the glass: beads of rain and a drifting sheen (under the dash, over the world)
+    if (!weak && !this.calm) {
+      if (this.wx.rain > 0.15) rainOnGlass(g, W, H, this.time, this.wx.rain, { n: 22 });
+      sheen(g, W, H, this.time, 0.05);
+    }
+    g.translate(Math.round(m.x), Math.round(m.y) + dy);
+    const st = cabinStyle(r?.car), accent = r?.car?.accent || null; // a sports car's low dash, a van's tall one...
+    const cab = layer("road-cab", `${body}|${night}|${st.id}|${accent}`, W + padX * 2, H + padY, 1, (lg) => { lg.translate(padX, 0); carCabin(lg, W, H, { tint: body, night, bleed: padX, over: padY, shift: st.shift, pillar: st.pillar, accent }); });
+    g.drawImage(cab, -padX, 0);
     // the mirror, catching the glow of the boost behind you
-    const mw = Math.round(W * 0.2), mh = Math.round(H * 0.07), mx = Math.round(W / 2 - mw / 2), my = Math.round(Math.max(H * 0.05, (this.povTop || 0) + 3 * u)); // under the race header
-    g.fillStyle = "#1b1532"; g.fillRect(mx - u, my, mw + 2 * u, mh + u);
-    g.fillStyle = fx >= 2 ? shade(tierCol, 0.75) : "#5b6aa8"; g.fillRect(mx, my + u, mw, mh - u);
-    g.fillStyle = "#3b3552"; g.beginPath(); g.moveTo(mx + mw * 0.2, my + mh); g.lineTo(mx + mw * 0.47, my + mh * 0.45); g.lineTo(mx + mw * 0.53, my + mh * 0.45); g.lineTo(mx + mw * 0.8, my + mh); g.fill();
-    g.fillStyle = "rgba(255,255,255,0.25)"; g.fillRect(mx, my + u, mw, Math.max(1, Math.round(u)));
-    // the dashboard
-    const top = H * 0.8;
-    g.fillStyle = trim;
-    g.beginPath(); g.moveTo(0, top + H * 0.03); g.quadraticCurveTo(W / 2, top - H * 0.07, W, top + H * 0.03); g.lineTo(W, H + 2); g.lineTo(0, H + 2); g.fill();
-    g.fillStyle = lip;
-    g.beginPath(); g.moveTo(0, top + H * 0.03); g.quadraticCurveTo(W / 2, top - H * 0.07, W, top + H * 0.03); g.lineTo(W, top + H * 0.03 + 2 * u); g.quadraticCurveTo(W / 2, top - H * 0.07 + 2 * u, 0, top + H * 0.03 + 2 * u); g.fill();
-    // the dash tach, holding at the rarity
-    const tr = Math.round(Math.min(W, H) * 0.07), tx = Math.round(W / 2), ty = Math.round(H * 0.915); // behind the wheel
-    g.fillStyle = "#05040b"; g.beginPath(); g.arc(tx, ty, tr, 0, Math.PI * 2); g.fill();
-    const A0 = (135 * Math.PI) / 180, SW = (255 * Math.PI) / 180;
+    if (!this.povCard) { // (2P and online keep the question card up over the top: no room for a mirror then)
+      const mw = Math.round(W * 0.2), mh = Math.round(H * 0.075), my = Math.round(Math.max(H * 0.05, (this.povTop || 0) + 3 * u)); // under the race header
+      const hc = this.tod.sky[this.tod.sky.length - 1];
+      const mg = this.mirrorGlow(r, fx);
+      mirror(g, Math.round(W / 2), my, mw, mh, { sky: css(mixC(hc, [0, 0, 0], 0.15 + night * 0.4)), glow: mg.col, glowA: mg.a, t: this.time, lite: weak, bracketFrom: -4 });
+    }
+    // the shift lights along the top of the instrument hood: one per rarity band, lit up to yours (they flash at the top)
+    const mn = Math.min(W, H);
+    shiftLights(g, Math.round(W / 2), Math.round(H * (0.802 + st.shift)), Math.max(2, Math.round(mn * 0.012)), { fx, t: this.time, calm: this.calm, cols: TIER_COL, lite: weak });
+    // the gauge cluster, holding at the rarity
     const v = fx ? needleTarget(fx) + (this.calm ? 0 : Math.sin(this.time * 40) * 0.01) : 0.1;
-    for (let b = 1; b <= 5; b++) {
-      g.strokeStyle = b <= fx ? TIER_COL[b] || "#fff" : "#2a2440"; g.lineWidth = Math.max(1, Math.round(u * 1.5));
-      g.beginPath(); g.arc(tx, ty, tr * 0.8, A0 + (BAND_LO + (b - 1) * BAND_W) * SW, A0 + (BAND_LO + b * BAND_W) * SW - 0.05); g.stroke();
-    }
-    g.strokeStyle = "#ff3b5c"; g.lineWidth = Math.max(1, Math.round(u));
-    g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx + Math.cos(A0 + v * SW) * tr * 0.75, ty + Math.sin(A0 + v * SW) * tr * 0.75); g.stroke();
-    // the shift lights: one per rarity band, lit up to yours (they flash at the top)
-    const lr = Math.max(2, Math.round(W * 0.016)), lgap = lr * 3, lx0 = Math.round(W / 2 - lgap * 2), ly = Math.round(H * 0.795); // along the top of the dash
-    g.fillStyle = "#05040b"; g.fillRect(lx0 - lr * 2, ly - lr * 2, lgap * 4 + lr * 4, lr * 4);
-    for (let b = 1; b <= 5; b++) {
-      const on = b <= fx && (fx < 5 || this.calm || Math.floor(this.time * 10) % 2 === 0 || b < 5);
-      g.fillStyle = on ? TIER_COL[b] : "#2a2440";
-      g.fillRect(lx0 + (b - 1) * lgap - lr, ly - lr, lr * 2, lr * 2);
-    }
-    // the wheel (no hands on it)
+    cluster(g, Math.round(W / 2), Math.round(H * (0.888 + st.shift)), Math.round(mn * 0.06), { fx, v, kmh: this.povKmh, cols: TIER_COL, bands: [BAND_LO, BAND_W], t: this.time, night, lite: weak });
+    // the wheel (no hands on it), its top marker in the rarity colour
     const steer = this.calm ? 0 : clamp((r?.dodge || 0) * 1.5, -0.25, 0.25) + Math.sin(this.time * 2.3) * 0.02;
-    g.save(); g.translate(W / 2, H * 1.04); g.rotate(steer);
-    const wr = W * 0.28, wh = H * 0.2;
-    g.strokeStyle = "#15121f"; g.lineWidth = Math.max(5, Math.round(W * 0.035));
-    g.beginPath(); g.ellipse(0, 0, wr, wh, 0, Math.PI, Math.PI * 2); g.stroke();
-    g.strokeStyle = "#2f2945"; g.lineWidth = Math.max(1, Math.round(u));
-    g.beginPath(); g.ellipse(0, -u * 1.5, wr, wh, 0, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
-    g.restore();
+    wheel(g, W, H, { steer, col: TIER_COL[fx] || "#c4c1d4", wr: W * 0.3 * st.wheel, wh: H * 0.2 * (st.wheel > 1 ? 0.95 : 1), rim: Math.max(5, Math.round(W * 0.035)), lite: weak });
     g.restore();
   }
 

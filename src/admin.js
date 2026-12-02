@@ -5,6 +5,7 @@ import { ensureDailySchema, utcDay, cleanNickname } from "./daily.js";
 import { parseCars } from "./premium.js";
 import { ensureStatsSchema } from "./stats.js";
 import { cleanAnswer } from "./check.js";
+import { ensureFriendsSchema, deleteFriendLinks } from "./friends.js";
 
 const KINDS = new Set(["solo-classic", "solo-car", "solo-hard", "versus"]);
 // the buying funnel: the offer card after the free race was shown, the paywall was opened, checkout was started
@@ -121,7 +122,7 @@ const perDay = (stamps, days) => {
 //   players { q?, filter?, sort?, limit?, offset? }  a page of players, with counts per filter
 //   players-csv { q?, filter?, sort? } the same list as a CSV file (up to 10,000 rows)
 //   lookup { email }                  one player
-//   set-unlimited { email, unlimited } | gift-car { email, car, give } | set-uncapped { email, uncapped } | gift-mode { email, mode, give } | reset-free { email } | delete-player { email, confirm: email }
+//   set-unlimited { email, unlimited } | gift-car { email, car, give } | set-uncapped { email, uncapped } | gift-mode { email, mode, give } | reset-free { email } | reset-races { email } | delete-player { email, confirm: email }
 //   daily { day? }                    both daily races: players, average and top distance, every score
 //   remove-score { day, race, email } | reset-nickname { email }
 //   prompts                           most played, most stalled, best answers per prompt
@@ -138,6 +139,7 @@ export async function handleAdmin(request, env) {
   await ensureSchema(env.DB);
   await ensureDailySchema(env.DB);
   await ensureStatsSchema(env.DB);
+  await ensureFriendsSchema(env.DB);
   const db = env.DB;
   const one = (q, ...args) => db.prepare(q).bind(...args).first();
   const all = async (q, ...args) => (await db.prepare(q).bind(...args).all()).results || [];
@@ -344,6 +346,11 @@ export async function handleAdmin(request, env) {
     await db.prepare("UPDATE users SET free_reset_at = ? WHERE id = ?").bind(Date.now(), player.id).run();
     return json(playerView(await find(), env));
   }
+  if (action === "reset-races") {
+    // Unlimited races start over: the next one is RACE #1, and no prompt counts as played yet
+    await db.prepare("UPDATE users SET unl_races = 0, seen_prompts = '[]', unl_reset_at = ? WHERE id = ?").bind(Date.now(), player.id).run();
+    return json(playerView(await find(), env));
+  }
   if (action === "reset-nickname") {
     await db.prepare("UPDATE users SET nickname = NULL WHERE id = ?").bind(player.id).run();
     return json(playerView(await find(), env));
@@ -362,6 +369,7 @@ export async function handleAdmin(request, env) {
     await db.batch([
       db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(player.id),
       db.prepare("DELETE FROM daily_scores WHERE user_id = ?").bind(player.id),
+      ...deleteFriendLinks(db, player.id),
       db.prepare("UPDATE reports SET user_id = NULL WHERE user_id = ?").bind(player.id),
       db.prepare("DELETE FROM users WHERE id = ?").bind(player.id),
     ]);

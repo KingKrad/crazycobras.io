@@ -107,7 +107,7 @@ export async function ensureSchema(db) {
     )`),
   ]);
   // Columns added after the first release; ignore "duplicate column" on databases that have them.
-  for (const col of ["pending_checked_at INTEGER", "recovery_hash TEXT", "free_reset_at INTEGER", "seen_prompts TEXT", "unl_races INTEGER", "paid_at INTEGER", "last_seen INTEGER", "progress TEXT", "google_sub TEXT", "apple_sub TEXT", "gifts TEXT", "cars TEXT", "pending_car_session TEXT", "car_checked_at INTEGER", "modes TEXT", "pending_mode_session TEXT", "mode_checked_at INTEGER", "uncapped INTEGER"]) {
+  for (const col of ["pending_checked_at INTEGER", "recovery_hash TEXT", "free_reset_at INTEGER", "unl_reset_at INTEGER", "seen_prompts TEXT", "unl_races INTEGER", "paid_at INTEGER", "last_seen INTEGER", "progress TEXT", "google_sub TEXT", "apple_sub TEXT", "gifts TEXT", "cars TEXT", "pending_car_session TEXT", "car_checked_at INTEGER", "modes TEXT", "pending_mode_session TEXT", "mode_checked_at INTEGER", "uncapped INTEGER"]) {
     try { await db.prepare(`ALTER TABLE users ADD COLUMN ${col}`).run(); } catch { /* already there */ }
   }
   for (const col of ["google_sub", "apple_sub", "created_at", "last_seen"]) await db.prepare(`CREATE INDEX IF NOT EXISTS users_${col} ON users (${col})`).run();
@@ -169,6 +169,7 @@ export const isAdmin = (u, env) => !!u && String(env?.ADMIN_EMAILS || "").split(
   && (!!(u.google_sub || u.apple_sub) || Number(u.created_at) < Date.parse(env?.ADMINS_PROVEN_BEFORE || ADMINS_PROVEN_BEFORE));
 
 // freeResetAt: when an admin last gave this player their free races back (the game resets its count)
+// unlResetAt: when an admin last reset their Unlimited races to RACE #1 (the game drops its cached history)
 // cars only an admin can give (public/vroomillion/js/cars.js GIFT_CARS), kept on the account as a JSON list
 // themed game modes ($5 each, one-time; src/modes.js), kept on the account as a JSON list
 export const GAME_MODE_IDS = ["geo", "film", "music", "sport"];
@@ -192,6 +193,7 @@ export const publicUser = (u, env) => ({
   modes: parseModes(u.modes), // themed game modes bought on this account (admins get every one)
   trials: (() => { try { const l = JSON.parse(u.trials || "[]"); return Array.isArray(l) ? l.filter((m) => GAME_MODE_IDS.includes(m)) : []; } catch { return []; } })(), // free trial races used
   freeResetAt: u.free_reset_at || 0,
+  unlResetAt: u.unl_reset_at || 0,
   // leaderboard name (never the email) and daily-race streak, counted only while it's still alive
   nickname: u.nickname || "RACER " + String(u.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 4).toUpperCase(),
   streak: [today(), today(-1)].includes(u.streak_day) ? Number(u.streak) || 0 : 0,
@@ -400,6 +402,9 @@ export async function handleDeleteAccount(request, env) {
   } else if (!sameString(await hashPassword(password, unb64(user.pw_salt), user.pw_iter), user.pw_hash)) return json({ error: "Wrong password." }, 401);
   // their leaderboard scores go too (the table exists once a daily score has been sent)
   try { await env.DB.prepare("DELETE FROM daily_scores WHERE user_id = ?").bind(user.id).run(); } catch { /* no scores table yet */ }
+  // and every friendship and friend request, both ways
+  try { await env.DB.prepare("DELETE FROM friend_links WHERE user_id = ? OR other_id = ?").bind(user.id, user.id).run(); } catch { /* no friends table yet */ }
+  try { await env.DB.prepare("DELETE FROM friend_invites WHERE from_id = ? OR to_id = ?").bind(user.id, user.id).run(); } catch { /* no invites table yet */ }
   await env.DB.batch([
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM users WHERE id = ?").bind(user.id),

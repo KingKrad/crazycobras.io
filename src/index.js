@@ -12,6 +12,7 @@ import { handleRoundStats, handleReport, handleMissed, handleCrowd } from "./sta
 import { handleOnline } from "./online.js";
 import { sweepRefunds } from "./refunds.js";
 import { handleTrial } from "./trial.js";
+import { handleFriends } from "./friends.js";
 import { handleSignup, handleLogin, handleLogout, handleDeleteAccount, handleResetPassword, handleNewRecoveryCode, handleConfig, json } from "./accounts.js";
 
 // API routes for VROOMILLION. Everything else is a static file from public/.
@@ -45,6 +46,7 @@ const ROUTES = {
   "/api/vroomillion/crowd": handleCrowd,
   "/api/vroomillion/online": handleOnline,
   "/api/vroomillion/trial": handleTrial,
+  "/api/vroomillion/friends": handleFriends,
   "/api/vroomillion/signup": handleSignup,
   "/api/vroomillion/login": handleLogin,
   "/api/vroomillion/logout": handleLogout,

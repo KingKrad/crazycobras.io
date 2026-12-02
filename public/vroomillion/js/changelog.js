@@ -3,6 +3,27 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-02c",
+    date: "Dec 2, 2026",
+    title: "FRIENDS",
+    items: [
+      "Add friends! Every account has a friend code: send it, or the link, to anyone you want to race with.",
+      "See your friends' streaks and how they did in today's daily race, ranked against you.",
+      "Tap RACE next to a friend to invite them to an online 1v1 race. They join free from their FRIENDS screen.",
+      "Only people you give your code to can find you. You can remove or block anyone, or make a new code.",
+    ],
+  },
+  {
+    id: "2026-12-02b",
+    date: "Dec 2, 2026",
+    title: "A BETTER VIEW FROM THE SEAT",
+    items: [
+      "The driver's-seat view during your boost is rebuilt: a real dash with a speed readout, glowing shift lights, a mirror and a wheel.",
+      "Every car has its own cabin, and special cars light up the mirror: fireballs, flames, thrust and rainbows.",
+      "The drive-in, tour bus, stadium, sleigh and every WORLD TOUR trip get a proper view of their own, with things hanging from the mirror.",
+    ],
+  },
+  {
     id: "2026-12-02a",
     date: "Dec 2, 2026",
     title: "SCORE & THE CURVE",

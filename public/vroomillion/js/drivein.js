@@ -5,7 +5,8 @@
 // Your car rolls forward through the rows towards the screen; rarer answers roll it further, faster.
 // Same interface as the road (chase.js) and WORLD TOUR (world.js) for main.js.
 import { rearSprite } from "./cars.js";
-import { cockpitFrame } from "./tachdive/skins.js";
+import { driveInCab } from "./tachdive/povs.js";
+import { sampleFrame } from "./tachdive/cabin.js";
 
 const TIER_COL = ["#6f6a80", "#c4c1d4", "#5dff8f", "#4f9dff", "#c070ff", "#ffd23f"];
 const BUILD = [0, 0, 0, 0.75, 1.1, 1.6];
@@ -13,6 +14,7 @@ const TITLE_FONT = '"Bungee", "Space Grotesk", sans-serif';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
+const smoothstep = (t) => ease(clamp(t, 0, 1));
 const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 // the other cars at the drive-in: plain colours, drawn from the game's own rear sprites
 const LOT_COLOURS = ["#c23b3b", "#3b6fc2", "#e0c341", "#3bb06a", "#8a4fc9", "#d8d8d8", "#2b2b33", "#e07a2b", "#4fb5c2"];
@@ -30,6 +32,7 @@ export class DriveInScene {
     this.shake = 0; this.speed = 0; this.kick = 0; this.stretch = 0;
     this.calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.onEvent = null; this.lobby = false;
+    this.weak = () => false; // main.js: is this a slow device (the first-person view then skips its extras)?
     this.stars = [...Array(60)].map((_, i) => [hash(i), hash(i + 99) * 0.4, hash(i + 7)]);
   }
   // BOX OFFICE's home screen: your car idles in the aisle while sample trailers loop on the big screen
@@ -212,6 +215,9 @@ export class DriveInScene {
 
   draw() {
     const { g, W, H, u } = this;
+    const nowMs = performance.now();
+    if (this.lastDraw && (this.pov || 0) > 0.05) sampleFrame(nowMs - this.lastDraw); // the first-person view watches its own frame time
+    this.lastDraw = nowMs;
     this.buildBg();
     g.save();
     g.imageSmoothingEnabled = false;
@@ -277,8 +283,14 @@ export class DriveInScene {
         hl.addColorStop(0, "rgba(255,246,200,0.22)"); hl.addColorStop(1, "rgba(255,246,200,0)");
         g.fillStyle = hl; g.beginPath(); g.moveTo(x - 18 * u, y - 18 * u); g.lineTo(x - 50 * u, y - 120 * u); g.lineTo(x + 50 * u, y - 120 * u); g.lineTo(x + 18 * u, y - 18 * u); g.closePath(); g.fill();
       }
-      this.drawCar(g, r.car, x, y, (this.racers.length > 1 ? 40 : 56) * u, r.honk > 0 || this.lights > 0, true);
-      g.fillStyle = r.color || "#4fd1ff"; R(x - 8 * u, y - 58 * u, 16 * u, 7 * u);
+      // from your seat you don't see your own car: it fades out as the view drops into the driver's seat
+      const gone = this.calm ? 0 : smoothstep((this.pov || 0) / 0.5);
+      if (gone < 1) {
+        g.globalAlpha = 1 - gone;
+        this.drawCar(g, r.car, x, y, (this.racers.length > 1 ? 40 : 56) * u, r.honk > 0 || this.lights > 0, true);
+        g.fillStyle = r.color || "#4fd1ff"; R(x - 8 * u, y - 58 * u, 16 * u, 7 * u);
+        g.globalAlpha = 1;
+      }
     }
     for (const q of this.particles) { g.globalAlpha = clamp(q.life * 2, 0, 1); g.fillStyle = q.c; const s = Math.max(1, Math.round(q.s * u * 0.7)); R(q.x, q.y, s, s); }
     g.globalAlpha = 1;
@@ -290,7 +302,7 @@ export class DriveInScene {
       const hg = this.hiG, R = this.hiScale || 1, k = Math.min(1, this.pov);
       hg.setTransform(R, 0, 0, R, 0, 0); hg.globalAlpha = k * k * (3 - 2 * k);
       hg.translate(0, (1 - k) * H * 0.3);
-      cockpitFrame(hg, W, H, { fx: this.povFx || 1, t: this.time, tint: "#1a1424" });
+      driveInCab(hg, W, H, this.time, this.povFx || 1, { lite: this.weak(), safeTop: this.povTop || 0, card: !!this.povCard, car: this.racers[this.povRacer || 0]?.car, kmh: this.povKmh, glowA: this.show ? 1 : 0.4 });
       hg.globalAlpha = 1; hg.setTransform(R, 0, 0, R, 0, 0);
     }
   }
@@ -424,7 +436,7 @@ export class DriveInScene {
     hg.setTransform(1, 0, 0, 1, 0, 0); hg.clearRect(0, 0, hg.canvas.width, hg.canvas.height); hg.setTransform(R, 0, 0, R, 0, 0);
     this.povXf(hg);
     hg.textAlign = "center"; hg.textBaseline = "middle";
-    for (const r of this.racers) { hg.font = `${px(9)}px ${TITLE_FONT}`; hg.fillStyle = "#0b0618"; hg.fillText(r.label || "", r.lane * this.W, this.bottom - 54.5 * this.u); }
+    if (this.calm || (this.pov || 0) < 0.5) for (const r of this.racers) { hg.font = `${px(9)}px ${TITLE_FONT}`; hg.fillStyle = "#0b0618"; hg.fillText(r.label || "", r.lane * this.W, this.bottom - 54.5 * this.u); }
     // the neon words on the sign and the snack bar
     const neon = (text, x, y, size, col, maxW) => { hg.font = `${size}px ${TITLE_FONT}`; hg.shadowColor = col; hg.shadowBlur = size * 0.6; hg.fillStyle = col; hg.fillText(text, x, y, maxW); hg.shadowBlur = 0; hg.fillStyle = "#fff"; hg.globalAlpha = 0.55; hg.fillText(text, x, y, maxW); hg.globalAlpha = 1; };
     if (this.signAt) neon("DRIVE-IN", this.signAt.x, this.signAt.y + this.u * 0.5, Math.max(px(8), this.u * 7.5), "#ff4f6a", this.signAt.w * 0.86);

@@ -33,8 +33,9 @@ import { TourScene } from "./tour.js";
 import { SleighScene } from "./sleigh.js";
 import { flyover, presentCanvas } from "./presents.js";
 import { makeRig } from "./revshift.js";
-import { makeDive, miniTach } from "./tachdive/dive.js";
-import { povAt } from "./tachdive/timing.js";
+import { makeDive, miniTach, hudTop } from "./tachdive/dive.js";
+import { povView } from "./tachdive/timing.js";
+import { povSlow } from "./tachdive/cabin.js";
 import { DAILY, XMAS, MILESTONES as QUEST_MILESTONES, questState, raceEvents, addEvents, progressOf, claimable } from "./quests.js";
 import { StadiumScene } from "./stadium.js";
 // The prompt catalog (racepick.js and js/catalog, about 760 KB) is only needed to pick a race, so it
@@ -237,6 +238,7 @@ places.tour = tourScene;
 const stadiumScene = new StadiumScene($("scene"));
 places.stadium = stadiumScene;
 const sleighScene = new SleighScene($("scene"));
+driveInScene.weak = () => !!(chaseScene.lite || chaseScene.trim) || povSlow(); // a slow phone: the first-person views drop their extras
 places.sleigh = sleighScene;
 // THEMED MODES: each has its own home screen (a "place"), its own race scene and a $5 one-time unlock.
 // ids: the prefix of its home screen's elements (index.html), e.g. wt-go, wt-status.
@@ -255,6 +257,8 @@ const THEMED = {
     ends: Date.parse("2027-01-02T10:00:00Z"), // the end of New Year's Day, even in Hawaii
     info: "45+ CHRISTMAS PROMPTS · SANTA'S ROUND THE WORLD", card: "Christmas trivia · fly Santa's sleigh round the world", tag: "LIMITED TIME" },
 };
+const POV_GLIDE_MS = 300; // after a tap skips the boost, how long the first-person view takes to glide back out
+const smoothstep = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const SLEIGH_RACES = 5;
 const SLEIGH = EVENT_CARS.find((c) => c.id === "sleigh26");
 // an event mode is open until it ends; the others always are
@@ -704,6 +708,15 @@ async function refreshAccount() {
   try {
     const { res, body } = await api("me");
     account = res.ok ? body : null;
+    // an admin reset this player's Unlimited races: drop this device's copy of the count and history first,
+    // or the next sync would send them straight back
+    if (account?.unlResetAt > (save.unlResetAt || 0)) {
+      save.unlResetAt = account.unlResetAt;
+      save.unlRaces = 0; save.acctSeen = null; save.seenMergedFor = account.email;
+      save.raceLog = {}; save.raceBest = {}; save.raceLogFilled = true;
+      accountSeen = null; accountRaces = null;
+      persist();
+    }
     syncSeen();
     applyGifts();
     // logged out: gift-only cars wait on the account (they come back on logging in)
@@ -727,6 +740,8 @@ async function refreshAccount() {
   if (current === "paywall") renderPaywall();
   if (current === "account") renderAccount();
   if (current === "online" && !online) renderOnline();
+  if (current === "friends") renderFriends();
+  pingFriends();
 }
 
 // Shows a recovery code once, with a copy button. onDone runs after "I'VE SAVED IT".
@@ -911,6 +926,9 @@ async function logOut() {
   account = null;
   accountSeen = null;
   progressFor = null;
+  friendsData = null;
+  friendCounts = { requests: 0, invites: 0 };
+  showFriendDot();
   show("title");
 }
 
@@ -1108,12 +1126,16 @@ function onlineLobby(box) {
   const status = h("p", { class: "note", role: "status", "aria-live": "polite", text: "Connecting…" });
   const players = h("div", { class: "online-players" });
   const actions = h("div", { class: "admin-actions row" });
-  const leave = h("button", { class: "link", type: "button", text: "Leave this race", onclick: () => { stopPoll(); online = null; renderOnline(); } });
+  const leave = h("button", { class: "link", type: "button", text: "Leave this race", onclick: () => {
+    stopPoll(); online = null;
+    if (me.invited) api("friends", { method: "POST", body: JSON.stringify({ action: "uninvite", room: me.code }) }).catch(() => {}); // the friend's invite goes too
+    renderOnline();
+  } });
   if (me.host) {
     const link = inviteLink(me.code);
     const msg = h("span", { class: "note" });
     box.append(h("div", { class: "online-card" },
-      h("div", { class: "step-label", text: "SEND THIS TO YOUR FRIEND" }),
+      h("div", { class: "step-label", text: me.invited ? `INVITE SENT TO ${me.invited} · OR SEND THIS TO ANYONE` : "SEND THIS TO YOUR FRIEND" }),
       h("div", { class: "race-code", text: me.code }),
       h("div", { class: "note invite-link", text: link }),
       h("div", { class: "admin-actions row" },
@@ -1564,6 +1586,7 @@ async function adminPlayers(body, patch) {
       h("div", { class: "admin-actions row" },
         h("button", { class: "btn small", type: "button", text: p.unlimited ? "REMOVE UNLIMITED" : "GIVE UNLIMITED", onclick: () => act({ action: "set-unlimited", email: p.email, unlimited: !p.unlimited }, p.unlimited ? "Unlimited removed." : "Unlimited given.", refresh) }),
         h("button", { class: "btn small", type: "button", text: "GIVE TODAY'S DAILY RACES BACK", onclick: () => act({ action: "reset-free", email: p.email }, "Done. Their daily races come back next time they open the game while logged in.") }),
+        h("button", { class: "btn small", type: "button", text: "RESET UNLIMITED RACES", onclick: () => act({ action: "reset-races", email: p.email }, "Done. Their next Unlimited race is RACE #1, with fresh prompts, next time they open the game while logged in.", refresh) }),
         p.nickname ? h("button", { class: "btn small", type: "button", text: "RESET NICKNAME", onclick: () => act({ action: "reset-nickname", email: p.email }, "Nickname reset to the default.", refresh) }) : null),
       h("div", { class: "step-label", text: "GIFT CARS" }),
       h("div", { class: "admin-actions row" },
@@ -1871,6 +1894,7 @@ function show(name) {
   if (name !== "passport") closeStamp();
   if (name === "board") renderBoardScreen();
   if (name === "online") renderOnline();
+  if (name === "friends") renderFriends();
   for (const t of THEMED_IDS) if (name === THEMED[t].screen) renderModeLobby(t);
   if (name === "modes") renderModes();
   if (name === "archive") renderArchive();
@@ -1882,7 +1906,7 @@ function show(name) {
   if (name === "account") { renderMe(); renderMeNews(true); }
   // the tab bar lights up the section you're in
   const TAB_OF = { title: "title", modes: "modes", leagues: "modes", versus: "modes", online: "modes", worldtour: "modes", boxoffice: "modes", ontour: "modes", stadium: "modes", christmas: "modes", archive: "modes", quests: "quests",
-    garage: "garage", board: "board", passport: "board", account: "account", how: "account", updates: "account", admin: "account", paywall: "account" };
+    garage: "garage", board: "board", passport: "board", account: "account", friends: "account", how: "account", updates: "account", admin: "account", paywall: "account" };
   for (const b of document.querySelectorAll("#tabbar .tab")) b.classList.toggle("on", b.dataset.tab === TAB_OF[name]);
   if (name === "title" || name === "leagues") versusDeck = null; // the plain 2P screen next time
   window.scrollTo({ top: 0 });
@@ -2226,6 +2250,178 @@ function nicknameForm() {
     } catch { msg.textContent = "Names work on the VROOMILLION website."; }
   });
   return form;
+}
+
+// ---------- FRIENDS (src/friends.js): add each other by friend code, see each other's daily race ----------
+// A friend link (vroomillion.com/vroomillion/?friend=CODE) opens this screen with the code filled in. The code
+// is kept for this tab until it's used, so it survives signing up or logging in on the way.
+const FRIEND_CODE_RE = /^[A-HJKMNP-Z2-9]{8}$/;
+let friendLink = "";
+{
+  const q = new URLSearchParams(location.search);
+  const raw = (q.get("friend") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (q.has("friend")) { q.delete("friend"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); }
+  try { friendLink = FRIEND_CODE_RE.test(raw) ? raw : sessionStorage.getItem("vroom.friend") || ""; if (FRIEND_CODE_RE.test(raw)) sessionStorage.setItem("vroom.friend", raw); } catch { friendLink = FRIEND_CODE_RE.test(raw) ? raw : ""; }
+}
+const useFriendLink = () => { friendLink = ""; try { sessionStorage.removeItem("vroom.friend"); } catch {} };
+const showCode = (c) => (c ? c.slice(0, 4) + "-" + c.slice(4) : "");
+let friendsData = null, friendsFor = null; // the list, and whose it is (a log-out or another account drops it)
+let friendsMsg = { text: "", bad: false };
+async function friendsCall(body) {
+  const { res, body: out } = await api("friends", { method: "POST", body: JSON.stringify(body) });
+  if (!res.ok) throw new Error(out.error || "Something went wrong. Try again.");
+  return out;
+}
+async function friendsAction(body) {
+  friendsMsg = { text: "Working…", bad: false };
+  drawFriends();
+  const asked = account?.email;
+  try {
+    const d = await friendsCall(body);
+    if (account?.email !== asked) return;
+    friendsData = d;
+    friendsMsg = { text: d.message || "", bad: false };
+  } catch (e) { friendsMsg = { text: e.network ? "Friends work on the VROOMILLION website." : e.message, bad: true }; }
+  drawFriends();
+}
+// RACE a friend: make an ONLINE 1V1 race (Unlimited, like any online race) and send them an invite; it shows
+// on their FRIENDS screen until they join, and the lobby waits for them as usual.
+const onlineMyName = () => (account?.nickname && !/^RACER /.test(account.nickname) ? account.nickname : (save.onlineName || ""));
+async function raceFriend(f) {
+  audio.sfx.click();
+  if (!unlimitedNow()) { openPaywall("mode"); return; }
+  friendsMsg = { text: `Making a race for you and ${f.name}…`, bad: false };
+  drawFriends();
+  try {
+    await questionsLoaded;
+    const deck = ["classic", "car", "hard"].includes(save.onlineDeck) ? save.onlineDeck : "classic";
+    const car = tuned(carById(save.car));
+    const out = await onlineCall({ action: "create", deck, name: onlineMyName() || "HOST", car: car.id, power: fairCar(car).power, prompts: [], crazy: !!save.crazy, equalCars: !!save.equalCars });
+    const room = { code: out.code, token: out.token, seat: 0, host: true, invited: f.name };
+    await friendsCall({ action: "invite", code: f.code, room: out.code, token: out.token });
+    online = room;
+    show("online");
+  } catch (e) { friendsMsg = { text: e.network ? "Online races work on the VROOMILLION website." : e.message, bad: true }; drawFriends(); }
+}
+async function joinFriendRace(inv) {
+  audio.sfx.click();
+  friendsMsg = { text: "Joining…", bad: false };
+  drawFriends();
+  try {
+    const car = tuned(carById(save.car));
+    const out = await onlineCall({ action: "join", code: inv.room, name: onlineMyName() || "RACER", car: car.id, power: fairCar(car).power, seen: seenList() });
+    online = { code: inv.room, token: out.token, seat: 1, host: false };
+    friendsCall({ action: "dismiss", code: inv.code }).catch(() => {});
+    show("online");
+  } catch (e) {
+    friendsMsg = { text: e.network ? "Online races work on the VROOMILLION website." : e.message, bad: true };
+    friendsCall({ action: "list" }).then((d) => { friendsData = d; drawFriends(); }).catch(() => drawFriends());
+  }
+}
+// what's waiting (friend requests, race invites): a dot on the ME tab and the FRIENDS button, checked now
+// and then while the game is open, and a quick note when a friend asks you to race
+let friendCounts = { requests: 0, invites: 0 };
+function showFriendDot() {
+  const n = friendCounts.requests + friendCounts.invites;
+  document.querySelector('#tabbar .tab[data-tab="account"]')?.classList.toggle("dot", n > 0);
+  const b = $("me-friends");
+  if (b) b.textContent = n ? `FRIENDS (${n})` : "FRIENDS";
+}
+async function pingFriends() {
+  if (!account?.email || document.hidden || ["race", "results"].includes(current)) return;
+  try {
+    const { res, body } = await api("friends", { method: "POST", body: JSON.stringify({ action: "counts" }) });
+    if (!res.ok) return;
+    const more = body.invites > friendCounts.invites;
+    friendCounts = { requests: Number(body.requests) || 0, invites: Number(body.invites) || 0 };
+    showFriendDot();
+    if (more && current !== "online") { overlay("A FRIEND WANTS TO RACE! SEE FRIENDS", "small"); setTimeout(() => overlay(""), 2600); }
+    if (more && current === "friends") renderFriends();
+  } catch { /* offline */ }
+}
+setInterval(pingFriends, 30000);
+
+function renderFriends() {
+  const box = $("friends-box");
+  if (!account) {
+    box.textContent = "";
+    if (!accountTab) accountTab = "signup";
+    box.append(h("p", { class: "note", text: friendLink ? `Make a free account (or log in) to add your friend. Their code ${showCode(friendLink)} is saved for you.` : "Friends are on your account. Make a free one, or log in." }),
+      h("div", { class: "acct-tabs", role: "tablist" },
+        ...[["signup", "I'M NEW: SIGN UP"], ["login", "I HAVE AN ACCOUNT"]].map(([id, label]) => h("button", { class: "acct-tab" + (accountTab === id ? " on" : ""), type: "button", role: "tab", "aria-selected": String(accountTab === id), text: label,
+          onclick: () => { audio.sfx.click(); accountTab = id; renderFriends(); } }))),
+      authForm(accountTab, () => { try { localStorage.setItem("vroom.hadAccount", "1"); } catch {} accountTab = null; renderFriends(); }));
+    return;
+  }
+  friendsMsg = { text: "", bad: false };
+  if (friendsFor !== account.email) { friendsData = null; friendsFor = account.email; }
+  if (!friendsData) { box.textContent = ""; box.append(h("p", { class: "note", text: "Loading…" })); }
+  else drawFriends();
+  const asked = account.email;
+  friendsCall({ action: "list" }).then((d) => { if (account?.email !== asked) return; friendsData = d; friendCounts = { requests: d.incoming.length, invites: d.invites.length }; showFriendDot(); drawFriends(); })
+    .catch((e) => { friendsMsg = { text: e.network ? "Friends work on the VROOMILLION website." : e.message, bad: true }; drawFriends(); });
+}
+function drawFriends() {
+  const box = $("friends-box");
+  if (current !== "friends" || !account) return;
+  box.textContent = "";
+  const msg = h("p", { class: "pay-msg" + (friendsMsg.bad ? " bad" : ""), role: "status", "aria-live": "polite", text: friendsMsg.text });
+  const d = friendsData;
+  if (!d) { box.append(msg); return; }
+  const act = (action, f) => () => { audio.sfx.click(); friendsAction({ action, code: f.code }); };
+  const sure = (text, action, f) => () => { audio.sfx.click(); if (confirm(text)) friendsAction({ action, code: f.code }); };
+  // your code, to send to friends
+  const shareText = `Add me as a friend in VROOMILLION! My code is ${showCode(d.code)}`;
+  const mine = h("div", { class: "online-card" },
+    h("div", { class: "step-label", text: "YOUR FRIEND CODE" }),
+    h("div", { class: "friend-code", text: showCode(d.code) }),
+    h("p", { class: "note", text: "Send it (or the link) to friends. Only people you give it to can find you: never by email or name." }),
+    h("div", { class: "row friend-btns" },
+      h("button", { class: "btn small", type: "button", text: "COPY LINK", onclick: async () => { audio.sfx.click(); try { await navigator.clipboard.writeText(d.link); friendsMsg = { text: "Link copied!", bad: false }; } catch { friendsMsg = { text: d.link, bad: false }; } drawFriends(); } }),
+      navigator.share ? h("button", { class: "btn small", type: "button", text: "SHARE", onclick: () => { audio.sfx.click(); navigator.share({ text: shareText, url: d.link }).catch(() => {}); } }) : null,
+      h("button", { class: "btn small", type: "button", text: "NEW CODE", onclick: () => { audio.sfx.click(); if (confirm("Make a new friend code? Your old code and link stop working. Friends you already have stay.")) friendsAction({ action: "new-code" }); } })));
+  // add a friend
+  const input = h("input", { type: "text", maxlength: "9", value: showCode(friendLink), placeholder: "ABCD-2345", "aria-label": "Friend code", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", class: "code-in" });
+  const add = h("form", { class: "online-card" }, h("div", { class: "step-label", text: "ADD A FRIEND" }), input,
+    h("button", { class: "btn big", type: "submit", text: "SEND FRIEND REQUEST" }));
+  add.addEventListener("submit", (e) => {
+    e.preventDefault();
+    audio.sfx.click();
+    const code = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!FRIEND_CODE_RE.test(code)) { friendsMsg = { text: "A friend code is 8 letters and numbers, like ABCD-2345.", bad: true }; drawFriends(); return; }
+    useFriendLink();
+    friendsAction({ action: "add", code });
+  });
+  const section = (label, items) => (items.length ? [h("div", { class: "step-label friends-label", text: label }), h("ul", { class: "friends-list" }, ...items)] : []);
+  const row = (f, sub, ...btns) => h("li", { class: "friend-row" },
+    h("div", { class: "friend-main" }, h("div", { class: "friend-name", text: f.name }), sub ? h("div", { class: "friend-sub", text: sub }) : null),
+    h("div", { class: "friend-acts" }, ...btns));
+  const btn = (text, onclick, cls = "") => h("button", { class: "btn small " + cls, type: "button", text, onclick });
+  const today = (r) => (r ? boardResult(r) + (r.score != null ? ` · SCORE ${r.score}` : "") : "NOT RACED YET");
+  // today's daily race, you and your friends, best score first
+  const field = [{ ...d.me, you: true }, ...d.friends].filter((f) => f.daily[0]);
+  field.sort((a, b) => (b.daily[0].score ?? -1) - (a.daily[0].score ?? -1));
+  const board = d.friends.length ? h("div", { class: "board-box" },
+    h("div", { class: "board-title", text: "TODAY'S DAILY RACE · YOU & FRIENDS" }),
+    field.length ? h("ol", { class: "board" }, ...field.map((f, i) => h("li", { class: f.you ? "me" : "" },
+      h("span", { class: "board-rank", text: String(i + 1) }), h("span", { class: "board-name", text: f.you ? `${f.name} (YOU)` : f.name }),
+      h("span", { class: "board-m", text: boardResult(f.daily[0]) }))))
+      : h("p", { class: "note", text: "Nobody's raced today's daily race yet. Be first!" })) : null;
+  box.append(...[
+    msg,
+    ...section(`RACE INVITES (${d.invites.length})`, d.invites.map((f) => row(f, "WANTS TO RACE YOU ONLINE · FREE TO JOIN",
+      btn("JOIN RACE", () => joinFriendRace(f), "good"), btn("NO THANKS", act("dismiss", f))))),
+    ...section(`INCOMING REQUESTS (${d.incoming.length})`, d.incoming.map((f) => row(f, "WANTS TO BE FRIENDS",
+      btn("ACCEPT", act("accept", f), "good"), btn("DECLINE", act("decline", f)), btn("BLOCK", sure(`Block ${f.name}? They won't be able to send you friend requests.`, "block", f))))),
+    board,
+    ...section(`FRIENDS (${d.friends.length})`, d.friends.map((f) => row(f, `STREAK ${f.streak} · TODAY: ${today(f.daily[0])}`,
+      btn("RACE", () => raceFriend(f), "good"), btn("REMOVE", sure(`Remove ${f.name} from your friends?`, "remove", f)), btn("BLOCK", sure(`Block ${f.name}? They stop being your friend and can't send you requests.`, "block", f))))),
+    d.friends.length || d.incoming.length ? null : h("p", { class: "note", text: "No friends yet. Send your code to someone, or add theirs below." }),
+    add,
+    mine,
+    ...section(`SENT REQUESTS (${d.outgoing.length})`, d.outgoing.map((f) => row(f, "WAITING FOR THEM", btn("CANCEL", act("cancel", f))))),
+    ...section(`BLOCKED (${d.blocked.length})`, d.blocked.map((f) => row(f, null, btn("UNBLOCK", act("unblock", f))))),
+  ].filter(Boolean));
 }
 
 // Unlimited races are numbered: RACE #1, RACE #2... (on the account when logged in, else this device)
@@ -3110,6 +3306,7 @@ async function runRace(token) {
     const stage = document.querySelector(".stage");
     const BOOST_MS = [2300, 2400, 2600, 2900, 3400, 4200]; // rarer answers get a longer run
     const runs = race.racers.map(() => null);
+    let lastKmh = 0; // the HUD's speed, for the first-person views' readouts
     // the round's biggest moment (the rarest answer, or the biggest payout in CRAZY MODE) gets the show once
     const topFx = effectTier(final[a].tier, race.crazy, final[a].top);
     const startRun = (i) => {
@@ -3133,8 +3330,9 @@ async function runRace(token) {
       if (!stage.classList.contains("launch")) stage.classList.add("launch", "launch-t" + topTier);
       // TACH DIVE: where the race header ends, so the in-car mirror sits under it
       if (runs[i].dived && "pov" in scene) {
-        const hb = document.querySelector("#s-race .race-top")?.getBoundingClientRect(), sb = stage.getBoundingClientRect();
-        scene.povTop = hb?.height && sb.height ? ((hb.bottom - sb.top) / sb.height) * scene.H : 0;
+        const hud = hudTop(stage), sbh = stage.getBoundingClientRect().height;
+        scene.povTop = sbh ? (hud.top / sbh) * scene.H : 0;
+        scene.povCard = hud.card;
       }
     };
     scene.onEvent = (type, card) => {
@@ -3157,6 +3355,8 @@ async function runRace(token) {
       skippedRun = true;
       diveShow?.povSkip();
       const now = performance.now();
+      // the distance jumps to its end, but the first-person view glides back out from where it is (no snap)
+      if (runs[a] && "pov" in scene && scene.pov > 0.02) runs[a].povOut = { t0: now, from: scene.pov };
       for (const R of runs) if (R) R.t0 = Math.min(R.t0, now - R.dur);
     };
     const onRunTap = (e) => { if (runs[a] && !e.target.closest?.("button, a, input")) skipRun(); };
@@ -3189,8 +3389,10 @@ async function runRace(token) {
           r.elBar.style.width = Math.min(100, (r.dist / race.track.length) * 100).toFixed(1) + "%";
           if (i !== a) continue;
           // TACH DIVE: the boost from the driver's seat, gliding back out at the end
-          if (R.dived && "pov" in scene) { scene.pov = scene.calm ? 0 : povAt(now - R.t0, R.dur); scene.povFx = R.tier; scene.povRacer = a; }
-          setText(r.elSpeed, (r.car.unlimited && !race.daily && !race.online ? "∞" : Math.round(40 + Math.min(4.5, b) * 85 * Math.min(r.power, 12))) + " KM/H");
+          const kmh = r.car.unlimited && !race.daily && !race.online ? Infinity : Math.round(40 + Math.min(4.5, b) * 85 * Math.min(r.power, 12));
+          if (i === a) lastKmh = kmh;
+          if (R.dived && "pov" in scene) { scene.pov = scene.calm ? 0 : R.povOut ? R.povOut.from * (1 - smoothstep((now - R.povOut.t0) / POV_GLIDE_MS)) : povView(now - R.t0, R.dur); scene.povFx = R.tier; scene.povRacer = a; scene.povKmh = kmh; } // the same number the HUD card shows
+          setText(r.elSpeed, (kmh === Infinity ? "∞" : kmh) + " KM/H");
           // climb through the gears; Fast Lane and up backfire on each shift (the full reveal shifts on its own beat)
           const gr = Math.min(R.gears - 1, Math.floor(e * R.gears));
           if (gr > R.gear && b > 0.3 && !R.show) {
@@ -3206,6 +3408,7 @@ async function runRace(token) {
           scene.kick = Math.max(scene.kick, Math.min(1.3, top * 0.45));
           scene.stretch = Math.max(scene.stretch, Math.min(2, top * 0.7));
         }
+        if (finished && runs[a]?.povOut && now - runs[a].povOut.t0 < POV_GLIDE_MS) finished = false; // let the view glide out
         if (finished) done();
         else requestAnimationFrame(step);
       };
@@ -3214,7 +3417,7 @@ async function runRace(token) {
     if (show) {
       // TACH DIVE: into the tach, the needle climbs to the rarity, its name stamps, and off you go
       scene.prepare?.(smashCards); // where the run will take you (WORLD TOUR's place, ON TOUR's city...)
-      diveShow ||= makeDive(stage, { scene: () => scene });
+      diveShow ||= makeDive(stage, { scene: () => scene, lite: () => !!(chaseScene.lite || chaseScene.trim) });
       const res = final[a], fx = topFx;
       const tachEl = document.querySelector("#answer-zone .rs-tach");
       const from = tachEl?.getBoundingClientRect(), sb = stage.getBoundingClientRect();
@@ -3232,7 +3435,7 @@ async function runRace(token) {
         onLaunch: () => {
           startRun(a); if (ghost) startRun(gi);
           // a themed mode with no camera of its own: its first-person view goes over the scene
-          if (race.themed && !("pov" in scene) && !scene.calm) diveShow.pov(race.themed, BOOST_MS[fx], fx, alive);
+          if (race.themed && !("pov" in scene) && !scene.calm) diveShow.pov(race.themed, BOOST_MS[fx], fx, alive, { kmh: () => lastKmh, car: race.racers[a].car });
         },
       });
       rigShow?.hide();
@@ -4353,7 +4556,7 @@ try { after = sessionStorage.getItem("vroom.after"); sessionStorage.removeItem("
 if (signInReturn?.[2] !== undefined) {
   try { signInError = decodeURIComponent(signInReturn[2]).slice(0, 120); } catch { signInError = "Sign-in didn't work. Try again."; }
   show("account");
-} else show(signInReturn && ["paywall", "account", "online"].includes(after) ? after : linkCode ? "online" : "title"); // a race link opens the join screen
+} else show(signInReturn && ["paywall", "account", "online", "friends"].includes(after) ? after : linkCode ? "online" : friendLink ? "friends" : "title"); // a race link opens the join screen, a friend link the friends screen
 // back from buying a premium car: confirm it with the server, then the account brings it to the garage
 const carSession = new URLSearchParams(location.search).get("car_session");
 const modeSession = new URLSearchParams(location.search).get("mode_session");

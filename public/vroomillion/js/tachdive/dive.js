@@ -2,8 +2,9 @@
 // rarity band (TURBO and VROOMILLION fake you out at FAST LANE first), the band's name stamps huge, and a
 // flash in its colour bursts you out into the boost. One canvas over the stage; main.js says when.
 // Timing lives in timing.js (tested); the look of each mode's gauge in skins.js.
-import { diveTimeline, needleAt, bandLabels, BAND_LO, BAND_W, povAt } from "./timing.js";
+import { diveTimeline, needleAt, bandLabels, BAND_LO, BAND_W, povView } from "./timing.js";
 import { skinFor } from "./skins.js";
+import { sampleFrame, povSlow } from "./cabin.js";
 
 export const TIER_HEX = ["#b9b2d6", "#c9c4d6", "#5dff8f", "#4fd1ff", "#ff4fd8", "#ffd23a"];
 const TITLE = "Bungee, 'Space Grotesk', system-ui, sans-serif";
@@ -140,8 +141,17 @@ function makeCracks(v) {
   return out;
 }
 
-// stageEl: the race stage. sfx: audio.sfx. scene: () => the race scene now (calm, lite).
-export function makeDive(stageEl, { scene = () => null } = {}) {
+// The race overlay's footprint on the stage, in CSS pixels: { top: where the header ends, card: is the question
+// card up (2P and online keep it up during the boost) }. First-person views keep their props out of both.
+export function hudTop(stageEl) {
+  const sb = stageEl.getBoundingClientRect(), hb = document.querySelector("#s-race .race-top")?.getBoundingClientRect();
+  const q = document.getElementById("q-card"), qs = q && getComputedStyle(q);
+  const card = !!q && q.getBoundingClientRect().height > 0 && qs.visibility !== "hidden" && +qs.opacity > 0.1 && qs.display !== "none";
+  return { top: hb?.height && sb.height ? Math.max(0, hb.bottom - sb.top) : 0, card };
+}
+
+// stageEl: the race stage. scene: () => the race scene now (calm, lite). lite: () => is this a slow device?
+export function makeDive(stageEl, { scene = () => null, lite = () => false } = {}) {
   const cv = document.createElement("canvas");
   cv.className = "td-layer";
   cv.setAttribute("aria-hidden", "true");
@@ -149,6 +159,7 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
   const g = cv.getContext("2d");
   let run = null; // the play in progress
   let povRun = null; // a themed mode's first-person view during the boost
+  let lastNow = 0, safeAt = 0, safeTop = 0, cardUp = false; // frame timing for the slow-device check; what the race overlay covers (see overlay)
   let raf = 0;
 
   function fit() {
@@ -157,6 +168,9 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { W: w, H: h };
   }
+  // What the race's own overlay covers at the top of the stage (CSS px): where the header ends, and whether the
+  // question card is up too (2P and online keep it up during the boost), so a view keeps its props clear of both.
+  function overlay() { return hudTop(stageEl); }
   function clear() { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); }
 
   function frame(now) {
@@ -166,12 +180,20 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
     const { W, H } = fit();
     clear();
     g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
-    // the themed first-person view, under the white-out
+    // the themed first-person view, under the white-out. It eases in and out (never a pop), watches its own frame
+    // time to drop the costly extras on a slow device, and keeps its props below the race header.
     if (P) {
       const e = now - P.t0;
+      if (lastNow) sampleFrame(now - lastNow);
       if (!P.alive() || e >= P.dur) povRun = null;
-      else { g.save(); g.globalAlpha = povAt(e, P.dur); P.sk.pov(g, W, H, e / 1000, P.fx); g.restore(); }
+      else {
+        if (now - safeAt > 400) { safeAt = now; ({ top: safeTop, card: cardUp } = overlay()); }
+        g.save(); g.globalAlpha = povView(e, P.dur);
+        P.sk.pov(g, W, H, e / 1000, P.fx, { lite: povSlow() || lite(), safeTop, card: cardUp, kmh: P.kmh, car: P.car });
+        g.restore();
+      }
     }
+    lastNow = P ? now : 0;
     if (R0) {
       const dt = Math.min(0.05, (now - R0.last) / 1000);
       R0.last = now; R0.dt = dt;
@@ -370,10 +392,10 @@ export function makeDive(stageEl, { scene = () => null } = {}) {
   }
 
   // A themed mode's first-person view for the boost (durMs), drawn by its skin, fading back out at the end.
-  function pov(skinId, durMs, fx, alive = () => true) {
+  function pov(skinId, durMs, fx, alive = () => true, extra = {}) {
     const sk = skinFor(skinId);
     if (!sk.pov) return;
-    povRun = { sk, t0: performance.now(), dur: durMs, fx: clamp(fx || 1, 1, 5), alive };
+    povRun = { sk, t0: performance.now(), dur: durMs, fx: clamp(fx || 1, 1, 5), alive, kmh: extra.kmh, car: extra.car };
     kickLoop();
   }
   // a tap skipped the boost: fade the view out now
