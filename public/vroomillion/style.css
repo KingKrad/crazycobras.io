@@ -816,6 +816,29 @@ ol.board li { display: flex; gap: 8px; font-size: 8px; padding: 4px 0; border-bo
 ol.board li.me { color: #7df9ff; }
 .board-rank { width: 2em; color: var(--dim); }
 .board-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* race score and the "how you stack up" curve (results screen) */
+.score-line { margin-top: 8px; font-size: 9px; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.curve-box { margin: 18px 0; text-align: center; }
+.curve-box .board-title { margin-bottom: 6px; }
+.curve-verdict { font-family: var(--font-title); font-size-adjust: 0.62; font-size: clamp(13px, 4vw, 20px); color: var(--green); text-shadow: 2px 2px 0 #000; margin: 4px 0 10px; }
+.curve-plot { position: relative; padding-top: 22px; }
+.curve-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.curve-all { fill: rgba(79, 209, 255, 0.16); }
+.curve-behind { fill: rgba(93, 255, 143, 0.38); }
+.curve-line { fill: none; stroke: var(--cyan); stroke-width: 2.5; stroke-linejoin: round; }
+.curve-axis-line { stroke: var(--line); stroke-width: 2; }
+.curve-mark { stroke: var(--pink); stroke-width: 2; stroke-dasharray: 4 3; }
+.curve-dot { fill: var(--yellow); stroke: #000; stroke-width: 2; }
+.curve-peer { fill: var(--cyan); stroke: #000; stroke-width: 1.5; }
+.curve-you { position: absolute; top: 0; transform: translateX(-50%); background: var(--pink); color: #000; font-size: 8px; line-height: 1; padding: 4px 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.curve-you.at-l { transform: translateX(-8px); }
+.curve-you.at-r { transform: translateX(calc(-100% + 8px)); }
+.curve-axis { position: relative; height: 14px; margin-top: 4px; font-size: 7px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.curve-axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.curve-axis span.at-l { transform: none; margin-left: -2px; }
+.curve-axis span.at-r { transform: translateX(-100%); margin-left: 2px; }
+.curve-box .note { margin: 6px 0 0; }
+.curve-box .curve-small { margin-top: 2px; font-size: 7px; }
 .nick-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
 .nick-form input { font: inherit; font-size: 10px; padding: 8px; background: #0b0620; color: #fff; border: 2px solid #3b2d70; }
 .note.good { color: var(--green); }

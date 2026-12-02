@@ -2,7 +2,7 @@ import { handleCheckout, handleVerify, handleMe } from "./vroomillion.js";
 import { handleCheck } from "./check.js";
 import { handleAdmin, handleRaceStart, handleOfferEvent } from "./admin.js";
 import { handleSeen } from "./seen.js";
-import { handleDailyScore, handleDailyBoard, handleNickname } from "./daily.js";
+import { handleDailyScore, handleDailyBoard, handleDailyCurve, handleNickname } from "./daily.js";
 import { handleDeviceSave } from "./device.js";
 import { handleProgress } from "./progress.js";
 import { handleCarCheckout, handleCarVerify } from "./premium.js";
@@ -27,6 +27,7 @@ const ROUTES = {
   "/api/vroomillion/seen": handleSeen,
   "/api/vroomillion/daily": handleDailyScore,
   "/api/vroomillion/daily-board": handleDailyBoard,
+  "/api/vroomillion/daily-curve": handleDailyCurve,
   "/api/vroomillion/nickname": handleNickname,
   "/api/vroomillion/device-save": handleDeviceSave,
   "/api/vroomillion/progress": handleProgress,

@@ -23,6 +23,8 @@ import { ChaseScene, setFestive } from "./chase.js";
 import { shareCard, saveShareCard, drawShareCard } from "./share.js";
 import { prefetchDeep, deepAnswers } from "./deep.js";
 import { CHANGELOG } from "./changelog.js";
+import { raceScore, SCORE_MAX } from "./score.js";
+import { curvePanel, curveNote } from "./curve.js";
 import { applySeason, toggleXmasLook, xmasLookLabel, xmasLookOn } from "./theme.js";
 import { Places, PLACE_OF } from "./places.js";
 import { WorldScene, loadMap } from "./world.js";
@@ -2145,20 +2147,56 @@ async function drawBoard(el, n) {
     : `${body.players} PLAYER${body.players === 1 ? "" : "S"} TODAY` + (account ? "" : " · LOG IN TO GET ON THE BOARD") }));
 }
 
+// After a daily race: send the score once (logged in). The board and the curve both wait on this; it
+// gives back the server's answer (the counted result, the day) or null (a guest, or offline).
+function submitDaily(n, racer) {
+  racer.posted ||= (async () => {
+    if (!account) return null;
+    try {
+      const { res, body } = await api("daily", { method: "POST", body: JSON.stringify({ race: n, prompts: racer.result.prompts, ms: racer.result.ms, finished: racer.result.finished, metres: racer.result.dist, tiers: racer.tiers.slice(0, racer.result.prompts) }) });
+      if (res.ok && Number.isInteger(body.streak)) { account.streak = body.streak; account.streakDay = body.day; }
+      return res.ok ? body : null;
+    } catch { return null; /* offline: just show the board */ }
+  })();
+  return racer.posted;
+}
+
 // After a daily race: send the score (logged in), then show the board.
 function dailyBoardSlot(n, racer) {
   const el = h("div", { class: "board-box" }, h("p", { class: "note", text: "Loading the leaderboard…" }));
+  submitDaily(n, racer).then(() => drawBoard(el, n));
+  return el;
+}
+
+// "HOW YOU STACK UP", above the answers on every results screen. The field is everyone who ran the same
+// race: only the daily race has one (everyone gets the same prompts, at x1). Anything else draws its
+// prompts fresh for each player, so there's nobody to compare with and the panel says so.
+function curveSlot(racer) {
+  const TITLE = "HOW YOU STACK UP";
+  if (!race.solo) return curveNote(TITLE, null, "A 1V1 HAS ONE RIVAL, NOT A CURVE. THE DAILY RACE HAS EVERYONE.");
+  if (!race.daily) return curveNote(TITLE, null, "NO ONE ELSE RAN THESE PROMPTS. THE DAILY RACE IS THE SAME FOR EVERYONE: FINISH IT TO SEE WHERE YOU STAND.");
+  const n = race.daily;
+  const el = curveNote(`${TITLE} · DAILY RACE ${n}`, null, "Loading the curve…");
   (async () => {
-    if (account) {
-      try {
-        const { res, body } = await api("daily", { method: "POST", body: JSON.stringify({ race: n, prompts: racer.result.prompts, ms: racer.result.ms, finished: racer.result.finished, metres: racer.result.dist, tiers: racer.tiers.slice(0, racer.result.prompts) }) });
-        if (res.ok && Number.isInteger(body.streak)) { account.streak = body.streak; account.streakDay = body.day; }
-      } catch { /* offline: just show the board */ }
-    }
-    drawBoard(el, n);
+    const posted = await submitDaily(n, racer);
+    const run = raceScore(racer.result);
+    let body;
+    try {
+      const got = await api(`daily-curve?race=${n}` + (posted?.day ? `&day=${posted.day}` : ""));
+      if (!got.res.ok) throw new Error("bad");
+      body = got.body;
+    } catch { el.replaceWith(curveNote(`${TITLE} · DAILY RACE ${n}`, null, "THE CURVE WORKS ON THE VROOMILLION WEBSITE.")); return; }
+    // logged in: the result the server counted (your first run today) is the one that sits on the curve
+    const counted = Number.isFinite(body.me?.score) ? body.me.score : null;
+    const mine = counted ?? run;
+    if (mine == null || !body.counts) { el.replaceWith(curveNote(`${TITLE} · DAILY RACE ${n}`, null, "NO CURVE FOR THIS RACE.")); return; }
+    el.replaceWith(curvePanel({ title: `${TITLE} · DAILY RACE ${n}`, counts: body.counts, mine, includesMe: counted != null, thisRun: run }));
   })();
   return el;
 }
+
+// A racer's score out of 1,000, next to (never instead of) the distance
+const scoreLine = (r) => { const sc = raceScore(r.result); return sc == null ? null : h("div", { class: "score-line", text: `SCORE ${sc.toLocaleString("en-US")} / ${SCORE_MAX.toLocaleString("en-US")}` }); };
 
 function renderBoardScreen() {
   const root = $("board-lists");
@@ -4128,7 +4166,8 @@ function finish(token) {
         spriteCanvas(r.car, 4),
         h("div", { class: "hud-name", text: r.name }),
         h("div", { class: "dist", text: r.result.finished ? `${r.result.prompts} PROMPT${r.result.prompts > 1 ? "S" : ""}` : race.solo || r.ms >= RACE_SECONDS * 1000 ? "DNF" : `${Math.round(race.track.length - r.dist).toLocaleString("en-US")} M SHORT` }),
-        h("div", { class: "note", text: r.result.finished ? `FINISHED IN ${clockText(r.result.ms)}` + (race.track.name ? ` · ${race.track.name}` : "") : `${resultText(r.result).replace(/^DNF · /, "")}` })))),
+        h("div", { class: "note", text: r.result.finished ? `FINISHED IN ${clockText(r.result.ms)}` + (race.track.name ? ` · ${race.track.name}` : "") : `${resultText(r.result).replace(/^DNF · /, "")}` }),
+        scoreLine(r)))),
     keepRacingCard(pay.total + streakBonus),
     trackCard ? trackResult(trackCard) : null,
     race.themed === "xmas" && !sleighNow && !save.owned.includes(SLEIGH.id) && modeOpen("xmas") ? h("div", { class: "payout xm-progress" },
@@ -4148,6 +4187,7 @@ function finish(token) {
     FREE_PLAY || unlimitedNow() || keepRacingShown() ? null : h("div", { class: "daily-next" },
       h("div", { text: dailyLeft(save, dday()) > 0 ? "TODAY'S DAILY RACE IS STILL WAITING" : `NEW DAILY RACE IN ${timeLeft()}` }),
       h("button", { class: "btn big unlock-cta", type: "button", text: "GO UNLIMITED — $5", onclick: () => { audio.sfx.click(); openPaywall("used"); } })),
+    curveSlot(a),
     h("div", { class: "log" },
       // a row per prompt either player answered (in a 1v1 one may have needed more prompts than the other)
       ...race.questions.slice(0, Math.max(...race.racers.map((r) => r.log.length))).map((qq, i) => rarityPeek(h("div", { class: "log-row" },

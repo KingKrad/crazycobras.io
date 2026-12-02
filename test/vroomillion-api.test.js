@@ -544,6 +544,67 @@ test("scores sent before the finish line rank after every new result, furthest f
   assert.equal(board.me.rank, 3);
 });
 
+test("the curve's field: every counted score in one race, no names, your own result marked, old scores left out", async () => {
+  const a = await signup("a@example.com"), b = await signup("b@example.com"), c = await signup("c@example.com"), d = await signup("d@example.com");
+  const send = (ck, body) => worker.fetch(post("daily", body, { cookie: ck }), env());
+  const curve = async (q = "race=1", headers = {}) => (await worker.fetch(get("daily-curve?" + q, headers), env())).json();
+  const six = { race: 1, prompts: 6, ms: 102000, finished: true, metres: 2440, tiers: [3, 3, 3, 3, 3, 2] };
+  // nobody yet
+  assert.deepEqual(await curve(), { day: new Date().toISOString().slice(0, 10), race: 1, players: 0, counts: {}, me: null });
+  const first = await (await send(a.cookie, six)).json();
+  assert.equal(first.score, 861, "the score comes back with the rank");
+  await send(b.cookie, six); // the same result: a tie
+  await send(c.cookie, { race: 1, prompts: 12, ms: 170000, finished: false, metres: 1700, tiers: [3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0] });
+  await send(d.cookie, { ...six, race: 2 }); // another race: its own field
+  let field = await curve("race=1", { cookie: a.cookie });
+  assert.deepEqual(field.counts, { 861: 2, 354: 1 });
+  assert.equal(field.players, 3);
+  assert.deepEqual([field.me.score, field.me.prompts, field.me.finished], [861, 6, true], "your own counted result");
+  assert.ok(!JSON.stringify(field).match(/@|RACER|nickname|user/i), "scores only: no names, no ids");
+  assert.deepEqual((await curve("race=2")).counts, { 861: 1 });
+  assert.equal((await curve("race=1")).me, null, "a guest has no result of their own");
+
+  // a player who repeats the race: the first result counts, once, and that's the one marked
+  const again = await (await send(a.cookie, { ...six, prompts: 3, tiers: [5, 5, 5], metres: 3000 })).json();
+  assert.equal(again.score, 861);
+  field = await curve("race=1", { cookie: a.cookie });
+  assert.equal(field.players, 3);
+  assert.equal(field.me.score, 861);
+
+  // scores from before the finish line have no SCORE and aren't counted; a row saved before the score column
+  // existed gets its score when the field is next read
+  const day = new Date().toISOString().slice(0, 10);
+  const e = await signup("e@example.com"), f = await signup("f@example.com");
+  db.sql.prepare("INSERT INTO daily_scores (day, race, user_id, metres, at) VALUES (?, 1, ?, 11879, 1)").run(day, userId("e@example.com"));
+  db.sql.prepare("INSERT INTO daily_scores (day, race, user_id, metres, at, prompts, ms, finished, rank_key) VALUES (?, 1, ?, 2400, 2, 5, 60000, 1, 5060000)").run(day, userId("f@example.com"));
+  field = await curve("race=1", { cookie: e.cookie });
+  assert.equal(field.players, 4, "the old distance-only score isn't counted");
+  assert.equal(field.counts[875 + 17], 1, "5 prompts in 1:00: 500 + 200 + 175 + 16.7 = 892");
+  assert.equal(field.me, null, "and has no result of its own to mark");
+  assert.equal(db.sql.prepare("SELECT score FROM daily_scores WHERE user_id = ?").get(userId("f@example.com")).score, 892, "filled in once");
+
+  // the leaderboard carries each score too (null for the old kind)
+  const board = await (await worker.fetch(get("daily-board?race=1", { cookie: a.cookie }), env())).json();
+  assert.ok(board.top.some((t) => t.score === 861) && board.top.some((t) => t.score === null));
+  void f;
+});
+
+test("the curve's field: another day is another race, and bad questions get the plain answer", async () => {
+  const a = await signup("a@example.com");
+  await worker.fetch(post("daily", { race: 1, prompts: 6, ms: 102000, finished: true, metres: 2440, tiers: [3, 3, 3, 3, 3, 2] }, { cookie: a.cookie }), env());
+  const today = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const curve = async (q) => (await worker.fetch(get("daily-curve?" + q), env())).json();
+  assert.equal((await curve("race=1&day=" + yesterday)).players, 0, "yesterday's field is its own");
+  assert.equal((await curve("race=1&day=" + yesterday)).day, yesterday);
+  assert.equal((await curve("race=1&day=1999-01-01")).day, today, "a day too far back means today");
+  assert.equal((await curve("race=1&day=2999-01-01")).day, today, "and so does one in the future");
+  assert.equal((await curve("race=1&day=nope")).day, today);
+  assert.equal((await curve("race=9")).players, 1, "an unknown race is race 1, like the leaderboard");
+  assert.equal((await worker.fetch(post("daily-curve", {}), env())).status, 405);
+  assert.deepEqual((await (await worker.fetch(get("daily-curve?race=1"), { ...env(), DB: undefined })).json()).counts, {}, "no database: an empty field");
+});
+
 test("daily scores refuse impossible results, the old kind of score, guests and other sites", async () => {
   const { cookie } = await signup();
   const send = (body, h = {}) => worker.fetch(post("daily", body, { cookie, ...h }), env());

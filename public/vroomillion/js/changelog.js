@@ -3,6 +3,15 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-02a",
+    date: "Dec 2, 2026",
+    title: "SCORE & THE CURVE",
+    items: [
+      "Every race now gets a SCORE out of 1,000, the same on every track, next to the metres you drove.",
+      "After a daily race, a curve shows how you did against everyone who ran the same race: BETTER THAN X% OF PLAYERS.",
+    ],
+  },
+  {
     id: "2026-12-01c",
     date: "Dec 1, 2026",
     title: "TACH DIVE",
