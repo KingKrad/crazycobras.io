@@ -16,7 +16,7 @@
 // Tokens are random per player and only their hashes are stored; rooms expire after two hours.
 import { json, currentUser, ensureSchema, readForm, siteOrigin, clientIp, underLimit, isAdmin, hasUnlimited } from "./accounts.js";
 
-const ROOM_TTL = 2 * 3600 * 1000;
+export const ROOM_TTL = 2 * 3600 * 1000;
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no I, L, O, 0, 1
 const DECKS = new Set(["classic", "car", "hard"]);
 const START_DELAY = 5000; // ms between START and GO, so both phones count down together
@@ -64,7 +64,7 @@ export async function ensureOnlineSchema(db) {
 const secondToSay = (r, rows) => !!r.key && r.tier > 0 && rows.some((o) => o.seat !== r.seat && o.round === r.round && o.key === r.key && o.tier > 0 && o.rowid < r.rowid);
 
 // which seat a token belongs to in a room (or -1)
-async function seatOf(room, token) {
+export async function seatOf(room, token) {
   if (typeof token !== "string" || !/^[a-f0-9]{32}$/.test(token)) return -1;
   const h = await sha(token);
   return h === room.host_hash ? 0 : h === room.guest_hash ? 1 : -1;

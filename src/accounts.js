@@ -404,6 +404,7 @@ export async function handleDeleteAccount(request, env) {
   try { await env.DB.prepare("DELETE FROM daily_scores WHERE user_id = ?").bind(user.id).run(); } catch { /* no scores table yet */ }
   // and every friendship and friend request, both ways
   try { await env.DB.prepare("DELETE FROM friend_links WHERE user_id = ? OR other_id = ?").bind(user.id, user.id).run(); } catch { /* no friends table yet */ }
+  try { await env.DB.prepare("DELETE FROM friend_invites WHERE from_id = ? OR to_id = ?").bind(user.id, user.id).run(); } catch { /* no invites table yet */ }
   await env.DB.batch([
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM users WHERE id = ?").bind(user.id),

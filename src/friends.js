@@ -8,12 +8,18 @@
 //     remove { code }      an existing friend (both sides)
 //     block | unblock { code }    a blocked player can't send you requests, and stops being your friend
 //     new-code             a fresh friend code; the old one (and links with it) stop working
+//     invite { code, room, token }   ask a friend to join an ONLINE 1V1 race you host (token: your host token)
+//     dismiss { code }     turn down a friend's race invite
+//     uninvite { room }    the host left that race: its invites go
+//     counts               -> { requests, invites }: what's waiting, for the dot on the ME tab
+// A race invite lasts as long as its room is waiting for a second player (rooms end after two hours).
 // Privacy: a player is never found by email or by name, only by the code they chose to share. Friends see
 // each other's leaderboard name, streak and today's daily results: never an email or an account id. A
 // blocked player isn't told: their requests look sent, but go nowhere.
 import { json, currentUser, ensureSchema, readForm, siteOrigin, clientIp, underLimit } from "./accounts.js";
 import { ensureDailySchema, defaultName, utcDay, DAILY_LENGTH } from "./daily.js";
 import { scoreOfResult } from "../public/vroomillion/js/score.js";
+import { ensureOnlineSchema, seatOf, ROOM_TTL } from "./online.js";
 
 export const MAX_FRIENDS = 100;
 export const MAX_OUTGOING = 25; // requests waiting on other players
@@ -40,13 +46,21 @@ export async function ensureFriendsSchema(db) {
     user_id TEXT NOT NULL, other_id TEXT NOT NULL, status TEXT NOT NULL, at INTEGER NOT NULL,
     PRIMARY KEY (user_id, other_id))`).run();
   await db.prepare("CREATE INDEX IF NOT EXISTS friend_links_other ON friend_links (other_id, status)").run();
+  // race invites: one at a time from each friend to each friend (a new one replaces the old)
+  await db.prepare(`CREATE TABLE IF NOT EXISTS friend_invites (
+    from_id TEXT NOT NULL, to_id TEXT NOT NULL, room TEXT NOT NULL, at INTEGER NOT NULL,
+    PRIMARY KEY (from_id, to_id))`).run();
+  await db.prepare("CREATE INDEX IF NOT EXISTS friend_invites_to ON friend_invites (to_id)").run();
   try { await db.prepare("ALTER TABLE users ADD COLUMN friend_code TEXT").run(); } catch { /* already there */ }
   await db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS users_friend_code ON users (friend_code)").run();
   friendsReady.add(db);
 }
 
 // everything about a player's friendships, for deleting an account
-export const deleteFriendLinks = (db, userId) => db.prepare("DELETE FROM friend_links WHERE user_id = ? OR other_id = ?").bind(userId, userId);
+export const deleteFriendLinks = (db, userId) => [
+  db.prepare("DELETE FROM friend_links WHERE user_id = ? OR other_id = ?").bind(userId, userId),
+  db.prepare("DELETE FROM friend_invites WHERE from_id = ? OR to_id = ?").bind(userId, userId),
+];
 
 // the player's code, made the first time it's needed (a clash with someone else's just tries again)
 async function codeOf(db, user) {
@@ -84,6 +98,12 @@ async function listFor(db, user) {
       daily.set(s.user_id + ":" + s.race, { ...res, score: scoreOfResult(res, DAILY_LENGTH) });
     }
   }
+  // race invites from friends whose race is still waiting for a second player
+  const invites = (await db.prepare(`SELECT i.room, i.at, u.id, u.nickname, u.friend_code FROM friend_invites i
+    JOIN users u ON u.id = i.from_id
+    JOIN friend_links l ON l.user_id = i.to_id AND l.other_id = i.from_id AND l.status = 'friends'
+    JOIN online_rooms r ON r.code = i.room AND r.status = 'waiting' AND r.guest_hash IS NULL AND r.created > ?
+    WHERE i.to_id = ? ORDER BY i.at DESC`).bind(Date.now() - ROOM_TTL, user.id).all()).results || [];
   // a friend's code comes back so the game can name them in remove/block; it's the code they share anyway
   const person = (r) => ({ code: r.friend_code, name: r.nickname || defaultName(r.id) });
   const withDaily = (id) => ({ daily: [daily.get(id + ":1") || null, daily.get(id + ":2") || null] });
@@ -93,6 +113,7 @@ async function listFor(db, user) {
     incoming: rows.filter((r) => r.status === "pending" && r.other_id === user.id).map((r) => ({ ...person(r), at: r.at })),
     outgoing: rows.filter((r) => r.status === "pending" && r.user_id === user.id).map((r) => ({ ...person(r), at: r.at })),
     blocked: rows.filter((r) => r.status === "blocked" && r.user_id === user.id).map((r) => ({ ...person(r) })),
+    invites: invites.map((r) => ({ ...person(r), room: r.room, at: r.at })),
     me: { name: user.nickname || defaultName(user.id), streak: streakOf(user, today), ...withDaily(user.id) },
   };
 }
@@ -108,6 +129,7 @@ export async function handleFriends(request, env) {
   const action = String(body.action || "");
   await ensureSchema(env.DB);
   await ensureFriendsSchema(env.DB);
+  await ensureOnlineSchema(env.DB);
   const db = env.DB;
   const now = Date.now();
   const reply = async (extra = {}) => {
@@ -115,6 +137,20 @@ export async function handleFriends(request, env) {
     return json({ code, link: linkFor(code), ...(await listFor(db, user)), ...extra });
   };
   if (action === "list") return reply();
+  if (action === "uninvite") {
+    // the host left their race: take back every invite to it
+    const roomCode = String(body.room || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    await db.prepare("DELETE FROM friend_invites WHERE from_id = ? AND room = ?").bind(user.id, roomCode).run();
+    return json({ ok: true });
+  }
+  if (action === "counts") {
+    const n = async (q) => (await db.prepare(q).bind(user.id).first()).n;
+    const invites = (await db.prepare(`SELECT COUNT(*) AS n FROM friend_invites i
+      JOIN friend_links l ON l.user_id = i.to_id AND l.other_id = i.from_id AND l.status = 'friends'
+      JOIN online_rooms r ON r.code = i.room AND r.status = 'waiting' AND r.guest_hash IS NULL AND r.created > ?
+      WHERE i.to_id = ?`).bind(now - ROOM_TTL, user.id).first()).n;
+    return json({ requests: await n("SELECT COUNT(*) AS n FROM friend_links WHERE other_id = ? AND status = 'pending'"), invites });
+  }
 
   if (action === "new-code") {
     if (!(await underLimit(env, "friend-code", user.id, 5, 3600))) return json({ error: "You've made a lot of new codes. Try again later." }, 429);
@@ -123,7 +159,7 @@ export async function handleFriends(request, env) {
     return reply({ message: "New code ready. Your old code and link don't work any more." });
   }
 
-  if (!["add", "accept", "decline", "cancel", "remove", "block", "unblock"].includes(action)) return json({ error: "Unknown action." }, 400);
+  if (!["add", "accept", "decline", "cancel", "remove", "block", "unblock", "invite", "dismiss"].includes(action)) return json({ error: "Unknown action." }, 400);
   const code = cleanFriendCode(body.code);
   if (!code) return json({ error: action === "add" ? "A friend code is 8 letters and numbers, like ABCD-2345." : "Bad request." }, 400);
   // looking codes up is what someone guessing codes would do, so it's counted per account and per IP
@@ -145,6 +181,7 @@ export async function handleFriends(request, env) {
   const unlink = () => db.batch([
     db.prepare("DELETE FROM friend_links WHERE user_id = ? AND other_id = ? AND status IN ('friends', 'pending')").bind(user.id, other.id),
     db.prepare("DELETE FROM friend_links WHERE user_id = ? AND other_id = ? AND status IN ('friends', 'pending')").bind(other.id, user.id),
+    db.prepare("DELETE FROM friend_invites WHERE (from_id = ? AND to_id = ?) OR (from_id = ? AND to_id = ?)").bind(user.id, other.id, other.id, user.id),
   ]);
   const name = other.nickname || defaultName(other.id);
 
@@ -167,6 +204,22 @@ export async function handleFriends(request, env) {
     if ((await count("SELECT COUNT(*) AS n FROM friend_links WHERE other_id = ? AND status = 'pending'", other.id)) >= MAX_INCOMING) return reply({ message: sent });
     await db.prepare("INSERT INTO friend_links (user_id, other_id, status, at) VALUES (?, ?, 'pending', ?)").bind(user.id, other.id, now).run();
     return reply({ message: sent });
+  }
+  if (action === "invite") {
+    if (mine?.status !== "friends" || theirs?.status !== "friends") return json({ error: `You can only invite friends to race.` }, 403);
+    if (!(await underLimit(env, "friend-invite", user.id, 30, 3600))) return json({ error: "That's a lot of invites. Try again later." }, 429);
+    // only the host of a race that's still waiting can invite someone to it
+    const roomCode = String(body.room || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    const room = roomCode ? await db.prepare("SELECT * FROM online_rooms WHERE code = ? AND created > ?").bind(roomCode, now - ROOM_TTL).first() : null;
+    if (!room || (await seatOf(room, body.token)) !== 0) return json({ error: "That race has ended. Make a new one." }, 404);
+    if (room.status !== "waiting" || room.guest_hash) return json({ error: "Someone already joined that race." }, 409);
+    await db.prepare("INSERT INTO friend_invites (from_id, to_id, room, at) VALUES (?, ?, ?, ?) ON CONFLICT (from_id, to_id) DO UPDATE SET room = excluded.room, at = excluded.at")
+      .bind(user.id, other.id, roomCode, now).run();
+    return json({ ok: true, message: `Invite sent to ${name}. The race starts when they join.` });
+  }
+  if (action === "dismiss") {
+    await db.prepare("DELETE FROM friend_invites WHERE from_id = ? AND to_id = ?").bind(other.id, user.id).run();
+    return reply();
   }
   if (action === "accept") {
     if (theirs?.status !== "pending") return json({ error: "That request isn't there any more." }, 404);

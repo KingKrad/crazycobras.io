@@ -9,8 +9,8 @@ export const CHANGELOG = [
     items: [
       "Add friends! Every account has a friend code: send it, or the link, to anyone you want to race with.",
       "See your friends' streaks and how they did in today's daily race, ranked against you.",
+      "Tap RACE next to a friend to invite them to an online 1v1 race. They join free from their FRIENDS screen.",
       "Only people you give your code to can find you. You can remove or block anyone, or make a new code.",
-      "Find it on the ME tab, or from the RANKS screen.",
     ],
   },
   {

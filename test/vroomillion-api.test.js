@@ -1233,3 +1233,41 @@ test("friends: deleting an account takes its friendships with it", async () => {
   assert.equal(db.sql.prepare("SELECT COUNT(*) AS n FROM friend_links").get().n, 0);
   assert.equal((await call(b, { action: "list" })).friends.length, 0);
 });
+
+test("friends: race invites go only to friends, only for your own waiting race", async () => {
+  const a = await signup("ann@example.com"), b = await signup("bob@example.com"), c = await signup("cat@example.com");
+  const call = async (who, body) => { const res = await worker.fetch(post("friends", body, { cookie: who.cookie }), env()); return { status: res.status, body: await res.json() }; };
+  const online = async (who, body) => (await worker.fetch(post("online", body, who ? { cookie: who.cookie } : {}), env())).json();
+  const ca = (await call(a, { action: "list" })).body.code, cb = (await call(b, { action: "list" })).body.code, cc = (await call(c, { action: "list" })).body.code;
+  const room = await online(a, { action: "create", deck: "classic", name: "ANN", car: "rustbucket", power: 1, prompts: [] });
+  assert.equal((await call(a, { action: "invite", code: cb, room: room.code, token: room.token })).status, 403, "not friends yet");
+  await call(a, { action: "add", code: cb });
+  await call(b, { action: "accept", code: ca });
+  assert.equal((await call(a, { action: "invite", code: cb, room: room.code, token: "0".repeat(32) })).status, 404, "needs the host's token");
+  const cRoom = await online(c, { action: "create", deck: "classic", name: "CAT", car: "rustbucket", power: 1, prompts: [] });
+  assert.equal((await call(a, { action: "invite", code: cb, room: cRoom.code, token: room.token })).status, 404, "not someone else's race");
+  assert.equal((await call(a, { action: "invite", code: cb, room: room.code, token: room.token })).status, 200);
+
+  assert.deepEqual((await call(b, { action: "counts" })).body, { requests: 0, invites: 1 });
+  const inv = (await call(b, { action: "list" })).body.invites;
+  assert.equal(inv.length, 1);
+  assert.equal(inv[0].room, room.code);
+  assert.equal(inv[0].code, ca);
+  assert.ok(!JSON.stringify(inv).includes(room.token), "never the host's token");
+  assert.equal((await call(c, { action: "list" })).body.invites.length, 0, "only to that friend");
+
+  // once someone joins, the invite is gone
+  await online(null, { action: "join", code: room.code, name: "BOB", car: "rustbucket", power: 1 });
+  assert.equal((await call(b, { action: "list" })).body.invites.length, 0);
+
+  // dismissing, and removing a friend, clear invites
+  const room2 = await online(a, { action: "create", deck: "classic", name: "ANN", car: "rustbucket", power: 1, prompts: [] });
+  await call(a, { action: "invite", code: cb, room: room2.code, token: room2.token });
+  assert.equal((await call(b, { action: "dismiss", code: ca })).body.invites.length, 0);
+  await call(a, { action: "invite", code: cb, room: room2.code, token: room2.token });
+  await call(a, { action: "uninvite", room: room2.code });
+  assert.equal((await call(b, { action: "list" })).body.invites.length, 0, "the host left");
+  await call(a, { action: "invite", code: cb, room: room2.code, token: room2.token });
+  await call(b, { action: "remove", code: ca });
+  assert.equal(db.sql.prepare("SELECT COUNT(*) AS n FROM friend_invites").get().n, 0);
+});

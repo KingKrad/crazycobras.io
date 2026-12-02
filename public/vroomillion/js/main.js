@@ -741,6 +741,7 @@ async function refreshAccount() {
   if (current === "account") renderAccount();
   if (current === "online" && !online) renderOnline();
   if (current === "friends") renderFriends();
+  pingFriends();
 }
 
 // Shows a recovery code once, with a copy button. onDone runs after "I'VE SAVED IT".
@@ -926,6 +927,8 @@ async function logOut() {
   accountSeen = null;
   progressFor = null;
   friendsData = null;
+  friendCounts = { requests: 0, invites: 0 };
+  showFriendDot();
   show("title");
 }
 
@@ -1123,12 +1126,16 @@ function onlineLobby(box) {
   const status = h("p", { class: "note", role: "status", "aria-live": "polite", text: "Connecting…" });
   const players = h("div", { class: "online-players" });
   const actions = h("div", { class: "admin-actions row" });
-  const leave = h("button", { class: "link", type: "button", text: "Leave this race", onclick: () => { stopPoll(); online = null; renderOnline(); } });
+  const leave = h("button", { class: "link", type: "button", text: "Leave this race", onclick: () => {
+    stopPoll(); online = null;
+    if (me.invited) api("friends", { method: "POST", body: JSON.stringify({ action: "uninvite", room: me.code }) }).catch(() => {}); // the friend's invite goes too
+    renderOnline();
+  } });
   if (me.host) {
     const link = inviteLink(me.code);
     const msg = h("span", { class: "note" });
     box.append(h("div", { class: "online-card" },
-      h("div", { class: "step-label", text: "SEND THIS TO YOUR FRIEND" }),
+      h("div", { class: "step-label", text: me.invited ? `INVITE SENT TO ${me.invited} · OR SEND THIS TO ANYONE` : "SEND THIS TO YOUR FRIEND" }),
       h("div", { class: "race-code", text: me.code }),
       h("div", { class: "note invite-link", text: link }),
       h("div", { class: "admin-actions row" },
@@ -2276,6 +2283,63 @@ async function friendsAction(body) {
   } catch (e) { friendsMsg = { text: e.network ? "Friends work on the VROOMILLION website." : e.message, bad: true }; }
   drawFriends();
 }
+// RACE a friend: make an ONLINE 1V1 race (Unlimited, like any online race) and send them an invite; it shows
+// on their FRIENDS screen until they join, and the lobby waits for them as usual.
+const onlineMyName = () => (account?.nickname && !/^RACER /.test(account.nickname) ? account.nickname : (save.onlineName || ""));
+async function raceFriend(f) {
+  audio.sfx.click();
+  if (!unlimitedNow()) { openPaywall("mode"); return; }
+  friendsMsg = { text: `Making a race for you and ${f.name}…`, bad: false };
+  drawFriends();
+  try {
+    await questionsLoaded;
+    const deck = ["classic", "car", "hard"].includes(save.onlineDeck) ? save.onlineDeck : "classic";
+    const car = tuned(carById(save.car));
+    const out = await onlineCall({ action: "create", deck, name: onlineMyName() || "HOST", car: car.id, power: fairCar(car).power, prompts: [], crazy: !!save.crazy, equalCars: !!save.equalCars });
+    const room = { code: out.code, token: out.token, seat: 0, host: true, invited: f.name };
+    await friendsCall({ action: "invite", code: f.code, room: out.code, token: out.token });
+    online = room;
+    show("online");
+  } catch (e) { friendsMsg = { text: e.network ? "Online races work on the VROOMILLION website." : e.message, bad: true }; drawFriends(); }
+}
+async function joinFriendRace(inv) {
+  audio.sfx.click();
+  friendsMsg = { text: "Joining…", bad: false };
+  drawFriends();
+  try {
+    const car = tuned(carById(save.car));
+    const out = await onlineCall({ action: "join", code: inv.room, name: onlineMyName() || "RACER", car: car.id, power: fairCar(car).power, seen: seenList() });
+    online = { code: inv.room, token: out.token, seat: 1, host: false };
+    friendsCall({ action: "dismiss", code: inv.code }).catch(() => {});
+    show("online");
+  } catch (e) {
+    friendsMsg = { text: e.network ? "Online races work on the VROOMILLION website." : e.message, bad: true };
+    friendsCall({ action: "list" }).then((d) => { friendsData = d; drawFriends(); }).catch(() => drawFriends());
+  }
+}
+// what's waiting (friend requests, race invites): a dot on the ME tab and the FRIENDS button, checked now
+// and then while the game is open, and a quick note when a friend asks you to race
+let friendCounts = { requests: 0, invites: 0 };
+function showFriendDot() {
+  const n = friendCounts.requests + friendCounts.invites;
+  document.querySelector('#tabbar .tab[data-tab="account"]')?.classList.toggle("dot", n > 0);
+  const b = $("me-friends");
+  if (b) b.textContent = n ? `FRIENDS (${n})` : "FRIENDS";
+}
+async function pingFriends() {
+  if (!account?.email || document.hidden || ["race", "results"].includes(current)) return;
+  try {
+    const { res, body } = await api("friends", { method: "POST", body: JSON.stringify({ action: "counts" }) });
+    if (!res.ok) return;
+    const more = body.invites > friendCounts.invites;
+    friendCounts = { requests: Number(body.requests) || 0, invites: Number(body.invites) || 0 };
+    showFriendDot();
+    if (more && current !== "online") { overlay("A FRIEND WANTS TO RACE! SEE FRIENDS", "small"); setTimeout(() => overlay(""), 2600); }
+    if (more && current === "friends") renderFriends();
+  } catch { /* offline */ }
+}
+setInterval(pingFriends, 30000);
+
 function renderFriends() {
   const box = $("friends-box");
   if (!account) {
@@ -2293,7 +2357,7 @@ function renderFriends() {
   if (!friendsData) { box.textContent = ""; box.append(h("p", { class: "note", text: "Loading…" })); }
   else drawFriends();
   const asked = account.email;
-  friendsCall({ action: "list" }).then((d) => { if (account?.email !== asked) return; friendsData = d; drawFriends(); })
+  friendsCall({ action: "list" }).then((d) => { if (account?.email !== asked) return; friendsData = d; friendCounts = { requests: d.incoming.length, invites: d.invites.length }; showFriendDot(); drawFriends(); })
     .catch((e) => { friendsMsg = { text: e.network ? "Friends work on the VROOMILLION website." : e.message, bad: true }; drawFriends(); });
 }
 function drawFriends() {
@@ -2344,11 +2408,13 @@ function drawFriends() {
       : h("p", { class: "note", text: "Nobody's raced today's daily race yet. Be first!" })) : null;
   box.append(...[
     msg,
+    ...section(`RACE INVITES (${d.invites.length})`, d.invites.map((f) => row(f, "WANTS TO RACE YOU ONLINE · FREE TO JOIN",
+      btn("JOIN RACE", () => joinFriendRace(f), "good"), btn("NO THANKS", act("dismiss", f))))),
     ...section(`INCOMING REQUESTS (${d.incoming.length})`, d.incoming.map((f) => row(f, "WANTS TO BE FRIENDS",
       btn("ACCEPT", act("accept", f), "good"), btn("DECLINE", act("decline", f)), btn("BLOCK", sure(`Block ${f.name}? They won't be able to send you friend requests.`, "block", f))))),
     board,
     ...section(`FRIENDS (${d.friends.length})`, d.friends.map((f) => row(f, `STREAK ${f.streak} · TODAY: ${today(f.daily[0])}`,
-      btn("REMOVE", sure(`Remove ${f.name} from your friends?`, "remove", f)), btn("BLOCK", sure(`Block ${f.name}? They stop being your friend and can't send you requests.`, "block", f))))),
+      btn("RACE", () => raceFriend(f), "good"), btn("REMOVE", sure(`Remove ${f.name} from your friends?`, "remove", f)), btn("BLOCK", sure(`Block ${f.name}? They stop being your friend and can't send you requests.`, "block", f))))),
     d.friends.length || d.incoming.length ? null : h("p", { class: "note", text: "No friends yet. Send your code to someone, or add theirs below." }),
     add,
     mine,
