@@ -5,6 +5,7 @@ import { ensureDailySchema, utcDay, cleanNickname } from "./daily.js";
 import { parseCars } from "./premium.js";
 import { ensureStatsSchema } from "./stats.js";
 import { cleanAnswer } from "./check.js";
+import { ensureFriendsSchema, deleteFriendLinks } from "./friends.js";
 
 const KINDS = new Set(["solo-classic", "solo-car", "solo-hard", "versus"]);
 // the buying funnel: the offer card after the free race was shown, the paywall was opened, checkout was started
@@ -138,6 +139,7 @@ export async function handleAdmin(request, env) {
   await ensureSchema(env.DB);
   await ensureDailySchema(env.DB);
   await ensureStatsSchema(env.DB);
+  await ensureFriendsSchema(env.DB);
   const db = env.DB;
   const one = (q, ...args) => db.prepare(q).bind(...args).first();
   const all = async (q, ...args) => (await db.prepare(q).bind(...args).all()).results || [];
@@ -367,6 +369,7 @@ export async function handleAdmin(request, env) {
     await db.batch([
       db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(player.id),
       db.prepare("DELETE FROM daily_scores WHERE user_id = ?").bind(player.id),
+      deleteFriendLinks(db, player.id),
       db.prepare("UPDATE reports SET user_id = NULL WHERE user_id = ?").bind(player.id),
       db.prepare("DELETE FROM users WHERE id = ?").bind(player.id),
     ]);

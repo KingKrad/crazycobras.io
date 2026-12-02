@@ -740,6 +740,7 @@ async function refreshAccount() {
   if (current === "paywall") renderPaywall();
   if (current === "account") renderAccount();
   if (current === "online" && !online) renderOnline();
+  if (current === "friends") renderFriends();
 }
 
 // Shows a recovery code once, with a copy button. onDone runs after "I'VE SAVED IT".
@@ -924,6 +925,7 @@ async function logOut() {
   account = null;
   accountSeen = null;
   progressFor = null;
+  friendsData = null;
   show("title");
 }
 
@@ -1885,6 +1887,7 @@ function show(name) {
   if (name !== "passport") closeStamp();
   if (name === "board") renderBoardScreen();
   if (name === "online") renderOnline();
+  if (name === "friends") renderFriends();
   for (const t of THEMED_IDS) if (name === THEMED[t].screen) renderModeLobby(t);
   if (name === "modes") renderModes();
   if (name === "archive") renderArchive();
@@ -1896,7 +1899,7 @@ function show(name) {
   if (name === "account") { renderMe(); renderMeNews(true); }
   // the tab bar lights up the section you're in
   const TAB_OF = { title: "title", modes: "modes", leagues: "modes", versus: "modes", online: "modes", worldtour: "modes", boxoffice: "modes", ontour: "modes", stadium: "modes", christmas: "modes", archive: "modes", quests: "quests",
-    garage: "garage", board: "board", passport: "board", account: "account", how: "account", updates: "account", admin: "account", paywall: "account" };
+    garage: "garage", board: "board", passport: "board", account: "account", friends: "account", how: "account", updates: "account", admin: "account", paywall: "account" };
   for (const b of document.querySelectorAll("#tabbar .tab")) b.classList.toggle("on", b.dataset.tab === TAB_OF[name]);
   if (name === "title" || name === "leagues") versusDeck = null; // the plain 2P screen next time
   window.scrollTo({ top: 0 });
@@ -2239,6 +2242,119 @@ function nicknameForm() {
     } catch { msg.textContent = "Names work on the VROOMILLION website."; }
   });
   return form;
+}
+
+// ---------- FRIENDS (src/friends.js): add each other by friend code, see each other's daily race ----------
+// A friend link (vroomillion.com/vroomillion/?friend=CODE) opens this screen with the code filled in. The code
+// is kept for this tab until it's used, so it survives signing up or logging in on the way.
+const FRIEND_CODE_RE = /^[A-HJKMNP-Z2-9]{8}$/;
+let friendLink = "";
+{
+  const q = new URLSearchParams(location.search);
+  const raw = (q.get("friend") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (q.has("friend")) { q.delete("friend"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); }
+  try { friendLink = FRIEND_CODE_RE.test(raw) ? raw : sessionStorage.getItem("vroom.friend") || ""; if (FRIEND_CODE_RE.test(raw)) sessionStorage.setItem("vroom.friend", raw); } catch { friendLink = FRIEND_CODE_RE.test(raw) ? raw : ""; }
+}
+const useFriendLink = () => { friendLink = ""; try { sessionStorage.removeItem("vroom.friend"); } catch {} };
+const showCode = (c) => (c ? c.slice(0, 4) + "-" + c.slice(4) : "");
+let friendsData = null, friendsFor = null; // the list, and whose it is (a log-out or another account drops it)
+let friendsMsg = { text: "", bad: false };
+async function friendsCall(body) {
+  const { res, body: out } = await api("friends", { method: "POST", body: JSON.stringify(body) });
+  if (!res.ok) throw new Error(out.error || "Something went wrong. Try again.");
+  return out;
+}
+async function friendsAction(body) {
+  friendsMsg = { text: "Working…", bad: false };
+  drawFriends();
+  const asked = account?.email;
+  try {
+    const d = await friendsCall(body);
+    if (account?.email !== asked) return;
+    friendsData = d;
+    friendsMsg = { text: d.message || "", bad: false };
+  } catch (e) { friendsMsg = { text: e.network ? "Friends work on the VROOMILLION website." : e.message, bad: true }; }
+  drawFriends();
+}
+function renderFriends() {
+  const box = $("friends-box");
+  if (!account) {
+    box.textContent = "";
+    if (!accountTab) accountTab = "signup";
+    box.append(h("p", { class: "note", text: friendLink ? `Make a free account (or log in) to add your friend. Their code ${showCode(friendLink)} is saved for you.` : "Friends are on your account. Make a free one, or log in." }),
+      h("div", { class: "acct-tabs", role: "tablist" },
+        ...[["signup", "I'M NEW: SIGN UP"], ["login", "I HAVE AN ACCOUNT"]].map(([id, label]) => h("button", { class: "acct-tab" + (accountTab === id ? " on" : ""), type: "button", role: "tab", "aria-selected": String(accountTab === id), text: label,
+          onclick: () => { audio.sfx.click(); accountTab = id; renderFriends(); } }))),
+      authForm(accountTab, () => { try { localStorage.setItem("vroom.hadAccount", "1"); } catch {} accountTab = null; renderFriends(); }));
+    return;
+  }
+  friendsMsg = { text: "", bad: false };
+  if (friendsFor !== account.email) { friendsData = null; friendsFor = account.email; }
+  if (!friendsData) { box.textContent = ""; box.append(h("p", { class: "note", text: "Loading…" })); }
+  else drawFriends();
+  const asked = account.email;
+  friendsCall({ action: "list" }).then((d) => { if (account?.email !== asked) return; friendsData = d; drawFriends(); })
+    .catch((e) => { friendsMsg = { text: e.network ? "Friends work on the VROOMILLION website." : e.message, bad: true }; drawFriends(); });
+}
+function drawFriends() {
+  const box = $("friends-box");
+  if (current !== "friends" || !account) return;
+  box.textContent = "";
+  const msg = h("p", { class: "pay-msg" + (friendsMsg.bad ? " bad" : ""), role: "status", "aria-live": "polite", text: friendsMsg.text });
+  const d = friendsData;
+  if (!d) { box.append(msg); return; }
+  const act = (action, f) => () => { audio.sfx.click(); friendsAction({ action, code: f.code }); };
+  const sure = (text, action, f) => () => { audio.sfx.click(); if (confirm(text)) friendsAction({ action, code: f.code }); };
+  // your code, to send to friends
+  const shareText = `Add me as a friend in VROOMILLION! My code is ${showCode(d.code)}`;
+  const mine = h("div", { class: "online-card" },
+    h("div", { class: "step-label", text: "YOUR FRIEND CODE" }),
+    h("div", { class: "friend-code", text: showCode(d.code) }),
+    h("p", { class: "note", text: "Send it (or the link) to friends. Only people you give it to can find you: never by email or name." }),
+    h("div", { class: "row friend-btns" },
+      h("button", { class: "btn small", type: "button", text: "COPY LINK", onclick: async () => { audio.sfx.click(); try { await navigator.clipboard.writeText(d.link); friendsMsg = { text: "Link copied!", bad: false }; } catch { friendsMsg = { text: d.link, bad: false }; } drawFriends(); } }),
+      navigator.share ? h("button", { class: "btn small", type: "button", text: "SHARE", onclick: () => { audio.sfx.click(); navigator.share({ text: shareText, url: d.link }).catch(() => {}); } }) : null,
+      h("button", { class: "btn small", type: "button", text: "NEW CODE", onclick: () => { audio.sfx.click(); if (confirm("Make a new friend code? Your old code and link stop working. Friends you already have stay.")) friendsAction({ action: "new-code" }); } })));
+  // add a friend
+  const input = h("input", { type: "text", maxlength: "9", value: showCode(friendLink), placeholder: "ABCD-2345", "aria-label": "Friend code", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", class: "code-in" });
+  const add = h("form", { class: "online-card" }, h("div", { class: "step-label", text: "ADD A FRIEND" }), input,
+    h("button", { class: "btn big", type: "submit", text: "SEND FRIEND REQUEST" }));
+  add.addEventListener("submit", (e) => {
+    e.preventDefault();
+    audio.sfx.click();
+    const code = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!FRIEND_CODE_RE.test(code)) { friendsMsg = { text: "A friend code is 8 letters and numbers, like ABCD-2345.", bad: true }; drawFriends(); return; }
+    useFriendLink();
+    friendsAction({ action: "add", code });
+  });
+  const section = (label, items) => (items.length ? [h("div", { class: "step-label friends-label", text: label }), h("ul", { class: "friends-list" }, ...items)] : []);
+  const row = (f, sub, ...btns) => h("li", { class: "friend-row" },
+    h("div", { class: "friend-main" }, h("div", { class: "friend-name", text: f.name }), sub ? h("div", { class: "friend-sub", text: sub }) : null),
+    h("div", { class: "friend-acts" }, ...btns));
+  const btn = (text, onclick, cls = "") => h("button", { class: "btn small " + cls, type: "button", text, onclick });
+  const today = (r) => (r ? boardResult(r) + (r.score != null ? ` · SCORE ${r.score}` : "") : "NOT RACED YET");
+  // today's daily race, you and your friends, best score first
+  const field = [{ ...d.me, you: true }, ...d.friends].filter((f) => f.daily[0]);
+  field.sort((a, b) => (b.daily[0].score ?? -1) - (a.daily[0].score ?? -1));
+  const board = d.friends.length ? h("div", { class: "board-box" },
+    h("div", { class: "board-title", text: "TODAY'S DAILY RACE · YOU & FRIENDS" }),
+    field.length ? h("ol", { class: "board" }, ...field.map((f, i) => h("li", { class: f.you ? "me" : "" },
+      h("span", { class: "board-rank", text: String(i + 1) }), h("span", { class: "board-name", text: f.you ? `${f.name} (YOU)` : f.name }),
+      h("span", { class: "board-m", text: boardResult(f.daily[0]) }))))
+      : h("p", { class: "note", text: "Nobody's raced today's daily race yet. Be first!" })) : null;
+  box.append(...[
+    msg,
+    ...section(`INCOMING REQUESTS (${d.incoming.length})`, d.incoming.map((f) => row(f, "WANTS TO BE FRIENDS",
+      btn("ACCEPT", act("accept", f), "good"), btn("DECLINE", act("decline", f)), btn("BLOCK", sure(`Block ${f.name}? They won't be able to send you friend requests.`, "block", f))))),
+    board,
+    ...section(`FRIENDS (${d.friends.length})`, d.friends.map((f) => row(f, `STREAK ${f.streak} · TODAY: ${today(f.daily[0])}`,
+      btn("REMOVE", sure(`Remove ${f.name} from your friends?`, "remove", f)), btn("BLOCK", sure(`Block ${f.name}? They stop being your friend and can't send you requests.`, "block", f))))),
+    d.friends.length || d.incoming.length ? null : h("p", { class: "note", text: "No friends yet. Send your code to someone, or add theirs below." }),
+    add,
+    mine,
+    ...section(`SENT REQUESTS (${d.outgoing.length})`, d.outgoing.map((f) => row(f, "WAITING FOR THEM", btn("CANCEL", act("cancel", f))))),
+    ...section(`BLOCKED (${d.blocked.length})`, d.blocked.map((f) => row(f, null, btn("UNBLOCK", act("unblock", f))))),
+  ].filter(Boolean));
 }
 
 // Unlimited races are numbered: RACE #1, RACE #2... (on the account when logged in, else this device)
@@ -4367,7 +4483,7 @@ try { after = sessionStorage.getItem("vroom.after"); sessionStorage.removeItem("
 if (signInReturn?.[2] !== undefined) {
   try { signInError = decodeURIComponent(signInReturn[2]).slice(0, 120); } catch { signInError = "Sign-in didn't work. Try again."; }
   show("account");
-} else show(signInReturn && ["paywall", "account", "online"].includes(after) ? after : linkCode ? "online" : "title"); // a race link opens the join screen
+} else show(signInReturn && ["paywall", "account", "online", "friends"].includes(after) ? after : linkCode ? "online" : friendLink ? "friends" : "title"); // a race link opens the join screen, a friend link the friends screen
 // back from buying a premium car: confirm it with the server, then the account brings it to the garage
 const carSession = new URLSearchParams(location.search).get("car_session");
 const modeSession = new URLSearchParams(location.search).get("mode_session");

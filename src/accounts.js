@@ -402,6 +402,8 @@ export async function handleDeleteAccount(request, env) {
   } else if (!sameString(await hashPassword(password, unb64(user.pw_salt), user.pw_iter), user.pw_hash)) return json({ error: "Wrong password." }, 401);
   // their leaderboard scores go too (the table exists once a daily score has been sent)
   try { await env.DB.prepare("DELETE FROM daily_scores WHERE user_id = ?").bind(user.id).run(); } catch { /* no scores table yet */ }
+  // and every friendship and friend request, both ways
+  try { await env.DB.prepare("DELETE FROM friend_links WHERE user_id = ? OR other_id = ?").bind(user.id, user.id).run(); } catch { /* no friends table yet */ }
   await env.DB.batch([
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM users WHERE id = ?").bind(user.id),

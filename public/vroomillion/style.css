@@ -2114,3 +2114,17 @@ body.kb #s-race .ring span.race-clock { font-size: 8px; }
 .td-layer.on { display: block; }
 .mini-tach { display: inline-block; width: 30px; height: 30px; margin-left: 6px; vertical-align: middle; }
 .mini-tach canvas { display: block; width: 100%; height: 100%; }
+
+/* friends */
+.friends-box { display: grid; gap: 12px; margin: 10px 0; min-width: 0; }
+.friend-code { font-size: 20px; letter-spacing: 0.25em; text-align: center; color: var(--yellow); user-select: all; }
+.friend-btns { flex-wrap: wrap; gap: 8px; justify-content: center; }
+.friends-label { margin-top: 4px; }
+ul.friends-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.friend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #120a2a; border: 2px solid #2d2156; padding: 8px 10px; min-width: 0; }
+.friend-main { flex: 1 1 160px; min-width: 0; }
+.friend-name { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.friend-sub { font-size: 7px; color: var(--dim); margin-top: 4px; line-height: 1.6; }
+.friend-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.friend-acts .btn.small { width: auto; min-height: 32px; font-size: 7px; }
+.friend-acts .btn.small.good { background: #1f5a3a; }

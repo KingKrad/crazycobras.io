@@ -1151,3 +1151,85 @@ test("THE CROWD: a prompt's top answers as a share of its plays, once it's been 
   const none = await (await worker.fetch(get("crowd?prompt=" + encodeURIComponent(q) + "&answer=jabuticaba"), env())).json();
   assert.equal(none.mine, 0);
 });
+
+// ---------- friends ----------
+
+test("friends: add by code, accept, see each other, remove", async () => {
+  const a = await signup("ann@example.com"), b = await signup("bob@example.com");
+  const call = async (who, body) => { const res = await worker.fetch(post("friends", body, { cookie: who.cookie }), env()); return { status: res.status, body: await res.json() }; };
+  assert.equal((await worker.fetch(post("friends", { action: "list" }), env())).status, 401, "logged in only");
+  assert.equal((await worker.fetch(post("friends", { action: "list" }, { cookie: a.cookie, origin: "https://evil.test" }), env())).status, 403, "other sites can't call it");
+  const la = (await call(a, { action: "list" })).body, lb = (await call(b, { action: "list" })).body;
+  assert.match(la.code, /^[A-HJKMNP-Z2-9]{8}$/);
+  assert.equal(la.link, "https://vroomillion.com/vroomillion/?friend=" + la.code);
+  assert.equal((await call(a, { action: "list" })).body.code, la.code, "the code stays the same");
+  assert.equal((await call(a, { action: "add", code: la.code })).status, 400, "not yourself");
+  assert.equal((await call(a, { action: "add", code: "ZZZZZZZZ" })).status, 404);
+  assert.equal((await call(a, { action: "add", code: "nope" })).status, 400);
+
+  const sent = await call(a, { action: "add", code: lb.code.slice(0, 4).toLowerCase() + "-" + lb.code.slice(4) });
+  assert.equal(sent.status, 200, "dashes and lower case are fine");
+  assert.equal(sent.body.outgoing.length, 1);
+  const inbox = (await call(b, { action: "list" })).body;
+  assert.equal(inbox.incoming.length, 1);
+  assert.equal(inbox.incoming[0].code, la.code);
+  assert.ok(!JSON.stringify(inbox).includes("ann@example.com"), "never an email");
+  assert.ok(!JSON.stringify(inbox).includes(userId("ann@example.com")), "never an account id");
+
+  const yes = await call(b, { action: "accept", code: la.code });
+  assert.equal(yes.body.friends.length, 1);
+  assert.deepEqual(yes.body.friends[0].daily, [null, null]);
+  assert.equal((await call(a, { action: "list" })).body.friends[0].code, lb.code);
+
+  // a friend's daily race shows up for the other
+  db.sql.prepare("INSERT INTO daily_scores (day, race, user_id, metres, at, prompts, ms, finished, rank_key) VALUES (?, 1, ?, 2400, 1, 9, 120000, 1, 1)")
+    .run(new Date().toISOString().slice(0, 10), userId("bob@example.com"));
+  const seen = (await call(a, { action: "list" })).body.friends[0].daily[0];
+  assert.equal(seen.finished, true);
+  assert.equal(seen.prompts, 9);
+  assert.ok(seen.score > 0);
+  await call(b, { action: "remove", code: la.code });
+  assert.equal((await call(a, { action: "list" })).body.friends.length, 0, "removed on both sides");
+});
+
+test("friends: asking someone who asked you makes you friends; a link works as the code", async () => {
+  const a = await signup("ann@example.com"), b = await signup("bob@example.com");
+  const call = async (who, body) => (await (await worker.fetch(post("friends", body, { cookie: who.cookie }), env())).json());
+  const ca = (await call(a, { action: "list" })).code, cb = (await call(b, { action: "list" })).code;
+  await call(a, { action: "add", code: cb });
+  const both = await call(b, { action: "add", code: "https://vroomillion.com/vroomillion/?friend=" + ca });
+  assert.equal(both.friends.length, 1);
+  assert.equal(both.incoming.length, 0);
+});
+
+test("friends: blocking stops requests without telling, and a new code retires the old one", async () => {
+  const a = await signup("ann@example.com"), b = await signup("bob@example.com");
+  const call = async (who, body) => { const res = await worker.fetch(post("friends", body, { cookie: who.cookie }), env()); return { status: res.status, body: await res.json() }; };
+  const ca = (await call(a, { action: "list" })).body.code, cb = (await call(b, { action: "list" })).body.code;
+  await call(b, { action: "add", code: ca });
+  const blocked = await call(a, { action: "block", code: cb });
+  assert.equal(blocked.body.incoming.length, 0);
+  assert.equal(blocked.body.blocked.length, 1);
+  const again = await call(b, { action: "add", code: ca });
+  assert.equal(again.status, 200, "looks sent");
+  assert.equal((await call(a, { action: "list" })).body.incoming.length, 0, "but goes nowhere");
+  assert.equal((await call(a, { action: "add", code: cb })).status, 409, "unblock first");
+  await call(a, { action: "unblock", code: cb });
+  assert.equal((await call(a, { action: "list" })).body.blocked.length, 0);
+
+  const fresh = (await call(a, { action: "new-code" })).body.code;
+  assert.notEqual(fresh, ca);
+  assert.equal((await call(b, { action: "add", code: ca })).status, 404, "the old code is gone");
+  assert.equal((await call(b, { action: "add", code: fresh })).status, 200);
+});
+
+test("friends: deleting an account takes its friendships with it", async () => {
+  const a = await signup("ann@example.com"), b = await signup("bob@example.com");
+  const call = async (who, body) => (await (await worker.fetch(post("friends", body, { cookie: who.cookie }), env())).json());
+  const cb = (await call(b, { action: "list" })).code;
+  await call(a, { action: "add", code: cb });
+  await call(b, { action: "accept", code: (await call(a, { action: "list" })).code });
+  assert.equal((await worker.fetch(post("delete-account", { password: "hunter2hunter2" }, { cookie: a.cookie }), env())).status, 200);
+  assert.equal(db.sql.prepare("SELECT COUNT(*) AS n FROM friend_links").get().n, 0);
+  assert.equal((await call(b, { action: "list" })).friends.length, 0);
+});

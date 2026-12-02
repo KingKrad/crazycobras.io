@@ -3,6 +3,17 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-02c",
+    date: "Dec 2, 2026",
+    title: "FRIENDS",
+    items: [
+      "Add friends! Every account has a friend code: send it, or the link, to anyone you want to race with.",
+      "See your friends' streaks and how they did in today's daily race, ranked against you.",
+      "Only people you give your code to can find you. You can remove or block anyone, or make a new code.",
+      "Find it on the ME tab, or from the RANKS screen.",
+    ],
+  },
+  {
     id: "2026-12-02b",
     date: "Dec 2, 2026",
     title: "A BETTER VIEW FROM THE SEAT",
