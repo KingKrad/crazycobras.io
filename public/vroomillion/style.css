@@ -2128,3 +2128,32 @@ ul.friends-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6
 .friend-acts { display: flex; gap: 6px; flex-wrap: wrap; }
 .friend-acts .btn.small { width: auto; min-height: 32px; font-size: 7px; }
 .friend-acts .btn.small.good { background: #1f5a3a; }
+
+/* ---------- QUESTION MODES on the GAME MODES screen: GEARHEAD and HARD MODE side by side, WORD PLAY under them ---------- */
+.mc-heading { margin: 8px 0 -2px; }
+.mc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 340px) { .mc-pair { grid-template-columns: 1fr; } }
+.mc-pair .mode-card .mc-view { height: 88px; }
+.mc-pair .mc-body { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px; }
+.mc-pair .mc-name { font-size: clamp(15px, 4.6vw, 20px); }
+.mc-pair .mc-line { font-size: 11px; min-height: 3.9em; }
+.mc-pair .mc-tag { grid-row: auto; grid-column: 1; text-align: center; font-size: clamp(10px, 3vw, 12px); }
+.mode-card.mc-car { border-color: #ffb02e; box-shadow: 0 0 0 3px #000, 0 0 20px rgba(255, 176, 46, 0.3); }
+.mode-card.mc-hard { border-color: #ff3b5c; box-shadow: 0 0 0 3px #000, 0 0 20px rgba(255, 59, 92, 0.3); }
+.mode-card.mc-car .mc-tag { border-color: #ffb02e; color: #ffb02e; }
+.mode-card.mc-hard .mc-tag { border-color: #ff3b5c; color: #ff3b5c; }
+/* GEARHEAD: a rev counter and racing stripes. HARD MODE: hazard stripes and a red warning light */
+.mc-view.v-car { background: radial-gradient(circle 34px at 50% 50%, #0b0618 0 58%, #ffb02e 60% 76%, #0b0618 78% 94%, transparent 96%), repeating-linear-gradient(115deg, #ff7a1a 0 8px, #2a1206 8px 22px); }
+.mc-view.v-hard { background: radial-gradient(circle 30px at 50% 50%, #ff3b5c 0 40%, #4a0a16 42% 94%, transparent 96%), repeating-linear-gradient(135deg, #1a0a10 0 12px, #7a1428 12px 24px); }
+/* locked: the picture and words are dimmed behind a lock, but the unlock button stays bright */
+.mode-card.locked { border-style: dashed; }
+.mode-card.locked .mc-view { position: relative; }
+.mode-card.locked .mc-view::after { content: ""; position: absolute; inset: 0; background: rgba(20, 16, 32, 0.68); }
+.mode-card.locked .mc-name, .mode-card.locked .mc-line { opacity: 0.6; }
+.mode-card.locked .mc-tag { border-color: #ffd23a; color: #0b0618; background: #ffd23a; opacity: 1; }
+.mc-lock { position: relative; z-index: 1; display: grid; place-items: center; height: 100%; font-size: 34px; text-shadow: 0 2px 0 #000, 0 0 12px #000; }
+.mode.locked { opacity: 0.6; border-style: dashed; }
+.mode.locked .mode-lock { opacity: 1; color: var(--yellow); }
+body[data-theme="words"] #q-card { border-color: #ff4fd8; box-shadow: 0 0 0 3px #0b0618, 0 0 18px rgba(255, 79, 216, 0.45); }
+body[data-theme="words"] #q-card .q-kicker { color: #ffd23a; }
+body[data-theme="words"] #btn-go, body[data-theme="words"] #btn-next { background: #ff4fd8; border-color: #ffe6fb; }

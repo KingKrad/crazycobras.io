@@ -147,7 +147,7 @@ export class SideScene {
     const r = this.racers[i];
     if (!r) return;
     if (!tier || !r.pending) { r.stalled = 1.2; this.puffAt(r, 8, "#c9c4d6"); this.onStall?.(r); return; }
-    const to = r.wx + STEP[tier];
+    const to = r.wx + this.stepFor(tier, r);
     r.leg = { ...r.pending, from: r.wx, to, t: 0, secs: Math.max(1, secs) };
     r.pending = null;
     this.stops.push({ wx: to, city: r.leg.city, tier, i, label: r.leg.label, arrived: false });
@@ -155,6 +155,8 @@ export class SideScene {
     this.puffAt(r, 6 + tier * 3, tier >= 4 ? "#ffd23a" : "#ffffff");
     this.onLaunch?.(r, tier);
   }
+  // how far a trip of this rarity goes (a theme can stretch it, e.g. to make room for a long word)
+  stepFor(tier) { return STEP[tier]; }
   backfire(i) { const r = this.racers[i]; if (r) this.puffAt(r, 4, "#ff9a1f"); }
   arrive() {}
   rare(tier) { this.flash = 0.3 + tier * 0.07; this.flashColor = TIER_COL[tier] || "#fff"; }

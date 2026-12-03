@@ -6,7 +6,7 @@ import {
   DESTINATIONS, destinationFor, TRACKS, TRACK_LENGTH, DAILY_LENGTH, racePower, tracksFor, raceResult, compareResults, medalFor, resultText,
   TIERS, ROUNDS, classRank, blockedBy, carReach, tunedCar, normalize, buildIndex, judge, metresFor, applyFenderBender, rankedLists, onlineTier, racesToAfford,
   scaleTrack, legCap, lengthFactor, classMidPower, roundMetres, MAX_LEG, MAX_PROMPTS, xpForLevel, raceTrackFor,
-  payout, soloPayout, dayKey, msUntilTomorrow, canRace, markDaily, dailyLeft, nextDaily, DAILY_RACES,
+  payout, soloPayout, dayKey, msUntilTomorrow, canRace, markDaily, dailyLeft, nextDaily, DAILY_RACES, deckLocked, deckNeedsClaim, LOCKED_DECKS,
 } from "../public/vroomillion/js/logic.js";
 
 const fruit = buildIndex(QUESTIONS.find((q) => q.q === "Name a fruit"));
@@ -153,6 +153,29 @@ test("one daily race for everyone, Unlimited for everything else, everything dur
   assert.ok(canRace({ unlimited: true }, today, { mode: "versus", deck: "hard" }, false), "unlimited");
   assert.ok(canRace({}, today, solo, true), "free play");
   assert.equal(msUntilTomorrow(new Date(2026, 10, 17, 23, 0, 0)), 60 * 60 * 1000);
+});
+
+test("GEARHEAD and HARD MODE are locked for free players in every form; paid players and free play get them", () => {
+  const today = "2026-12-03", free = {}, paid = { unlimited: true };
+  assert.deepEqual(LOCKED_DECKS, ["car", "hard"]);
+  for (const deck of LOCKED_DECKS) {
+    assert.ok(deckLocked(free, deck, false), deck + " is locked");
+    for (const mode of ["solo", "versus"]) assert.ok(!canRace(free, today, { mode, deck }, false), `${mode} ${deck} can't start`);
+    // not even as "the daily race": a daily kind that names a locked deck is refused too
+    assert.ok(!canRace(free, today, { daily: 1, deck }, false), "daily + " + deck);
+    assert.ok(!deckLocked(paid, deck, false) && canRace(paid, today, { mode: "solo", deck }, false), deck + " opens with Unlimited");
+    assert.ok(!deckLocked(free, deck, true) && canRace(free, today, { mode: "solo", deck }, true), deck + " opens in free play");
+  }
+  // CLASSIC isn't a locked deck, and the daily race is still free
+  assert.ok(!deckLocked(free, "classic", false) && canRace(free, today, { daily: 1 }, false));
+});
+
+test("WORD PLAY needs a claim from a free player (its one free race), and is plain Unlimited for a paid one", () => {
+  const today = "2026-12-03";
+  assert.ok(deckNeedsClaim({}, "words", false), "free: goes through the claim");
+  assert.ok(!canRace({}, today, { mode: "solo", deck: "words" }, false), "no plain start without the claim");
+  assert.ok(!deckNeedsClaim({ unlimited: true }, "words", false) && canRace({ unlimited: true }, today, { mode: "solo", deck: "words" }, false));
+  assert.ok(!deckNeedsClaim({}, "classic", false) && !deckNeedsClaim({}, "car", false), "only WORD PLAY has the one free race");
 });
 
 test("solo prize money grows with the car class and niche answers", () => {

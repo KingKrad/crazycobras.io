@@ -173,6 +173,9 @@ export const isAdmin = (u, env) => !!u && String(env?.ADMIN_EMAILS || "").split(
 // cars only an admin can give (public/vroomillion/js/cars.js GIFT_CARS), kept on the account as a JSON list
 // themed game modes ($5 each, one-time; src/modes.js), kept on the account as a JSON list
 export const GAME_MODE_IDS = ["geo", "film", "music", "sport"];
+// modes with a free trial race (src/trial.js): the $5 ones above, plus WORD PLAY, which is part of Unlimited
+// but gives every free player exactly one race to try (it can't be bought on its own, so it isn't in GAME_MODE_IDS)
+export const TRIAL_IDS = [...GAME_MODE_IDS, "words"];
 export function parseModes(text) {
   try { const l = JSON.parse(text || "[]"); return Array.isArray(l) ? l.filter((m) => GAME_MODE_IDS.includes(m)) : []; } catch { return []; }
 }
@@ -191,7 +194,7 @@ export const publicUser = (u, env) => ({
   uncapped: u.uncapped === 1, // an admin let this account race its gift cars at full power on tracks
   cars: parseCars(u.cars), // premium cars bought on this account
   modes: parseModes(u.modes), // themed game modes bought on this account (admins get every one)
-  trials: (() => { try { const l = JSON.parse(u.trials || "[]"); return Array.isArray(l) ? l.filter((m) => GAME_MODE_IDS.includes(m)) : []; } catch { return []; } })(), // free trial races used
+  trials: (() => { try { const l = JSON.parse(u.trials || "[]"); return Array.isArray(l) ? l.filter((m) => TRIAL_IDS.includes(m)) : []; } catch { return []; } })(), // free trial races used (incl. WORD PLAY's one)
   freeResetAt: u.free_reset_at || 0,
   unlResetAt: u.unl_reset_at || 0,
   // leaderboard name (never the email) and daily-race streak, counted only while it's still alive

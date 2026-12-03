@@ -232,9 +232,20 @@ export const DAILY_RACES = 1;
 export const dailyDone = (save, today) => (save.daily?.day === today && save.daily.done && typeof save.daily.done === "object" ? save.daily.done : {});
 export const dailyLeft = (save, today) => Math.max(0, DAILY_RACES - Object.keys(dailyDone(save, today)).length);
 export const nextDaily = (save, today) => [1, 2].filter((n) => n <= DAILY_RACES).find((n) => !(n in dailyDone(save, today))) || 0;
+// DECKS (the question modes): GEARHEAD ("car") and HARD MODE ("hard") are Unlimited-only, and a free player never
+// gets even one race in them (no free trial, unlike WORD PLAY and the themed modes). WORD PLAY ("words") gives
+// a free player exactly ONE race, claimed on the server before it starts (src/trial.js); everything after that
+// is Unlimited. Kept here, not in the screens, so no button, saved setting or replay can skip it.
+export const LOCKED_DECKS = ["car", "hard"];
+export const TRIAL_DECKS = ["words"];
+export const deckLocked = (save, deck, freePlay = FREE_PLAY) => !freePlay && !save.unlimited && LOCKED_DECKS.includes(deck);
+// a deck race that has to be claimed: WORD PLAY for a player without Unlimited
+export const deckNeedsClaim = (save, deck, freePlay = FREE_PLAY) => !freePlay && !save.unlimited && TRIAL_DECKS.includes(deck);
+
 // kind: { daily: 1 } for the daily race, otherwise { mode, deck } for an Unlimited one
 export const canRace = (save, today, kind = {}, freePlay = FREE_PLAY) =>
-  freePlay || !!save.unlimited || (!!kind.daily && kind.daily <= DAILY_RACES && !(kind.daily in dailyDone(save, today)));
+  !deckLocked(save, kind.deck, freePlay) && !deckNeedsClaim(save, kind.deck, freePlay)
+  && (freePlay || !!save.unlimited || (!!kind.daily && kind.daily <= DAILY_RACES && !(kind.daily in dailyDone(save, today))));
 export const markDaily = (save, today, n, metres = 0) => ({ day: today, done: { ...dailyDone(save, today), [n]: Math.round(metres) } });
 
 // The post-race offer, in the player's own numbers: how many more races like the one they just finished it takes

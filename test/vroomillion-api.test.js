@@ -10,7 +10,7 @@ function fakeD1() {
   const stmt = (q, args = []) => ({
     bind: (...a) => stmt(q, a),
     first: async () => sql.prepare(q).get(...args) ?? null,
-    run: async () => { sql.prepare(q).run(...args); return { success: true }; },
+    run: async () => { const r = sql.prepare(q).run(...args); return { success: true, meta: { changes: Number(r.changes) } }; },
     all: async () => ({ results: sql.prepare(q).all(...args) }),
     exec: () => sql.prepare(q).run(...args),
   });
@@ -1110,6 +1110,45 @@ test("free trial races are remembered on the server: on the account and in a coo
   // a logged-out browser with the cookie knows too
   assert.deepEqual((await (await worker.fetch(get("trial", { cookie: jar }), env())).json()).used, ["geo"]);
   assert.equal((await worker.fetch(post("trial", { mode: "nope" }, { cookie }), env())).status, 400);
+});
+
+test("WORD PLAY: a free account gets exactly one race, claimed on the server; Unlimited and the launch-day trial never use it up", async () => {
+  const { cookie } = await signup("words@example.com");
+  const id = userId("words@example.com");
+  db.sql.prepare("UPDATE users SET created_at = 0 WHERE id = ?").run(id); // past the launch-day Unlimited: a plain free player
+  const claim = (c) => worker.fetch(post("trial", { mode: "words" }, c ? { cookie: c } : {}), env());
+  // logged out: the free race belongs to an account, so there's nothing to claim
+  assert.equal((await claim()).status, 401);
+  // the first claim is granted and recorded on the account...
+  const first = await claim(cookie);
+  assert.equal(first.status, 200);
+  assert.deepEqual((await first.json()).used, ["words"]);
+  assert.deepEqual(JSON.parse(db.sql.prepare("SELECT trials FROM users WHERE id = ?").get(id).trials), ["words"]);
+  // ...and the second is refused, on this device, another device (no cookie), or after clearing everything but the login
+  const jar = first.headers.get("set-cookie").match(/vroom_trials=[a-z,]*/)[0];
+  for (const c of [cookie, cookie + "; " + jar]) {
+    const again = await claim(c);
+    assert.equal(again.status, 409);
+    assert.equal((await again.json()).granted, false);
+  }
+  assert.deepEqual((await (await worker.fetch(get("me", { cookie }), env())).json()).trials, ["words"]);
+  // a second account in a browser that kept the cookie can't use it either
+  const other = await signup("words2@example.com");
+  db.sql.prepare("UPDATE users SET created_at = 0 WHERE email = 'words2@example.com'").run();
+  assert.equal((await claim(other.cookie + "; " + jar)).status, 409);
+  // two devices claiming at the same moment: only one wins
+  const racer = await signup("words3@example.com");
+  db.sql.prepare("UPDATE users SET created_at = 0 WHERE email = 'words3@example.com'").run();
+  const both = await Promise.all([claim(racer.cookie), claim(racer.cookie)]);
+  assert.deepEqual(both.map((r) => r.status).sort(), [200, 409]);
+  // Unlimited (paid) is never used up
+  const payer = await signup("words4@example.com");
+  db.sql.prepare("UPDATE users SET unlimited = 1, created_at = 0 WHERE email = 'words4@example.com'").run();
+  for (let k = 0; k < 2; k++) assert.equal((await (await claim(payer.cookie)).json()).granted, true);
+  assert.equal(db.sql.prepare("SELECT trials FROM users WHERE email = 'words4@example.com'").get().trials, null);
+  // so is the launch-day Unlimited of a brand-new account
+  const fresh = await signup("words5@example.com");
+  assert.equal((await (await claim(fresh.cookie)).json()).unlimited, true);
 });
 
 

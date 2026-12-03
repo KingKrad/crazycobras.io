@@ -3,6 +3,16 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-03a",
+    date: "Dec 3, 2026",
+    title: "WORD PLAY GETS ITS OWN WORLD",
+    items: [
+      "WORD PLAY has its own race scene: letter tiles drop in as you answer, and your word lights up as your car passes under it.",
+      "GEARHEAD and HARD MODE now sit up front on the GAME MODES screen, with a short note on what each one is.",
+      "Free players get 1 free WORD PLAY race, saved to your account on every device. GEARHEAD and HARD MODE come with Unlimited.",
+    ],
+  },
+  {
     id: "2026-12-02c",
     date: "Dec 2, 2026",
     title: "FRIENDS",
