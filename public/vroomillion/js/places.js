@@ -69,6 +69,39 @@ export class Places {
     if (!this.models.has(key)) this.models.set(key, voxelModel(carSprite(car, 0), rearSprite(car, 0)));
     return this.models.get(key);
   }
+  // How the place shows the player's car, so the drive-in car (js/drive.js) can turn into exactly that
+  // before the place takes over. Canvas px. kinds:
+  //   side    the same side view the drive-in car already is (nothing to turn)
+  //   voxel   the garage turntable: the 3D car at the turntable's live yaw
+  //   rear    a rear-view sprite at rect { l, t, w, h }
+  //   vehicle the mode's own vehicle (a bus, a sleigh, a marker on a map): the car shrinks into it and dissolves
+  // Call it right after a draw of that place (carRect is from the last draw). The grid is answered by main.js.
+  target(place, car) {
+    const r = this.carRect, u = (s) => s?.u || 1;
+    if (place === "garage" && r) {
+      const len = r.w / 0.9;
+      return { kind: "voxel", x: r.x, y: r.y, size: len / this.model(car).L, pitch: 0.32, yaw: () => this.yaw };
+    }
+    if (place === "booth" && r) {
+      const src = this.rear(car), res = src.res || 1, k = r.w / (src.width / res), h = Math.round((src.height / res) * k);
+      return { kind: "rear", l: Math.round(r.x) + Math.round(-r.w / 2), t: Math.round(r.y) - h, w: r.w, h, frame: Math.floor(this.t * 6) % 2 };
+    }
+    if (place === "drivein" && this.drivein?.racers[0]) {
+      const d = this.drivein, r0 = d.racers[0], src = rearSprite(car, 0), res = src.res || 1;
+      const width = (d.racers.length > 1 ? 40 : 56) * u(d), k = width / (src.width / res);
+      const w = Math.round((src.width / res) * k), h = Math.round((src.height / res) * k), x = r0.lane * d.W;
+      return { kind: "rear", l: Math.round(x - w / 2), t: Math.round(d.bottom - h), w, h, frame: Math.floor(d.time * 4) % 2 };
+    }
+    const lob = { world: this.world, tour: this.tour, stadium: this.stadium, sleigh: this.sleigh }[place];
+    if (lob?.racers[0]) {
+      const r0 = lob.racers[0];
+      if (place === "world") { const [x, y] = lob.toScreen(r0.x, r0.y); return { kind: "vehicle", x, y: y - (r0.alt || 0) * 22 * u(lob) + 6 * u(lob), w: 16 * u(lob) }; }
+      if (place === "stadium") { const q = lob.at(r0.p, r0.lane); return { kind: "vehicle", x: q.x, y: q.y + 5 * u(lob), w: 22 * u(lob) }; }
+      const [x, y] = lob.vehicleAt(r0);
+      return { kind: "vehicle", x, y, w: (place === "sleigh" ? 82 : 70) * u(lob) };
+    }
+    return r ? { kind: "side", ...r } : null;
+  }
   // drag to spin (main.js passes the pointer's x movement in screen pixels)
   dragBy(dx, dt) {
     const turn = dx * 0.012;
@@ -288,10 +321,9 @@ export class Places {
     // seen from a little above, so the shadow sits on the turntable under the car
     const len = Math.min(cw * 0.9, (top * 0.82) / (model.H / model.L + 0.3)); // fits under the sign
     this.carRect = { x: tx, y: ty - 2 - len * 0.1 + this.oy, w: len * 0.9 };
-    if (!this.carOff) {
-      g.fillStyle = "rgba(0,0,0,0.35)"; g.beginPath(); g.ellipse(tx, ty - 2 - len * 0.1, len * 0.62, len * 0.12, 0, 0, Math.PI * 2); g.fill();
-      drawVoxel(g, model, Math.round(tx), Math.round(ty - 2 - len * 0.1), len / model.L, this.yaw);
-    }
+    // the shadow stays while the drive-in car parks on the turntable (js/drive.js), so only the car changes hands
+    g.fillStyle = "rgba(0,0,0,0.35)"; g.beginPath(); g.ellipse(tx, ty - 2 - len * 0.1, len * 0.62, len * 0.12, 0, 0, Math.PI * 2); g.fill();
+    if (!this.carOff) drawVoxel(g, model, Math.round(tx), Math.round(ty - 2 - len * 0.1), len / model.L, this.yaw);
     // tyre stacks on the floor at the sides
     for (const sx of [24, W - 24 - 34]) for (let k = 0; k < 3; k++) {
       g.fillStyle = "#0c0c10"; g.fillRect(sx, fy - 12 - k * 14, 34, 13);

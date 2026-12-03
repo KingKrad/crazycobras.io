@@ -1,4 +1,4 @@
-import { CARS, CLASSES, GIFT_CARS, EVENT_CARS, carById, carSprite, painted, paintsFor, rarityOf, rarityClass, RARITIES, COLLECTION, PREMIUM, premiumFor, fairCar } from "./cars.js";
+import { CARS, CLASSES, GIFT_CARS, EVENT_CARS, carById, carSprite, rearSprite, painted, paintsFor, rarityOf, rarityClass, RARITIES, COLLECTION, PREMIUM, premiumFor, fairCar } from "./cars.js";
 import {
   TIERS, ROUNDS, ANSWER_SECONDS, buildIndex, judge, rankedLists, onlineTier, metresFor, applyFenderBender, effectTier, EQUAL_CAR, CRAZY_METRES, tossWinner, roundMetres,
   payout, soloPayout, exampleAnswer, article, withArticle, racesToAfford,
@@ -347,6 +347,24 @@ const drive = createDrive({
   spot: (name) => (name === "title" ? { x: chaseScene.W / 2, y: chaseScene.carBottom, w: Math.max(70, Math.min(150, chaseScene.W * 0.24)) } : places.carRect),
   car: () => tuned(carById(save.car)), // the player's own car: equipped, levelled up, in their paint
   sprite: (car, frame) => carSprite(car, frame),
+  rear: (car, frame) => rearSprite(car, frame),
+  model: (car) => places.model(car), // the garage turntable's 3D car
+  // how a screen's place shows the car, so the drive-in car can turn into exactly that (places.js target)
+  target(name) {
+    const car = tuned(carById(save.car));
+    if (name !== "title" && PLACE_OF[name] !== "grid") return places.target(PLACE_OF[name], car);
+    // the starting line (the title and the grid): the car seen from behind. Measure it with one draw that
+    // includes it, then draw the frame again without it; both happen before the screen paints, so neither shows
+    const draw = (noCar) => {
+      if (name === "title") { if (noCar) withoutRacers(chaseScene, () => chaseScene.draw()); else chaseScene.draw(); return; }
+      chaseScene.clearHi(); places.carOff = noCar;
+      try { places.draw("grid", car); } finally { places.carOff = false; }
+    };
+    draw(false);
+    const b = chaseScene.racers[0]?.box;
+    draw(true);
+    return b ? { kind: "rear", l: b.x, t: Math.round(b.y - b.h), w: Math.round(b.w), h: Math.round(b.h), frame: 0 } : null;
+  },
   refresh: () => { lastPlace = 0; },
   lite: () => !!(chaseScene.lite || chaseScene.trim),
   reduced: () => reducedMotion.matches,

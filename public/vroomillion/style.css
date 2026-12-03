@@ -2175,3 +2175,4 @@ body[data-theme="words"] #btn-go, body[data-theme="words"] #btn-next { backgroun
 /* while the car drives, the new section's interface waits (the tab bar stays: tap another section to redirect) */
 body.tx-drive main .screen.active, body.tx-drive .title-art { visibility: hidden; }
 body.tx-run #scene, body.tx-run #scene-hi { will-change: transform; }
+.tx-turn { visibility: hidden; }

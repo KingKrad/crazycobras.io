@@ -1,3 +1,5 @@
+import { drawVoxel } from "./voxel.js";
+
 // DRIVE-IN TRANSITION: opening a menu section drives your car to that section's place and parks it there,
 // then the section's interface arrives around it. Every section already has a place drawn on the one
 // full-screen canvas (js/places.js), and every screen change goes through show() in main.js, so this is a
@@ -8,9 +10,13 @@
 //              pulls away from its spot, out of frame to the right; the camera starts to pan with it.
 //   2 DRIVE    the world rushes past (the ghost slides out, the new place slides in), speed lines streak.
 //   3 BRAKE    the car comes in from the left, nose dips, brake lights, tyre smoke, and rolls to the spot.
-//   4 SETTLE   a spring bounce on the suspension; light flash + glow pad as it locks in. Then the real car
-//              (drawn by the place) takes over, in the same spot.
-//   5 UI       title, then panels, then buttons arrive (eased, faded, with a little overshoot).
+//   4 SETTLE   a spring bounce on the suspension; light flash + glow pad as it locks in.
+//   5 TURN     the car turns into the pose the place shows it in, in 3D (the garage turntable, the rear view
+//              at the pit stop and on the starting grid), or shrinks into a mode's own vehicle and dissolves
+//              into it, so the place's own car takes over without a jump. A trip FROM such a place starts
+//              with the same turn played backwards.
+//   6 UI       title, then panels, then buttons arrive (eased, faded, with a little overshoot), from the
+//              moment the car is nearly stopped.
 //
 // Cheap on purpose: the car, speed lines, smoke, glow and the camera pan are DOM elements moved only with
 // transform and opacity (no layout, no filters, no blur); the particle pools and the ghost canvases are
@@ -29,9 +35,11 @@ const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
 // ---- TUNING: all the timing, easing and amounts live here ----
 // seconds. The first column is a fresh trip; the second is a redirect (a new section tapped mid-trip: shorter).
+// unturn: the turn out of the old place's pose (only where it isn't already a side view); turn: into the new one's.
+// The pan counts from the end of the unturn.
 export const TIMING = {
-  fresh:    { leave: 0.40, gap: 0.28, brake: 0.62, settle: 0.46, panStart: 0.06, panEnd: 1.14, uiStart: 1.22 },
-  redirect: { leave: 0.32, gap: 0.16, brake: 0.54, settle: 0.40, panStart: 0.00, panEnd: 0.86, uiStart: 0.96 },
+  fresh:    { unturn: 0.26, leave: 0.40, gap: 0.28, brake: 0.62, settle: 0.30, turn: 0.44, hold: 0.07, panStart: 0.06, panEnd: 1.14 },
+  redirect: { unturn: 0.22, leave: 0.32, gap: 0.16, brake: 0.54, settle: 0.28, turn: 0.38, hold: 0.07, panStart: 0.00, panEnd: 0.86 },
 };
 export const CAR = {
   leavePower: 2.6,      // how hard the car pulls out: x = start + (way out) * (t/leave)^power (bigger = later, sharper kick)
@@ -42,6 +50,7 @@ export const CAR = {
   bounceDamp: 6.2,      // ...and how fast it dies out (bigger = stiffer)
   bounceRise: 0.035,    // the body lifts this fraction of the car's width on the rebound
   stretch: 0.07,        // the car stretches this much (along its length) at full speed
+  dissolveAt: 0.45,     // shrinking into a mode's own vehicle: that vehicle shows from this far in, and ours fades out
 };
 export const UI = {
   // the interface, in the order it arrives. delay = seconds after the interface starts; step = extra delay per element
@@ -52,6 +61,7 @@ export const UI = {
   from: 0.94,                                // ...and the scale it starts at
   ease: "cubic-bezier(0.18, 1.35, 0.4, 1)",  // y > 1 is the overshoot
   fastBy: 0.6,                               // moving within the same place (no drive): the same arrival, this much faster
+  atBrake: 0.87,                             // the interface starts arriving this far through the braking
 };
 export const FX = {
   lines: 9, puffs: 10, linesLite: 5, puffsLite: 4, // pool sizes (fewer on a slow phone)
@@ -72,7 +82,9 @@ const SKIP_UI = ".drawer, .drawer-shade, .hidden, .finale"; // fixed/slide-out p
 //  drawNow(screen, noCar)       draw that screen's place right now, with the player's car left out if noCar
 //  spot(screen)                 { x, y, w } in canvas px: where the car sits (or parks) in that screen's place
 //  car()                        the player's car, as it races (equipped car, its level and paint)
-//  sprite(car, frame)           the car's side-view canvas (cars.js carSprite)
+//  sprite(car, frame)           the car's side-view canvas (cars.js carSprite); rear(car, frame) the rear view
+//  target(screen)               how that screen's place shows the car (places.js target): side, voxel, rear or vehicle
+//  model(car)                   the car's 3D voxel model (the garage turntable's)
 //  refresh()                    redraw the place on the next frame (the real car just came back)
 //  lite(), reduced(), sfx(name)
 // main.js leaves the real car out of the place while drive.carHidden is true.
@@ -89,6 +101,7 @@ export function createDrive(host) {
   const lines = [...Array(FX.lines)].map(() => mk("i", "tx-line", root));
   const pad = mk("div", "tx-pad", root), flash = mk("div", "tx-flash", root);
   const puffs = [...Array(FX.puffs)].map(() => mk("b", "tx-puff", root));
+  const turnCv = mk("canvas", "tx-ghost tx-turn", root), tg = turnCv.getContext("2d"); // the car in 3D while it turns
   const carEl = mk("div", "tx-car", root), carCv = mk("canvas", "", carEl), carG = carCv.getContext("2d"), brake = mk("i", "tx-brake", carEl);
   (hi || cv).after(root);
 
@@ -103,6 +116,8 @@ export function createDrive(host) {
     pan: 0, panVel: 0, panOut: false, gOff: 0, sOff: 0,
     uiAt: -1, uiEnd: 0, uiOn: false, anims: [], puffN: 0, puffAcc: 0,
     reduced: false,
+    // the turn: e runs 0 (side view, in the spot) to 1 (the place's own pose); dir +1 into a place, -1 out of one
+    tgt: null, e: 0, dir: 1, side: null, sideCv: null, model: null, yawK: 0, arrived: false, turnVis: false,
   };
   const pool = {
     puff: puffs.map(() => ({ a: 9, x: 0, y: 0, vx: 0, vy: 0, s: 1 })),
@@ -154,13 +169,24 @@ export function createDrive(host) {
     st.frame = frame;
   }
   // the spot in CSS px, snapped to the canvas's pixel grid so the real car lands exactly under ours
-  function cssSpot(screen) {
-    const s = host.spot(screen) || { x: cv.width / 2, y: cv.height * 0.7, w: 100 }, k = st.k;
+  // (in canvas px: l, t, w, h, where the side view is drawn; the rest in CSS px)
+  function cssSpot(screen, tgt) {
+    const s = sideSpot(tgt, screen), k = st.k;
     const src = host.sprite(st.car, 0), res = src.res || 1;
     const kk = s.w / (src.width / res);
     const w = Math.round((src.width / res) * kk), h = Math.round((src.height / res) * kk);
-    return { cx: (Math.round(s.x) + Math.round(-w / 2)) * k + (w * k) / 2, gy: Math.round(s.y) * k, w: w * k, h: h * k };
+    const l = Math.round(s.x) + Math.round(-w / 2), t = Math.round(s.y) - h;
+    return { cx: l * k + (w * k) / 2, gy: Math.round(s.y) * k, w: w * k, h: h * k, l, t, cw: w, ch: h };
   }
+  // where the side view parks so that turning it gives the place's own pose (canvas px: centre x, tyres y, length w)
+  function sideSpot(tgt, screen) {
+    const m = st.model;
+    if (tgt && m && tgt.kind === "voxel") return { x: tgt.x, y: tgt.y, w: m.L * tgt.size };
+    if (tgt && m && tgt.kind === "rear") return { x: tgt.l + tgt.w / 2, y: tgt.t + tgt.h, w: (m.L * tgt.w) / m.D };
+    if (tgt && tgt.kind === "side") return tgt;
+    return host.spot(screen) || { x: cv.width / 2, y: cv.height * 0.7, w: 100 };
+  }
+  const turns = (tgt) => !!tgt && (tgt.kind === "voxel" || tgt.kind === "rear" || tgt.kind === "vehicle");
   function placeCar(x, gy, rot, sc, stretch, yOff) {
     st.x = x; st.y = gy;
     carEl.style.transform = `translate3d(${(x - st.cw / 2).toFixed(2)}px,${(gy - st.chh + yOff).toFixed(2)}px,0) rotate(${rot.toFixed(3)}deg) scale(${(sc * (1 + stretch)).toFixed(4)},${sc.toFixed(4)})`;
@@ -170,7 +196,7 @@ export function createDrive(host) {
   // ---- the beats ----
   function planBeats(p) {
     st.plan = p; st.t0 = st.t; st.pt = 0;
-    st.uiAt = st.t0 + p.uiStart; st.uiOn = false;
+    st.uiOn = false; st.arrived = false;
   }
   function startLeave(fromRest) {
     st.phase = "leave"; st.pt = 0;
@@ -179,7 +205,8 @@ export function createDrive(host) {
   }
   function startGap() { st.phase = "gap"; st.pt = 0; showCar(false); st.v = 0; }
   function startBrake() {
-    const sp = st.spot = cssSpot(st.dest);
+    st.tgt = host.target(st.dest);
+    const sp = st.spot = st.side = cssSpot(st.dest, st.tgt);
     st.cw = sp.w; st.chh = sp.h; st.xT = sp.cx; st.yT = sp.gy; st.xIn = -sp.w * 1.35;
     carEl.style.width = sp.w + "px"; carEl.style.height = sp.h + "px";
     flash.style.width = sp.w * 2.8 + "px"; flash.style.height = sp.h * 3.2 + "px";
@@ -195,10 +222,67 @@ export function createDrive(host) {
   }
   // the real car (the place draws it) takes over in the spot ours is parked in
   function handOff() {
-    st.handed = true;
+    setHanded(true);
     showCar(false);
     flashOff();
-    host.refresh();
+  }
+  function setHanded(on) { if (st.handed !== on) { st.handed = on; host.refresh(); } }
+
+  // ---- the turn: between the side view in the spot (e = 0) and the place's own pose (e = 1) ----
+  function startPose(dir) {
+    st.phase = "pose"; st.pt = 0; st.dir = dir;
+    if (st.tgt.kind === "voxel") { const y = st.tgt.yaw(); st.yawK = Math.round(y / (2 * Math.PI)) * 2 * Math.PI; } // turn the short way round
+    if (st.tgt.kind === "vehicle") { showCar(true); carEl.style.opacity = "1"; }
+    else { showCar(false); showTurn(true); }
+    renderPose();
+  }
+  function showTurn(on) {
+    if (on && (turnCv.width !== cv.width || turnCv.height !== cv.height)) { turnCv.width = cv.width; turnCv.height = cv.height; }
+    if (on) { turnCv.style.width = cv.style.width; turnCv.style.height = cv.style.height; }
+    if (st.turnVis !== on) { st.turnVis = on; turnCv.style.visibility = on ? "visible" : "hidden"; }
+    if (!on) tg.clearRect(0, 0, turnCv.width, turnCv.height);
+  }
+  const yawOf = (tgt) => (tgt.kind === "voxel" ? tgt.yaw() - st.yawK : -Math.PI / 2); // rear: nose pointing away from you
+  function renderPose() {
+    const e = st.e, tgt = st.tgt, sd = st.side;
+    if (tgt.kind === "vehicle") {
+      // shrink into the mode's own vehicle (it may be moving: follow it) and dissolve
+      const live = (st.dir > 0 && host.target(st.dest)) || tgt, k = st.k, q = easeInOutCubic(e);
+      const vx = live.x * k, vy = live.y * k, sc = Math.max(0.05, (live.w * k) / sd.w);
+      placeCar(lerp(sd.cx, vx, q), lerp(sd.gy, vy, q), 0, lerp(1, sc, q), 0, 0);
+      carEl.style.opacity = (1 - smooth((e - CAR.dissolveAt) / (1 - CAR.dissolveAt))).toFixed(3);
+      return;
+    }
+    const m = st.model, q = easeInOutCubic(clamp((e - 0.04) / 0.92, 0, 1));
+    const x0 = sd.l + sd.cw / 2, y0 = sd.t + sd.ch, s0 = sd.cw / m.L;
+    let x1, y1, s1, p1;
+    if (tgt.kind === "voxel") { x1 = tgt.x; y1 = tgt.y; s1 = tgt.size; p1 = tgt.pitch; }
+    else { x1 = tgt.l + tgt.w / 2; y1 = tgt.t + tgt.h; s1 = tgt.w / m.D; p1 = 0; }
+    tg.clearRect(0, 0, turnCv.width, turnCv.height);
+    tg.imageSmoothingEnabled = false;
+    const big = q > 0.999 && tgt.kind === "voxel"; // at the end: exactly what the turntable draws
+    drawVoxel(tg, m, Math.round(lerp(x0, x1, q)), Math.round(lerp(y0, y1, q)), lerp(s0, s1, q), lerp(0, yawOf(tgt), q), big ? p1 : lerp(0, p1, q));
+    // the flat sprites fade over the 3D car at the two ends, so neither end is a jump
+    const aSide = 1 - smooth(e / 0.2);
+    if (aSide > 0.001) { tg.globalAlpha = aSide; tg.drawImage(host.sprite(st.car, st.frame), sd.l, sd.t, sd.cw, sd.ch); }
+    if (tgt.kind === "rear") {
+      const aRear = smooth((e - 0.72) / 0.26);
+      if (aRear > 0.001) { tg.globalAlpha = aRear; tg.drawImage(host.rear(st.car, tgt.frame || 0), tgt.l, tgt.t, tgt.w, tgt.h); }
+    }
+    tg.globalAlpha = 1;
+  }
+  function poseDone() {
+    if (st.dir > 0) {
+      if (st.tgt.kind === "vehicle") { showCar(false); carEl.style.opacity = "1"; setHanded(true); st.phase = "parked"; return; }
+      setHanded(true); st.phase = "hold"; st.pt = 0; // the place's own car is drawn under ours for a frame or two, then ours goes
+      return;
+    }
+    // turned back into the side view: ours drives off
+    showTurn(false);
+    carEl.style.opacity = "1";
+    drawCar(st.frame); showCar(true); placeCar(st.side.cx, st.side.gy, 0, 1, 0, 0);
+    st.x = st.side.cx; st.y = st.side.gy;
+    startLeave(true);
   }
 
   // ---- effects ----
@@ -321,6 +405,7 @@ export function createDrive(host) {
         placeCar(x, st.yT, nose, 1, CAR.stretch * clamp(speed, 0, 1) * left, 0);
         brake.style.opacity = (0.9 * smooth(s * 4)).toFixed(3);
         braking = s < 0.92;
+        if (s >= UI.atBrake) st.arrived = true;
         if (s >= 1) startSettle();
         break;
       }
@@ -335,16 +420,29 @@ export function createDrive(host) {
         flash.style.opacity = (FX.flash * f).toFixed(3);
         flash.style.transform = `translate3d(${(st.xT - st.cw * 1.4).toFixed(1)}px,${(st.yT - st.chh * 1.6).toFixed(1)}px,0) scale(${(0.6 + tau * 2.6).toFixed(3)})`;
         pad.style.opacity = (0.85 * Math.max(0, 1 - tau / 0.6)).toFixed(3);
-        if (tau >= p.settle) { handOff(); st.phase = "parked"; }
+        if (tau >= p.settle) {
+          flashOff(); pad.style.opacity = "0";
+          if (turns(st.tgt) && st.model) { st.e = 0; startPose(1); } else { handOff(); st.phase = "parked"; }
+        }
         break;
       }
+    }
+    if (st.phase === "pose") {
+      const T = st.dir > 0 ? p.turn : p.unturn;
+      st.e = clamp(st.e + (st.dir * dt) / T, 0, 1);
+      if (st.tgt.kind === "vehicle" && st.dir > 0) setHanded(st.e >= CAR.dissolveAt);
+      renderPose();
+      if ((st.dir > 0 && st.e >= 1) || (st.dir < 0 && st.e <= 0)) poseDone();
+    } else if (st.phase === "hold") {
+      renderPose();
+      if (st.pt >= p.hold) { showTurn(false); st.phase = "parked"; }
     }
     st.v = (st.x - prevX) / Math.max(dt, 1e-3);
     if (st.vis && st.phase !== "settle") { st.frameT += dt; if (st.frameT > 0.09) { st.frameT = 0; drawCar(st.frame ^ 1); } } // the wheels turn
     stepFx(dt, Math.max(speed, clamp(Math.abs(st.panVel) / 1.7, 0, 1) * 0.9), braking);
 
     // the interface arrives when the car has nearly stopped
-    if (!st.uiOn && st.t >= st.uiAt) startUi(false, false);
+    if (!st.uiOn && st.arrived) startUi(false, false);
     if (st.phase === "parked" && st.uiOn && st.t >= st.uiEnd + 0.02) finish();
   }
 
@@ -363,9 +461,15 @@ export function createDrive(host) {
     if (!kf || !kt) { if (st.on) finish(); return; } // the race and its results: no drive
     if (!cv.clientWidth) return;
     if (st.on && st.reduced) finish();
-    st.pending = { from, to, same: kf === kt, reduced: host.reduced(), redirect: st.on, carAt: st.vis ? "moving" : st.phase === "parked" ? "parked" : "gone" };
+    const posing = st.on && (st.phase === "pose" || st.phase === "hold");
+    st.pending = { from, to, same: kf === kt, reduced: host.reduced(), redirect: st.on, carAt: posing ? "posing" : st.vis ? "moving" : st.phase === "parked" ? "parked" : "gone" };
     if (st.pending.same) return; // the same place (or the one we are already driving to): only the interface moves
     measure();
+    // the car is parked in the old place: how it is shown there, so the trip can start by turning out of that pose
+    if (!st.pending.reduced && (!st.on || st.pending.carAt === "parked")) {
+      st.car = host.car(); st.model = host.model(st.car);
+      st.pending.fromTgt = host.target(from);
+    }
     // the old place, with the car lifted out, goes into the ghost (mid-trip: whatever is on screen right now)
     freeze(from, !st.pending.reduced);
   }
@@ -397,7 +501,7 @@ export function createDrive(host) {
     // a drive
     const redirect = pnd.redirect;
     cancelUi();
-    st.dest = to; st.car = host.car();
+    st.dest = to; st.car = host.car(); st.model = host.model(st.car);
     root.classList.add("on");
     body.classList.add("tx-run", "tx-drive");
     measure();
@@ -412,11 +516,17 @@ export function createDrive(host) {
     cv.style.transform = `translate3d(${st.W}px,0,0)`; if (hi) hi.style.transform = cv.style.transform;
     planBeats(redirect ? TIMING.redirect : TIMING.fresh);
     if (!redirect || pnd.carAt === "parked") { // from rest, in the spot the car was in (the old place, carless in the ghost)
-      const sp = cssSpot(from);
+      const tgt = pnd.fromTgt || null;
+      const sp = st.side = cssSpot(from, tgt);
       st.cw = sp.w; st.chh = sp.h; st.x = sp.cx; st.y = sp.gy; st.sc = 1; st.v = 0;
       carEl.style.width = sp.w + "px"; carEl.style.height = sp.h + "px";
-      drawCar(0); showCar(true); placeCar(st.x, st.y, 0, 1, 0, 0);
-      startLeave(true);
+      carEl.style.opacity = "1";
+      drawCar(0); placeCar(st.x, st.y, 0, 1, 0, 0);
+      if (turns(tgt) && st.model) { // first turn out of the pose the old place showed it in; the camera waits
+        st.tgt = tgt; st.e = 1; startPose(-1); st.t0 += st.plan.unturn;
+      } else { showCar(true); startLeave(true); }
+    } else if (pnd.carAt === "posing") { // mid-turn: it turns back the way it came, then drives off
+      st.phase = "pose"; st.dir = -1; st.pt = 0; st.t0 += st.plan.unturn * st.e;
     } else if (pnd.carAt === "moving") { // on its way (or settling): it keeps its speed and goes round again
       drawCar(st.frame); showCar(true);
       startLeave(false);
@@ -446,7 +556,7 @@ export function createDrive(host) {
     body.classList.remove("tx-run", "tx-drive");
     cv.style.transform = ""; if (hi) hi.style.transform = ""; ghost.style.transform = ghostHi.style.transform = "";
     ghost.style.opacity = ghostHi.style.opacity = "";
-    showCar(false); flashOff();
+    showCar(false); flashOff(); showTurn(false); carEl.style.opacity = "1"; st.tgt = null;
     for (const q of pool.puff) q.a = 9;
     for (const el of puffs) el.style.opacity = "0";
     st.phase = "parked"; st.pan = 0; st.gOff = 0; st.sOff = 0; st.pending = null;
