@@ -412,13 +412,6 @@ function fitScene() {
     if (current === "title") requestAnimationFrame(() => {
       const tag = document.querySelector("#title-art .tagline");
       if (current === "title" && tag) chaseScene.clearTop = Math.round((tag.getBoundingClientRect().bottom + 22) / css);
-      // the new-player steps start under the tagline (on wide screens the sign is taller than their margin allows)
-      const steps = $("first-steps");
-      if (current === "title" && tag && steps && !steps.classList.contains("hidden")) {
-        steps.style.marginTop = "";
-        const gap = tag.getBoundingClientRect().bottom + 10 - steps.getBoundingClientRect().top;
-        if (gap > 0) steps.style.marginTop = parseFloat(getComputedStyle(steps).marginTop) + gap + "px";
-      }
       // your car parks just above the buttons, wherever they end up on this screen
       const stack = document.querySelector("#s-title .title-bottom");
       if (current === "title" && stack) {
@@ -648,7 +641,8 @@ function drawDailyHero(today) {
   result.classList.toggle("hidden", !!n);
   if (n) {
     btn.textContent = "▶ HIT THE GAS";
-    $("daily-status").textContent = `${(DAILY_LENGTH / 1000).toFixed(1)} KM · ${clockText(RACE_SECONDS * 1000)} RACE CLOCK · FEWEST PROMPTS WINS`;
+    // (the 3:00 clock is in the hook strip beside the button)
+    $("daily-status").textContent = save.races ? `${(DAILY_LENGTH / 1000).toFixed(1)} KM · FEWEST PROMPTS WINS` : `FREE · NO ACCOUNT NEEDED · ${(DAILY_LENGTH / 1000).toFixed(1)} KM`;
     btn.onclick = () => launchFromLine({ mode: "solo", daily: n });
   } else {
     // done: today's result takes the big spot, and racing on is the smaller button below it
@@ -669,16 +663,6 @@ function drawDailyHero(today) {
   }
   // QUICK RACE (the mode and rules last used) is for Unlimited players; for everyone else it would only repeat the big button
   $("btn-1p").classList.toggle("hidden", !free);
-  const steps = $("first-steps");
-  steps.textContent = "";
-  steps.classList.toggle("hidden", !!save.races);
-  if (!save.races) steps.append(
-    h("div", { class: "fs-title", text: "NEW HERE? IT'S EASY:" }),
-    h("ol", {},
-      h("li", { text: "Tap HIT THE GAS." }),
-      h("li", { text: "Type any answer that fits the question." }),
-      h("li", { text: "Rarer answers drive further: reach the finish line in as few prompts as you can!" })),
-    h("div", { class: "note", text: "No account needed." }));
 }
 
 // The start button: the menu fades away, the car revs and pulls off the line, and the race begins on
@@ -3013,29 +2997,57 @@ async function buyMode(id, agreed, btn) {
   renderModeLobby(id);
 }
 
+// A modal dialog (the premium car popup's look): focus moves in, Tab stays inside, Escape and a tap on the
+// backdrop close it, the page behind is inert, and focus goes back to the button that opened it.
+let openDialogs = [];
+function openDialog({ label, className = "", content, opener = document.activeElement, onClose }) {
+  openDialogs.slice().forEach((d) => d.close()); // one at a time
+  const box = h("div", { class: "gift-box" }, ...content.filter(Boolean));
+  const pop = h("div", { class: "gift-pop " + className, role: "dialog", "aria-modal": "true", "aria-label": label }, box);
+  const focusable = () => [...pop.querySelectorAll("a[href], button:not([disabled]), input:not([disabled])")];
+  const onKey = (e) => {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); dlg.close(); return; }
+    if (e.key !== "Tab") return;
+    const f = focusable();
+    if (!f.length) return;
+    if (!pop.contains(document.activeElement) || (e.shiftKey && document.activeElement === f[0]) || (!e.shiftKey && document.activeElement === f.at(-1))) { e.preventDefault(); (e.shiftKey ? f.at(-1) : f[0]).focus(); }
+  };
+  const dlg = {
+    pop, box,
+    close() {
+      if (!pop.isConnected) return;
+      document.removeEventListener("keydown", onKey, true);
+      pop.remove();
+      openDialogs = openDialogs.filter((d) => d !== dlg);
+      if (!openDialogs.length) $("app").inert = false;
+      onClose?.();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    },
+  };
+  pop.addEventListener("click", (e) => { if (e.target === pop) dlg.close(); });
+  document.addEventListener("keydown", onKey, true);
+  openDialogs.push(dlg);
+  $("app").inert = true;
+  document.body.append(pop);
+  (pop.querySelector("[data-first]") || focusable()[0])?.focus({ preventScroll: true });
+  return dlg;
+}
+
 // PREMIUM: today's car for real money (Stripe, like Unlimited). Needs an account so the car is kept.
 // buying a premium car: a big popup where you agree to the no-refunds policy first
 function buyPremium(car) {
   if (!account) { audio.sfx.deny(); overlay("LOG IN TO BUY", "small"); setTimeout(() => overlay(""), 1400); show("account"); return; }
   audio.sfx.click();
-  document.querySelector(".refund-pop")?.remove();
-  const esc = (e) => { if (e.key === "Escape") close(); };
-  const close = () => { pop.remove(); document.removeEventListener("keydown", esc); };
   const label = "I UNDERSTAND · BUY " + dollars(car.premium);
-  const btn = h("button", { class: "btn big", type: "button", text: label, onclick: () => checkoutPremium(car, btn, label) });
-  const pop = h("div", { class: "gift-pop refund-pop", role: "dialog", "aria-modal": "true", "aria-label": "No refunds: confirm your purchase" },
-    h("div", { class: "gift-box" },
-      h("div", { class: "gift-kicker", text: "★ PREMIUM CAR ★" }),
-      spriteCanvas(car, 5),
-      h("div", { class: "gift-name", text: car.name + " · " + dollars(car.premium) }),
-      h("div", { class: "refund-title", text: "NO REFUNDS" }),
-      h("p", { class: "refund-text" }, "This car is yours the moment you pay, so the purchase is final and can't be refunded. See the ", h("a", { href: "terms.html", text: "Terms" }), "."),
-      btn,
-      h("button", { class: "link", type: "button", text: "Cancel", onclick: () => { audio.sfx.click(); close(); } })));
-  pop.addEventListener("click", (e) => { if (e.target === pop) close(); });
-  document.addEventListener("keydown", esc);
-  document.body.append(pop);
-  btn.focus();
+  const btn = h("button", { class: "btn big", type: "button", text: label, "data-first": "", onclick: () => checkoutPremium(car, btn, label) });
+  const dlg = openDialog({ label: "No refunds: confirm your purchase", className: "refund-pop", content: [
+    h("div", { class: "gift-kicker", text: "★ PREMIUM CAR ★" }),
+    spriteCanvas(car, 5),
+    h("div", { class: "gift-name", text: car.name + " · " + dollars(car.premium) }),
+    h("div", { class: "refund-title", text: "NO REFUNDS" }),
+    h("p", { class: "refund-text" }, "This car is yours the moment you pay, so the purchase is final and can't be refunded. See the ", h("a", { href: "terms.html", target: "_blank", rel: "noopener", text: "Terms" }), "."),
+    btn,
+    h("button", { class: "link", type: "button", text: "Cancel", onclick: () => { audio.sfx.click(); dlg.close(); } })] });
 }
 
 async function checkoutPremium(car, btn, label) {
@@ -3050,6 +3062,75 @@ async function checkoutPremium(car, btn, label) {
   btn.disabled = false;
   btn.textContent = label;
 }
+
+// ---------- the teaser: the hook in about 15 seconds, with the game's own tiers, badges and cars ----------
+// Beat 1: a rarer answer goes further. Beat 2: one 3:00 clock for the whole race. Beat 3: your car multiplies it.
+// No network, no new art: it plays on tierBadge() and spriteCanvas(). Skippable at any time. With reduced motion it
+// doesn't play by itself: the same three beats, one tap each.
+const TEASER_MS = [0, 5000, 10000, 14800]; // when each beat starts, and the end
+function openTeaser(opener) {
+  const reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const beater = carById("rustbucket");
+  const best = COLLECTION.filter((c) => !c.exclusive).reduce((a, c) => (c.power > a.power ? c : a), beater); // the best car you can buy
+  const LINE = DAILY_LENGTH;
+  const fmt = (n) => n.toLocaleString("en-US");
+  const x = (m) => Math.min(100, (m / LINE) * 100).toFixed(1) + "%";
+  const mkCar = (car, cls = "") => h("div", { class: "tz-car " + cls }, spriteCanvas(car, 2));
+  const carA = mkCar(beater);
+  const typed = h("span", { class: "tz-typed" });
+  const gain = h("span", { class: "tz-gain" });
+  const clock = h("span", { class: "tz-clock-n", text: clockText(RACE_SECONDS * 1000) });
+  const caption = h("p", { class: "tz-caption", role: "status", "aria-live": "polite" });
+  const bar = h("div", { class: "tz-bar", "aria-hidden": "true" }, h("span"));
+  const stage = h("div", { class: "tz-stage", "data-beat": "0", "aria-hidden": "true" },
+    h("div", { class: "tz-beat b1" },
+      h("div", { class: "tz-q", text: "NAME A DOG BREED" }),
+      h("div", { class: "tz-ans" }, typed, " ", gain),
+      h("div", { class: "tz-road" }, h("div", { class: "tz-lane" }, carA), h("div", { class: "tz-line", text: `${(LINE / 1000).toFixed(1)} KM` }))),
+    h("div", { class: "tz-beat b2" }, h("div", { class: "tz-clock" }, clock), h("div", { class: "tz-sub", text: "ONE CLOCK FOR THE WHOLE RACE" }), h("div", { class: "tz-sub dim", text: "STUCK? SKIP TO THE NEXT PROMPT" })),
+    h("div", { class: "tz-beat b3" },
+      h("div", { class: "tz-q", text: "SAME ANSWER, BIGGER CAR" }),
+      h("div", { class: "tz-duel" },
+        h("div", { class: "tz-lane" }, mkCar(beater, "still"), h("span", { class: "tz-x", text: "×1 · +" + fmt(TIERS[5].metres) + " M" })),
+        h("div", { class: "tz-lane hot" }, mkCar(best, "still"), h("span", { class: "tz-x", text: `×${best.power.toFixed(1)} · +${fmt(Math.round(TIERS[5].metres * best.power))} M` }))),
+      h("div", { class: "tz-sub dim", text: "THE DAILY RACE KEEPS IT FAIR: EVERY CAR ×1" })));
+  const timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const move = (m) => { carA.style.left = x(m); };
+  const words = {
+    1: "1. The rarer your answer, the further your car goes.",
+    2: "2. One 3:00 race clock for the whole race.",
+    3: `3. Your car multiplies the distance: ×1 for a beater, up to ×${best.power.toFixed(0)} for the best.`,
+    4: `Reach the ${(LINE / 1000).toFixed(1)} km line in as few prompts as you can.`,
+  };
+  const beat = (n) => { stage.dataset.beat = String(Math.min(n, 3)); caption.textContent = words[n]; };
+  const type = (text, then) => { typed.textContent = ""; gain.textContent = ""; gain.className = "tz-gain"; let i = 0; const t = setInterval(() => { typed.textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(t); then?.(); } }, 55); timers.push(t); };
+  const answer = (text, tier, m) => type(text, () => { gain.textContent = `+${fmt(TIERS[tier].metres)} M · ${TIERS[tier].name}`; gain.className = "tz-gain t" + tier; move(m); audio.sfx[tier >= 4 ? "win" : "click"]?.(); });
+  let dlg, playing = false;
+  const clearTimers = () => { for (const t of timers.splice(0)) { clearTimeout(t); clearInterval(t); } };
+  const finish = () => { playing = false; stage.dataset.beat = "3"; caption.textContent = words[4]; bar.classList.remove("run"); actions.classList.add("done"); replay.disabled = false; gotIt.focus({ preventScroll: true }); };
+  const play = () => {
+    clearTimers(); playing = true; move(0); actions.classList.remove("done");
+    bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
+    beat(1); at(500, () => answer("LABRADOR", 1, TIERS[1].metres)); at(2400, () => answer("LAGOTTO ROMAGNOLO", 5, TIERS[1].metres + TIERS[5].metres));
+    at(TEASER_MS[1], () => { beat(2); clock.textContent = "3:00"; const t0 = Date.now(); const t = setInterval(() => { const left = Math.max(0, RACE_SECONDS * 1000 - ((Date.now() - t0) / 4600) * RACE_SECONDS * 1000); clock.textContent = clockText(left); if (!left) clearInterval(t); }, 100); timers.push(t); });
+    at(TEASER_MS[2], () => beat(3));
+    at(TEASER_MS[3], finish);
+  };
+  // reduced motion: no timers, no moving parts; NEXT steps through the three beats
+  let step = 0;
+  const next = () => { step++; if (step > 3) { dlg.close(); return; } beat(step); if (step === 1) { typed.textContent = "LAGOTTO ROMAGNOLO"; gain.textContent = `+${fmt(TIERS[5].metres)} M · ${TIERS[5].name}`; gain.className = "tz-gain t5"; move(TIERS[1].metres + TIERS[5].metres); } nextBtn.textContent = step === 3 ? "GOT IT" : "NEXT ▶"; };
+  const skip = h("button", { class: "btn small tz-skip", type: "button", text: "SKIP ✕", "data-first": "", onclick: () => { audio.sfx.click(); dlg.close(); } });
+  const replay = h("button", { class: "btn small", type: "button", text: "↻ REPLAY", onclick: () => { audio.sfx.click(); play(); } });
+  const gotIt = h("button", { class: "btn big", type: "button", text: "▶ GOT IT", onclick: () => { audio.sfx.click(); dlg.close(); } });
+  const nextBtn = h("button", { class: "btn big", type: "button", text: "NEXT ▶", onclick: () => { audio.sfx.click(); next(); } });
+  const actions = h("div", { class: "tz-actions" + (reduce ? " manual" : "") }, reduce ? nextBtn : [replay, gotIt]);
+  dlg = openDialog({ label: "How VROOMILLION works", className: "teaser", opener, onClose: () => { clearTimers(); playing = false; }, content: [
+    h("div", { class: "gift-kicker", text: "★ HOW IT WORKS · AN EXAMPLE RACE ★" }),
+    stage, caption, reduce ? null : bar, actions, skip] });
+  if (reduce) next(); else play();
+}
+$("btn-teaser").addEventListener("click", (e) => { audio.sfx.click(); openTeaser(e.currentTarget); });
 
 function renderLegend() {
   const root = $("tier-legend");
