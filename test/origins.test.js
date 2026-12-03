@@ -71,7 +71,7 @@ function memDb() {
   const stmt = (q, args = []) => ({
     bind: (...a) => stmt(q, a),
     first: async () => sql.prepare(q).get(...args) ?? null,
-    run: async () => { sql.prepare(q).run(...args); return { success: true }; },
+    run: async () => { const r = sql.prepare(q).run(...args); return { success: true, meta: { changes: Number(r.changes) } }; },
     exec: () => sql.prepare(q).run(...args),
   });
   return { prepare: (q) => stmt(q), batch: async (list) => list.map((s) => s.exec()), sql };

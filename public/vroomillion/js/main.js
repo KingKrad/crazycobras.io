@@ -2,7 +2,7 @@ import { CARS, CLASSES, GIFT_CARS, EVENT_CARS, carById, carSprite, painted, pain
 import {
   TIERS, ROUNDS, ANSWER_SECONDS, buildIndex, judge, rankedLists, onlineTier, metresFor, applyFenderBender, effectTier, EQUAL_CAR, CRAZY_METRES, tossWinner, roundMetres,
   payout, soloPayout, exampleAnswer, article, withArticle, racesToAfford,
-  dayKey, canRace, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
+  dayKey, canRace, deckLocked, deckNeedsClaim, LOCKED_DECKS, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
   levelLooks, raceTrackFor, cityOpen, recordTrack, updateRecords, firstSaid, CLASS_ORDER, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, scaleTrack, legCap, raceResult, compareResults, resultText, clockText, medalFor,
@@ -38,6 +38,7 @@ import { povView } from "./tachdive/timing.js";
 import { povSlow } from "./tachdive/cabin.js";
 import { DAILY, XMAS, MILESTONES as QUEST_MILESTONES, questState, raceEvents, addEvents, progressOf, claimable } from "./quests.js";
 import { StadiumScene } from "./stadium.js";
+import { WordScene } from "./wordscene.js";
 // The prompt catalog (racepick.js and js/catalog, about 760 KB) is only needed to pick a race, so it
 // loads in the background like the answer lists below instead of holding up the title screen.
 let pickRace, dailyRace, famKey, familyOf, answerSlug, poolFamilies;
@@ -238,6 +239,8 @@ places.tour = tourScene;
 const stadiumScene = new StadiumScene($("scene"));
 places.stadium = stadiumScene;
 const sleighScene = new SleighScene($("scene"));
+const wordScene = new WordScene($("scene")); // WORD PLAY's own race: letter tiles over a word-game board (not one of the $5 THEMED modes)
+wordScene.onLetter = () => audio.sfx.tick?.(); // a quiet blip as each tile lights
 driveInScene.weak = () => !!(chaseScene.lite || chaseScene.trim) || povSlow(); // a slow phone: the first-person views drop their extras
 places.sleigh = sleighScene;
 // THEMED MODES: each has its own home screen (a "place"), its own race scene and a $5 one-time unlock.
@@ -266,7 +269,7 @@ const modeOpen = (id) => !THEMED[id]?.ends || Date.now() < THEMED[id].ends;
 const shownModes = () => Object.keys(THEMED).filter(modeOpen).sort((a, b) => (THEMED[b].event ? 1 : 0) - (THEMED[a].event ? 1 : 0)); // an event first
 const THEMED_IDS = Object.keys(THEMED);
 // the scene a themed race uses (the results screen keeps it too)
-const themedScene = () => (race && THEMED[race.themed] && (current === "race" || current === "results") ? THEMED[race.themed].scene() : null);
+const themedScene = () => (race && (current === "race" || current === "results") ? (THEMED[race.themed] ? THEMED[race.themed].scene() : race.words ? wordScene : null) : null);
 // the garage: drag (or swipe) across the showroom at the top to spin your car on the turntable
 {
   let lastX = 0, lastT = 0, id = null;
@@ -340,6 +343,7 @@ function crispCanvas(cssW, cssH) {
     hi.style.height = cv.style.height;
     chaseScene.setHi(hi, k);
     for (const t of THEMED_IDS) THEMED[t].scene().setHi(hi, k);
+    wordScene.setHi(hi, k);
   }
   return { w, h: hgt, css: k / dpr }; // css: screen (CSS) pixels per canvas pixel
 }
@@ -354,6 +358,7 @@ function fitScene() {
     places.inset = Math.round((document.querySelector(".topbar")?.offsetHeight || 60) / css);
     chaseScene.cssPx = css;
     for (const t of THEMED_IDS) THEMED[t].scene().cssPx = css;
+    wordScene.cssPx = css;
     // the title screen keeps the sky clear behind the neon sign and tagline
     chaseScene.clearTop = 0;
     if (current === "title") requestAnimationFrame(() => {
@@ -395,6 +400,7 @@ function fitScene() {
   chaseScene.clearTop = 0;
   chaseScene.cssPx = k; // so in-scene text can be sized for the screen
   for (const t of THEMED_IDS) THEMED[t].scene().cssPx = k;
+  wordScene.cssPx = k;
   // room for the answer bar (one compact row on the keyboard), and the car a little further up the road
   const dock = Math.ceil((kb ? 74 : vw < 600 ? 150 : 128) / k);
   scene.resize(iw, ih, ih - dock - Math.round(kb ? 6 : ih * 0.05), !!chaseScene.glideNext); // nearest car sits above the answer bar
@@ -934,13 +940,13 @@ async function logOut() {
 
 // After a free player's race, once there's no free race left today: what to do next, right under the
 // distance, so it isn't buried under the answers. (A themed mode's race sells that mode instead.)
-const keepRacingShown = () => !FREE_PLAY && !unlimitedNow() && !!race && !race.themed && !race.online && !nextDaily(save, dday())
+const keepRacingShown = () => !FREE_PLAY && !unlimitedNow() && !!race && !race.themed && !race.words && !race.online && !nextDaily(save, dday())
   && !canRace(me(), dayKey(), { mode: race.solo ? "solo" : "versus", deck: save.deck });
 // The buying funnel, counted anonymously for the admin screen (a day's count per step, nothing about who;
 // fails quietly without a server): the offer card shown, the paywall opened, checkout started
 const countOffer = (event) => { api("offer-event", { method: "POST", body: JSON.stringify({ event }) }).catch(() => {}); };
 // What a free player gets for the $5, in plain words (the same list the paywall shows)
-const UNLIMITED_PERKS = ["Race as much as you like, every day", "Every race type: CLASSIC, GEARHEAD, HARD MODE and 2 players"];
+const UNLIMITED_PERKS = ["Race as much as you like, every day", "Every race type: CLASSIC, GEARHEAD, HARD MODE, WORD PLAY and 2 players"];
 // The cheapest car this player can't afford yet, and how many races like the one they just ran it would take:
 // their own cash, that race's prize and the car's price, so the offer says what the $5 is for
 function keepRacingGoal(prize) {
@@ -951,6 +957,18 @@ function keepRacingGoal(prize) {
   return h("div", { class: "kr-goal" },
     h("div", { class: "kr-line", text: `That race paid ${money(prize)}. You're ${money(price - save.cash)} short of the ${want.name} (${money(price)}): ${races === 1 ? "one more race" : `about ${races} more races`} like that.` }),
     h("div", { class: "kr-line kr-sub", text: `Free players get one race a day, so ${races === 1 ? "that's tomorrow" : `that's about ${races} days`}. With Unlimited you can race ${races === 1 ? "it" : "them"} now.` }));
+}
+// After a free player's one WORD PLAY race: why there's no second one, and how to get more
+function wordsUsedCard() {
+  if (FREE_PLAY || unlimitedNow() || !race?.words) return null;
+  countOffer("offer-shown");
+  return h("div", { class: "keep-racing words-used" },
+    h("div", { class: "kr-kicker", text: "THAT WAS YOUR FREE WORD PLAY RACE" }),
+    h("div", { class: "kr-line", text: "Free players get one WORD PLAY race, and you've used it. You can't race WORD PLAY again without Unlimited." }),
+    h("ul", { class: "kr-perks" }, ...UNLIMITED_PERKS.map((t) => h("li", { text: t }))),
+    h("button", { class: "btn big unlock-cta", type: "button", text: "UNLOCK WORD PLAY — $5", onclick: () => { audio.sfx.click(); openPaywall("words"); } }),
+    h("div", { class: "note", text: "$5 ONCE · NO SUBSCRIPTION · YOURS ON EVERY DEVICE" }),
+    h("div", { class: "note", text: "THE FREE DAILY RACE (CLASSIC) COMES BACK EVERY DAY" }));
 }
 function keepRacingCard(prize = 0) {
   if (!keepRacingShown()) return null;
@@ -964,11 +982,14 @@ function keepRacingCard(prize = 0) {
     h("div", { class: "note", text: `OR COME BACK IN ${timeLeft()} FOR TOMORROW'S FREE RACE` }));
 }
 
-let paywallReason = "used"; // "used" (no free races left) or "mode" (a mode free players don't get)
+let paywallReason = "used"; // "used" (no free races left), "mode" (2P, online), "deck" (GEARHEAD / HARD MODE: no free race at all), "words" (WORD PLAY: its one free race), "trial" or "event"
 function openPaywall(reason) { paywallReason = reason; countOffer("paywall-open"); show("paywall"); }
 function renderPaywall() {
   $("pay-lead").textContent = paywallReason === "trial" ? "Your free day of Unlimited ends soon. Keep it forever, for one payment." : paywallReason === "mode"
-    ? "2P VERSUS, GEARHEAD and HARD MODE are part of Unlimited." : paywallReason === "event"
+    ? "2P VERSUS is part of Unlimited, and so are GEARHEAD and HARD MODE." : paywallReason === "deck"
+    ? "GEARHEAD and HARD MODE are part of Unlimited. They don't come with a free race, so unlock Unlimited to race them." : paywallReason === "words"
+    ? (!account ? "WORD PLAY comes with 1 free race. Make a free account first, so that race is yours on every device." : modeTrialLeft("words") ? "Your free WORD PLAY race is ready."
+      : "You've used your free WORD PLAY race. Unlock Unlimited to race WORD PLAY as much as you like, on every device.") : paywallReason === "event"
     ? "The CHRISTMAS mode is for Unlimited players, and Santa's sleigh with it. It closes after New Year's Day."
     : dailyLeft(save, dday()) > 0
       ? "Race as much as you like, on top of the free daily race."
@@ -993,6 +1014,8 @@ function renderPaywall() {
   } else {
     step.append(...[
       account.trialEndsAt && unlimitedNow() ? h("div", { class: "daily-line good", text: `★ YOUR FREE UNLIMITED ENDS IN ${trialLeft()}. KEEP IT FOREVER:` }) : null,
+      // a free account that hasn't had its WORD PLAY race yet (just made one here, say): the race, one tap away
+      paywallReason === "words" && !unlimitedNow() && modeTrialLeft("words") ? h("button", { class: "btn big", type: "button", text: "▶ START MY FREE WORD PLAY RACE", onclick: () => { audio.sfx.click(); save.deck = "words"; persist(); startRace({ mode: "solo", deck: "words" }); } }) : null,
       h("div", { class: "step-label", text: "STEP 2 OF 2 · PAY" }),
       h("div", { class: "signed-in", text: `LOGGED IN AS ${account.email.toUpperCase()}` }),
       h("label", { class: "agree" },
@@ -2032,12 +2055,19 @@ const modeName = (id) => THEMED[id]?.name || MODES.find((m) => m.id === id)?.nam
 
 function modeSwitch(mount, onChange, lockTags = true) {
   mount.textContent = "";
-  mount.append(...MODES.map((m) => h("button", {
-    class: "mode mode-" + m.id, type: "button", "aria-pressed": String(save.deck === m.id),
-    onclick: () => { save.deck = m.id; persist(); audio.sfx.move(); modeSwitch(mount, onChange, lockTags); onChange?.(); },
-  }, h("span", { class: "mode-name", text: m.name }), h("span", { class: "mode-info", text: m.info }),
-    // modes free players don't get
-    lockTags && m.id !== "classic" && !FREE_PLAY && !unlimitedNow() ? h("span", { class: "mode-lock", text: "UNLIMITED ONLY" }) : null)));
+  mount.append(...MODES.map((m) => {
+    // modes free players don't get: GEARHEAD and HARD MODE not at all, WORD PLAY after its one free race
+    const locked = lockTags && !FREE_PLAY && !unlimitedNow() && (deckLocked(me(), m.id) || (m.id === "words" && !modeTrialLeft("words")));
+    const trial = lockTags && !FREE_PLAY && !unlimitedNow() && m.id === "words" && !locked;
+    return h("button", {
+      class: "mode mode-" + m.id + (locked ? " locked" : ""), type: "button", "aria-pressed": String(save.deck === m.id),
+      onclick: () => {
+        if (lockTags && deckLocked(me(), m.id)) { audio.sfx.click(); openPaywall("deck"); return; } // no free race in these: never selected
+        save.deck = m.id; persist(); audio.sfx.move(); modeSwitch(mount, onChange, lockTags); onChange?.();
+      },
+    }, h("span", { class: "mode-name", text: m.name }), h("span", { class: "mode-info", text: m.info }),
+      locked ? h("span", { class: "mode-lock", text: "🔒 UNLIMITED ONLY" }) : trial ? h("span", { class: "mode-lock", text: "1 FREE RACE" }) : null);
+  }));
 }
 // Prompts already raced. Logged in: the account's list (the same on every device, cached in
 // save.acctSeen for a fast start). Not logged in: this device's own list (save.seen).
@@ -2084,7 +2114,14 @@ async function startRaceV2(setup) {
   overlay("LOADING…", "small");
   await Promise.race([loadAnswers(picks.map((x) => x.prompt)), new Promise((r) => setTimeout(r, 6000))]);
   overlay("");
-  startRace({ ...setup, v2questions: v2Questions(picks) });
+  // a free player's WORD PLAY race: the server hands out the one free race now (and only once); the claim travels
+  // with the setup so startRace lets exactly this race through
+  let claimed = false;
+  if (wordsDeck(setup) && deckNeedsClaim(me(), "words")) {
+    if (!(await claimWordsRace())) return;
+    claimed = true;
+  }
+  startRace({ ...setup, v2questions: v2Questions(picks), ...(claimed ? { wordsClaimed: true } : {}) });
 }
 // online races: twelve prompts fresh for both players (each one's history of families)
 const v2OnlinePrompts = (deck, otherSeen = [], avoid = []) =>
@@ -2511,7 +2548,8 @@ function renderLeagues() {
   { const pages = Object.values(save.tracks || {}); $("best-solo").textContent = pages.length ? `Passport: ${pages.length} of ${TRACKS.length} tracks, ${pages.filter((p) => p.medal === "gold").length} gold.` : ""; }
   const ok = canRace(me(), dayKey(), { mode: "solo", deck: save.deck });
   renderPromptsLeft($("left-solo"), $("btn-start-1p"), () => {
-    $("btn-start-1p").textContent = ok ? `START RACE #${(racesRun() + 1).toLocaleString("en-US")}` : "UNLIMITED RACES — $5";
+    const d = save.deck, tryWords = d === "words" && !unlimitedNow() && !FREE_PLAY && modeTrialLeft("words");
+    $("btn-start-1p").textContent = ok ? `START RACE #${(racesRun() + 1).toLocaleString("en-US")}` : tryWords ? "▶ START MY FREE WORD PLAY RACE" : deckLocked(me(), d) ? `🔒 ${modeName(d)}: UNLIMITED — $5` : "UNLIMITED RACES — $5";
     const left = Math.ceil(classicLeft() / 7);
     $("btn-archive").textContent = archiveOpen() ? "🏁 RACE ARCHIVE · REPLAY ANY RACE" : `🔒 RACE ARCHIVE · ${left.toLocaleString("en-US")} RACE${left === 1 ? "" : "S"} TO GO`;
   });
@@ -2785,26 +2823,57 @@ const COMING = [
   { id: "music", name: "ON TOUR", line: "Music · a tour bus from gig to gig", view: "v-music" },
   { id: "sport", name: "STADIUM RUN", line: "Sports · laps of the big stadium", view: "v-sport" },
 ];
-function renderModes() {
-  const box = $("mode-cards");
-  box.textContent = "";
-  for (const id of shownModes()) {
-    const m = THEMED[id];
-    box.append(h("button", { class: "mode-card mc-" + id, type: "button", onclick: () => { audio.sfx.click(); show(m.screen); } },
-      h("div", { class: "mc-view", "aria-hidden": "true" }),
-      h("div", { class: "mc-body" },
-        h("span", { class: "mc-name", text: m.name }),
-        h("span", { class: "mc-line", text: m.card }),
-        h("span", { class: "mc-tag", text: m.event ? (ownsMode(id) ? "LIMITED TIME ▶" : eventFreeLeft(id) ? "FREE TODAY ▶" : "UNLIMITED ▶") : ownsMode(id) ? "YOURS ▶" : modeTrialLeft(id) ? "1 FREE RACE ▶" : "$5 ▶" }))));
-  }
-  // WORD PLAY: rhymes, letters and words, kept out of CLASSIC so they get a mode of their own (Unlimited)
-  const free = unlimitedNow() || FREE_PLAY;
-  box.append(h("button", { class: "mode-card mc-words", type: "button", onclick: () => { audio.sfx.click(); startRace({ mode: "solo", deck: "words" }); } },
+// QUESTION MODES: GEARHEAD and HARD MODE are Unlimited-only prompt sets with no free race at all (LOCKED_DECKS, logic.js);
+// WORD PLAY gives a free player one race. They sit together, ahead of the themed worlds. A free player sees GEARHEAD and
+// HARD MODE locked (dimmed, a lock, an unlock button); an Unlimited player starts one with a single tap.
+const DECK_CARDS = [
+  { id: "car", name: "GEARHEAD", line: "All cars: models, engines, brands and how they work.", view: "v-car" },
+  { id: "hard", name: "HARD MODE", line: "Niche and expert prompts that only real fans know.", view: "v-hard" },
+];
+function startDeckRace(id) {
+  if (deckLocked(me(), id)) { openPaywall("deck"); return; } // (startRace checks it again: this only skips a step)
+  save.deck = id; persist();
+  startRace({ mode: "solo", deck: id, crazy: !!save.crazy });
+}
+function deckCard(d) {
+  const open = !deckLocked(me(), d.id);
+  return h("button", { class: "mode-card mc-" + d.id + (open ? "" : " locked"), type: "button",
+    "aria-label": open ? `${d.name}. ${d.line} Tap to race.` : `${d.name}, locked. ${d.line} Needs Unlimited: there is no free race. Tap to unlock.`,
+    onclick: () => { audio.sfx.click(); startDeckRace(d.id); } },
+    h("div", { class: "mc-view " + d.view, "aria-hidden": "true" }, open ? null : h("span", { class: "mc-lock", text: "🔒" })),
+    h("div", { class: "mc-body" },
+      h("span", { class: "mc-name", text: d.name }),
+      h("span", { class: "mc-line", text: d.line }),
+      h("span", { class: "mc-tag", text: open ? "PLAY ▶" : "🔒 UNLOCK · $5" })));
+}
+function wordPlayCard() {
+  const free = unlimitedNow() || FREE_PLAY, trial = !free && modeTrialLeft("words");
+  return h("button", { class: "mode-card mc-words" + (free || trial ? "" : " locked"), type: "button", onclick: () => { audio.sfx.click(); startRace({ mode: "solo", deck: "words" }); } },
     h("div", { class: "mc-view v-words", "aria-hidden": "true" }, ...["R", "H", "Y", "M", "E"].map((c) => h("span", { text: c }))),
     h("div", { class: "mc-body" },
       h("span", { class: "mc-name", text: "WORD PLAY" }),
-      h("span", { class: "mc-line", text: "Rhymes, letters & words · \"a word that starts with sun\"" }),
-      h("span", { class: "mc-tag", text: free ? "PLAY ▶" : "UNLIMITED ▶" }))));
+      h("span", { class: "mc-line", text: free ? "Rhymes, letters & words · \"a word that starts with sun\"" : trial ? "Rhymes, letters & words · 1 FREE race, then Unlimited" : "Your free race is used · Unlimited unlocks WORD PLAY" }),
+      h("span", { class: "mc-tag", text: free ? "PLAY ▶" : trial ? "1 FREE RACE ▶" : "🔒 UNLOCK · $5" })));
+}
+function themedCard(id) {
+  const m = THEMED[id];
+  return h("button", { class: "mode-card mc-" + id, type: "button", onclick: () => { audio.sfx.click(); show(m.screen); } },
+    h("div", { class: "mc-view", "aria-hidden": "true" }),
+    h("div", { class: "mc-body" },
+      h("span", { class: "mc-name", text: m.name }),
+      h("span", { class: "mc-line", text: m.card }),
+      h("span", { class: "mc-tag", text: m.event ? (ownsMode(id) ? "LIMITED TIME ▶" : eventFreeLeft(id) ? "FREE TODAY ▶" : "UNLIMITED ▶") : ownsMode(id) ? "YOURS ▶" : modeTrialLeft(id) ? "1 FREE RACE ▶" : "$5 ▶" })));
+}
+function renderModes() {
+  const box = $("mode-cards");
+  box.textContent = "";
+  const shown = shownModes();
+  // the question modes come first, so GEARHEAD and HARD MODE (and their lock or PLAY button) are on screen without scrolling
+  box.append(h("h3", { class: "sub-title mc-heading", text: "QUESTION MODES" }),
+    h("div", { class: "mc-pair" }, ...DECK_CARDS.map(deckCard)),
+    wordPlayCard());
+  box.append(h("h3", { class: "sub-title mc-heading", text: "THEMED WORLDS" }), ...shown.filter((id) => THEMED[id].event).map(themedCard), // (a limited-time event leads the worlds)
+    ...shown.filter((id) => !THEMED[id].event).map(themedCard));
   for (const c of COMING.filter((c) => !THEMED[c.id])) {
     box.append(h("div", { class: "mode-card soon", "aria-label": c.name + ", coming soon" },
       h("div", { class: "mc-view " + c.view, "aria-hidden": "true" }),
@@ -2829,6 +2898,32 @@ let serverTrials = new Set();
 const modeTrialLeft = (id) => !THEMED[id]?.event ? !save.trials?.[id] && !serverTrials.has(id) && !(account?.trials || []).includes(id) : eventFreeLeft(id);
 // an event mode (CHRISTMAS) for everyone else: one free race a day while it's on, and it counts toward its car
 const eventFreeLeft = (id) => !!THEMED[id]?.event && modeOpen(id) && !ownsMode(id) && save.eventFree?.[id] !== dday();
+// WORD PLAY: free players get exactly ONE race. It's remembered on the server (the account's trials list, plus a cookie),
+// so refreshing, reopening the app, clearing the browser's storage or switching devices can't bring it back; the
+// race itself is claimed from the server right before it starts (claimWordsRace, src/trial.js).
+const wordsDeck = (setup) => !setup.online && !setup.daily && (setup.deck || save.deck) === "words";
+// the steps before a free WORD PLAY race: a free account (the free race belongs to it) and a free race not used yet
+function wordsGate() {
+  if (!account || !modeTrialLeft("words")) { openPaywall("words"); return false; }
+  return true;
+}
+async function claimWordsRace() {
+  overlay("CHECKING YOUR FREE RACE…", "small");
+  const stop = (msg) => { overlay(msg, "small bad"); setTimeout(() => overlay(""), 2600); return false; };
+  try {
+    const { res, body } = await api("trial", { method: "POST", body: JSON.stringify({ mode: "words" }) });
+    overlay("");
+    if (Array.isArray(body.used)) { serverTrials = new Set(body.used); if (account) account.trials = body.used; }
+    if (res.ok && body.granted) {
+      if (body.unlimited) refreshAccount(); // the server says Unlimited: this device catches up
+      else { save.trials = { ...(save.trials || {}), words: Date.now() }; persist(); }
+      return true;
+    }
+    if (res.status === 401) { account = null; openPaywall("words"); return false; } // the login ran out
+    openPaywall("words"); // used up (409)
+    return false;
+  } catch { return stop("COULDN'T CHECK YOUR FREE RACE. CHECK YOUR CONNECTION AND TRY AGAIN."); }
+}
 const loadTrials = () => api("trial").then(({ body }) => { if (Array.isArray(body.used)) serverTrials = new Set(body.used); }).catch(() => {});
 loadTrials();
 function renderModeLobby(id) {
@@ -2986,6 +3081,12 @@ function popGain(i, metres, tier, crazy = false) {
 
 // setup.redo replays setup.questions exactly; otherwise the race gets prompts never seen before.
 function startRace(setup) {
+  // WORD PLAY: a free player gets one race, and only through the server's claim (startRaceV2 makes it and marks the setup)
+  if (wordsDeck(setup) && deckNeedsClaim(me(), "words") && !setup.wordsClaimed) {
+    if (setup.mode !== "solo") openPaywall("mode"); // 2 players is Unlimited, even in WORD PLAY
+    else if (wordsGate()) startRaceV2(setup);
+    return;
+  }
   // WORLD TOUR: yours (bought, or an admin), or its one free race; otherwise its home screen sells it
   if (THEMED[setup.deck] && !setup.online) {
     if ((!setup.redo || THEMED[setup.deck].event) && !ownsMode(setup.deck) && !modeTrialLeft(setup.deck)) { show(THEMED[setup.deck].screen); return; }
@@ -2994,15 +3095,17 @@ function startRace(setup) {
   if (!setup.online && !setup.v2questions && !(setup.redo && setup.questions?.length)) {
     const today = dday();
     const daily = setup.daily && !setup.redo ? setup.daily : 0;
-    if (canRace(me(), today, daily ? { daily } : { mode: setup.mode === "solo" ? "solo" : "versus", deck: save.deck })) return startRaceV2(setup);
+    if (canRace(me(), today, daily ? { daily } : { mode: setup.mode === "solo" ? "solo" : "versus", deck: setup.deck || save.deck })) return startRaceV2(setup);
   }
   if (!questionsReady) { questionsLoaded.then(() => startRace(setup)); return; }
   const today = dday();
   const daily = setup.daily && !setup.redo ? setup.daily : 0;
   const kind = daily ? { daily } : { mode: setup.mode === "solo" ? "solo" : "versus", deck: save.deck };
-  if (!setup.online && !THEMED[setup.deck] && !canRace(me(), today, kind)) {
+  // (GEARHEAD and HARD MODE: the deck that's really being raced is checked, whatever the saved setting says)
+  kind.deck = daily ? undefined : setup.deck || save.deck;
+  if (!setup.online && !THEMED[setup.deck] && !setup.wordsClaimed && !canRace(me(), today, kind)) {
     if (daily) { show("leagues"); return; } // already played today: the screen says so
-    openPaywall(setup.mode === "solo" && save.deck === "classic" ? "used" : "mode");
+    openPaywall(setup.mode === "solo" && kind.deck === "classic" ? "used" : LOCKED_DECKS.includes(kind.deck) ? "deck" : kind.deck === "words" ? "words" : "mode");
     return;
   }
   const questions = setup.online
@@ -3017,6 +3120,7 @@ function startRace(setup) {
   }
   prefetchDeep(questions.map((q) => q.base || q.q)); // the long-tail answer lists, in the background
   lastSetup = { ...setup, redo: false, questions };
+  delete lastSetup.wordsClaimed; // the claim was for this race only: PLAY AGAIN and REDO go through the gate again
   // a daily race counts as played once it starts; an Unlimited race gets the next number
   let label, unlNo = 0;
   if (setup.online) {
@@ -3059,10 +3163,11 @@ function startRace(setup) {
   const deck = setup.online ? setup.online.deck : setup.deck || save.deck;
   const themed = !daily && THEMED[deck] ? deck : null; // a themed mode races in its own scene
   const geo = themed === "geo"; // WORLD TOUR: the world map, and places on it
+  const words = !daily && !themed && !setup.online && deck === "words"; // WORD PLAY: its own scene, and no passport track (it isn't a road race)
   // Where the finish line is, and how much power each car races with there (logic.js raceTrackFor)
-  let track = raceTrackFor({ daily: !!daily, themed: !!themed, equal: !solo && !!setup.equal, cars: racers.map((r) => r.car), chosen: solo ? save.track : null, day: dday(), cityOpen: cityOpen(save.tracks) });
+  let track = raceTrackFor({ daily: !!daily, themed: !!themed || words, equal: !solo && !!setup.equal, cars: racers.map((r) => r.car), chosen: solo ? save.track : null, day: dday(), cityOpen: cityOpen(save.tracks) });
   racers.forEach((r) => {
-    r.power = track.equal ? EQUAL_CAR.power : themed ? r.power : racePower({ ...r.car, power: r.power }, track, { uncapped: !setup.online && !!account?.uncapped });
+    r.power = track.equal ? EQUAL_CAR.power : themed || words ? r.power : racePower({ ...r.car, power: r.power }, track, { uncapped: !setup.online && !!account?.uncapped });
     Object.assign(r, { prompts: 0, ms: 0, done: false, result: null });
   });
   // The finish line stretches with the strongest car racing (logic.js scaleTrack), and one answer can carry a car
@@ -3074,13 +3179,13 @@ function startRace(setup) {
   // on one screen, players take turns (the first player alternates race to race); the second races the
   // first's ghost
   const turns = !solo && !setup.online ? (versusFirst = 1 - versusFirst, [versusFirst, 1 - versusFirst]) : null;
-  race = { token, solo, setup, leg, racers, round: 0, questions, daily, label, online: setup.online || null, crazy, geo, themed, unlNo, replay: setup.replay || 0, track, turns };
+  race = { token, solo, setup, leg, racers, round: 0, questions, daily, label, online: setup.online || null, crazy, geo, themed, words, unlNo, replay: setup.replay || 0, track, turns };
 
-  scene = themed ? THEMED[themed].scene() : chaseScene; // races use the behind-the-car view (themed modes: their own)
+  scene = themed ? THEMED[themed].scene() : words ? wordScene : chaseScene; // races use the behind-the-car view (themed modes and WORD PLAY: their own)
   if (THEMED[themed]?.track) { audio.music.play(THEMED[themed].track); audio.music.level(0); } else audio.music.stop();
-  document.body.dataset.theme = themed || ""; // the race and its results dress up as the mode (style.css)
+  document.body.dataset.theme = themed || (words ? "words" : ""); // the race and its results dress up as the mode (style.css)
   if (geo) { loadMap(); loadGazetteer(); }
-  const fromLine = (chaseScene.parked || lineLaunch) && solo && !themed; // launched off the title screen's start line: same road, same sky
+  const fromLine = (chaseScene.parked || lineLaunch) && solo && !themed && !words; // launched off the title screen's start line: same road, same sky
   lineLaunch = false;
   chaseScene.parked = false;
   if (!fromLine) chaseScene.todBase = clockPhase();
@@ -3099,7 +3204,7 @@ function startRace(setup) {
   hud.textContent = "";
   for (const id of ["hud", "reveal", "result-body"]) $(id).classList.toggle("solo", solo);
   racers.forEach((r, i) => hud.append(hudCard(r, i)));
-  racers.forEach((r) => { r.mini = r.elMini ? miniTach(r.elMini, { skin: themed || "road" }) : null; }); // TACH DIVE: the other player's rarity
+  racers.forEach((r) => { r.mini = r.elMini ? miniTach(r.elMini, { skin: themed || (words ? "words" : "road") }) : null; }); // TACH DIVE: the other player's rarity
   $("pips").textContent = "";
   for (let i = 0; i < questions.length; i++) $("pips").append(h("i", { class: "pip" }));
   $("reveal").textContent = "";
@@ -3424,7 +3529,7 @@ async function runRace(token) {
       rigShow?.hide();
       $("answer-zone").classList.add("hidden");
       await diveShow.play({
-        fx, tier: res.tier, crazy: race.crazy, answer: res.display, half: !!res.half, skin: race.themed || "road",
+        fx, tier: res.tier, crazy: race.crazy, answer: res.display, half: !!res.half, skin: race.themed || (race.words ? "words" : "road"),
         title: race.crazy && isJackpot(res) ? "JACKPOT!" : TIERS[res.tier].name,
         rarity: race.crazy ? (isJackpot(res) ? "TOP " + CRAZY_TOP + " ANSWER" : "CRAZY MODE") : TIERS[res.tier].rarity,
         metres: `+${gain[a].toLocaleString("en-US")} M`,
@@ -3735,7 +3840,7 @@ function askAnswer(r, i, token, index) {
       $("ring-fg").parentNode.parentNode.classList.remove("paused");
     };
     const elapsed = (now) => now - t0 - pausedMs - (pauseFrom ? Math.min(now - pauseFrom, CHECK_WAIT_MS) : 0);
-    rigShow ||= makeRig(zone, { tiers: TIERS, sfx: audio.sfx, scene: () => scene, skin: () => race?.themed || "road" });
+    rigShow ||= makeRig(zone, { tiers: TIERS, sfx: audio.sfx, scene: () => scene, skin: () => race?.themed || (race?.words ? "words" : "road") });
     const rig = rigShow;
     rig.hide();
     let showing = false; // REV & SHIFT is playing: GO waits for it
@@ -4284,7 +4389,7 @@ function finish(token) {
     pay = soloPayout(a.dist, a.car, a.tiers);
     newBest = false; // a track's best result is on its passport page
     // a solo track race (not the daily, a themed mode or CRAZY MODE) stamps the track's passport page
-    if (!race.daily && !race.themed && !race.crazy && race.track.id && a.result.finished) {
+    if (!race.daily && !race.themed && !race.words && !race.crazy && race.track.id && a.result.finished) {
       const before = save.tracks?.[race.track.id], wasOpen = cityOpen(save.tracks);
       save.tracks = recordTrack(save.tracks || {}, race.track.id, a.result);
       const page = save.tracks[race.track.id];
@@ -4295,7 +4400,7 @@ function finish(token) {
       if (carUnlocked) { save.owned.push(EXCLUSIVE_CAR); checkCollection(); }
       trackCard = { track: race.track, result: a.result, page, newStamp: !before, newMedal, cityNow: !wasOpen && cityOpen(save.tracks), carUnlocked };
       if (newMedal === "gold" || !before) newBest = true;
-    } else if (race.track.id && !race.daily && !race.themed && !race.crazy) trackCard = { track: race.track, result: a.result, page: save.tracks?.[race.track.id] || null };
+    } else if (race.track.id && !race.daily && !race.themed && !race.words && !race.crazy) trackCard = { track: race.track, result: a.result, page: save.tracks?.[race.track.id] || null };
     const archN = race.replay || race.unlNo;
     if (archN) save.raceBest = { ...(save.raceBest || {}), [archN]: Math.max(save.raceBest?.[archN] || 0, Math.round(a.dist)) };
     if (race.unlNo && !save.archiveUnlocked && classicLeft() === 0) { save.archiveUnlocked = true; archiveJustUnlocked = true; }
@@ -4379,6 +4484,7 @@ function finish(token) {
         h("div", { class: "note", text: r.result.finished ? `FINISHED IN ${clockText(r.result.ms)}` + (race.track.name ? ` · ${race.track.name}` : "") : `${resultText(r.result).replace(/^DNF · /, "")}` }),
         scoreLine(r)))),
     keepRacingCard(pay.total + streakBonus),
+    wordsUsedCard(),
     trackCard ? trackResult(trackCard) : null,
     race.themed === "xmas" && !sleighNow && !save.owned.includes(SLEIGH.id) && modeOpen("xmas") ? h("div", { class: "payout xm-progress" },
       h("div", { text: "SANTA'S SLEIGH" }),
@@ -4394,7 +4500,7 @@ function finish(token) {
       h("div", { class: "note", text: race.solo
         ? `${money(pay.base)} FOR ${Math.round(a.dist).toLocaleString("en-US")} M IN THE ${a.car.name.toUpperCase()} · ${money(pay.bonus)} NICHE BONUS`
         : `${money(pay.base)} RACE · ${money(pay.bonus)} NICHE BONUS` })),
-    FREE_PLAY || unlimitedNow() || keepRacingShown() ? null : h("div", { class: "daily-next" },
+    FREE_PLAY || unlimitedNow() || keepRacingShown() || race.words ? null : h("div", { class: "daily-next" },
       h("div", { text: dailyLeft(save, dday()) > 0 ? "TODAY'S DAILY RACE IS STILL WAITING" : `NEW DAILY RACE IN ${timeLeft()}` }),
       h("button", { class: "btn big unlock-cta", type: "button", text: "GO UNLIMITED — $5", onclick: () => { audio.sfx.click(); openPaywall("used"); } })),
     curveSlot(a),

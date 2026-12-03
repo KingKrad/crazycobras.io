@@ -65,6 +65,15 @@ SKINS.xmas = {
   },
 };
 
+// WORD PLAY: a letter tile, cream and wood-brown, with a bonus-square pink needle
+SKINS.words = {
+  name: "WORDS", rim: "#8a6a3a", rim2: "#f3d9a0", face: "#2a0f3f", tick: "#f3d9a0", needle: "#ff4fd8", ink: "#fff3d6",
+  decor(g, cx, cy, R) {
+    g.fillStyle = "rgba(243,217,160,0.16)";
+    for (let k = 0; k < 3; k++) g.fillRect(cx - R * 0.36 + k * R * 0.26, cy - R * 0.24, R * 0.2, R * 0.2); // a row of blank tiles in the hub
+  },
+};
+
 for (const id of Object.keys(POV)) SKINS[id].pov = POV[id]; // the themed first-person views
 
 export const skinFor = (id) => SKINS[id] || SKINS.road;
