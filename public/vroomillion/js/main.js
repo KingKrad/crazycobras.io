@@ -2,7 +2,7 @@ import { CARS, CLASSES, GIFT_CARS, EVENT_CARS, carById, carSprite, rearSprite, p
 import {
   TIERS, ROUNDS, ANSWER_SECONDS, buildIndex, judge, rankedLists, onlineTier, metresFor, applyFenderBender, effectTier, EQUAL_CAR, CRAZY_METRES, tossWinner, roundMetres,
   payout, soloPayout, exampleAnswer, article, withArticle, racesToAfford,
-  dayKey, canRace, deckLocked, deckNeedsClaim, LOCKED_DECKS, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
+  dayKey, canRace, deckLocked, deckNeedsClaim, LOCKED_DECKS, TRIAL_DECKS, dailyDone, dailyLeft, nextDaily, markDaily, DAILY_RACES, FREE_PLAY, normalize,
   isJackpot, CRAZY_TOP,
   DESTINATIONS, destinationFor, blockedBy, carReach, classRank, EXCLUSIVE_CAR, tunedCar, levelFor, xpForLevel, MAX_LEVEL, PAINT_LEVELS, migrateUpgrades, mergeProgress, cleanCounts,
   levelLooks, raceTrackFor, cityOpen, recordTrack, updateRecords, firstSaid, CLASS_ORDER, MAX_PROMPTS, RACE_SECONDS, TRACK_LENGTH, DAILY_LENGTH, TRACKS, trackById, tracksFor, racePower, scaleTrack, legCap, raceResult, compareResults, resultText, clockText, medalFor,
@@ -1012,7 +1012,8 @@ function unlimitedPreview(me, mood) {
   return h("details", { class: "kr-peek" + (mood.hot ? " hot" : ""), open: mood.hot },
     h("summary", {}, h("b", { text: "WHAT'S IN UNLIMITED" }), h("span", { class: "kr-once", text: "$5 ONCE" }), h("em", { text: "TRACKS · CARS · FRIENDS" })),
     mood.flag ? h("div", { class: "kr-flag", text: mood.flag }) : null,
-    h("ul", { class: "kr-rows" }, ...rows.map(([icon, text]) => h("li", {}, h("i", { "aria-hidden": "true", text: icon }), h("span", { text })))));
+    h("ul", { class: "kr-rows" }, ...rows.map(([icon, text]) => h("li", {}, h("i", { "aria-hidden": "true", text: icon }), h("span", { text })))),
+    h("button", { class: "link kr-compare", type: "button", text: "FREE vs UNLIMITED, SIDE BY SIDE", onclick: (e) => { audio.sfx.click(); openCompare(e.currentTarget, "used"); } }));
 }
 // a daily race that beat most of today's players: the preview opens up once the curve says so
 function liftPreview(better) {
@@ -1028,7 +1029,7 @@ function wordsUsedCard() {
   const me = previewRacer(), mood = previewMood(me);
   return h("div", { class: "keep-racing words-used" + (mood.hot ? " hot" : "") },
     h("div", { class: "kr-kicker", text: "THAT WAS YOUR FREE WORD PLAY RACE" }),
-    h("div", { class: "kr-line", text: "Free players get one WORD PLAY race, and you've used it. You can't race WORD PLAY again without Unlimited." }),
+    h("div", { class: "kr-line", text: "Free players get one WORD PLAY race. Unlimited lets you race WORD PLAY as much as you like, on every device." }),
     unlimitedPreview(me, mood),
     h("button", { class: "btn big unlock-cta", type: "button", text: "UNLOCK WORD PLAY — $5", onclick: () => { audio.sfx.click(); openPaywall("words"); } }),
     h("div", { class: "note", text: "$5 ONCE · NO SUBSCRIPTION · YOURS ON EVERY DEVICE" }),
@@ -1050,18 +1051,61 @@ function keepRacingCard(prize = 0) {
     h("div", { class: "note", text: `OR COME BACK IN ${timeLeft()} FOR TOMORROW'S FREE RACE` }));
 }
 
+// ---------- FREE vs UNLIMITED, side by side ----------
+// Every row is read from the same constants and checks the game itself uses (DAILY_RACES, LOCKED_DECKS, TRIAL_DECKS,
+// THEMED, the CHRISTMAS event window), so it can't drift from what really happens. Cells are [kind, text]:
+// "yes" is included, "no" is not, "some" is limited. The themed worlds are NOT part of Unlimited (they are $5 each,
+// for free and Unlimited players alike), so they get a row of their own that says so.
+function compareRows() {
+  const themed = Object.values(THEMED).filter((m) => !m.event), prices = [...new Set(themed.map((m) => m.price))];
+  const each = prices.length === 1 ? `$${prices[0] / 100} EACH` : "$5 EACH";
+  const rows = [
+    ["THE FREE DAILY RACE", ["yes", `${DAILY_RACES} A DAY`], ["yes", "EVERY DAY"]],
+    ["MORE RACES, ANY TRACK, REDO ANY RACE", ["no", "NO"], ["yes", "AS MANY AS YOU LIKE"]],
+    [LOCKED_DECKS.map(modeName).join(" + "), ["no", "NO FREE RACE"], ["yes", "YES"]],
+    [TRIAL_DECKS.map(modeName).join(" + "), ["some", "1 FREE RACE"], ["yes", "AS MANY AS YOU LIKE"]],
+    ["2 PLAYERS, OR HOST A FRIEND RACE", ["no", "NO (JOINING ONE IS FREE)"], ["yes", "YES"]],
+    modeOpen("xmas") ? [`${THEMED.xmas.name} (LIMITED TIME)`, ["some", "1 FREE RACE A DAY"], ["yes", "ALL YOU LIKE"]] : null,
+  ].filter(Boolean);
+  return { rows, themed: { names: themed.map((m) => m.name).join(", "), line: `1 FREE RACE EACH, THEN ${each}. SOLD SEPARATELY, NOT PART OF UNLIMITED.` } };
+}
+function compareTable() {
+  const { rows, themed } = compareRows(), say = { yes: "Included: ", no: "Not included: ", some: "Limited: " }, mark = { yes: "✓", no: "✕", some: "~" };
+  const cell = ([k, t]) => h("td", { class: "cmp-" + k }, h("span", { class: "sr", text: say[k] }), h("i", { "aria-hidden": "true", text: mark[k] }), h("span", { text: t }));
+  return h("div", { class: "cmp-wrap" }, h("table", { class: "cmp" },
+    h("caption", { class: "sr", text: "Free compared with Unlimited" }),
+    h("thead", {}, h("tr", {}, h("th", { scope: "col" }, h("span", { class: "sr", text: "What" })), h("th", { scope: "col", text: "FREE" }), h("th", { scope: "col", class: "cmp-unl" }, "UNLIMITED ", h("em", { text: "$5 ONCE" })))),
+    h("tbody", {}, ...rows.map(([what, free, unl]) => h("tr", {}, h("th", { scope: "row", text: what }), cell(free), cell(unl))),
+      h("tr", { class: "cmp-sep" }, h("th", { scope: "row", text: themed.names }), h("td", { colspan: "2", class: "cmp-some" }, h("span", { class: "sr", text: "Separate from Unlimited: " }), h("i", { "aria-hidden": "true", text: "~" }), h("span", { text: themed.line }))))));
+}
+// the comparison in a popup (from MODES, or the preview after a race); its button goes on to the paywall, which counts paywall-open
+function openCompare(opener, reason = "used") {
+  const go = h("button", { class: "btn big unlock-cta", type: "button", text: "GO UNLIMITED — $5", onclick: () => { dlg.close(); audio.sfx.click(); openPaywall(reason); } });
+  const dlg = openDialog({ label: "Free compared with Unlimited", className: "mode-pop cmp-pop", opener, content: [
+    h("div", { class: "gift-kicker", text: "★ FREE vs UNLIMITED ★" }),
+    h("div", { class: "gift-name", text: "WHAT YOU GET" }),
+    compareTable(),
+    h("p", { class: "note", text: "$5 ONCE · NO SUBSCRIPTION · ON EVERY DEVICE" }),
+    unlimitedNow() || FREE_PLAY ? null : go,
+    h("button", { class: "link", type: "button", "data-first": "", text: unlimitedNow() || FREE_PLAY ? "CLOSE" : "NOT NOW", onclick: () => dlg.close() })] });
+  return dlg;
+}
+// open (not yet real) place for player quotes: stays empty, and invisible, until there are real ones from real players
+const TESTIMONIALS = []; // [{ text, who }]. OPEN CHOICE: add only quotes players have agreed to share
+
 let paywallReason = "used"; // "used" (no free races left), "mode" (2P, online), "deck" (GEARHEAD / HARD MODE: no free race at all), "words" (WORD PLAY: its one free race), "trial" or "event"
 function openPaywall(reason) { paywallReason = reason; countOffer("paywall-open"); show("paywall"); }
 function renderPaywall() {
-  $("pay-lead").textContent = paywallReason === "trial" ? "Your free day of Unlimited ends soon. Keep it forever, for one payment." : paywallReason === "mode"
-    ? "2P VERSUS is part of Unlimited, and so are GEARHEAD and HARD MODE." : paywallReason === "deck"
-    ? "GEARHEAD and HARD MODE are part of Unlimited. They don't come with a free race, so unlock Unlimited to race them." : paywallReason === "words"
+  // lead with what you get, then the price. Nothing here is a wall: every line says what Unlimited opens up.
+  $("pay-lead").textContent = paywallReason === "trial" ? "Keep everything you're trying right now, for good. One payment of $5." : paywallReason === "mode"
+    ? "Race a friend (2 players on one screen, or online, where they join free), plus GEARHEAD and HARD MODE. $5, once." : paywallReason === "deck"
+    ? "GEARHEAD and HARD MODE, as many races as you like, and 2 players. $5, once." : paywallReason === "words"
     ? (!account ? "WORD PLAY comes with 1 free race. Make a free account first, so that race is yours on every device." : modeTrialLeft("words") ? "Your free WORD PLAY race is ready."
-      : "You've used your free WORD PLAY race. Unlock Unlimited to race WORD PLAY as much as you like, on every device.") : paywallReason === "event"
-    ? "The CHRISTMAS mode is for Unlimited players, and Santa's sleigh with it. It closes after New Year's Day."
+      : "WORD PLAY as much as you like, on every device, plus every other race type. $5, once.") : paywallReason === "event"
+    ? "The CHRISTMAS mode and a shot at Santa's sleigh, plus every race type. $5, once. CHRISTMAS closes after New Year's Day."
     : dailyLeft(save, dday()) > 0
-      ? "Race as much as you like, on top of the free daily race."
-      : `Had fun? Keep racing right now. (Your next free race is in ${timeLeft()}.)`;
+      ? "Race as much as you like, on top of the free daily race. $5, once."
+      : `Keep the engine running: as many races as you like, every race type, 2 players. $5, once. (Your next free daily race is in ${timeLeft()}.)`;
   const perks = $("pay-perks");
   if (perks) {
     perks.textContent = "";
@@ -1070,6 +1114,14 @@ function renderPaywall() {
       "Pay once, keep it forever, on every device"].filter(Boolean).map((t) => h("li", { text: t })));
   }
   $("pay-msg").textContent = "";
+  const cmp = $("pay-compare");
+  if (cmp) {
+    cmp.textContent = "";
+    cmp.append(h("summary", { text: "FREE vs UNLIMITED, SIDE BY SIDE" }), compareTable());
+    cmp.open = false;
+  }
+  const quotes = $("pay-quotes");
+  if (quotes) { quotes.textContent = ""; quotes.hidden = !TESTIMONIALS.length; quotes.append(...TESTIMONIALS.map((t) => h("figure", { class: "pay-quote" }, h("blockquote", { text: t.text }), h("figcaption", { text: t.who })))); }
   const step = $("pay-step");
   step.textContent = "";
   if (!account) {
@@ -2942,6 +2994,8 @@ function renderModes() {
   box.textContent = "";
   const shown = shownModes();
   // the question modes come first, so GEARHEAD and HARD MODE (and their lock or PLAY button) are on screen without scrolling
+  $("btn-compare").classList.toggle("hidden", unlimitedNow() || FREE_PLAY); // Unlimited players have it all
+  $("btn-archive-modes").textContent = archiveOpen() ? "🏁 RACE ARCHIVE" : "🔒 RACE ARCHIVE";
   box.append(h("h3", { class: "sub-title mc-heading", text: "QUESTION MODES" }),
     h("div", { class: "mc-pair" }, ...DECK_CARDS.map(deckCard)),
     wordPlayCard());
@@ -2956,6 +3010,7 @@ function renderModes() {
         h("span", { class: "mc-tag", text: "COMING SOON" }))));
   }
 }
+$("btn-compare").addEventListener("click", (e) => { audio.sfx.click(); openCompare(e.currentTarget, "mode"); });
 // ME: your account, plus how to play, updates, sound and (admins) the admin panel
 function renderMe() {
   $("me-sound").textContent = save.muted ? "SOUND: OFF" : "SOUND: ON";

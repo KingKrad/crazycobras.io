@@ -165,6 +165,10 @@
             <button class="home-tile" id="btn-online" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H9l-3 3v-3H2zM4 5v1h8V5zM4 7v1h6V7z"/></svg><b>RACE A FRIEND</b><span>Send them a link</span></button>
         </div>
         <div class="mode-cards" id="mode-cards"></div>
+        <div class="modes-more">
+          <button class="btn small" id="btn-compare" type="button">FREE vs UNLIMITED</button>
+          <button class="btn small" id="btn-archive-modes" data-go="archive" type="button">RACE ARCHIVE</button>
+        </div>
         <button class="btn" data-go="title" type="button">BACK</button>
       </section>
 
@@ -262,7 +266,7 @@
 
       <section class="screen" id="s-paywall">
         <h2 class="pay-title">GO UNLIMITED</h2>
-        <p class="pay-lead" id="pay-lead">You've used today's free race.</p>
+        <p class="pay-lead" id="pay-lead">Keep racing: as many races as you like, every race type, 2 players. $5, once.</p>
         <div class="pay-card">
           <div class="pay-price">$5 <span>ONE-TIME</span></div>
           <ul class="pay-perks" id="pay-perks">
@@ -272,6 +276,8 @@
           </ul>
           <div class="pay-step" id="pay-step"></div>
           <p class="pay-msg" id="pay-msg" role="status" aria-live="polite"></p>
+          <details class="pay-compare" id="pay-compare"></details>
+          <div class="pay-quotes" id="pay-quotes" hidden></div>
           <p class="note">Secure checkout by Stripe. Unlimited belongs to your account — log in on any device to use it.</p>
         </div>
         <button class="btn" data-go="title" type="button">BACK</button>
