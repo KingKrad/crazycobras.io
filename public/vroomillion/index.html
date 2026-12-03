@@ -76,7 +76,7 @@
                 <li><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" d="M3 3h10v10H3z"/><path fill="none" stroke="#ffd23f" stroke-width="2" d="M8 5v3.5h3"/></svg><b>3:00 CLOCK</b><span>ONE PER RACE</span></li>
                 <li><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#4fd1ff" d="M3 6h10l1 3v3h-1.5v-1h-9v1H2V9zM4.2 7l-.6 2h8.8l-.6-2zM4 12.5a1.2 1.2 0 1 0 2.4 0zM9.6 12.5a1.2 1.2 0 1 0 2.4 0z"/></svg><b>CARS ×1 TO ×5</b><span>BOOST DISTANCE</span></li>
               </ul>
-              <button class="hook-watch" id="btn-teaser" type="button">▶ WATCH HOW IT WORKS · 15 SEC</button>
+              <button class="hook-watch js-teaser" id="btn-teaser" type="button">▶ WATCH HOW IT WORKS · 15 SEC</button>
             </div>
           </div>
           <p class="daily-meta" id="daily-meta"></p>
@@ -103,6 +103,7 @@
 
       <section class="screen" id="s-how">
         <h2>HOW TO PLAY</h2>
+        <button class="btn small how-watch js-teaser" type="button">▶ WATCH IT IN 15 SECONDS</button>
         <h3 class="sub-title">THE BASICS</h3>
         <ul class="how">
           <li>Every race has a <b>finish line</b>. Each prompt has lots of right answers: type one, and the <b>more niche</b> it is, the further your car blasts down the road. <b>Fewest prompts to the line wins</b>; the race clock breaks a tie.</li>
@@ -347,9 +348,13 @@
           <button class="btn small" type="button" data-go="friends" id="me-friends">FRIENDS</button>
           <button class="btn small" type="button" data-go="how">HOW TO PLAY</button>
           <button class="btn small" type="button" data-go="updates">ALL UPDATES</button>
-          <button class="btn small" type="button" id="me-sound">SOUND: ON</button>
-          <button class="btn small" type="button" id="me-xmas">CHRISTMAS LOOK: ON</button>
           <button class="btn small hidden" type="button" data-go="admin" id="me-admin">ADMIN</button>
+        </div>
+        <!-- settings: kept apart from who you are, and the Christmas look only shows while it's Christmas -->
+        <h3 class="sub-title">SETTINGS</h3>
+        <div class="me-more">
+          <button class="btn small" type="button" id="me-sound">SOUND: ON</button>
+          <button class="btn small hidden" type="button" id="me-xmas">CHRISTMAS LOOK: ON</button>
         </div>
         <button class="btn" data-go="title" type="button">BACK</button>
       </section>

@@ -25,7 +25,7 @@ import { prefetchDeep, deepAnswers } from "./deep.js";
 import { CHANGELOG } from "./changelog.js";
 import { raceScore, SCORE_MAX } from "./score.js";
 import { curvePanel, curveNote } from "./curve.js";
-import { applySeason, toggleXmasLook, xmasLookLabel, xmasLookOn } from "./theme.js";
+import { applySeason, syncSeason, toggleXmasLook, xmasLookLabel, xmasLookOn, xmasSeason } from "./theme.js";
 import { Places, PLACE_OF, withoutRacers } from "./places.js";
 import { createDrive } from "./drive.js";
 import { WorldScene, loadMap } from "./world.js";
@@ -661,6 +661,8 @@ function drawDailyHero(today) {
     btn.classList.toggle("unlock-cta", !free);
     btn.onclick = free ? () => launchFromLine({ mode: "solo", crazy: !!save.crazy }) : () => { audio.sfx.click(); openPaywall("used"); };
   }
+  // the teaser link is for new drivers; anyone can still watch it from HOW TO PLAY
+  $("btn-teaser").classList.toggle("hidden", save.races > 0);
   // QUICK RACE (the mode and rules last used) is for Unlimited players; for everyone else it would only repeat the big button
   $("btn-1p").classList.toggle("hidden", !free);
 }
@@ -2895,6 +2897,7 @@ function renderModes() {
 function renderMe() {
   $("me-sound").textContent = save.muted ? "SOUND: OFF" : "SOUND: ON";
   $("me-xmas").textContent = xmasLookLabel();
+  $("me-xmas").classList.toggle("hidden", !xmasSeason()); // only while it's Christmas
   $("me-admin").classList.toggle("hidden", !account?.admin);
 }
 
@@ -3130,7 +3133,7 @@ function openTeaser(opener) {
     stage, caption, reduce ? null : bar, actions, skip] });
   if (reduce) next(); else play();
 }
-$("btn-teaser").addEventListener("click", (e) => { audio.sfx.click(); openTeaser(e.currentTarget); });
+for (const b of document.querySelectorAll(".js-teaser")) b.addEventListener("click", (e) => { audio.sfx.click(); openTeaser(e.currentTarget); });
 
 function renderLegend() {
   const root = $("tier-legend");
@@ -4746,6 +4749,7 @@ $("btn-sound-race").addEventListener("click", toggleSound);
 // refresh the "next free run" countdown on the title screen
 setInterval(() => {
   if (account?.trialEndsAt && Date.now() > account.trialEndsAt && !account.trialChecked) { account.trialChecked = true; refreshAccount(); }
+  syncSeason(); // a page left open past the end of the season goes back to the normal look by itself
   if (current === "title") renderDaily();
 }, 30000);
 
