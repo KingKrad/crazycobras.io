@@ -36,13 +36,17 @@ const answerCount = (f) => {
 // answers built into the game (js/data*.js) count too, for the daily extras
 const BUILT_IN = new Map(QUESTIONS.map((q) => [q.q, q.a.flat().length]));
 const allAnswers = (f) => Math.max(answerCount(f), ...f.prompts.map((p) => BUILT_IN.get(p) || 0));
+// Families that share a list (twins, racepick famKey) never both appear anywhere in the cycle: with
+// --dedupe-twins CYCLE_KEYS holds the keys already used, and a swap never picks one of them.
+let CYCLE_KEYS = null;
+const keyFree = (f) => !(CYCLE_KEYS && CYCLE_KEYS.has(famKey(f)));
 export function swapOut(races, from, placed, bad = isWordGame, label = "word games") {
   const byId = new Map(FAMILIES.map((f) => [f.id, f]));
   const rng = seeded("vroomillion-daily-swap-" + label.replace(/\W+/g, "-"));
   // spare daily families first; then, as only a few are left that aren't one-artist prompts, families from
   // CLASSIC and the themed modes (well-known ones only); every one needs a Wikidata rule on every wording,
   // and a big answer list is preferred below (the rule checks the rest live)
-  const ok = (f) => !placed.has(f.id) && !isWordGame(f) && dailyOk(f);
+  const ok = (f) => !placed.has(f.id) && !isWordGame(f) && dailyOk(f) && keyFree(f);
   const tiers = [
     poolFamilies("daily").filter((f) => ok(f)),
     poolFamilies("classic").filter((f) => ok(f)),
@@ -57,7 +61,7 @@ export function swapOut(races, from, placed, bad = isWordGame, label = "word gam
       const rest = race.filter((_, j) => j !== k && race[j].prompts);
       let pool = [];
       for (const spare of tiers) {
-        const fits = spare.filter((f) => !placed.has(f.id) && !rest.some((p) => p.group === f.group || famKey(p) === famKey(f)) && !(f.single && rest.some((p) => p.single)));
+        const fits = spare.filter((f) => !placed.has(f.id) && keyFree(f) && !rest.some((p) => p.group === f.group || famKey(p) === famKey(f)) && !(f.single && rest.some((p) => p.single)));
         const newTopic = fits.filter((f) => !rest.some((p) => p.topic === f.topic));
         const from = newTopic.length ? newTopic : fits;
         const big = from.filter((f) => answerCount(f) >= 40);
@@ -67,6 +71,7 @@ export function swapOut(races, from, placed, bad = isWordGame, label = "word gam
       if (!pool.length) { console.log(`no trivia family fits race ${i + 1}: ${race[k].id} stays`); continue; }
       const pick = pool[Math.floor(rng() * pool.length)];
       placed.add(pick.id);
+      CYCLE_KEYS?.add(famKey(pick));
       race[k] = pick;
       swapped++;
     }
@@ -91,7 +96,7 @@ const extraTiers = () => [
 ].map((t) => t.filter((f) => !isWordGame(f) && dailyOk(f)).sort((a, b) => (a.id < b.id ? -1 : 1)));
 function pickExtra(tiers, used, current, rng) {
   for (const tier of tiers) {
-    const fits = tier.filter((f) => !used.has(f.id) && extraFits(f, current));
+    const fits = tier.filter((f) => !used.has(f.id) && keyFree(f) && extraFits(f, current));
     const newTopic = fits.filter((f) => !current.some((p) => p.topic === f.topic));
     const pool = newTopic.length ? newTopic : fits;
     if (pool.length) return pool[Math.floor(rng() * pool.length)];
@@ -111,6 +116,7 @@ export function layExtras(races, extras, placed) {
       const pick = pickExtra(tiers, used, [...race, ...line], rng);
       if (!pick) break; // the game fills what's missing on the day (racepick.js dailyExtras)
       used.add(pick.id);
+      CYCLE_KEYS?.add(famKey(pick));
       line.push(pick);
     }
     out.push(line.map((f) => f.id).join(","));
@@ -118,7 +124,7 @@ export function layExtras(races, extras, placed) {
   return out;
 }
 // --swap-unruled: each extra that has no Wikidata rule on every wording gives way to one that does
-export function swapExtras(races, extras, placed) {
+export function swapExtras(races, extras, placed, bad = (f) => !dailyOk(f)) {
   const byId = new Map(FAMILIES.map((f) => [f.id, f]));
   const used = new Set([...placed, ...extras.flatMap((l) => l.split(","))]);
   const rng = seeded("vroomillion-daily-extra-swap");
@@ -126,14 +132,14 @@ export function swapExtras(races, extras, placed) {
   let swapped = 0;
   const out = extras.map((line, i) => {
     const race = (races[i] || "").split(",").map((id) => byId.get(id)).filter(Boolean);
-    const keep = line.split(",").filter(Boolean).map((id) => byId.get(id)).filter((f) => f && dailyOk(f) && extraFits(f, [...race]));
+    const keep = line.split(",").filter(Boolean).map((id) => byId.get(id)).filter((f) => f && !bad(f) && extraFits(f, [...race]));
     const kept = [];
     for (const f of keep) if (extraFits(f, [...race, ...kept])) kept.push(f);
     const missing = line.split(",").filter(Boolean).length - kept.length;
     for (let k = 0; k < missing; k++) {
       const pick = pickExtra(tiers, used, [...race, ...kept], rng);
       if (!pick) { console.log(`no extra fits day ${i + 1}`); break; }
-      used.add(pick.id); kept.push(pick); swapped++;
+      used.add(pick.id); CYCLE_KEYS?.add(famKey(pick)); kept.push(pick); swapped++;
     }
     return kept.map((f) => f.id).join(",");
   });
@@ -152,7 +158,19 @@ async function main() {
   const swapFrom = process.argv.includes("--swap-word-games") ? process.argv[process.argv.indexOf("--swap-word-games") + 1] : null;
   if (swapFrom) races = swapWordGames(races, dayNumber(swapFrom) - dayNumber(start), placed);
   if (process.argv.includes("--swap-unruled")) races = swapOut(races, 0, placed, (f) => !dailyOk(f), "families without a Wikidata rule");
-  const fresh = poolFamilies("daily").filter((f) => !placed.has(f.id) && !isWordGame(f) && dailyCheckable(f));
+  const byId0 = new Map(FAMILIES.map((f) => [f.id, f]));
+  let extras0 = [];
+  if (fs.existsSync(extraFile0)) ({ DAILY_EXTRA: extras0 } = await import(extraFile0.href + "?" + Date.now()));
+  // twins (families on the same list) anywhere in the cycle, saved seven and extras alike: the first stays, later ones give way
+  const keyOf = (id) => (byId0.has(id) ? famKey(byId0.get(id)) : id);
+  const firstSeen = new Map(), dupIds = new Set();
+  for (let i = 0; i < Math.max(races.length, extras0.length); i++) for (const id of [...(races[i] || "").split(","), ...(extras0[i] || "").split(",")].filter(Boolean)) {
+    const k = keyOf(id);
+    if (firstSeen.has(k) && firstSeen.get(k) !== id) dupIds.add(id); else firstSeen.set(k, id);
+  }
+  CYCLE_KEYS = new Set([...firstSeen.keys()]);
+  if (process.argv.includes("--dedupe-twins")) races = swapOut(races, 0, placed, (f) => dupIds.has(f.id), "twin families repeated in the cycle");
+  const fresh = poolFamilies("daily").filter((f) => !placed.has(f.id) && !isWordGame(f) && dailyCheckable(f) && keyFree(f));
   const added = dailyLayout(fresh.length >= 7 ? fresh : []).map((r) => r.map((f) => f.id).join(","));
   const all = [...races, ...added];
   fs.writeFileSync(file, `// The daily races in order, one line a day from DAILY_START, then round again. Written by
@@ -166,7 +184,9 @@ ${all.map((r) => `  "${r}",`).join("\n")}
   const extraFile = new URL("../public/vroomillion/js/catalog/daily-extra.js", import.meta.url);
   let extras = [];
   if (fs.existsSync(extraFile)) ({ DAILY_EXTRA: extras } = await import(extraFile.href + "?" + Date.now()));
-  const swapped = process.argv.includes("--swap-unruled") ? swapExtras(all, extras, new Set(all.flatMap((r) => r.split(",")))) : extras;
+  let swapped = extras;
+  if (process.argv.includes("--swap-unruled")) swapped = swapExtras(all, swapped, new Set(all.flatMap((r) => r.split(","))));
+  if (process.argv.includes("--dedupe-twins")) swapped = swapExtras(all, swapped, new Set(all.flatMap((r) => r.split(","))), (f) => dupIds.has(f.id));
   const allExtras = layExtras(all, swapped, new Set(all.flatMap((r) => r.split(","))));
   fs.writeFileSync(extraFile, `// Five extra prompts for each daily race, after its saved seven (catalog/daily-order.js), one line a day in
 // the same order. Written by tools/daily-order.mjs: lines are only ever added at the end, so a day never

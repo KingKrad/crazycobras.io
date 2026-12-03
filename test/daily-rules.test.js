@@ -8,7 +8,7 @@ import { FAMILIES } from "../public/vroomillion/js/catalog/index.js";
 import { DAILY_START, DAILY_ORDER } from "../public/vroomillion/js/catalog/daily-order.js";
 import { DAILY_EXTRA } from "../public/vroomillion/js/catalog/daily-extra.js";
 import { RULED } from "../public/vroomillion/js/catalog/ruled.js";
-import { dailyRace, poolFamilies, isWordGame, dayNumber } from "../public/vroomillion/js/racepick.js";
+import { dailyRace, poolFamilies, isWordGame, dayNumber, famKey } from "../public/vroomillion/js/racepick.js";
 import { CLASSES } from "../src/answer-classes.js";
 import { CATALOG_CLASSES } from "../src/catalog-classes.js";
 import { checkQuery } from "../src/check.js";
@@ -60,5 +60,27 @@ test("the daily rules are well formed: a pattern on ?i, balanced braces, two tie
     assert.ok(rule.tiers[0] > rule.tiers[1] && rule.tiers[1] > 0, `${prompt}: tiers ${rule.tiers}`);
     if (src.titleRx) assert.doesNotThrow(() => new RegExp(src.titleRx, "i"), prompt);
     assert.match(checkQuery(rule.where, "test", !!rule.exact), /^SELECT/, prompt);
+  }
+});
+
+test("no repeats in the daily cycle: no family, twin or wording twice across all saved sevens and extras, and none twice in a race", async () => {
+  const { DAILY_START, DAILY_ORDER } = await import("../public/vroomillion/js/catalog/daily-order.js");
+  const { DAILY_EXTRA } = await import("../public/vroomillion/js/catalog/daily-extra.js");
+  const byId = new Map(FAMILIES.map((f) => [f.id, f]));
+  const id = new Set(), key = new Set(), text = new Set();
+  const twice = [];
+  for (const line of [...DAILY_ORDER, ...DAILY_EXTRA]) for (const fid of line.split(",").filter(Boolean)) {
+    const f = byId.get(fid);
+    assert.ok(f, "family exists: " + fid);
+    if (id.has(fid)) twice.push("family " + fid);
+    if (key.has(famKey(f))) twice.push("twin " + fid);
+    id.add(fid); key.add(famKey(f));
+    for (const p of f.prompts) { if (text.has(p.toLowerCase())) twice.push("wording " + p); text.add(p.toLowerCase()); }
+  }
+  assert.deepEqual(twice, []);
+  for (let d = 0; d < DAILY_ORDER.length; d++) {
+    const race = dailyRace(new Date(Date.parse(DAILY_START + "T12:00:00Z") + d * 864e5).toISOString().slice(0, 10));
+    assert.equal(new Set(race.map((x) => x.prompt.toLowerCase())).size, race.length, "day " + d);
+    assert.equal(new Set(race.map((x) => famKey(x.family))).size, race.length, "day " + d);
   }
 });
