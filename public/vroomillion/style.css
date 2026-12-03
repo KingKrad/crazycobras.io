@@ -1388,7 +1388,6 @@ body[data-screen="title"] .tagline { font-size: clamp(8px, 2.2vw, 13px); color: 
   background: rgba(13, 7, 32, 0.82); color: var(--ink); border: 2px solid #6a5aa8; box-shadow: 0 3px 0 #000; cursor: pointer; }
 .corner-btn:hover, .corner-btn:focus-visible { border-color: var(--cyan); color: var(--cyan); outline: none; }
 .corner-btn svg { width: 18px; height: 18px; fill: currentColor; shape-rendering: crispEdges; }
-.menu-btn { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 12px; z-index: 5; }
 .corner-icons { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: 12px; z-index: 5; display: grid; gap: 8px; }
 .snd-ico .mute { display: none; }
 .snd-ico.muted .wave { display: none; }
@@ -1397,23 +1396,6 @@ body[data-screen="title"] .tagline { font-size: clamp(8px, 2.2vw, 13px); color: 
 .icon-btn.snd-ico { display: grid; place-items: center; min-width: 40px; }
 .icon-btn.snd-ico svg { width: 18px; height: 18px; fill: currentColor; display: block; }
 
-/* the slide-out menu */
-.drawer-shade { position: fixed; inset: 0; z-index: 20; background: rgba(4, 2, 14, 0.6); }
-.drawer { position: fixed; top: 0; left: 0; bottom: 0; z-index: 21; width: min(330px, 88vw); overflow-y: auto; padding: calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
-  background: #110a2a; border-right: 3px solid var(--line); box-shadow: 8px 0 40px rgba(0, 0, 0, 0.6); transform: translateX(-105%); transition: transform 0.25s cubic-bezier(0.2, 1, 0.4, 1); visibility: hidden; }
-.drawer.open { transform: none; visibility: visible; }
-.drawer-head { display: flex; justify-content: space-between; align-items: center; color: var(--yellow); font-size: 12px; margin-bottom: 10px; }
-.drawer-cash { color: var(--green); font-size: 10px; margin-bottom: 8px; }
-.drawer .next-car { margin-bottom: 10px; }
-.drawer-list { display: grid; gap: 6px; }
-.drawer-item { font: inherit; font-size: 10px; text-align: left; padding: 12px; background: var(--panel); color: var(--ink); border: 2px solid var(--line); cursor: pointer; line-height: 1.5; }
-.drawer-item span { display: block; font-size: 7px; color: var(--dim); margin-top: 3px; }
-.drawer-item:hover, .drawer-item:focus-visible { border-color: var(--cyan); outline: none; }
-.drawer-item.hot { background: #7cf9ff; color: #120a2a; border-color: #fff; }
-.drawer .stats { font-size: 7px; color: var(--dim); margin: 12px 0 6px; }
-.drawer-foot { font-size: 7px; color: var(--dim); }
-.drawer-foot a { color: var(--dim); }
-@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
 
 /* pulling off the line: the menu fades away and the race takes over the same road */
 body.launching .title-bottom, body.launching .corner-btn, body.launching .title-art { opacity: 0; transform: translateY(24px); transition: opacity 0.45s, transform 0.45s; pointer-events: none; }
@@ -1425,7 +1407,6 @@ body.launching .title-bottom, body.launching .corner-btn, body.launching .title-
   .corner-icons { grid-auto-flow: column; }
   body[data-screen="title"] .title-art { padding-top: calc(72px + env(safe-area-inset-top)); }
   body[data-screen="title"] .logo { font-size: clamp(22px, 7.6vw, 44px); }
-  .menu-btn span { display: none; }
 }
 /* the new-player steps sit in the sky under the sign, clear of the car and the start button */
 #s-title.active { justify-content: space-between; }
@@ -1477,7 +1458,7 @@ body[data-place="reststop"] .screen.active { border-color: #7a5228; background: 
 body[data-place="billboard"] .screen.active { border: 6px solid #e9e6d8; background: linear-gradient(180deg, rgba(42, 17, 96, 0.95), rgba(60, 14, 60, 0.95)); box-shadow: 0 0 0 3px #000, 0 0 30px rgba(255, 210, 58, 0.3); }
 
 /* ---------- type: pixel titles, clean sentences ---------- */
-.btn, h1, h2, h3, .logo, .mode-link, .drawer-item, .drawer-head, .step-label, .admin-tab, .corner-btn, .sub-title, .daily-status, .daily-meta,
+.btn, h1, h2, h3, .logo, .mode-link, .step-label, .admin-tab, .corner-btn, .sub-title, .daily-status, .daily-meta,
 .hud-name, .dist, .question, .q-kicker, .q-lead, .q-twist, .badge, .tier-name, .acct-tab, .fs-title, .news-line, .round-label, .mode-tag,
 .overlay-text, .gain-pop, .signed-in, .cash, .icon-btn, .tagline, .result-title, .payout-total, .daily-line, .admin-n, .race-code,
 .brand, .rule-name, .soon-tag, .log-title, .log-head, .pp-cover-title, .arrive-kicker, .next-car-name, .car-name, .admin-row-tags {
@@ -1485,7 +1466,7 @@ body[data-place="billboard"] .screen.active { border: 6px solid #e9e6d8; backgro
   font-size-adjust: 0.62;
   letter-spacing: 0.02em;
 }
-.drawer-item span, .btn .btn-sub, .rule-note { font-family: var(--font-body); font-size-adjust: 0.56; letter-spacing: 0.01em; }
+.btn .btn-sub, .rule-note { font-family: var(--font-body); font-size-adjust: 0.56; letter-spacing: 0.01em; }
 p, li, .note, label, input, select, textarea { letter-spacing: 0.01em; }
 @media (min-width: 641px) {
   #s-race .round-label, #s-race .mode-tag, #s-race .hud-card .hud-car, #s-race .q-hint { font-size: 10px; }
@@ -1573,7 +1554,7 @@ body[data-screen="boxoffice"] .ml-head { margin-top: 0; }
 
 /* ---------- the tab bar: one tap to anywhere, on every screen but the race ---------- */
 :root { --tabbar-h: calc(62px + env(safe-area-inset-bottom)); }
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, 1fr);
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr);
   height: var(--tabbar-h); padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
   background: #0b0618; border-top: 3px solid #2a1f4a; box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.5); }
 .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: inherit; cursor: pointer;
@@ -1585,8 +1566,6 @@ body[data-screen="boxoffice"] .ml-head { margin-top: 0; }
 body[data-screen="race"] .tabbar, body[data-screen="worldtour"] .tabbar, body[data-screen="boxoffice"] .tabbar, body[data-screen="ontour"] .tabbar, body[data-screen="stadium"] .tabbar, body[data-screen="christmas"] .tabbar, body.launching .tabbar { display: none; }
 body:not([data-screen="race"]):not([data-screen="worldtour"]):not([data-screen="boxoffice"]):not([data-screen="ontour"]):not([data-screen="stadium"]):not([data-screen="christmas"]) main { padding-bottom: calc(var(--tabbar-h) + 8px); }
 body:not([data-screen="race"]):not([data-screen="worldtour"]):not([data-screen="boxoffice"]):not([data-screen="ontour"]):not([data-screen="stadium"]):not([data-screen="christmas"]) footer { padding-bottom: var(--tabbar-h); }
-/* the old menu button and corner shortcuts: the tab bar does their job now (sound stays) */
-.menu-btn, #ico-garage, #ico-account { display: none !important; }
 #s-title .title-bottom { padding-bottom: calc(var(--tabbar-h) + 12px); }
 
 /* ---------- home: one huge daily race button, then four big tiles ---------- */
@@ -1642,7 +1621,7 @@ body:not([data-screen="race"]):not([data-screen="worldtour"]):not([data-screen="
 }
 @media (max-height: 640px) { #s-title .signed-in, #s-title .whats-new { display: none; } }
 /* wide screens: the four tiles in one row, so the road and your car stay in view */
-@media (min-width: 900px) { .home-tiles { grid-template-columns: repeat(4, 1fr); } #s-title .title-bottom { width: min(760px, 100%); } }
+@media (min-width: 900px) { #s-title .title-bottom { width: min(760px, 100%); } }
 
 /* ---------- BOX OFFICE: the prompt as a cinema marquee (light bulbs round a lit sign board) ---------- */
 .q-card.marquee {
@@ -1728,7 +1707,7 @@ body.finale-on #s-race .race-top, body.finale-on #s-race .race-mid, body.finale-
   body[data-screen="title"] .title-art { padding-top: 8px; }
   body[data-screen="title"] .neon-sign { width: min(56vw, 520px); }
   body[data-screen="title"] .tagline { margin-top: 0.4em; }
-  .home-tiles { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .home-tiles { gap: 5px; }
   .home-tile { padding: 6px 4px; }
   .home-tile span, .home-tile svg { display: none; }
   #s-title .btn.daily-hero { padding: 9px 10px; font-size: 13px; }
@@ -2030,7 +2009,7 @@ body.kb .crowd { display: none; }
 /* once it's done, RACE AGAIN is a smaller button under the result */
 #s-title .btn.daily-hero.done { padding: 11px 10px; font-size: clamp(12px, 3.4vw, 16px); }
 /* the other ways to play: one row of small outlined buttons */
-#s-title .home-tiles { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#s-title .home-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 #s-title .home-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 4px; min-height: 44px;
   background: rgba(13, 7, 32, 0.55); border: 2px solid rgba(207, 233, 255, 0.45); box-shadow: none; }
 #s-title .home-tile svg { width: 14px; height: 14px; }
@@ -2176,3 +2155,11 @@ body[data-theme="words"] #btn-go, body[data-theme="words"] #btn-next { backgroun
 body.tx-drive main .screen.active, body.tx-drive .title-art { visibility: hidden; }
 body.tx-run #scene, body.tx-run #scene-hi { will-change: transform; }
 .tx-turn { visibility: hidden; }
+
+/* ---------- PROGRESS: RANKS, QUESTS, PASSPORT and FRIENDS are one place with four pages ---------- */
+.subnav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 0 14px; padding: 4px; background: #0b0618; border: 3px solid #2a1f4a; }
+.subnav-btn { font: inherit; font-family: var(--font-title); font-size: clamp(9px, 2.7vw, 12px); letter-spacing: 0.04em; min-height: 40px; padding: 6px 2px; cursor: pointer; color: #b9b2d6; background: transparent; border: 2px solid transparent; }
+.subnav-btn:hover { color: #fff; }
+.subnav-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.subnav-btn[aria-current="page"] { color: #ffd23a; background: #1a1036; border-color: #ffd23a; }
+html[data-season="xmas"] .subnav { border-color: #1f5a3a; background: #0a1a12; }

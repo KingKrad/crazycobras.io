@@ -74,7 +74,7 @@ const GRACE_MS = 1500; // no drive while the page is loading
 const TAP_KEEP = "button, a, input, select, textarea, label, [role='button'], [data-go], [data-tab]";
 const TITLE_SEL = "h2, .ml-head, .ml-kicker, #title-art";
 const BUTTON_SEL = ".btn, .menu, .ml-bottom, .title-bottom, .corner-btn, .corner-icons, .me-more, .home-tiles, button";
-const SKIP_UI = ".drawer, .drawer-shade, .hidden, .finale"; // fixed/slide-out parts keep their own motion
+const SKIP_UI = ".hidden, .finale"; // parts that are hidden or have their own motion
 
 // host (from main.js):
 //  stage, canvas, hi            the stage element and the scene's two canvases (#scene, #scene-hi)

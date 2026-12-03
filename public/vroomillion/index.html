@@ -58,18 +58,9 @@
     <main>
       <section class="screen" id="s-title">
         <!-- the road fills the screen behind this: your car waits on the start line -->
-        <button class="corner-btn menu-btn" id="btn-menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="drawer">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg><span>MENU</span>
-        </button>
         <div class="corner-icons">
           <button class="corner-btn snd-ico" id="ico-sound" type="button" aria-label="Sound on" title="Sound">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="wave" d="M11 5h1v6h-1zM13 3h1v10h-1z"/><path class="mute" d="M11 5l4 6h-1.4L10 5zM15 5l-4 6H9.6L13.6 5z"/></svg>
-          </button>
-          <button class="corner-btn" id="ico-garage" type="button" aria-label="Garage" title="Garage">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10l1 3v3h-1.5v-1h-9v1H2V9zM4.2 7l-.6 2h8.8l-.6-2zM4 12.5a1.2 1.2 0 1 0 2.4 0zM9.6 12.5a1.2 1.2 0 1 0 2.4 0z"/></svg>
-          </button>
-          <button class="corner-btn" id="ico-account" type="button" aria-label="Account" title="Account">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h4v1h1v4h-1v1H6V7H5V3h1zM3 10h10v1h1v3H2v-3h1z"/></svg>
           </button>
         </div>
         <div class="first-steps hidden" id="first-steps"></div>
@@ -80,40 +71,12 @@
           <button class="btn big daily-hero" id="btn-daily" type="button">▶ HIT THE GAS</button>
           <p class="daily-meta" id="daily-meta"></p>
           <div class="home-tiles">
-            <button class="home-tile" id="btn-1p" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10l1 3v3h-1.5v-1h-9v1H2V9zM4.2 7l-.6 2h8.8l-.6-2zM4 12.5a1.2 1.2 0 1 0 2.4 0zM9.6 12.5a1.2 1.2 0 1 0 2.4 0z"/></svg><b>QUICK RACE</b><span>Straight into a race</span></button>
+            <button class="home-tile hidden" id="btn-1p" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10l1 3v3h-1.5v-1h-9v1H2V9zM4.2 7l-.6 2h8.8l-.6-2zM4 12.5a1.2 1.2 0 1 0 2.4 0zM9.6 12.5a1.2 1.2 0 1 0 2.4 0z"/></svg><b>QUICK RACE</b><span>Straight into a race</span></button>
             <button class="home-tile tile-modes" type="button" data-go="modes"><i class="tile-new">NEW</i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg><b>GAME MODES</b><span>World Tour &amp; more</span></button>
-            <button class="home-tile" data-act="2p" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3v1h1v3H6v1H3V6H2V3h1zM10 2h3v1h1v3h-1v1h-3V6H9V3h1zM1 9h7v1h1v4H0v-4h1zM8 9h7v1h1v4H8z"/></svg><b>2 PLAYERS</b><span>On this screen</span></button>
             <button class="home-tile" data-act="online" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H9l-3 3v-3H2zM4 5v1h8V5zM4 7v1h6V7z"/></svg><b>RACE A FRIEND</b><span>Send them a link</span></button>
           </div>
           <div class="daily" id="daily"></div>
         </div>
-        <!-- the slide-out menu: every screen, with clear labels -->
-        <div class="drawer-shade hidden" id="drawer-shade"></div>
-        <nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
-          <div class="drawer-head"><span>MENU</span><button class="corner-btn" id="btn-drawer-close" type="button" aria-label="Close the menu">✕</button></div>
-          <div class="drawer-cash" id="drawer-cash"></div>
-          <div id="drawer-next"></div>
-          <div class="drawer-list">
-            <button class="drawer-item hot" id="dr-daily" type="button">▶ TODAY'S DAILY RACE</button>
-            <button class="drawer-item" data-go="leagues" type="button">SOLO RACES<span>Any topic, any time</span></button>
-            <button class="drawer-item xmas-item hidden" data-go="christmas" type="button">★ CHRISTMAS<span>Limited time: earn Santa's sleigh</span></button>
-            <button class="drawer-item" data-go="worldtour" type="button">WORLD TOUR<span>New! Name places, drive the world</span></button>
-            <button class="drawer-item" data-go="boxoffice" type="button">BOX OFFICE<span>New! Movies &amp; TV at the drive-in</span></button>
-            <button class="drawer-item" data-go="ontour" type="button">ON TOUR<span>New! Music: every answer is a gig</span></button>
-            <button class="drawer-item" data-go="stadium" type="button">STADIUM RUN<span>New! Sports: laps of the stadium</span></button>
-            <button class="drawer-item" data-go="versus" type="button">2 PLAYERS<span>Take turns on this screen</span></button>
-            <button class="drawer-item" data-go="online" type="button">RACE A FRIEND ONLINE<span>Send them a link</span></button>
-            <button class="drawer-item" data-go="board" type="button">TODAY'S LEADERBOARD</button>
-            <button class="drawer-item" id="btn-garage" type="button">GARAGE<span>Your cars and today's deals</span></button>
-            <button class="drawer-item" id="btn-passport" type="button">PASSPORT<span>Places you've driven to</span></button>
-            <button class="drawer-item" id="btn-how" type="button">HOW TO PLAY</button>
-            <button class="drawer-item" id="btn-account" type="button">SIGN UP / LOG IN</button>
-            <button class="drawer-item" data-go="updates" type="button">WHAT'S NEW</button>
-            <button class="drawer-item admin-btn hidden" id="btn-admin-title" data-go="admin" type="button">ADMIN</button>
-          </div>
-          <p class="stats" id="stats"></p>
-          <p class="drawer-foot"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:support@vroomillion.com">Support</a></p>
-        </nav>
       </section>
 
       <section class="screen" id="s-quests">
@@ -347,8 +310,6 @@
       <section class="screen" id="s-board">
         <h2>TODAY'S LEADERBOARD</h2>
         <p class="note">Everyone races the same daily race. Scores reset at midnight UTC.</p>
-        <button class="btn small board-passport" type="button" data-go="passport">YOUR PASSPORT: PLACES YOU'VE DRIVEN TO ▶</button>
-        <button class="btn small board-passport" type="button" data-go="friends">FRIENDS: HOW THEY DID TODAY ▶</button>
         <div class="board-lists" id="board-lists"></div>
         <div id="board-nick"></div>
         <button class="btn" data-go="leagues" type="button">BACK</button>
@@ -358,7 +319,7 @@
         <h2>FRIENDS</h2>
         <p class="note">Add friends with their friend code, then see how they did in today's daily race.</p>
         <div class="friends-box" id="friends-box"></div>
-        <button class="btn" data-go="account" type="button">BACK</button>
+        <button class="btn" data-go="board" type="button">BACK</button>
       </section>
 
       <section class="screen" id="s-admin">
@@ -460,8 +421,7 @@
       <button class="tab" type="button" data-tab="title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l7 6h-2v7H9v-4H7v4H3V7H1z"/></svg><span>HOME</span></button>
       <button class="tab" type="button" data-tab="modes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg><span>MODES</span></button>
       <button class="tab" type="button" data-tab="garage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6l7-4 7 4v9h-2V8H3v7H1zM4 9h8v1H4zM4 11h8v1H4zM4 13h8v1H4z"/></svg><span>GARAGE</span></button>
-      <button class="tab" type="button" data-tab="quests"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h10v14H3zM5 4h1v1H5zM7 4h4v1H7zM5 7h1v1H5zM7 7h4v1H7zM5 10h1v1H5zM7 10h4v1H7z"/></svg><span>QUESTS</span></button>
-      <button class="tab" type="button" data-tab="board"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h4v12H6zM1 8h4v7H1zM11 6h4v9h-4z"/></svg><span>RANKS</span></button>
+      <button class="tab" type="button" data-tab="board"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h4v12H6zM1 8h4v7H1zM11 6h4v9h-4z"/></svg><span>PROGRESS</span></button>
       <button class="tab" type="button" data-tab="account"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h4v1h1v4h-1v1H6V7H5V3h1zM3 10h10v1h1v3H2v-3h1z"/></svg><span>ME</span></button>
     </nav>
 

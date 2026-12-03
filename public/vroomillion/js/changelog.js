@@ -3,6 +3,17 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-03b",
+    date: "Dec 3, 2026",
+    title: "A SIMPLER MENU",
+    items: [
+      "Five tabs now: HOME, MODES, GARAGE, PROGRESS and ME.",
+      "PROGRESS holds the leaderboard, your QUESTS, your PASSPORT and your FRIENDS, with a switch at the top of each page.",
+      "HOME keeps one big button, today's free race, plus GAME MODES and RACE A FRIEND.",
+      "2 PLAYERS, SOLO RACES and the RACE ARCHIVE live under MODES; HOW TO PLAY and sound are under ME.",
+    ],
+  },
+  {
     id: "2026-12-03a",
     date: "Dec 3, 2026",
     title: "WORD PLAY GETS ITS OWN WORLD",

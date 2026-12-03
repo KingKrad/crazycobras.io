@@ -617,12 +617,6 @@ function timeLeft() {
 function renderDaily() {
   const box = $("daily");
   box.textContent = "";
-  // admins get a shortcut to the admin screen right on the title screen (phones included)
-  $("btn-admin-title")?.classList.toggle("hidden", !account?.admin);
-  const nextCar = nextCarCard();
-  $("drawer-next").textContent = "";
-  if (nextCar) $("drawer-next").append(nextCar);
-  $("drawer-cash").textContent = `CASH ${money(save.cash)}`;
   const today = dday();
   drawDailyHero(today);
   if (FREE_PLAY) {
@@ -641,7 +635,6 @@ function renderDaily() {
 function drawDailyHero(today) {
   // a limited-time event: a banner on the home screen and a line in the menu while it's on
   $("btn-xmas").classList.toggle("hidden", !modeOpen("xmas"));
-  document.querySelector(".xmas-item")?.classList.toggle("hidden", !modeOpen("xmas"));
   const btn = $("btn-daily");
   const n = nextDaily(save, today);
   const done = dailyDone(save, today);
@@ -674,7 +667,8 @@ function drawDailyHero(today) {
     btn.classList.toggle("unlock-cta", !free);
     btn.onclick = free ? () => launchFromLine({ mode: "solo", crazy: !!save.crazy }) : () => { audio.sfx.click(); openPaywall("used"); };
   }
-  $("dr-daily").onclick = () => { closeDrawer(); if (n) launchFromLine({ mode: "solo", daily: n }); else { audio.sfx.click(); show("board"); } };
+  // QUICK RACE (the mode and rules last used) is for Unlimited players; for everyone else it would only repeat the big button
+  $("btn-1p").classList.toggle("hidden", !free);
   const steps = $("first-steps");
   steps.textContent = "";
   steps.classList.toggle("hidden", !!save.races);
@@ -685,9 +679,6 @@ function drawDailyHero(today) {
       h("li", { text: "Type any answer that fits the question." }),
       h("li", { text: "Rarer answers drive further: reach the finish line in as few prompts as you can!" })),
     h("div", { class: "note", text: "No account needed." }));
-  $("btn-account").textContent = account ? "MY ACCOUNT" : "SIGN UP / LOG IN";
-  $("ico-account").setAttribute("aria-label", account ? "My account" : "Sign up or log in");
-  $("ico-account").title = account ? "My account" : "Sign up / log in";
 }
 
 // The start button: the menu fades away, the car revs and pulls off the line, and the race begins on
@@ -698,29 +689,11 @@ function launchFromLine(setup) {
   if (current !== "title" || chaseScene.calm) { startRace(setup); return; }
   lineLaunch = true;
   document.body.classList.add("launching");
-  closeDrawer();
   chaseScene.parked = false;
   chaseScene.rev(0.9);
   chaseScene.speed = 0.35;
   audio.sfx.go();
   setTimeout(() => { document.body.classList.remove("launching"); startRace(setup); }, 520);
-}
-
-// the slide-out menu
-function openDrawer() {
-  audio.sfx.click();
-  $("drawer").classList.add("open");
-  $("drawer").setAttribute("aria-hidden", "false");
-  $("drawer-shade").classList.remove("hidden");
-  $("btn-menu").setAttribute("aria-expanded", "true");
-  $("drawer").querySelector(".drawer-item")?.focus();
-}
-function closeDrawer() {
-  if (!$("drawer").classList.contains("open")) return;
-  $("drawer").classList.remove("open");
-  $("drawer").setAttribute("aria-hidden", "true");
-  $("drawer-shade").classList.add("hidden");
-  $("btn-menu").setAttribute("aria-expanded", "false");
 }
 
 // ---------- accounts ----------
@@ -1944,16 +1917,12 @@ function show(name) {
     document.querySelector(".stage").classList.remove("launch", ...[0, 1, 2, 3, 4, 5].map((t) => "launch-t" + t));
   }
   fitScene();
-  if (name !== "title") closeDrawer();
   if (name === "title") {
     lineLaunch = false;
     raceToken++;
     audio.engineStop();
     attract();
     renderDaily();
-    $("stats").textContent = save.races
-      ? `TRACKS ${Object.keys(save.tracks || {}).length}/${TRACKS.length} · GOLDS ${Object.values(save.tracks || {}).filter((p) => p.medal === "gold").length} · RACES ${save.races} · TURBOS ${save.deep} · VROOMILLIONS ${save.vrooms}`
-      : "NEW DRIVER. YOUR '92 RUSTBUCKET AWAITS.";
   }
   if (updateReady) setTimeout(reloadForUpdate, 300);
   if (name === "updates") renderUpdates();
@@ -1978,9 +1947,10 @@ function show(name) {
   questDot();
   if (name === "account") { renderMe(); renderMeNews(true); }
   // the tab bar lights up the section you're in
-  const TAB_OF = { title: "title", modes: "modes", leagues: "modes", versus: "modes", online: "modes", worldtour: "modes", boxoffice: "modes", ontour: "modes", stadium: "modes", christmas: "modes", archive: "modes", quests: "quests",
-    garage: "garage", board: "board", passport: "board", account: "account", friends: "account", how: "account", updates: "account", admin: "account", paywall: "account" };
+  const TAB_OF = { title: "title", modes: "modes", leagues: "modes", versus: "modes", online: "modes", worldtour: "modes", boxoffice: "modes", ontour: "modes", stadium: "modes", christmas: "modes", archive: "modes",
+    garage: "garage", board: "board", quests: "board", passport: "board", friends: "board", account: "account", how: "account", updates: "account", admin: "account", paywall: "account" };
   for (const b of document.querySelectorAll("#tabbar .tab")) b.classList.toggle("on", b.dataset.tab === TAB_OF[name]);
+  for (const b of document.querySelectorAll(".subnav [data-go]")) { if (b.dataset.go === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
   if (name === "title" || name === "leagues") versusDeck = null; // the plain 2P screen next time
   window.scrollTo({ top: 0 });
   drive.start(prev, name); // the car drives to the new place and parks, then the new screen arrives
@@ -2406,14 +2376,17 @@ async function joinFriendRace(inv) {
     friendsCall({ action: "list" }).then((d) => { friendsData = d; drawFriends(); }).catch(() => drawFriends());
   }
 }
-// what's waiting (friend requests, race invites): a dot on the ME tab and the FRIENDS button, checked now
+// what's waiting (friend requests, race invites): a dot on the PROGRESS tab and the FRIENDS buttons, checked now
 // and then while the game is open, and a quick note when a friend asks you to race
 let friendCounts = { requests: 0, invites: 0 };
+let friendsWaiting = false, questsWaiting = false;
+// QUESTS and FRIENDS both live under the PROGRESS tab: a quest to claim or a friend waiting puts the dot on it
+const progressDot = () => document.querySelector('#tabbar .tab[data-tab="board"]')?.classList.toggle("dot", friendsWaiting || questsWaiting);
 function showFriendDot() {
   const n = friendCounts.requests + friendCounts.invites;
-  document.querySelector('#tabbar .tab[data-tab="account"]')?.classList.toggle("dot", n > 0);
-  const b = $("me-friends");
-  if (b) b.textContent = n ? `FRIENDS (${n})` : "FRIENDS";
+  friendsWaiting = n > 0;
+  progressDot();
+  for (const b of [$("me-friends"), ...document.querySelectorAll('.subnav [data-go="friends"]')]) if (b) b.textContent = n ? `FRIENDS (${n})` : "FRIENDS";
 }
 async function pingFriends() {
   if (!account?.email || document.hidden || ["race", "results"].includes(current)) return;
@@ -4601,8 +4574,13 @@ function finish(token) {
 
 // ---------- wiring ----------
 // One BACK per screen, at the top (long screens had it only at the very bottom). The tab bar's own
-// screens (MODES, GARAGE, QUESTS, RANKS, ME) need none: the tab bar is right there.
-const TAB_ROOTS = new Set(["s-modes", "s-garage", "s-quests", "s-board", "s-account"]);
+// screens (MODES, GARAGE, PROGRESS and its four pages, ME) need none: the tab bar is right there.
+const TAB_ROOTS = new Set(["s-modes", "s-garage", "s-quests", "s-board", "s-passport", "s-friends", "s-account"]);
+// PROGRESS is one place with four pages: the leaderboard, quests, the passport and friends
+for (const [id, page] of [["s-board", "board"], ["s-quests", "quests"], ["s-passport", "passport"], ["s-friends", "friends"]]) {
+  $(id).prepend(h("div", { class: "subnav", role: "group", "aria-label": "Progress pages" }, ...[["board", "RANKS"], ["quests", "QUESTS"], ["passport", "PASSPORT"], ["friends", "FRIENDS"]]
+    .map(([go, label]) => h("button", { class: "subnav-btn", type: "button", "data-go": go, text: label, ...(go === page ? { "aria-current": "page" } : {}) }))));
+}
 for (const sec of document.querySelectorAll(".screen")) {
   if (["s-title", "s-race", "s-results"].includes(sec.id)) continue;
   const backs = [...sec.querySelectorAll("button[data-go]")].filter((b) => /^\s*BACK\s*$/.test(b.textContent));
@@ -4620,13 +4598,6 @@ document.addEventListener("click", (e) => {
   if (go) { audio.sfx.click(); overlay(""); show(go.dataset.go); }
 });
 $("btn-home").addEventListener("click", () => { overlay(""); show("title"); });
-$("btn-menu").addEventListener("click", openDrawer);
-$("btn-drawer-close").addEventListener("click", () => { audio.sfx.click(); closeDrawer(); $("btn-menu").focus(); });
-$("drawer-shade").addEventListener("click", closeDrawer);
-$("drawer").addEventListener("click", (e) => { if (e.target.closest(".drawer-item")) closeDrawer(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("drawer").classList.contains("open")) { closeDrawer(); $("btn-menu").focus(); } });
-$("ico-garage").addEventListener("click", () => { audio.sfx.click(); show("garage"); });
-$("ico-account").addEventListener("click", () => { audio.sfx.click(); show("account"); });
 $("ico-sound").addEventListener("click", () => $("btn-sound").click());
 // QUICK RACE: straight into the next race, in the mode and rules last used (settings are one link away)
 $("btn-1p").addEventListener("click", () => {
@@ -4637,10 +4608,7 @@ $("btn-1p").addEventListener("click", () => {
 });
 for (const b of document.querySelectorAll('#btn-2p, [data-act="2p"]')) b.addEventListener("click", () => { audio.sfx.click(); versusDeck = null; show("versus"); });
 for (const b of document.querySelectorAll('#btn-online, [data-act="online"]')) b.addEventListener("click", () => { audio.sfx.click(); show("online"); });
-$("btn-garage").addEventListener("click", () => { audio.sfx.click(); show("garage"); });
-$("btn-passport").addEventListener("click", () => { audio.sfx.click(); show("passport"); });
 $("btn-results-garage").addEventListener("click", () => { audio.sfx.click(); show("garage"); });
-$("btn-how").addEventListener("click", () => { audio.sfx.click(); show("how"); });
 // the daily race counts as played once it starts, so quitting it takes a second tap
 let quitArmed = 0;
 const dailyRunning = () => current === "race" && !!race?.daily;
@@ -4671,7 +4639,6 @@ $("btn-redo").addEventListener("click", () => {
   audio.sfx.click(); if (lastSetup) startRace({ ...lastSetup, redo: true });
 });
 $("btn-start-1p").addEventListener("click", () => { audio.sfx.click(); startRace({ mode: "solo", crazy: !!save.crazy }); });
-$("btn-account").addEventListener("click", () => { audio.sfx.click(); show("account"); });
 $("btn-start-2p").addEventListener("click", () => {
   audio.sfx.click();
   const clean = (id, fallback) => ($(id).value.trim().toUpperCase().slice(0, 10) || fallback);
@@ -4777,7 +4744,8 @@ function questDot() {
   if (!questsReady) return;
   const q = quests();
   const ready = liveQuests(q).some((x) => claimable(q, x, save) && !(x.unl && !questOpts().unlimited));
-  document.querySelector('#tabbar .tab[data-tab="quests"]')?.classList.toggle("dot", ready);
+  questsWaiting = ready;
+  progressDot();
 }
 function claimQuest(quest) {
   const q = quests();
@@ -4841,7 +4809,7 @@ function santaToday() {
 const santaCap = () => (unlimitedNow() ? 20 : 10);
 let presentBusy = false;
 const santaBlocked = () => current === "race" || current === "paywall" || presentBusy || document.body.classList.contains("finale-on") || document.body.classList.contains("launching")
-  || !!document.querySelector(".car-reveal, .gift-pop, .present-pop, .santa-present, .santa-sky, #pp-viewer, .drawer.open");
+  || !!document.querySelector(".car-reveal, .gift-pop, .present-pop, .santa-present, .santa-sky, #pp-viewer");
 setInterval(() => {
   if (!modeOpen("xmas") || document.hidden || santaBlocked()) return;
   const st = santaToday();
