@@ -2225,3 +2225,28 @@ html[data-season="xmas"] .hook-cells li { background: rgba(6, 26, 15, 0.86); bor
 .mode-pop .agree { font-family: var(--font-body); font-size: 12px; line-height: 1.5; padding: 8px; background: #0b0618; border: 2px solid #3a2f66; }
 .mode-pop .agree input { width: 24px; height: 24px; }
 .mode-pop .pay-msg { margin: 0; min-height: 1.2em; text-align: center; }
+
+/* ---------- "What's in Unlimited": the preview in the after-race card ---------- */
+.kr-peek { margin: 0 0 12px; text-align: left; background: rgba(8, 4, 20, 0.6); border: 2px solid #4a3a7a; }
+.kr-peek > summary { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 9px 30px 9px 10px; min-height: 44px; cursor: pointer; list-style: none; font-family: var(--font-title); font-size: 12px; color: #fff; }
+.kr-peek > summary::-webkit-details-marker { display: none; }
+.kr-peek > summary::after { content: "▾"; position: absolute; right: 10px; top: 9px; color: #ffd23a; }
+.kr-peek[open] > summary::after { content: "▴"; }
+.kr-peek > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.kr-once { color: #5cf08a; font-size: 11px; }
+.kr-peek > summary em { flex-basis: 100%; font-style: normal; font-family: var(--font-body); font-size: 11px; color: #b9b2d6; }
+.kr-peek[open] > summary em { display: none; }
+.kr-rows { list-style: none; margin: 0; padding: 0 10px 10px; display: grid; gap: 8px; }
+.kr-rows li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; font-family: var(--font-body); font-size: 12px; line-height: 1.45; color: #f0ecff; }
+.kr-rows i { font-style: normal; font-size: 16px; line-height: 1.2; text-align: center; }
+.kr-flag { margin: 0 10px 8px; padding: 5px 8px; font-family: var(--font-title); font-size: 11px; letter-spacing: 0.03em; color: #120a2a; background: #ffd23a; }
+.keep-racing.hot { box-shadow: 0 0 0 2px #000, 0 0 26px rgba(255, 210, 58, 0.75); }
+.keep-racing.hot .kr-peek { border-color: #ffd23a; background: rgba(40, 22, 8, 0.55); }
+.keep-racing.compact { padding: 0; background: none; border: 0; box-shadow: none; }
+.keep-racing.compact.hot { padding: 8px; background: linear-gradient(#2a1040, #160828); border: 3px solid #ffd23a; }
+.keep-racing.compact .kr-peek { margin: 0; }
+.keep-racing.hot .kr-peek { animation: kr-glow 2.4s ease-in-out 2; }
+@keyframes kr-glow { 50% { box-shadow: 0 0 16px rgba(255, 210, 58, 0.8); } }
+@media (prefers-reduced-motion: reduce) { .keep-racing.hot .kr-peek { animation: none; } }
+html[data-season="xmas"] .kr-peek { background: rgba(6, 26, 15, 0.7); border-color: #1f5a3a; }
+html[data-season="xmas"] .keep-racing.hot .kr-peek { border-color: #ffd23a; }

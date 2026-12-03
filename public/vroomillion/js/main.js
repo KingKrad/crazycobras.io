@@ -23,7 +23,7 @@ import { ChaseScene, setFestive } from "./chase.js";
 import { shareCard, saveShareCard, drawShareCard } from "./share.js";
 import { prefetchDeep, deepAnswers } from "./deep.js";
 import { CHANGELOG } from "./changelog.js";
-import { raceScore, SCORE_MAX } from "./score.js";
+import { raceScore, SCORE_MAX, standing } from "./score.js";
 import { curvePanel, curveNote } from "./curve.js";
 import { applySeason, syncSeason, toggleXmasLook, xmasLookLabel, xmasLookOn, xmasSeason } from "./theme.js";
 import { Places, PLACE_OF, withoutRacers } from "./places.js";
@@ -965,25 +965,86 @@ function keepRacingGoal(prize) {
     h("div", { class: "kr-line", text: `That race paid ${money(prize)}. You're ${money(price - save.cash)} short of the ${want.name} (${money(price)}): ${races === 1 ? "one more race" : `about ${races} more races`} like that.` }),
     h("div", { class: "kr-line kr-sub", text: `Free players get one race a day, so ${races === 1 ? "that's tomorrow" : `that's about ${races} days`}. With Unlimited you can race ${races === 1 ? "it" : "them"} now.` }));
 }
+// ---------- "What's in Unlimited": a preview inside the after-race card, in the player's own numbers ----------
+// Three rows, all from this player's own save: the tracks they haven't raced yet (by name), the car level they are
+// heading for (an exhaust trail at level 5, gold trim at level 10), and racing a friend. The card is the same one
+// for every kind of finished race a free player has (the daily race, the one WORD PLAY race, a themed or event
+// trial race, an online race as the invited friend); it is just quieter after most of them.
+//
+// WHEN IT IS MOST PROMINENT (open, gold glow, a line saying why): right after
+//   - a STRONG FINISH: the race was finished and it earned a medal (6 prompts or fewer, the game's own bar), or it
+//     held a VROOMILLION answer (tier 5), or two or more TURBO-or-better answers (tier 4+); or
+//   - a NEAR MISS: it wasn't finished but got within 20% of the line (80% of the track or more); or
+//   - a HIGH RANK: a daily race that beats 75% or more of today's players (known once the curve loads).
+// Any other race gets the same rows folded into one line (WHAT'S IN UNLIMITED · $5 ONCE), one tap to open.
+const previewRacer = () => (race.online ? race.racers[race.online.seat] : race.racers[0]);
+function previewMood(me) {
+  const r = me.result, rare = me.tiers.filter((t) => t >= 4).length;
+  if (r.finished && (medalFor(r) || me.tiers.includes(5) || rare >= 2)) return { hot: true, flag: me.tiers.includes(5) ? "A VROOMILLION ANSWER! YOU'RE ON A ROLL" : medalFor(r) ? "STRONG FINISH. YOU'RE ON A ROLL" : "TURBO ANSWERS! YOU'RE ON A ROLL" };
+  if (!r.finished && race.track?.length && me.dist >= 0.8 * race.track.length) return { hot: true, flag: `SO CLOSE: ${Math.max(1, Math.round(race.track.length - me.dist)).toLocaleString("en-US")} M SHORT OF THE LINE` };
+  return { hot: false };
+}
+function unlimitedRows(me) {
+  const rows = [];
+  // TRACKS: the ones this player hasn't raced yet (a track is stamped in the passport once it is finished), starting
+  // with the ones their best car already reaches
+  const all = TRACKS.filter((t) => !t.exclusive), todo = all.filter((t) => !save.tracks?.[t.id]);
+  if (todo.length) {
+    const best = CARS.filter((c) => save.owned.includes(c.id)).sort((x, y) => classRank(y.cls) - classRank(x.cls) || y.power - x.power)[0];
+    const reach = tracksFor(best).filter((t) => todo.includes(t));
+    const names = (reach.length ? reach : todo).slice(0, 2).map((t) => t.name);
+    const more = todo.length - names.length;
+    rows.push(["🏁", `${todo.length} OF ${all.length} TRACKS STILL TO RACE: ${names.join(", ")}${more > 0 ? ` +${more} MORE${todo.some((t) => t.id === "moon") ? ", UP TO THE MOON" : ""}` : ""}`]);
+  }
+  // CARS: the next level that adds something to look at, and about how many races like this one it is away
+  const own = save.owned.includes(me.car.id) ? me.car : carById(save.car);
+  const level = carLevel(own.id), target = level < 5 ? 5 : level < MAX_LEVEL ? MAX_LEVEL : 0;
+  if (target) {
+    const toGo = xpForLevel(target) - (save.carXp?.[own.id] || 0), races = me.dist > 0 ? Math.ceil(toGo / me.dist) : 0;
+    rows.push(["🔧", `YOUR ${own.name.toUpperCase()} IS LEVEL ${level}. LEVEL ${target} ADDS ${target === 5 ? "AN EXHAUST TRAIL" : "GOLD TRIM"}${races > 0 ? `, ABOUT ${races} RACE${races > 1 ? "S" : ""} LIKE THAT ONE` : ""}${target === 5 ? ". LEVEL 10 ADDS GOLD TRIM" : ""}`]);
+  } else rows.push(["🔧", `YOUR ${own.name.toUpperCase()} IS MAXED OUT, GOLD TRIM AND ALL. LEVEL UP THE REST OF YOUR GARAGE`]);
+  // FRIENDS
+  rows.push(["🤝", "RACE A FRIEND ONLINE, OR 2 PLAYERS ON ONE SCREEN. YOUR FRIEND JOINS FREE"]);
+  return rows;
+}
+function unlimitedPreview(me, mood) {
+  const rows = unlimitedRows(me);
+  return h("details", { class: "kr-peek" + (mood.hot ? " hot" : ""), open: mood.hot },
+    h("summary", {}, h("b", { text: "WHAT'S IN UNLIMITED" }), h("span", { class: "kr-once", text: "$5 ONCE" }), h("em", { text: "TRACKS · CARS · FRIENDS" })),
+    mood.flag ? h("div", { class: "kr-flag", text: mood.flag }) : null,
+    h("ul", { class: "kr-rows" }, ...rows.map(([icon, text]) => h("li", {}, h("i", { "aria-hidden": "true", text: icon }), h("span", { text })))));
+}
+// a daily race that beat most of today's players: the preview opens up once the curve says so
+function liftPreview(better) {
+  const peek = $("result-body")?.querySelector(".kr-peek");
+  if (!peek || peek.classList.contains("hot")) return;
+  peek.classList.add("hot"); peek.open = true;
+  peek.querySelector("summary").after(h("div", { class: "kr-flag", text: `BETTER THAN ${better}% OF TODAY'S PLAYERS. YOU'RE ON A ROLL` }));
+}
 // After a free player's one WORD PLAY race: why there's no second one, and how to get more
 function wordsUsedCard() {
   if (FREE_PLAY || unlimitedNow() || !race?.words) return null;
   countOffer("offer-shown");
-  return h("div", { class: "keep-racing words-used" },
+  const me = previewRacer(), mood = previewMood(me);
+  return h("div", { class: "keep-racing words-used" + (mood.hot ? " hot" : "") },
     h("div", { class: "kr-kicker", text: "THAT WAS YOUR FREE WORD PLAY RACE" }),
     h("div", { class: "kr-line", text: "Free players get one WORD PLAY race, and you've used it. You can't race WORD PLAY again without Unlimited." }),
-    h("ul", { class: "kr-perks" }, ...UNLIMITED_PERKS.map((t) => h("li", { text: t }))),
+    unlimitedPreview(me, mood),
     h("button", { class: "btn big unlock-cta", type: "button", text: "UNLOCK WORD PLAY — $5", onclick: () => { audio.sfx.click(); openPaywall("words"); } }),
     h("div", { class: "note", text: "$5 ONCE · NO SUBSCRIPTION · YOURS ON EVERY DEVICE" }),
     h("div", { class: "note", text: "THE FREE DAILY RACE (CLASSIC) COMES BACK EVERY DAY" }));
 }
 function keepRacingCard(prize = 0) {
-  if (!keepRacingShown()) return null;
+  if (FREE_PLAY || unlimitedNow() || !race || race.words) return null;
+  const me = previewRacer(), mood = previewMood(me);
+  // any other finished race by a free player (a themed or event trial race, an online race as the invited friend):
+  // the same preview, quietly, with no buy button of its own (the mode's own button is on this screen)
+  if (!keepRacingShown()) return h("div", { class: "keep-racing compact" + (mood.hot ? " hot" : "") }, unlimitedPreview(me, mood));
   countOffer("offer-shown");
-  return h("div", { class: "keep-racing" },
+  return h("div", { class: "keep-racing" + (mood.hot ? " hot" : "") },
     h("div", { class: "kr-kicker", text: "THAT WAS TODAY'S FREE RACE" }),
     keepRacingGoal(prize) || h("div", { class: "kr-line", text: "Want another? Go Unlimited and race as much as you like, every day." }),
-    h("ul", { class: "kr-perks" }, ...UNLIMITED_PERKS.map((t) => h("li", { text: t }))),
+    unlimitedPreview(me, mood),
     h("button", { class: "btn big unlock-cta", type: "button", text: "KEEP RACING — $5", onclick: () => { audio.sfx.click(); openPaywall("used"); } }),
     h("div", { class: "note", text: "$5 ONCE · NO SUBSCRIPTION · YOURS ON EVERY DEVICE" }),
     h("div", { class: "note", text: `OR COME BACK IN ${timeLeft()} FOR TOMORROW'S FREE RACE` }));
@@ -2260,6 +2321,8 @@ function curveSlot(racer) {
     const mine = counted ?? run;
     if (mine == null || !body.counts) { el.replaceWith(curveNote(`${TITLE} · DAILY RACE ${n}`, null, "NO CURVE FOR THIS RACE.")); return; }
     el.replaceWith(curvePanel({ title: `${TITLE} · DAILY RACE ${n}`, counts: body.counts, mine, includesMe: counted != null, thisRun: run }));
+    const st = standing(body.counts, mine, { includesMe: counted != null });
+    if (st.state === "curve" && st.better >= 75) liftPreview(st.better); // a high rank: the Unlimited preview opens up
   })();
   return el;
 }
