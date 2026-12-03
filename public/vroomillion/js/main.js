@@ -26,7 +26,8 @@ import { CHANGELOG } from "./changelog.js";
 import { raceScore, SCORE_MAX } from "./score.js";
 import { curvePanel, curveNote } from "./curve.js";
 import { applySeason, toggleXmasLook, xmasLookLabel, xmasLookOn } from "./theme.js";
-import { Places, PLACE_OF } from "./places.js";
+import { Places, PLACE_OF, withoutRacers } from "./places.js";
+import { createDrive } from "./drive.js";
 import { WorldScene, loadMap } from "./world.js";
 import { DriveInScene } from "./drivein.js";
 import { TourScene } from "./tour.js";
@@ -312,16 +313,45 @@ function drawFrame(now) {
       chaseScene.paced = true;
       chaseScene.clearHi();
       places.update(Math.min(0.1, placeDt));
+      places.carOff = drive.carHidden; // the drive-in transition parks its own car first (js/drive.js)
       places.draw(place, tuned(carById(save.car)));
       placeDt = 0;
     }
   } else {
     chaseScene.paced = false;
     scene.update(dt);
-    scene.draw();
+    if (drive.carHidden && current === "title") withoutRacers(chaseScene, () => scene.draw()); else scene.draw();
   }
 }
 requestAnimationFrame(frame);
+
+// The drive-in transition (js/drive.js): opening a section drives your car to that section's place and parks it,
+// then the section's interface arrives. show() calls drive.prepare() first and drive.start() last.
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const drive = createDrive({
+  stage: document.querySelector(".stage"), canvas: $("scene"), hi: $("scene-hi"),
+  placeKey: (name) => (name === "title" ? "title" : PLACE_OF[name] || null), // the race and its results have no place to drive to
+  // the place a screen is in, drawn right now (the snapshot the old place leaves behind), optionally without the player's car
+  drawNow(name, noCar) {
+    if (name === "title") {
+      chaseScene.paced = false;
+      if (noCar) withoutRacers(chaseScene, () => chaseScene.draw()); else chaseScene.draw();
+      return;
+    }
+    chaseScene.paced = true;
+    chaseScene.clearHi();
+    places.carOff = !!noCar;
+    try { places.draw(PLACE_OF[name], tuned(carById(save.car))); } finally { places.carOff = false; }
+  },
+  // where the car sits in a screen's place, in canvas pixels (the title and grid cars are seen from behind: a generic spot on the line)
+  spot: (name) => (name === "title" ? { x: chaseScene.W / 2, y: chaseScene.carBottom, w: Math.max(70, Math.min(150, chaseScene.W * 0.24)) } : places.carRect),
+  car: () => tuned(carById(save.car)), // the player's own car: equipped, levelled up, in their paint
+  sprite: (car, frame) => carSprite(car, frame),
+  refresh: () => { lastPlace = 0; },
+  lite: () => !!(chaseScene.lite || chaseScene.trim),
+  reduced: () => reducedMotion.matches,
+  sfx: (name) => { try { audio.sfx[name]?.(); } catch { /* sound is optional */ } },
+});
 
 // The road fills the whole window everywhere: on the title screen your car waits on the line, behind
 // the other menus it runs on dimmed, and in a race it's the race.
@@ -1882,6 +1912,8 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 
 let current = "title";
 function show(name) {
+  const prev = current;
+  drive.prepare(prev, name); // the old place, with the car lifted out, is frozen before anything changes
   current = name;
   for (const s of document.querySelectorAll(".screen")) s.classList.toggle("active", s.id === "s-" + name);
   $("title-art").classList.toggle("hidden", name !== "title");
@@ -1933,6 +1965,7 @@ function show(name) {
   for (const b of document.querySelectorAll("#tabbar .tab")) b.classList.toggle("on", b.dataset.tab === TAB_OF[name]);
   if (name === "title" || name === "leagues") versusDeck = null; // the plain 2P screen next time
   window.scrollTo({ top: 0 });
+  drive.start(prev, name); // the car drives to the new place and parks, then the new screen arrives
 }
 
 function overlay(text, cls = "") {

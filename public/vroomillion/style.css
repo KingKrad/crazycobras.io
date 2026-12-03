@@ -2157,3 +2157,21 @@ ul.friends-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6
 body[data-theme="words"] #q-card { border-color: #ff4fd8; box-shadow: 0 0 0 3px #0b0618, 0 0 18px rgba(255, 79, 216, 0.45); }
 body[data-theme="words"] #q-card .q-kicker { color: #ffd23a; }
 body[data-theme="words"] #btn-go, body[data-theme="words"] #btn-next { background: #ff4fd8; border-color: #ffe6fb; }
+
+/* ---------- drive-in transition (js/drive.js) ----------
+   Opening a section drives your car to that section's place. Everything here moves with transform and opacity only. */
+.tx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: none; contain: layout paint; }
+.tx.on { display: block; }
+.tx > * { position: absolute; left: 0; top: 0; }
+.tx-ghost { image-rendering: pixelated; image-rendering: crisp-edges; will-change: transform, opacity; }
+.tx-vig { inset: 0; width: 100%; height: 100%; opacity: 0; will-change: opacity; background: radial-gradient(ellipse at 38% 62%, rgba(6, 3, 22, 0) 36%, rgba(6, 3, 22, 0.9) 100%); }
+.tx-line { width: 220px; height: 2px; border-radius: 2px; opacity: 0; transform-origin: 0 50%; will-change: transform, opacity; background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)); }
+.tx-puff { width: 28px; height: 28px; border-radius: 50%; opacity: 0; will-change: transform, opacity; background: radial-gradient(circle, rgba(238, 235, 248, 0.95), rgba(190, 184, 212, 0.5) 55%, rgba(190, 184, 212, 0) 72%); }
+.tx-pad { border-radius: 50%; opacity: 0; will-change: opacity; background: radial-gradient(ellipse, rgba(255, 244, 176, 0.95), rgba(79, 209, 255, 0.55) 55%, rgba(79, 209, 255, 0) 72%); }
+.tx-flash { opacity: 0; will-change: transform, opacity; background: radial-gradient(ellipse at 50% 60%, rgba(255, 252, 214, 1), rgba(255, 210, 90, 0.55) 35%, rgba(255, 210, 90, 0) 68%); }
+.tx-car { visibility: hidden; transform-origin: 50% 100%; will-change: transform; }
+.tx-car canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+.tx-brake { left: -7%; bottom: 36%; width: 20%; height: 24%; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #ff6a58, rgba(255, 40, 40, 0.5) 45%, rgba(255, 40, 40, 0) 70%); }
+/* while the car drives, the new section's interface waits (the tab bar stays: tap another section to redirect) */
+body.tx-drive main .screen.active, body.tx-drive .title-art { visibility: hidden; }
+body.tx-run #scene, body.tx-run #scene-hi { will-change: transform; }

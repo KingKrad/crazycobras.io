@@ -22,6 +22,14 @@ export const PLACE_OF = {
 };
 
 const FONT = '"Bungee", "Space Grotesk", sans-serif';
+
+// Run fn with a scene's cars taken off the road (the drive-in transition, js/drive.js, parks its own car
+// there first). The scenes keep their state: only what they draw changes, and only for this call.
+export function withoutRacers(scene, fn) {
+  const keep = scene.racers;
+  scene.racers = [];
+  try { return fn(); } finally { scene.racers = keep; }
+}
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // the sky outside follows the real clock, like the title screen
@@ -43,6 +51,9 @@ export class Places {
     this.dragging = false;
     this.models = new Map();
     this.inset = 0; // canvas px covered by the top bar (logo, cash, sound): the place starts below it
+    this.carOff = false; // js/drive.js: leave the car out while the transition's own car drives in
+    this.carRect = null; // where the car is (or would be) parked, in canvas px: { x: centre, y: tyres, w }; the transition parks on it
+    this.oy = 0; // the vertical shift the current place is drawn with (its strip starts below the top bar)
     this.stars = [...Array(70)].map(() => [Math.random(), Math.random() * 0.5, Math.random()]);
   }
   update(dt) {
@@ -72,6 +83,8 @@ export class Places {
     const g = this.g, res = cv.res || 1;
     const k = width / (cv.width / res);
     const w = Math.round((cv.width / res) * k), h = Math.round((cv.height / res) * k);
+    this.carRect = { x, y: y + this.oy, w }; // every sprite drawn here is the player's car
+    if (this.carOff) return { w, h };
     g.save();
     g.translate(Math.round(x), Math.round(y));
     if (flip) g.scale(-1, 1);
@@ -176,7 +189,8 @@ export class Places {
       if (w.W !== this.cv.width || w.H !== this.cv.height || Math.abs((w.bottom || 0) - bottom) > 2) w.resize(this.cv.width, this.cv.height, bottom);
       w.lobbyTick(car);
       w.update(this.dt || 1 / 30);
-      w.draw();
+      this.carRect = { x: this.cv.width / 2, y: bottom, w: clamp(this.cv.width * 0.24, 70, 150) }; // a lobby's car tours on its own: park on the ground line
+      if (this.carOff) withoutRacers(w, () => w.draw()); else w.draw();
       return;
     }
     const g = this.g;
@@ -185,6 +199,7 @@ export class Places {
     // the centrepiece lives in the top strip; the panel covers the rest
     const full = Math.round(clamp(H * 0.26, 130, 250));
     const inset = place === "grid" ? 0 : Math.min(this.inset, full * 0.45);
+    this.oy = place === "grid" ? 0 : Math.round(inset);
     g.save();
     // fill the band behind the top bar with the place's own top colour, then draw the place below it
     if (place !== "grid") {
@@ -207,7 +222,8 @@ export class Places {
   grid(W, H, top) {
     const c = this.chase;
     c.update(this.dt || 1 / 60);
-    c.draw();
+    if (this.carOff) withoutRacers(c, () => c.draw()); else c.draw();
+    this.carRect = { x: W / 2, y: c.carBottom, w: clamp(W * 0.24, 70, 150) }; // your car waits on the line, seen from behind
     const g = this.g;
     // the light gantry across the top of the screen
     const gy = Math.round(Math.max(top * 0.28, this.inset + 10));
@@ -271,8 +287,11 @@ export class Places {
     const model = this.model(car);
     // seen from a little above, so the shadow sits on the turntable under the car
     const len = Math.min(cw * 0.9, (top * 0.82) / (model.H / model.L + 0.3)); // fits under the sign
-    g.fillStyle = "rgba(0,0,0,0.35)"; g.beginPath(); g.ellipse(tx, ty - 2 - len * 0.1, len * 0.62, len * 0.12, 0, 0, Math.PI * 2); g.fill();
-    drawVoxel(g, model, Math.round(tx), Math.round(ty - 2 - len * 0.1), len / model.L, this.yaw);
+    this.carRect = { x: tx, y: ty - 2 - len * 0.1 + this.oy, w: len * 0.9 };
+    if (!this.carOff) {
+      g.fillStyle = "rgba(0,0,0,0.35)"; g.beginPath(); g.ellipse(tx, ty - 2 - len * 0.1, len * 0.62, len * 0.12, 0, 0, Math.PI * 2); g.fill();
+      drawVoxel(g, model, Math.round(tx), Math.round(ty - 2 - len * 0.1), len / model.L, this.yaw);
+    }
     // tyre stacks on the floor at the sides
     for (const sx of [24, W - 24 - 34]) for (let k = 0; k < 3; k++) {
       g.fillStyle = "#0c0c10"; g.fillRect(sx, fy - 12 - k * 14, 34, 13);
