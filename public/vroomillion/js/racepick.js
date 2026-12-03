@@ -10,6 +10,7 @@ import { FAMILIES, TOPICS } from "./catalog/index.js";
 import { DAILY_START, DAILY_ORDER } from "./catalog/daily-order.js";
 import { DAILY_EXTRA } from "./catalog/daily-extra.js";
 import { RETIRED } from "./catalog/retired.js";
+import { RULED } from "./catalog/ruled.js";
 
 export const FAM_PREFIX = "F:";
 // the answers for prompts added with the new catalog live one file per prompt: answers/<slug>.json
@@ -44,12 +45,14 @@ export const wordKind = (f) => {
 const DAILY_PLACED = new Set(DAILY_ORDER.flatMap((r) => r.split(",")));
 const wordPlay = (f) => isWordGame(f) && (f.pools.includes("main") || f.pools.includes("daily")) && !DAILY_PLACED.has(f.id);
 // Unlimited skips retired families (only a short hand-written list can check them: tools/retire.mjs);
-// the daily races and CHRISTMAS keep every prompt
-const KEEPS_ALL = new Set(["daily", "xmas"]);
+// CHRISTMAS keeps every prompt. A daily race is stricter: it only plays a family whose every wording has a
+// Wikidata rule (catalog/ruled.js), so any right answer to a daily prompt can be checked.
+const KEEPS_ALL = new Set(["xmas"]);
+export const dailyOk = (f) => RULED.has(f.id);
 export const poolFamilies = (mode, fams = FAMILIES) => {
   const pool = POOL[mode] || "main";
   if (pool === "words") return fams.filter((f) => wordPlay(f) && !RETIRED.has(f.id));
-  return fams.filter((f) => f.pools.includes(pool) && (KEEPS_ALL.has(pool) || !RETIRED.has(f.id)) && !(pool === "main" && isWordGame(f)));
+  return fams.filter((f) => f.pools.includes(pool) && (KEEPS_ALL.has(pool) || !RETIRED.has(f.id)) && (pool !== "daily" || dailyOk(f)) && !(pool === "main" && isWordGame(f)));
 };
 
 // seen: the history list; returns families in play order, each with the prompt text to ask
@@ -184,11 +187,11 @@ export function dailyRace(day, fams = FAMILIES) {
   if (fams === FAMILIES && DAILY_ORDER.length) {
     const n = DAILY_ORDER.length;
     const idx = (((dayNumber(day) - dayNumber(DAILY_START)) % n) + n) % n;
-    const race = DAILY_ORDER[idx].split(",").map((id) => byId.get(id)).filter(Boolean);
+    const race = DAILY_ORDER[idx].split(",").map((id) => byId.get(id)).filter((f) => f && dailyOk(f));
     // a family removed since: fill its place with one from the same pool that fits the race
     if (race.length < 7) {
       const rng = seeded("vroomillion-daily-fill-" + idx);
-      for (const f of shuffle(poolFamilies("daily"), rng)) {
+      for (const f of shuffle(poolFamilies("daily"), rng)) { // (only families with a Wikidata rule on every wording)
         if (race.length >= 7) break;
         if (!race.some((p) => p === f || p.group === f.group || famKey(p) === famKey(f) || (p.single && f.single) || (isWordGame(p) && isWordGame(f)))) race.push(f);
       }
@@ -212,12 +215,12 @@ export const DAILY_EXTRAS = 5;
 export const extraFits = (f, race) => !race.some((p) => p === f || p.group === f.group || famKey(p) === famKey(f) || (p.single && f.single)) && !isWordGame(f);
 function dailyExtras(idx, race) {
   const all = [...race];
-  const extras = (DAILY_EXTRA[idx] || "").split(",").map((id) => byId.get(id)).filter((f) => f && extraFits(f, all) && all.push(f));
+  const extras = (DAILY_EXTRA[idx] || "").split(",").map((id) => byId.get(id)).filter((f) => f && dailyOk(f) && extraFits(f, all) && all.push(f));
   if (extras.length < DAILY_EXTRAS) {
     const rng = seeded("vroomillion-daily-extra-fill-" + idx);
     for (const f of shuffle(poolFamilies("classic"), rng)) {
       if (extras.length >= DAILY_EXTRAS) break;
-      if (!DAILY_PLACED.has(f.id) && extraFits(f, all)) { extras.push(f); all.push(f); }
+      if (!DAILY_PLACED.has(f.id) && dailyOk(f) && extraFits(f, all)) { extras.push(f); all.push(f); }
     }
   }
   const rng = seeded("vroomillion-daily-extra-words-" + idx);

@@ -3,6 +3,7 @@
 // strip = words removed from the front of labels to make a second accepted form ("ferrari f40" -> "f40").
 // live-check patterns: anything that is (a kind of) food, walking up from the answer (fast) rather than down from "food";
 // insects by their Wikidata description ("species of beetle", "order of insects"): the taxon tree is too deep to walk live
+import { DAILY_SOURCES } from "./daily-sources.mjs"; // the rules the daily races need (merged in at the bottom)
 const FOOD = '?i (wdt:P31|wdt:P279) ?c. ?c wdt:P279* wd:Q2095. hint:Prior hint:gearing "forward".';
 const INSECT = "insect|beetle|moth|butterfl|wasp|\\\\bbees?\\\\b|\\\\bants?\\\\b|\\\\bfl(y|ies)\\\\b|dragonfl|damselfl|cricket|grasshopper|mantis|mantid|termite|aphid|lice|louse|flea|cicada|cockroach|earwig|weevil|hornet|katydid|locust|midge|mosquito|gnat";
 export const SOURCES = {
@@ -152,3 +153,4 @@ export const SOURCES = {
   "Name a Christmas song": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "christmas", "i"))` },
   "Name a boy band or girl group": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "boy band|girl group|vocal group|girl band", "i"))` },
 };
+for (const [q, src] of Object.entries(DAILY_SOURCES)) SOURCES[q] ??= src; // (never over a rule already written here)

@@ -19,13 +19,14 @@ const OUT = outArg ? new URL("file://" + fs.realpathSync(".") + "/" + outArg) : 
 const args = process.argv.slice(2);
 const probe = args.includes("--probe");
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(";").map((x) => x.trim()) : null; // "A;B;C"
+import { NO_LIVE_RULE } from "./no-live-rule.mjs";
 import { MAX, sleep, sparql, BLOCK, latin, clean, tierFor, rawPage, fetchPages, branches, notKinds, fetchPrompt } from "./wd-lib.mjs";
 // The live answer check (src/check.js) uses the same rules: for each prompt, the SPARQL pattern an
 // item must match, its rarity thresholds and exclusions. Written to src/answer-classes.js.
 async function classesFile() {
   const out = {};
   for (const [prompt, src] of [...Object.entries(SOURCES), ...Object.entries(DEEP_SOURCES)]) {
-    if (!src) continue;
+    if (!src || NO_LIVE_RULE[prompt]) continue; // (a rule Wikidata can't back: tools/no-live-rule.mjs)
     const parts = [];
     if (src.where) parts.push(...branches(src.where).map((b) => `{ ${b} }`));
     if (src.require) parts.push(`{ ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { ${src.require.map((q) => "wd:" + q).join(" ")} } }`);
@@ -37,7 +38,7 @@ async function classesFile() {
     const genFile = new URL("../public/vroomillion/js/data-gen.js", import.meta.url);
     const GEN = fs.existsSync(genFile) ? (await import(genFile.href + "?" + Date.now())).GEN : {};
     for (const [prompt, src] of Object.entries(PROMPTS)) {
-      if (!GEN[prompt]) continue; // only prompts that made it into the game
+      if (!GEN[prompt] || NO_LIVE_RULE[prompt]) continue; // only prompts that made it into the game
       // a prompt built from list pages only is checked against its required kinds of thing
       const where = src.where ? branches(src.where).map((b) => `{ ${b} }`).join(" UNION ")
         : src.require ? `{ ?i wdt:P31/wdt:P279* ?ok. VALUES ?ok { ${src.require.map((q) => "wd:" + q).join(" ")} } }` : null;

@@ -19,7 +19,8 @@ export const DEEP_SOURCES = {
   "Name a superpower": { where: "?i wdt:P31/wdt:P279* wd:Q1047698.", tiers: [20, 8] },
   "Name a famous detective": { where: "{ ?i wdt:P31 wd:Q3656924. } UNION { ?i wdt:P106 wd:Q842782; wdt:P31 wd:Q15632617. }", tiers: [30, 12] },
   "Name a famous queen": { where: "VALUES ?k { wd:Q19643 wd:Q719039 } ?i wdt:P39 ?pos. ?pos wdt:P279* ?k.", deepMin: 4, tiers: [50, 20] },
-  "Name a US founding father": { where: "{ ?i wdt:P463 wd:Q186539. } UNION { ?i wdt:P361 wd:Q186539. }", tiers: [40, 15] },
+  // (the group's members aren't all filed under it on Wikidata, so the best-known are listed by name)
+  "Name a US founding father": { where: `?i wdt:P31 wd:Q5; rdfs:label ?nm. FILTER(lang(?nm) = "en" && STR(?nm) IN (${["George Washington", "Thomas Jefferson", "Benjamin Franklin", "John Adams", "Alexander Hamilton", "James Madison", "John Jay", "Samuel Adams", "Patrick Henry", "John Hancock", "Thomas Paine", "Roger Sherman", "George Mason", "Robert Morris", "Gouverneur Morris", "James Wilson", "Charles Pinckney", "Richard Henry Lee", "Benjamin Rush", "John Dickinson"].map((n) => JSON.stringify(n)).join(", ")}))`, tiers: [40, 15] },
   "Name a store or retailer": { where: "?i wdt:P31/wdt:P279* wd:Q507619.", deepMin: 2, tiers: [30, 12] },
   "Name a hobby": { where: "?i wdt:P31 wd:Q47728.", tiers: [40, 15] },
   "Name a snack": { where: "{ ?i wdt:P31/wdt:P279* wd:Q749316. } UNION { ?i wdt:P279+ wd:Q749316. }", tiers: [30, 12] },
