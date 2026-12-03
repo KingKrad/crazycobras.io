@@ -247,13 +247,13 @@ places.sleigh = sleighScene;
 // THEMED MODES: each has its own home screen (a "place"), its own race scene and a $5 one-time unlock.
 // ids: the prefix of its home screen's elements (index.html), e.g. wt-go, wt-status.
 const THEMED = {
-  geo: { name: "WORLD TOUR", screen: "worldtour", ids: "wt", scene: () => worldScene, go: "▶ HIT THE ROAD",
+  geo: { name: "WORLD TOUR", price: 500, screen: "worldtour", ids: "wt", scene: () => worldScene, go: "▶ HIT THE ROAD",
     info: "280+ PLACES PROMPTS · REAL WORLD MAP", card: "Name places · drive the real world map" },
-  film: { name: "BOX OFFICE", screen: "boxoffice", ids: "bo", scene: () => driveInScene, go: "▶ ROLL THE TRAILER",
+  film: { name: "BOX OFFICE", price: 500, screen: "boxoffice", ids: "bo", scene: () => driveInScene, go: "▶ ROLL THE TRAILER",
     info: "300+ MOVIES & TV PROMPTS · DRIVE-IN THEATRE", card: "Movies & TV · your answer plays at the drive-in" },
-  music: { name: "ON TOUR", screen: "ontour", ids: "ot", scene: () => tourScene, track: "tour", go: "▶ START THE TOUR",
+  music: { name: "ON TOUR", price: 500, screen: "ontour", ids: "ot", scene: () => tourScene, track: "tour", go: "▶ START THE TOUR",
     info: "380+ MUSIC PROMPTS · A TOUR BUS ON THE NIGHT HIGHWAY", card: "Music · every answer is a gig round the world" },
-  sport: { name: "STADIUM RUN", screen: "stadium", ids: "sr", scene: () => stadiumScene, go: "▶ ON YOUR MARKS",
+  sport: { name: "STADIUM RUN", price: 500, screen: "stadium", ids: "sr", scene: () => stadiumScene, go: "▶ ON YOUR MARKS",
     info: "150+ SPORTS PROMPTS · LAPS OF THE STADIUM", card: "Sports · every answer is a lap of the stadium" },
   // a limited-time event: open to UNLIMITED players (and admins) until it ends, not sold on its own.
   // Finish SLEIGH_RACES races in it and Santa's sleigh is yours.
@@ -2945,7 +2945,6 @@ function renderModeLobby(id) {
   $m("status").textContent = owned ? (account?.admin && !(account.modes || []).includes(id) ? "ADMIN · YOURS FREE" : "YOURS FOREVER · RACE AS MUCH AS YOU LIKE")
     : trial ? "1 FREE RACE · THEN $5 ONE-TIME, YOURS FOREVER" : "YOUR FREE RACE IS USED · $5 ONE-TIME UNLOCKS IT FOREVER";
   $m("info").textContent = m.info;
-  $m("agree").classList.toggle("hidden", owned || trial);
   $m("2p").classList.toggle("hidden", !owned);
   go.textContent = owned ? m.go : trial ? "▶ FREE TEST DRIVE" : `UNLOCK ${m.name} · $5`;
   go.classList.toggle("unlock-cta", !owned && !trial);
@@ -2982,24 +2981,10 @@ for (const id of THEMED_IDS) {
     audio.sfx.click();
     if (m.event) { if (!modeOpen(id)) return; if (ownsMode(id) || eventFreeLeft(id)) startRace({ mode: "solo", deck: id }); else openPaywall("event"); return; }
     if (ownsMode(id) || modeTrialLeft(id)) { startRace({ mode: "solo", deck: id }); return; }
-    buyMode(id, $m("agree-box").checked, $m("go"));
+    openModeCheckout(id, $m("go")); // the lobby button is only an action: the price, the no-refunds box and the pay button are in the popup
   });
   $m("2p").addEventListener("click", () => { audio.sfx.click(); versusDeck = id; show("versus"); });
 }
-async function buyMode(id, agreed, btn) {
-  if (!account) { audio.sfx.deny(); overlay("LOG IN TO BUY", "small"); setTimeout(() => overlay(""), 1400); show("account"); return; }
-  if (!agreed) { audio.sfx.deny(); overlay("TICK THE BOX FIRST", "small"); setTimeout(() => overlay(""), 1400); return; }
-  btn.disabled = true;
-  btn.textContent = "OPENING CHECKOUT…";
-  try {
-    const { res, body } = await api("mode-checkout", { method: "POST", body: JSON.stringify({ mode: id, acceptNoRefunds: true }) });
-    if (res.ok && typeof body.url === "string" && body.url.startsWith("https://checkout.stripe.com/")) { location.href = body.url; return; }
-    overlay((body.error || "Couldn't open checkout.").toUpperCase(), "small");
-  } catch (e) { overlay(e.message.toUpperCase(), "small"); }
-  setTimeout(() => overlay(""), 2400);
-  renderModeLobby(id);
-}
-
 // A modal dialog (the premium car popup's look): focus moves in, Tab stays inside, Escape and a tap on the
 // backdrop close it, the page behind is inert, and focus goes back to the button that opened it.
 let openDialogs = [];
@@ -3051,6 +3036,47 @@ function buyPremium(car) {
     h("p", { class: "refund-text" }, "This car is yours the moment you pay, so the purchase is final and can't be refunded. See the ", h("a", { href: "terms.html", target: "_blank", rel: "noopener", text: "Terms" }), "."),
     btn,
     h("button", { class: "link", type: "button", text: "Cancel", onclick: () => { audio.sfx.click(); dlg.close(); } })] });
+}
+
+// Buying a themed mode ($5, once): the lobby button only opens this popup, in the premium car popup's look. It holds
+// the price, what you get, the no-refunds box, a link to the Terms and the pay button. acceptNoRefunds goes to the
+// server only from here, and only with the box ticked (the server refuses a purchase without it all the same).
+function openModeCheckout(id, opener) {
+  if (!account) { audio.sfx.deny(); overlay("LOG IN TO BUY", "small"); setTimeout(() => overlay(""), 1400); show("account"); return; }
+  const m = THEMED[id];
+  audio.sfx.click();
+  const price = m.price % 100 ? dollars(m.price) : "$" + m.price / 100; // "$5"
+  const label = `PAY ${price} · ${m.name}`;
+  const msg = h("p", { class: "pay-msg", role: "status", "aria-live": "polite" });
+  const agree = h("input", { type: "checkbox", id: "mode-agree", "data-first": "", onchange: () => { pay.disabled = !agree.checked; msg.textContent = ""; } });
+  const pay = h("button", { class: "btn big", type: "button", disabled: true, text: label, onclick: () => checkoutMode(id, agree.checked, pay, label, msg) });
+  const dlg = openDialog({ label: `Buy ${m.name}`, className: "refund-pop mode-pop", opener, content: [
+    h("div", { class: "gift-kicker", text: "★ GAME MODE ★" }),
+    h("div", { class: "gift-name", text: m.name }),
+    h("div", { class: "mp-price" }, price, h("span", { text: " ONE-TIME" })),
+    h("ul", { class: "mp-gets", "aria-label": "What you get" },
+      h("li", { text: m.card }),
+      h("li", { text: `Race ${m.name} as much as you like` }),
+      h("li", { text: `2 PLAYERS in ${m.name} too` }),
+      h("li", { text: "Yours forever, on every device you log in on" })),
+    h("p", { class: "note mp-sep", text: `This is only for ${m.name}. Unlimited is a separate $5.` }),
+    h("label", { class: "agree" }, agree,
+      h("span", {}, "I understand this is non-refundable and starts right away. I agree to the ", h("a", { href: "terms.html", target: "_blank", rel: "noopener", text: "Terms" }), ".")),
+    pay, msg,
+    h("button", { class: "link", type: "button", text: "Cancel", onclick: () => { audio.sfx.click(); dlg.close(); } })] });
+}
+async function checkoutMode(id, agreed, btn, label, msg) {
+  if (!agreed) { audio.sfx.deny(); msg.textContent = "Tick the box to confirm first."; msg.className = "pay-msg bad"; return; }
+  btn.disabled = true;
+  btn.textContent = "OPENING CHECKOUT…";
+  msg.className = "pay-msg"; msg.textContent = "";
+  try {
+    const { res, body } = await api("mode-checkout", { method: "POST", body: JSON.stringify({ mode: id, acceptNoRefunds: true }) });
+    if (res.ok && typeof body.url === "string" && body.url.startsWith("https://checkout.stripe.com/")) { location.href = body.url; return; }
+    msg.className = "pay-msg bad"; msg.textContent = body.error || "Couldn't open checkout.";
+  } catch (e) { msg.className = "pay-msg bad"; msg.textContent = e.message; }
+  btn.disabled = false;
+  btn.textContent = label;
 }
 
 async function checkoutPremium(car, btn, label) {

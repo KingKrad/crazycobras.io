@@ -1528,7 +1528,6 @@ body[data-screen="worldtour"] .screen.active#s-worldtour { background: none; bor
 .ml-status { text-align: center; font-family: var(--font-title); font-size: 12px; color: #ffd23a; margin: 0; text-shadow: 2px 2px 0 #000, 0 0 8px #000; }
 .btn.big.ml-go { background: #ffd23a; color: #120a2a; border-color: #fff; box-shadow: 0 0 0 3px #ff9a1f, 0 0 26px rgba(255, 154, 31, 0.6); font-size: clamp(16px, 4.4vw, 22px); }
 .btn.big.ml-go.unlock-cta { background: #ff4fd8; color: #fff; }
-.ml-agree { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 12px; color: #fff; text-shadow: 1px 1px 0 #000; background: rgba(11, 6, 24, 0.7); padding: 6px 8px; }
 .ml-links { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .ml-info { font-family: var(--font-title); font-size: 10px; color: #cfe6ff; text-shadow: 1px 1px 0 #000; text-align: right; }
 
@@ -2213,3 +2212,16 @@ html[data-season="xmas"] .hook-cells li { background: rgba(6, 26, 15, 0.86); bor
    (CHRISTMAS stays the first card on GAME MODES), so the sign, the big button and the car always fit */
 @media (max-height: 680px) { .hook-watch { display: none; } .hook-cells span { display: none; } .hook-cells li { padding: 4px 2px 3px; } }
 @media (max-height: 600px) { #s-title .xmas-banner { display: none; } }
+
+/* the mode checkout popup (premium popup look): price, what you get, the no-refunds box, the pay button */
+.mode-pop .gift-box { max-height: calc(100dvh - 24px); overflow-y: auto; justify-items: stretch; text-align: left; gap: 10px; }
+.mode-pop .gift-kicker, .mode-pop .gift-name { text-align: center; }
+.mode-pop .gift-name { font-size: 20px; }
+.mp-price { text-align: center; font-family: var(--font-title); font-size: 30px; color: var(--green); text-shadow: 3px 3px 0 #000; }
+.mp-price span { font-size: 11px; color: #cfc8e6; letter-spacing: 0.08em; }
+.mp-gets { margin: 0; padding: 0 0 0 4px; list-style: none; display: grid; gap: 5px; font-family: var(--font-body); font-size: 13px; color: #fff; }
+.mp-gets li::before { content: "✓ "; color: var(--green); }
+.mp-sep { margin: 0; font-size: 11px; color: #b9b2d6; }
+.mode-pop .agree { font-family: var(--font-body); font-size: 12px; line-height: 1.5; padding: 8px; background: #0b0618; border: 2px solid #3a2f66; }
+.mode-pop .agree input { width: 24px; height: 24px; }
+.mode-pop .pay-msg { margin: 0; min-height: 1.2em; text-align: center; }
