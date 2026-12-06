@@ -679,7 +679,7 @@ function launchFromLine(setup) {
   chaseScene.rev(0.9);
   chaseScene.speed = 0.35;
   audio.sfx.go();
-  setTimeout(() => { document.body.classList.remove("launching"); startRace(setup); }, 520);
+  setTimeout(() => { document.body.classList.remove("launching"); startRace(setup); }, 240); // the menu fade (style.css body.launching) takes 220ms
 }
 
 // ---------- accounts ----------
