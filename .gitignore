@@ -11,3 +11,4 @@ media/
 tools/.induced.json
 tools/.person-rules.json
 .verify-cache.json
+.rarity-views-cache.json

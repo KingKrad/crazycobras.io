@@ -28,6 +28,7 @@ import { curvePanel, curveNote } from "./curve.js";
 import { applySeason, syncSeason, toggleXmasLook, xmasLookLabel, xmasLookOn, xmasSeason } from "./theme.js";
 import { Places, PLACE_OF, withoutRacers } from "./places.js";
 import { createDrive } from "./drive.js";
+import { withCatalogRarity } from "./rarity-apply.js";
 import { displayPrompt } from "./catalog/wording.js";
 import { WorldScene, loadMap } from "./world.js";
 import { DriveInScene } from "./drivein.js";
@@ -2217,7 +2218,7 @@ const getQ = (p) => qByText().get(p) || extraQ.get(p);
 const hasQ = (p) => qByText().has(p) || extraQ.has(p) || !!(familyOf(p)?.src || familyOf(p)?.top);
 function loadAnswers(prompts) {
   return Promise.all(prompts.filter((p) => !getQ(p)).map((p) =>
-    fetch("answers/" + answerSlug(p) + ".json").then((r) => (r.ok ? r.json() : null)).then((d) => { if (d?.a) extraQ.set(p, { cat: "everyday", ...d, q: p }); }).catch(() => {})));
+    fetch("answers/" + answerSlug(p) + ".json").then((r) => (r.ok ? r.json() : null)).then((d) => { if (d?.a) extraQ.set(p, withCatalogRarity({ cat: "everyday", ...d, q: p })); }).catch(() => {})));
 }
 function v2Questions(picks) {
   // a prompt whose answers didn't load: the live check alone judges it
