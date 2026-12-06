@@ -28,6 +28,7 @@ import { curvePanel, curveNote } from "./curve.js";
 import { applySeason, syncSeason, toggleXmasLook, xmasLookLabel, xmasLookOn, xmasSeason } from "./theme.js";
 import { Places, PLACE_OF, withoutRacers } from "./places.js";
 import { createDrive } from "./drive.js";
+import { displayPrompt } from "./catalog/wording.js";
 import { WorldScene, loadMap } from "./world.js";
 import { DriveInScene } from "./drivein.js";
 import { TourScene } from "./tour.js";
@@ -471,8 +472,9 @@ window.addEventListener("orientationchange", () => setTimeout(fitScene, 300));
 // "Name a country that borders France" -> lead "NAME A", subject "COUNTRY THAT BORDERS FRANCE";
 // a 'starting with "M"' twist becomes its own chip.
 function showQuestion(q) {
-  const m = q.q.match(/^(Name (?:an?|something|someone|any)\b)\s*(.*)$/i);
-  let subject = m ? m[2] : q.q;
+  const shown = displayPrompt(q.q); // (the catalog's wording stays the key for everything else; this is only what the player reads)
+  const m = shown.match(/^(Name (?:an?|something|someone|any)\b)\s*(.*)$/i);
+  let subject = m ? m[2] : shown;
   const twist = subject.match(/^(.*) starting with "([A-Z])"$/);
   if (twist) subject = twist[1];
   // "a" or "an" by the sound of what follows (some older prompts say "a Adam Sandler movie")
@@ -4713,7 +4715,7 @@ function finish(token) {
     // Best and fastest finishes come from solo track races; the daily race has its own record.
     if (race.solo || race.online) save.records = updateRecords(save.records, {
       result: me.result, track: race.solo && !race.daily && !race.themed ? race.track.id : null, daily: race.daily ? dday() : null,
-      crazy: race.crazy, log: me.log.map((row) => ({ q: withArticle(row.q), answer: row.answer, tier: row.tier })),
+      crazy: race.crazy, log: me.log.map((row) => ({ q: withArticle(displayPrompt(row.q)), answer: row.answer, tier: row.tier })),
     });
   }
   persist();
@@ -4759,7 +4761,7 @@ function finish(token) {
     h("div", { class: "log" },
       // a row per prompt either player answered (in a 1v1 one may have needed more prompts than the other)
       ...race.questions.slice(0, Math.max(...race.racers.map((r) => r.log.length))).map((qq, i) => rarityPeek(h("div", { class: "log-row" },
-        h("div", { class: "log-q", text: `${i + 1}. ${withArticle(qq.q).toUpperCase()}` }),
+        h("div", { class: "log-q", text: `${i + 1}. ${withArticle(displayPrompt(qq.q)).toUpperCase()}` }),
         ...race.racers.map((r, pi) => !r.log[i] ? h("div", { class: `log-a p${pi + 1}` }, h("span", { class: "log-text", text: "—" })) : h("div", { class: `log-a p${pi + 1}` },
           h("span", { class: "log-text", text: r.log[i].answer.toUpperCase() }),
           race.crazy && isJackpot(r.log[i]) ? h("span", { class: "badge t5", text: "JACKPOT" }) : tierBadge(r.log[i].tier, "span", true),
