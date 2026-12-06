@@ -33,7 +33,7 @@ export const SOURCES = {
   "Name a famous race track": { where: "?i wdt:P31/wdt:P279* wd:Q2338524.", min: 3, pages: ["List of motor racing tracks"] },
   "Name a martial art or combat sport": { pages: ["List of martial arts"], tiers: [60, 20], require: ["Q11420", "Q349", "Q31629"] },
   "Name a car model": { where: "?i wdt:P31 wd:Q3231690.", min: 8, pages: ["List of best-selling automobiles"] },
-  "Name a famous racing driver (any series)": { where: "?i wdt:P106 wd:Q378622.", min: 20, tiers: [90, 45], surnames: true, pages: ["List of Formula One drivers", "List of IndyCar Series drivers", "List of NASCAR drivers", "List of World Rally Championship drivers", "List of 24 Hours of Le Mans winners"], require: ["Q5"] },
+  "Name a famous racing driver (any series)": { noGenericLive: true, where: "?i wdt:P106/wdt:P279* wd:Q378622.", min: 20, tiers: [90, 45], surnames: true, pages: ["List of Formula One drivers", "List of IndyCar Series drivers", "List of NASCAR drivers", "List of World Rally Championship drivers", "List of 24 Hours of Le Mans winners"], require: ["Q5"] },
   "Name a Ferrari model": { where: "?i wdt:P31 wd:Q3231690; wdt:P176 wd:Q27586.", min: 1, strip: ["ferrari "] },
   "Name a Porsche model": { where: "?i wdt:P31 wd:Q3231690; wdt:P176 wd:Q40993.", min: 1, strip: ["porsche "] },
   "Name a Lamborghini model": { where: "?i wdt:P31 wd:Q3231690; wdt:P176 wd:Q35886.", min: 1, strip: ["lamborghini "] },
@@ -107,7 +107,7 @@ export const SOURCES = {
   // looked up on Wikidata when played. A food counts as a pizza topping or breakfast food; any insect species counts.
   "Name a pizza topping": { checkOnly: true, where: FOOD },
   "Name a breakfast food": { checkOnly: true, where: FOOD },
-  "Name an insect": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "${INSECT}", "i"))` },
+  "Name an insect": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "${INSECT}", "i"))` }, // (description match kept: the structural candidate ?i wdt:P31?/(wdt:P171|wdt:P279)* wd:Q1390 could not be verified live in time)
   "Name an engine type or layout": { checkOnly: true, where: "{ ?i wdt:P279+ wd:Q2576663. } UNION { ?i wdt:P279+ wd:Q44167. }" },
   "Name a car body style": { checkOnly: true, where: "?i wdt:P279+ wd:Q1420." },
   "Name a famous road or driving route": { checkOnly: true, where: "?i wdt:P31/wdt:P279* wd:Q34442." },
@@ -133,24 +133,24 @@ export const SOURCES = {
   "Name a Robin Williams movie": { checkOnly: true, where: "?p_wp schema:about ?p; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Robin Williams\"@en. ?i wdt:P161 ?p; wdt:P31/wdt:P279* wd:Q11424." },
   "Name a Legend of Zelda game": { checkOnly: true, where: "?s_wp schema:about ?s; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"The Legend of Zelda\"@en. ?i wdt:P179|wdt:P8345 ?s." },
   "Name a Lord of the Rings character": { checkOnly: true, where: "?u_wp schema:about ?u; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Middle-earth\"@en. ?i wdt:P1080 ?u." },
-  "Name a star in the night sky": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "\\\\bstar\\\\b|binary system|supergiant|dwarf", "i"))` },
+  "Name a star in the night sky": { checkOnly: true, exact: true, where: "?i wdt:P31/wdt:P279* wd:Q523." }, // star
   "Name a galaxy": { checkOnly: true, where: "?i wdt:P31/wdt:P279* wd:Q318. hint:Prior hint:gearing \"forward\"." },
-  "Name a chemical compound": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "compound|chemical|\\\\bacid\\\\b|\\\\bsalt\\\\b|oxide|polymer|molecule", "i"))` },
-  "Name a golfer": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "golfer", "i"))` },
+  "Name a chemical compound": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "compound|chemical|\\\\bacid\\\\b|\\\\bsalt\\\\b|oxide|polymer|molecule", "i"))` }, // (description match kept: the structural candidate wdt:P31/wdt:P279* wd:Q11173 could not be verified live in time)
+  "Name a golfer": { checkOnly: true, exact: true, where: "?i wdt:P106 wd:Q11303721." }, // occupation: golfer
   "Name a Marvel character": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "marvel", "i"))` },
-  "Name an opera": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "\\\\bopera\\\\b", "i"))` },
+  "Name an opera": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "\\\\bopera\\\\b", "i"))` }, // (description match: a structural opera rule, class Q1344, found 0 of 6 obvious operas)
   "Name a Muppet": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "muppet|sesame street|fraggle", "i"))` },
-  "Name a tech company": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "technology|software|electronics|internet|semiconductor|computer|tech company", "i"))` },
+  "Name a tech company": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "technology|software|electronics|internet|semiconductor|computer|tech company", "i"))` }, // (description match: business + industry IT found 1 of 6 obvious companies)
   // word-in-title twists: a real film or song whose title has the right kind of word
   "Name a movie with a number in the title": { checkOnly: true, where: "?i wdt:P31/wdt:P279* wd:Q11424. hint:Prior hint:gearing \"forward\".", titleRx: "\\d|\\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|dozen)\\b|\\b[ivx]+$" },
   "Name a song with a colour in the title": { checkOnly: true, where: "{ ?i wdt:P31/wdt:P279* wd:Q7366. hint:Prior hint:gearing \"forward\". } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. hint:Prior hint:gearing \"forward\". }", titleRx: "\\b(red|orange|yellow|green|blue|purple|violet|indigo|pink|black|white|grey|gray|brown|gold|golden|silver|scarlet|crimson|maroon|navy|turquoise|lavender|ruby|amber|ivory|tangerine|lilac|magenta|cyan|teal|emerald|sapphire)\\b" },
   "Name an animated movie": { checkOnly: true, where: "?i wdt:P31/wdt:P279* wd:Q202866. hint:Prior hint:gearing \"forward\"." },
   "Name a superhero movie": { checkOnly: true, where: "?i wdt:P136 wd:Q1535153." },
-  "Name a famous athlete": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "athlete|player|footballer|swimmer|sprinter|runner|boxer|golfer|skier|racing driver|cyclist|gymnast|wrestler|cricketer|skater|jockey|fighter|olympian|tennis|rower|sailor|surfer|snowboarder|climber|diver", "i"))` },
+  "Name a famous athlete": { checkOnly: true, exact: true, where: "?i wdt:P106/wdt:P279* wd:Q2066131." }, // occupation: athlete (or any sport's kind of athlete)
   "Name an NFL player (past or present)": { checkOnly: true, where: "?i wdt:P3561 ?x." },
   "Name an NHL player (past or present)": { checkOnly: true, where: "?i wdt:P3522 ?x." },
   "Name a reality TV show": { checkOnly: true, where: "?i wdt:P136 wd:Q182415." },
   "Name a Christmas song": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "christmas", "i"))` },
-  "Name a boy band or girl group": { checkOnly: true, exact: true, where: `?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "boy band|girl group|vocal group|girl band", "i"))` },
+  "Name a boy band or girl group": { checkOnly: true, exact: true, where: `{ ?i wdt:P31/wdt:P279* wd:Q216337. } UNION { ?i wdt:P31/wdt:P279* wd:Q641066. } UNION { ?i schema:description ?d. FILTER(lang(?d) = "en" && REGEX(?d, "boy band|girl group|vocal group|girl band", "i")) }` }, // boy band, girl group (the description match stays as a fallback: the class alone missed 3 of 6 obvious groups)
 };
 for (const [q, src] of Object.entries(DAILY_SOURCES)) SOURCES[q] ??= src; // (never over a rule already written here)

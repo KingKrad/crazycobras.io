@@ -237,7 +237,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a famous racing driver (any series)": {
-  "where": "{ ?i wdt:P106 wd:Q378622. } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q5 } }",
+  "where": "{ ?i wdt:P106/wdt:P279* wd:Q378622. }",
   "tiers": [
    90,
    45
@@ -417,7 +417,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a superhero": {
-  "where": "{ ?i wdt:P31/wdt:P279* wd:Q188784.  } UNION { ?i wdt:P31 wd:Q1114461; wdt:P31 wd:Q188784.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q95074 wd:Q188784 } }",
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q188784.  } UNION { ?i wdt:P31 wd:Q1114461; wdt:P31 wd:Q188784.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q188784 } } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q95074 } FILTER NOT EXISTS { ?i wdt:P31 wd:Q5 } }",
   "tiers": [
    70,
    25
@@ -723,7 +723,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a Simpsons character": {
-  "where": "{ ?i wdt:P1441 wd:Q886.  } UNION { ?i wdt:P1080 wd:Q886.  } UNION { ?i wdt:P1080 wd:Q16254052.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q5 } }",
+  "where": "{ ?i wdt:P1441 wd:Q886.  } UNION { ?i wdt:P1080 wd:Q886.  } UNION { ?i wdt:P1080 wd:Q16254052.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q5 } FILTER NOT EXISTS { ?i wdt:P31 wd:Q5 } }",
   "tiers": [
    150,
    60
@@ -732,7 +732,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a South Park character": {
-  "where": "{ ?i wdt:P1441 wd:Q16538.  } UNION { ?i wdt:P1080 wd:Q16538.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q95074 wd:Q5 } }",
+  "where": "{ ?i wdt:P1441 wd:Q16538.  } UNION { ?i wdt:P1080 wd:Q16538.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q95074 wd:Q5 } FILTER NOT EXISTS { ?i wdt:P31 wd:Q5 } }",
   "tiers": [
    150,
    60
@@ -741,7 +741,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a Family Guy character": {
-  "where": "{ ?i wdt:P1441 wd:Q5930.  } UNION { ?i wdt:P1080 wd:Q5930.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q5 } }",
+  "where": "{ ?i wdt:P1441 wd:Q5930.  } UNION { ?i wdt:P1080 wd:Q5930.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q5 } FILTER NOT EXISTS { ?i wdt:P31 wd:Q5 } }",
   "tiers": [
    150,
    60
@@ -1066,7 +1066,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a star in the night sky": {
-  "where": "{ ?i schema:description ?d. FILTER(lang(?d) = \"en\" && REGEX(?d, \"\\\\bstar\\\\b|binary system|supergiant|dwarf\", \"i\")) }",
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q523. }",
   "tiers": [
    70,
    25
@@ -1095,7 +1095,7 @@ export const CLASSES = {
   "exact": true
  },
  "Name a golfer": {
-  "where": "{ ?i schema:description ?d. FILTER(lang(?d) = \"en\" && REGEX(?d, \"golfer\", \"i\")) }",
+  "where": "{ ?i wdt:P106 wd:Q11303721. }",
   "tiers": [
    70,
    25
@@ -1183,7 +1183,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a famous athlete": {
-  "where": "{ ?i schema:description ?d. FILTER(lang(?d) = \"en\" && REGEX(?d, \"athlete|player|footballer|swimmer|sprinter|runner|boxer|golfer|skier|racing driver|cyclist|gymnast|wrestler|cricketer|skater|jockey|fighter|olympian|tennis|rower|sailor|surfer|snowboarder|climber|diver\", \"i\")) }",
+  "where": "{ ?i wdt:P106/wdt:P279* wd:Q2066131. }",
   "tiers": [
    70,
    25
@@ -1230,7 +1230,7 @@ export const CLASSES = {
   "exact": true
  },
  "Name a boy band or girl group": {
-  "where": "{ ?i schema:description ?d. FILTER(lang(?d) = \"en\" && REGEX(?d, \"boy band|girl group|vocal group|girl band\", \"i\")) }",
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q216337.  } UNION { ?i wdt:P31/wdt:P279* wd:Q641066.  } UNION { ?i schema:description ?d. FILTER(lang(?d) = \"en\" && REGEX(?d, \"boy band|girl group|vocal group|girl band\", \"i\"))  }",
   "tiers": [
    70,
    25

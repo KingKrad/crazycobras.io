@@ -1,0 +1,5362 @@
+{
+ "Name a fruit": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "strawberry",
+   "cherry"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a berry": {
+  "ok": false,
+  "pos": "0/5",
+  "miss": [
+   "strawberry",
+   "blueberry",
+   "raspberry",
+   "blackberry",
+   "cranberry"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a citrus fruit": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "lime"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a vegetable": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "onion",
+   "peas",
+   "corn"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of potato dish": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "roast potatoes",
+   "hash browns"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cheese": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "swiss"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dessert": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "cake"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pie or tart": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "lemon meringue"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of cake": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "red velvet"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cookie or biscuit": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "chocolate chip",
+   "shortbread",
+   "digestive"
+  ],
+  "wrong": [],
+  "none": [
+   "oatmeal raisin"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a chocolate bar or sweet": {
+  "ok": false,
+  "pos": "3/8",
+  "miss": [
+   "kitkat",
+   "mars",
+   "skittles",
+   "maltesers",
+   "haribo"
+  ],
+  "wrong": [],
+  "none": [
+   "m&ms",
+   "reeses",
+   "hersheys",
+   "dairy milk"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a breakfast food": {
+  "ok": false,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [
+   "pancakes",
+   "waffles"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of pancake": {
+  "ok": false,
+  "pos": "0/6",
+  "miss": [
+   "buttermilk",
+   "blueberry",
+   "chocolate chip",
+   "crepe",
+   "banana",
+   "american"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name something you put on toast": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "avocado"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a breakfast cereal": {
+  "ok": false,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [
+   "toyota",
+   "pizza"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a herb or spice": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "oregano",
+   "mint"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pasta shape": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "lasagne"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pizza topping": {
+  "ok": false,
+  "pos": "9/11",
+  "miss": [
+   "olives",
+   "peppers"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sandwich": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "tuna"
+  ],
+  "wrong": [],
+  "none": [
+   "blt",
+   "ham and cheese",
+   "peanut butter and jelly"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sauce or condiment": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "salsa"
+  ],
+  "wrong": [],
+  "none": [
+   "bbq sauce"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hot sauce": {
+  "ok": true,
+  "pos": "2/3",
+  "miss": [
+   "cholula"
+  ],
+  "wrong": [],
+  "none": [
+   "frank's redhot",
+   "buffalo sauce"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a soup": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "chicken noodle",
+   "french onion"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of bread": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "sourdough",
+   "baguette"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of noodle": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dumpling": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of salad": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of sausage": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "hot dog"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an ice cream flavour": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "vanilla",
+   "chocolate",
+   "strawberry",
+   "cookie dough"
+  ],
+  "wrong": [],
+  "none": [
+   "mint choc chip",
+   "salted caramel"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Italian dish": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Mexican dish": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "chili"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chinese food": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "orange chicken",
+   "dumplings"
+  ],
+  "wrong": [],
+  "none": [
+   "egg rolls",
+   "kung pao chicken"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Japanese dish": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of sushi": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Indian dish": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "biryani",
+   "naan",
+   "samosa"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a French dish": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "baguette"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Korean dish": {
+  "ok": false,
+  "pos": "1/4",
+  "miss": [
+   "kimchi",
+   "bibimbap",
+   "bulgogi"
+  ],
+  "wrong": [],
+  "none": [
+   "korean bbq"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Thai dish": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Spanish dish": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "churros",
+   "tortilla española"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Greek dish": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a British food": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "fish and chips",
+   "full english",
+   "sunday roast",
+   "beans on toast"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an American food": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "m&m's"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a soft drink": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "coke",
+   "fanta",
+   "lemonade"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a fruit juice": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cocktail": {
+  "ok": false,
+  "pos": "7/8",
+  "miss": [
+   "pina colada"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [
+   "long island iced tea"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a coffee drink": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of tea": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a beer brand": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "bud light",
+   "coors",
+   "miller"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a bird": {
+  "ok": false,
+  "pos": "2/12",
+  "miss": [
+   "eagle",
+   "pigeon",
+   "parrot",
+   "owl",
+   "penguin",
+   "chicken",
+   "duck",
+   "sparrow",
+   "seagull",
+   "swan"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an owl": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a parrot": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "macaw",
+   "cockatoo",
+   "lovebird"
+  ],
+  "wrong": [],
+  "none": [
+   "african grey"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a breed of cat": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "tabby"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dog breed": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dinosaur": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a horse breed": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous horse": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "black beauty",
+   "trigger",
+   "silver"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a farm animal": {
+  "ok": false,
+  "pos": "0/7",
+  "miss": [
+   "cow",
+   "pig",
+   "sheep",
+   "chicken",
+   "horse",
+   "goat",
+   "duck"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a baby animal": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a monkey or ape": {
+  "ok": false,
+  "pos": "1/6",
+  "miss": [
+   "gorilla",
+   "orangutan",
+   "baboon",
+   "spider monkey",
+   "capuchin"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a reptile or amphibian": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "snake",
+   "lizard",
+   "turtle",
+   "frog"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a snake": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "python",
+   "cobra",
+   "rattlesnake",
+   "anaconda"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a frog": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "kermit"
+  ],
+  "wrong": [],
+  "none": [
+   "poison dart frog"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of fish": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "salmon",
+   "shark",
+   "trout",
+   "clownfish"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a shark": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an animal that lives in the ocean": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 10,
+  "error": null
+ },
+ "Name a whale or dolphin": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an insect": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "ladybug"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a butterfly": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "blue morpho"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a spider": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "black widow",
+   "daddy longlegs"
+  ],
+  "wrong": [],
+  "none": [
+   "jumping spider"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pet": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous dog": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "snoopy",
+   "clifford",
+   "goofy"
+  ],
+  "wrong": [],
+  "none": [
+   "scooby-doo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "china"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in Europe": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in Asia": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "china"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in Africa": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in North America": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in South America": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in Central America": {
+  "ok": true,
+  "pos": "2/3",
+  "miss": [
+   "mexico"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in the Middle East": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a landlocked country": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an island country": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "australia"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Caribbean island or country": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country with a king, queen or emperor": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country that uses the euro": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country where French is an official language": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country where Spanish is an official language": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country on the Mediterranean Sea": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country that has hosted the FIFA World Cup": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "usa"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "washington, d.c."
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city in Europe": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city in Asia": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city in Africa": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city in South America": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state that borders Canada": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state on the Mississippi River": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state capital": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in the USA": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "new york",
+   "washington"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in Europe": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "madrid"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a French city": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a German city": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Spanish city": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "madrid",
+   "seville",
+   "valencia"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Italian city": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city on the Danube": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in Asia": {
+  "ok": false,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [
+   "toyota"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chinese city": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Japanese city": {
+  "ok": false,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [
+   "toyota"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Indian city": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in Africa": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city on the Nile": {
+  "ok": true,
+  "pos": "2/3",
+  "miss": [
+   "luxor"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in South America": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Brazilian city": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city or town in the UK": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "manchester"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Canadian city": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Canadian province or territory": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Mexican city": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Australian city or town": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Olympic host city": {
+  "ok": false,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [
+   "toyota"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous landmark": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "great wall of china",
+   "pyramids",
+   "colosseum",
+   "mount rushmore",
+   "golden gate bridge"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a world wonder": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "pyramids of giza"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous statue": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous tower": {
+  "ok": false,
+  "pos": "0/5",
+  "miss": [
+   "eiffel tower",
+   "leaning tower of pisa",
+   "big ben",
+   "burj khalifa",
+   "tower of london"
+  ],
+  "wrong": [],
+  "none": [
+   "cn tower"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a castle": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "cinderella castle",
+   "hogwarts",
+   "buckingham palace"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cathedral": {
+  "ok": false,
+  "pos": "1/5",
+  "miss": [
+   "st. peter's basilica",
+   "westminster abbey",
+   "sagrada família",
+   "st. basil's cathedral"
+  ],
+  "wrong": [],
+  "none": [
+   "notre-dame"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a skyscraper": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "mirante do vale"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous bridge": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous street": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "fifth avenue",
+   "hollywood boulevard"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a museum": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "the louvre",
+   "the met",
+   "smithsonian",
+   "natural history museum"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a theme park": {
+  "ok": false,
+  "pos": "1/4",
+  "miss": [
+   "universal studios",
+   "six flags",
+   "legoland"
+  ],
+  "wrong": [],
+  "none": [
+   "disney world",
+   "seaworld"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a roller coaster": {
+  "ok": false,
+  "pos": "1/5",
+  "miss": [
+   "kingda ka",
+   "millennium force",
+   "steel vengeance",
+   "the beast"
+  ],
+  "wrong": [],
+  "none": [
+   "top thrill dragster"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a mountain": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a volcano": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "kilauea"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a lake": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a river": {
+  "ok": true,
+  "pos": "2/4",
+  "miss": [
+   "amazon",
+   "mississippi"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an island": {
+  "ok": false,
+  "pos": "3/9",
+  "miss": [
+   "hawaii",
+   "jamaica",
+   "madagascar",
+   "greenland",
+   "bali",
+   "cuba"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a desert": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "antarctic",
+   "kalahari"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an ocean or sea": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a waterfall": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous forest": {
+  "ok": true,
+  "pos": "2/3",
+  "miss": [
+   "amazon"
+  ],
+  "wrong": [],
+  "none": [
+   "redwood forest",
+   "the hundred acre wood"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a national park": {
+  "ok": false,
+  "pos": "0/10",
+  "miss": [
+   "yellowstone",
+   "yosemite",
+   "zion",
+   "glacier",
+   "the everglades",
+   "arches",
+   "rocky mountain",
+   "acadia",
+   "joshua tree",
+   "denali"
+  ],
+  "wrong": [],
+  "none": [
+   "the grand canyon",
+   "the great smoky mountains"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous beach": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "miami beach",
+   "waikiki",
+   "malibu"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an airport": {
+  "ok": false,
+  "pos": "0/3",
+  "miss": [
+   "lax",
+   "heathrow",
+   "changi"
+  ],
+  "wrong": [],
+  "none": [
+   "jfk",
+   "o'hare",
+   "hartsfield-jackson",
+   "dubai international"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a language": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US president": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US founding father": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Roman emperor": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an empire": {
+  "ok": false,
+  "pos": "1/6",
+  "miss": [
+   "roman empire",
+   "british empire",
+   "mongol empire",
+   "persian empire",
+   "byzantine empire"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous scientist": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "isaac newton",
+   "marie curie",
+   "galileo",
+   "stephen hawking",
+   "jane goodall"
+  ],
+  "wrong": [],
+  "none": [
+   "neil degrasse tyson"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an inventor": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "benjamin franklin",
+   "leonardo da vinci"
+  ],
+  "wrong": [],
+  "none": [
+   "the wright brothers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a philosopher": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous author": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "j.k. rowling"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a poet": {
+  "ok": false,
+  "pos": "0/7",
+  "miss": [
+   "william shakespeare",
+   "edgar allan poe",
+   "robert frost",
+   "maya angelou",
+   "emily dickinson",
+   "walt whitman",
+   "dr. seuss"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous novel": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "nineteen eighty-four"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a painter": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "leonardo da vinci"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous painting": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "the scream",
+   "the last supper",
+   "sunflowers"
+  ],
+  "wrong": [],
+  "none": [
+   "girl with a pearl earring"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous explorer": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "lewis and clark",
+   "neil armstrong"
+  ],
+  "wrong": [],
+  "none": [
+   "vasco da gama"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous pirate": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a magician": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "penn & teller"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a comedian": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "jerry seinfeld"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous YouTuber": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "dude perfect"
+  ],
+  "wrong": [],
+  "none": [
+   "mrbeast",
+   "ishowspeed"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pro wrestler": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "the rock"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a band": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "the rolling stones"
+  ],
+  "wrong": [],
+  "none": [
+   "ac/dc"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a boy band or girl group": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "bts"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a K-pop group": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "bts",
+   "exo"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rapper": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "tupac"
+  ],
+  "wrong": [],
+  "none": [
+   "jay-z",
+   "the notorious b.i.g.",
+   "nicki minaj",
+   "lil wayne"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pop singer": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "beyoncé",
+   "lady gaga",
+   "dua lipa",
+   "billie eilish"
+  ],
+  "wrong": [],
+  "none": [
+   "justin bieber"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country singer": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous guitarist": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous composer": {
+  "ok": false,
+  "pos": "0/6",
+  "miss": [
+   "mozart",
+   "beethoven",
+   "bach",
+   "chopin",
+   "tchaikovsky",
+   "vivaldi"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a musical genre": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a musical instrument": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a musical": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "hamilton",
+   "les miserables",
+   "mamma mia",
+   "matilda"
+  ],
+  "wrong": [],
+  "none": [
+   "the phantom of the opera"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Christmas song": {
+  "ok": true,
+  "pos": "2/4",
+  "miss": [
+   "jingle bells",
+   "last christmas"
+  ],
+  "wrong": [],
+  "none": [
+   "all i want for christmas is you",
+   "rudolph the red-nosed reindeer"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with a colour in the title": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "purple rain",
+   "yellow submarine"
+  ],
+  "wrong": [],
+  "none": [
+   "blue (da ba dee)"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a horror movie": {
+  "ok": false,
+  "pos": "6/8",
+  "miss": [
+   "the exorcist",
+   "the shining"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Christmas movie": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "home alone",
+   "the grinch"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an animated movie": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "toy story",
+   "shrek",
+   "finding nemo",
+   "aladdin"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Disney animated movie": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "aladdin",
+   "beauty and the beast",
+   "the little mermaid",
+   "cinderella",
+   "snow white",
+   "moana"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Pixar movie": {
+  "ok": false,
+  "pos": "2/7",
+  "miss": [
+   "toy story",
+   "finding nemo",
+   "the incredibles",
+   "up",
+   "inside out"
+  ],
+  "wrong": [],
+  "none": [
+   "monsters inc",
+   "wall-e"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a superhero movie": {
+  "ok": false,
+  "pos": "1/5",
+  "miss": [
+   "the avengers",
+   "the dark knight",
+   "iron man",
+   "black panther"
+  ],
+  "wrong": [],
+  "none": [
+   "spider-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Marvel movie": {
+  "ok": false,
+  "pos": "3/6",
+  "miss": [
+   "iron man",
+   "black panther",
+   "thor"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [
+   "avengers endgame",
+   "avengers infinity war",
+   "spider-man",
+   "guardians of the galaxy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Best Picture Oscar winner": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "the silence of the lambs",
+   "the bridge on the river kwai"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with a number in the title": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "toy story 2",
+   "seven"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a TV sitcom": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "two and a half men",
+   "brooklyn nine-nine"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Netflix series": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "ozark"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a reality TV show": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "survivor",
+   "american idol"
+  ],
+  "wrong": [],
+  "none": [
+   "keeping up with the kardashians"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a TV channel": {
+  "ok": false,
+  "pos": "0/2",
+  "miss": [
+   "fox",
+   "abc"
+  ],
+  "wrong": [],
+  "none": [
+   "cnn",
+   "nbc",
+   "cbs",
+   "bbc",
+   "espn",
+   "hbo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cartoon character": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "tom and jerry"
+  ],
+  "wrong": [],
+  "none": [
+   "spongebob",
+   "scooby-doo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Looney Tunes character": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "road runner",
+   "wile e. coyote"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a superhero": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "spider-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a superpower": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "flying",
+   "teleportation",
+   "mind reading",
+   "super speed"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a video game": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "mario",
+   "call of duty",
+   "pokemon",
+   "fifa",
+   "zelda",
+   "sonic"
+  ],
+  "wrong": [],
+  "none": [
+   "fortnite",
+   "pac-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a video game character": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "pikachu"
+  ],
+  "wrong": [],
+  "none": [
+   "pac-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a video game console": {
+  "ok": true,
+  "pos": "2/4",
+  "miss": [
+   "playstation",
+   "xbox"
+  ],
+  "wrong": [],
+  "none": [
+   "nintendo switch"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sport": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sport played with a ball": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Olympic sport": {
+  "ok": false,
+  "pos": "2/10",
+  "miss": [
+   "swimming",
+   "gymnastics",
+   "track and field",
+   "tennis",
+   "volleyball",
+   "boxing",
+   "diving",
+   "running"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a water sport": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a winter sport": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a martial art or combat sport": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "mma"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a piece of sports equipment": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "bat",
+   "helmet"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a football (soccer) club": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "barcelona",
+   "chelsea",
+   "arsenal",
+   "juventus"
+  ],
+  "wrong": [],
+  "none": [
+   "psg"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Premier League club": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "manchester united f.c.",
+   "liverpool f.c.",
+   "arsenal f.c.",
+   "manchester city f.c."
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous athlete": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "usain bolt",
+   "lebron james"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an NBA player": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "lebron james"
+  ],
+  "wrong": [],
+  "none": [
+   "shaquille o'neal",
+   "pau gasol"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a basketball player": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "lebron james"
+  ],
+  "wrong": [],
+  "none": [
+   "shaquille o'neal"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an NFL player (past or present)": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an NHL player (past or present)": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "connor mcdavid"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a baseball player": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "derek jeter"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous footballer": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tennis player": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a golfer": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "rory mcilroy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a boxer": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "conor mcgregor"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a swimmer": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a stadium": {
+  "ok": false,
+  "pos": "3/7",
+  "miss": [
+   "madison square garden",
+   "yankee stadium",
+   "camp nou",
+   "old trafford"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a clothing brand": {
+  "ok": false,
+  "pos": "2/11",
+  "miss": [
+   "nike",
+   "adidas",
+   "zara",
+   "puma",
+   "levis",
+   "gap",
+   "louis vuitton",
+   "ralph lauren",
+   "under armour"
+  ],
+  "wrong": [],
+  "none": [
+   "h&m"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a store or retailer": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "amazon",
+   "ikea"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tech company": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "apple",
+   "meta"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a social media app or website": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "tiktok",
+   "instagram",
+   "twitter"
+  ],
+  "wrong": [],
+  "none": [
+   "youtube",
+   "whatsapp"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a social network": {
+  "ok": true,
+  "pos": "3/4",
+  "miss": [
+   "tiktok"
+  ],
+  "wrong": [],
+  "none": [
+   "vk",
+   "linkedin"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a website": {
+  "ok": false,
+  "pos": "2/8",
+  "miss": [
+   "google",
+   "amazon",
+   "wikipedia",
+   "instagram",
+   "reddit",
+   "twitter"
+  ],
+  "wrong": [],
+  "none": [
+   "youtube"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an airline": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "delta"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a newspaper": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "the new york times",
+   "the wall street journal"
+  ],
+  "wrong": [],
+  "none": [
+   "usa today"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a magazine": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "people",
+   "national geographic",
+   "sports illustrated",
+   "gq"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a smartphone": {
+  "ok": false,
+  "pos": "0/1",
+  "miss": [
+   "samsung galaxy"
+  ],
+  "wrong": [],
+  "none": [
+   "iphone",
+   "google pixel"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a car brand": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "ford",
+   "mercedes",
+   "tesla"
+  ],
+  "wrong": [],
+  "none": [
+   "bmw"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a planet, moon or dwarf planet": {
+  "ok": false,
+  "pos": "1/10",
+  "miss": [
+   "earth",
+   "mars",
+   "jupiter",
+   "saturn",
+   "venus",
+   "mercury",
+   "neptune",
+   "uranus",
+   "pluto"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a spacecraft": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "apollo 11",
+   "hubble",
+   "voyager"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a chemical element": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a gemstone": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous diamond": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "orlov"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a body part": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a bone": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "ivory"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a medicine": {
+  "ok": false,
+  "pos": "1/5",
+  "miss": [
+   "aspirin",
+   "ibuprofen",
+   "penicillin",
+   "insulin"
+  ],
+  "wrong": [],
+  "none": [
+   "antibiotics"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of weather": {
+  "ok": false,
+  "pos": "1/10",
+  "miss": [
+   "rain",
+   "snow",
+   "sun",
+   "wind",
+   "cloudy",
+   "storm",
+   "hail",
+   "thunder",
+   "lightning"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of cloud": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "nimbus"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tree": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "pine",
+   "palm",
+   "birch"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a flower": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "lily"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a figure from Greek mythology": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Norse god": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Egyptian god": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a mythical being": {
+  "ok": false,
+  "pos": "1/7",
+  "miss": [
+   "unicorn",
+   "mermaid",
+   "vampire",
+   "werewolf",
+   "fairy",
+   "ghost"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a war": {
+  "ok": false,
+  "pos": "1/6",
+  "miss": [
+   "world war i",
+   "vietnam war",
+   "civil war",
+   "cold war",
+   "revolutionary war"
+  ],
+  "wrong": [],
+  "none": [
+   "world war ii"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous battle": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "pearl harbor",
+   "battle of britain"
+  ],
+  "wrong": [],
+  "none": [
+   "d-day",
+   "battle of the alamo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a religion": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name something you find in a kitchen": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "oven",
+   "sink",
+   "knife"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a kitchen utensil": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "knife"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a piece of furniture": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a room in a house": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a toy": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "barbie",
+   "rubik's cube"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an item of clothing": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of shoe": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "boots",
+   "sandals"
+  ],
+  "wrong": [],
+  "none": [
+   "flip flops",
+   "loafers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hat": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a fabric": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "cotton",
+   "wool",
+   "leather",
+   "polyester"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of boat or ship": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "kayak"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a weapon": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "knife",
+   "axe"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sword": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tank": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "panzer iv",
+   "tiger ii"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a board game": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "cluedo"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a card game": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "snap"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Dr. Seuss book": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 14,
+  "error": null
+ },
+ "Name a Roald Dahl book": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 8,
+  "error": null
+ },
+ "Name a fairy tale": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "sleeping beauty",
+   "goldilocks"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a nursery rhyme": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "twinkle twinkle little star",
+   "humpty dumpty",
+   "mary had a little lamb"
+  ],
+  "wrong": [],
+  "none": [
+   "old macdonald"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hobby": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "reading",
+   "gaming",
+   "fishing"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dance": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "hip hop"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dance move": {
+  "ok": false,
+  "pos": "1/3",
+  "miss": [
+   "the twist",
+   "the macarena"
+  ],
+  "wrong": [],
+  "none": [
+   "the moonwalk",
+   "the floss",
+   "the dab",
+   "the robot"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hairstyle": {
+  "ok": true,
+  "pos": "5/7",
+  "miss": [
+   "braids",
+   "bun"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a colour": {
+  "ok": false,
+  "pos": "3/9",
+  "miss": [
+   "red",
+   "blue",
+   "green",
+   "yellow",
+   "black",
+   "orange"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a shape": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "star"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a currency": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a job": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "lawyer",
+   "dentist"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a holiday or celebration": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a festival": {
+  "ok": false,
+  "pos": "1/7",
+  "miss": [
+   "christmas",
+   "halloween",
+   "coachella",
+   "mardi gras",
+   "oktoberfest",
+   "thanksgiving"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a truck or lorry maker": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "mercedes-benz"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a motorbike brand": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "yamaha",
+   "kawasaki",
+   "suzuki"
+  ],
+  "wrong": [],
+  "none": [
+   "harley-davidson",
+   "bmw"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a motorcycle": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "yamaha yzf-r1",
+   "bmw s1000rr",
+   "honda cbr1100xx",
+   "yamaha v-max and vmax",
+   "yamaha yzr-m1",
+   "suzuki gs500",
+   "yamaha yzf-r125"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a car body style": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "pickup",
+   "van"
+  ],
+  "wrong": [],
+  "none": [
+   "suv"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a part of a car": {
+  "ok": false,
+  "pos": "8/9",
+  "miss": [
+   "brakes"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tool you'd find in a garage": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "hammer",
+   "wrench",
+   "saw",
+   "pliers"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous racing driver (any series)": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rally driver": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a motorcycle racer": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Formula 1 team (past or present)": {
+  "ok": false,
+  "pos": "0/3",
+  "miss": [
+   "ferrari",
+   "mercedes",
+   "red bull"
+  ],
+  "wrong": [],
+  "none": [
+   "mclaren"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous race track": {
+  "ok": false,
+  "pos": "1/6",
+  "miss": [
+   "monaco",
+   "silverstone",
+   "le mans",
+   "indianapolis",
+   "daytona"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a race car": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "mclaren mcl39",
+   "mclaren m9a"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a racing video game": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "the need for speed",
+   "need for speed payback",
+   "need for speed ii",
+   "need for speed heat",
+   "need for speed rivals"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous road or driving route": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "route 66",
+   "autobahn"
+  ],
+  "wrong": [],
+  "none": [
+   "champs-elysees"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a bean or legume": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "green bean",
+   "soybean",
+   "pea",
+   "peanut",
+   "lima bean",
+   "baked beans"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of chili pepper": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "cayenne",
+   "serrano",
+   "chipotle",
+   "scotch bonnet",
+   "bell pepper",
+   "anaheim"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rice dish": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "jambalaya"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a stew or curry": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "chili",
+   "curry",
+   "chicken tikka masala",
+   "pot roast"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a street food": {
+  "ok": false,
+  "pos": "5/12",
+  "miss": [
+   "pretzel",
+   "falafel",
+   "crepe",
+   "empanada",
+   "samosa",
+   "corn dog",
+   "elote"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a way to cook an egg": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "scrambled eggs",
+   "fried egg",
+   "boiled egg",
+   "egg salad",
+   "sunny side up"
+  ],
+  "wrong": [],
+  "none": [
+   "deviled eggs",
+   "eggs benedict",
+   "over easy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of seafood": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "lobster",
+   "crab",
+   "tuna",
+   "squid",
+   "octopus"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Vietnamese dish": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "banh mi"
+  ],
+  "wrong": [],
+  "none": [
+   "banh xeo",
+   "com tam",
+   "bun bo hue",
+   "cha gio",
+   "ca kho to"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Turkish dish": {
+  "ok": false,
+  "pos": "2/10",
+  "miss": [
+   "doner kebab",
+   "baklava",
+   "kofta",
+   "shish kebab",
+   "lahmacun",
+   "turkish delight",
+   "dolma",
+   "borek"
+  ],
+  "wrong": [],
+  "none": [
+   "iskender kebab"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a German dish": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "sauerkraut",
+   "schnitzel",
+   "spätzle",
+   "strudel"
+  ],
+  "wrong": [],
+  "none": [
+   "black forest cake",
+   "kartoffelsalat",
+   "apfelstrudel"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Brazilian dish": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "feijoada",
+   "picanha",
+   "pastel"
+  ],
+  "wrong": [],
+  "none": [
+   "pao de queijo",
+   "acai bowl"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Russian dish": {
+  "ok": false,
+  "pos": "1/9",
+  "miss": [
+   "borscht",
+   "beef stroganoff",
+   "blini",
+   "pelmeni",
+   "pirozhki",
+   "caviar",
+   "shashlik",
+   "kasha"
+  ],
+  "wrong": [],
+  "none": [
+   "chicken kiev"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Middle Eastern dish": {
+  "ok": false,
+  "pos": "3/12",
+  "miss": [
+   "hummus",
+   "falafel",
+   "shawarma",
+   "baba ghanoush",
+   "fattoush",
+   "shakshuka",
+   "pita",
+   "kebab",
+   "labneh"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Caribbean dish": {
+  "ok": false,
+  "pos": "3/9",
+  "miss": [
+   "rice and peas",
+   "ackee and saltfish",
+   "plantains",
+   "cuban sandwich",
+   "curry goat",
+   "ropa vieja"
+  ],
+  "wrong": [],
+  "none": [
+   "conch fritters"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a kind of wine": {
+  "ok": false,
+  "pos": "4/12",
+  "miss": [
+   "rose",
+   "prosecco",
+   "chardonnay",
+   "cabernet sauvignon",
+   "pinot noir",
+   "sauvignon blanc",
+   "riesling",
+   "malbec"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an energy drink": {
+  "ok": false,
+  "pos": "1/12",
+  "miss": [
+   "monster",
+   "rockstar",
+   "bang",
+   "celsius",
+   "prime",
+   "5-hour energy",
+   "nos",
+   "full throttle",
+   "reign",
+   "ghost",
+   "burn"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a brand of bottled water": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "fiji",
+   "poland spring",
+   "voss",
+   "la croix"
+  ],
+  "wrong": [],
+  "none": [
+   "essentia",
+   "nestle pure life"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rodent": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "squirrel",
+   "chipmunk",
+   "porcupine",
+   "chinchilla",
+   "prairie dog"
+  ],
+  "wrong": [],
+  "none": [
+   "gerbil"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a marsupial": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 13,
+  "error": null
+ },
+ "Name a New York City neighborhood": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "harlem",
+   "soho",
+   "chelsea",
+   "williamsburg"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Hawaiian island or place": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "big island",
+   "waikiki"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a place in Scotland": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US First Lady": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "jacqueline kennedy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a supermodel": {
+  "ok": false,
+  "pos": "5/12",
+  "miss": [
+   "tyra banks",
+   "claudia schiffer",
+   "gigi hadid",
+   "bella hadid",
+   "kendall jenner",
+   "adriana lima",
+   "twiggy"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a talk show host": {
+  "ok": false,
+  "pos": "3/10",
+  "miss": [
+   "jimmy kimmel",
+   "stephen colbert",
+   "david letterman",
+   "jay leno",
+   "johnny carson",
+   "james corden",
+   "seth meyers"
+  ],
+  "wrong": [],
+  "none": [
+   "ellen degeneres",
+   "conan o'brien"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a civil rights leader": {
+  "ok": false,
+  "pos": "2/10",
+  "miss": [
+   "harriet tubman",
+   "frederick douglass",
+   "john lewis",
+   "nelson mandela",
+   "cesar chavez",
+   "medgar evers",
+   "ruby bridges",
+   "sojourner truth"
+  ],
+  "wrong": [],
+  "none": [
+   "martin luther king jr",
+   "w.e.b. du bois"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous album": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "abbey road",
+   "the dark side of the moon",
+   "back in black",
+   "rumours",
+   "purple rain"
+  ],
+  "wrong": [],
+  "none": [
+   "born in the usa"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rock band from the '70s": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "ac/dc"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a DJ or producer": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "calvin harris"
+  ],
+  "wrong": [],
+  "none": [
+   "david guetta",
+   "avicii",
+   "marshmello",
+   "skrillex",
+   "tiesto"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a music festival": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "woodstock",
+   "burning man",
+   "rolling loud",
+   "ultra",
+   "austin city limits"
+  ],
+  "wrong": [],
+  "none": [
+   "edc"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an R&B singer": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "chris brown"
+  ],
+  "wrong": [],
+  "none": [
+   "beyonce",
+   "alicia keys",
+   "the weeknd",
+   "sza",
+   "mary j. blige",
+   "ne-yo",
+   "frank ocean"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a TV game show": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "jeopardy",
+   "who wants to be a millionaire",
+   "deal or no deal",
+   "wipeout",
+   "the chase",
+   "survivor",
+   "card sharks"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a TV drama series": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "grey's anatomy",
+   "this is us",
+   "house",
+   "er",
+   "euphoria",
+   "succession"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a romantic comedy": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "when harry met sally",
+   "10 things i hate about you",
+   "pretty woman",
+   "hitch",
+   "clueless"
+  ],
+  "wrong": [],
+  "none": [
+   "sleepless in seattle"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sci-fi movie": {
+  "ok": false,
+  "pos": "3/10",
+  "miss": [
+   "star wars",
+   "the matrix",
+   "avatar",
+   "alien",
+   "jurassic park",
+   "the terminator",
+   "dune"
+  ],
+  "wrong": [],
+  "none": [
+   "e.t.",
+   "back to the future"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a war movie": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "apocalypse now",
+   "platoon",
+   "full metal jacket",
+   "dunkirk",
+   "black hawk down",
+   "top gun",
+   "pearl harbor"
+  ],
+  "wrong": [],
+  "none": [
+   "the hurt locker"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a crime or gangster movie": {
+  "ok": false,
+  "pos": "2/12",
+  "miss": [
+   "the godfather",
+   "goodfellas",
+   "pulp fiction",
+   "the departed",
+   "casino",
+   "ocean's eleven",
+   "heat",
+   "the irishman",
+   "reservoir dogs",
+   "the usual suspects"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a college sports team": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "unc tar heels",
+   "usc trojans",
+   "lsu tigers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sports mascot": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "rocky",
+   "uga"
+  ],
+  "wrong": [],
+  "none": [
+   "the stanford tree",
+   "brutus buckeye"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hotel chain": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "hilton",
+   "sheraton",
+   "westin",
+   "la quinta"
+  ],
+  "wrong": [],
+  "none": [
+   "ritz-carlton"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a bank": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "chase",
+   "capital one",
+   "pnc"
+  ],
+  "wrong": [],
+  "none": [
+   "hsbc",
+   "td bank",
+   "us bank"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an illness or disease": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "measles"
+  ],
+  "wrong": [],
+  "none": [
+   "covid"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a natural disaster": {
+  "ok": false,
+  "pos": "2/12",
+  "miss": [
+   "earthquake",
+   "tornado",
+   "hurricane",
+   "flood",
+   "volcanic eruption",
+   "wildfire",
+   "avalanche",
+   "blizzard",
+   "landslide",
+   "mudslide"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a household appliance": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "dryer"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hand tool": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "hammer",
+   "saw",
+   "tape measure",
+   "level",
+   "mallet",
+   "hacksaw"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a kind of container": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a makeup product": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "foundation",
+   "primer"
+  ],
+  "wrong": [],
+  "none": [
+   "eyeshadow"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Filipino dish": {
+  "ok": false,
+  "pos": "3/10",
+  "miss": [
+   "lumpia",
+   "sinigang",
+   "lechon",
+   "sisig",
+   "kare-kare",
+   "bibingka",
+   "ube"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Polish dish": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "pierogi",
+   "barszcz",
+   "obwarzanek"
+  ],
+  "wrong": [],
+  "none": [
+   "golabki",
+   "paczki",
+   "placki"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Peruvian dish": {
+  "ok": false,
+  "pos": "3/7",
+  "miss": [
+   "ceviche",
+   "causa",
+   "rocoto relleno",
+   "chicha morada"
+  ],
+  "wrong": [],
+  "none": [
+   "aji de gallina",
+   "pollo a la brasa",
+   "papa a la huancaina"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a North African dish": {
+  "ok": false,
+  "pos": "3/8",
+  "miss": [
+   "couscous",
+   "tagine",
+   "shakshuka",
+   "merguez",
+   "chebakia"
+  ],
+  "wrong": [],
+  "none": [
+   "msemen",
+   "kefta"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Scandinavian dish": {
+  "ok": false,
+  "pos": "2/8",
+  "miss": [
+   "swedish meatballs",
+   "gravlax",
+   "lutefisk",
+   "lingonberry jam",
+   "lefse",
+   "pickled herring"
+  ],
+  "wrong": [],
+  "none": [
+   "surstromming",
+   "aebleskiver"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Portuguese dish": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "bacalhau",
+   "piri piri chicken",
+   "cataplana",
+   "arroz de marisco"
+  ],
+  "wrong": [],
+  "none": [
+   "chourico"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Argentine dish": {
+  "ok": false,
+  "pos": "1/9",
+  "miss": [
+   "empanada",
+   "asado",
+   "dulce de leche",
+   "milanesa",
+   "alfajor",
+   "provoleta",
+   "locro",
+   "matambre"
+  ],
+  "wrong": [],
+  "none": [
+   "choripan"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Central European dish": {
+  "ok": false,
+  "pos": "2/8",
+  "miss": [
+   "goulash",
+   "wiener schnitzel",
+   "sachertorte",
+   "chicken paprikash",
+   "dumplings",
+   "raclette"
+  ],
+  "wrong": [],
+  "none": [
+   "apfelstrudel",
+   "kolache"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Irish dish": {
+  "ok": false,
+  "pos": "1/9",
+  "miss": [
+   "soda bread",
+   "colcannon",
+   "boxty",
+   "shepherd's pie",
+   "black pudding",
+   "coddle",
+   "champ",
+   "barmbrack"
+  ],
+  "wrong": [],
+  "none": [
+   "corned beef and cabbage"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Southeast Asian dish": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "nasi goreng",
+   "laksa",
+   "nasi lemak",
+   "mee goreng",
+   "hainanese chicken rice",
+   "roti canai"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Persian dish": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "kebab",
+   "tahdig"
+  ],
+  "wrong": [],
+  "none": [
+   "fesenjan",
+   "zereshk polo",
+   "joojeh kabab",
+   "sholeh zard"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Canadian food": {
+  "ok": false,
+  "pos": "2/9",
+  "miss": [
+   "poutine",
+   "maple syrup",
+   "bannock",
+   "tourtiere",
+   "beaver tail",
+   "caesar",
+   "montreal-style bagel"
+  ],
+  "wrong": [],
+  "none": [
+   "ketchup chips"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Australian food": {
+  "ok": false,
+  "pos": "3/10",
+  "miss": [
+   "vegemite",
+   "lamington",
+   "pavlova",
+   "meat pie",
+   "tim tam",
+   "anzac biscuit",
+   "chiko roll"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Belgian or Dutch food": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "french fries",
+   "speculoos",
+   "bitterballen",
+   "hagelslag",
+   "gouda"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an African dish": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "injera",
+   "jollof rice",
+   "biltong",
+   "couscous",
+   "doro wat"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cooking oil or fat": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "butter",
+   "lard",
+   "ghee"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a kind of milk": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "chocolate milk",
+   "buttermilk",
+   "strawberry milk"
+  ],
+  "wrong": [],
+  "none": [
+   "2%",
+   "lactose-free"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sports drink": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "prime",
+   "propel",
+   "pedialyte",
+   "g2"
+  ],
+  "wrong": [],
+  "none": [
+   "bodyarmor",
+   "vitaminwater",
+   "liquid i.v.",
+   "electrolit",
+   "nuun",
+   "all sport"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a shellfish or crustacean": {
+  "ok": false,
+  "pos": "2/12",
+  "miss": [
+   "crab",
+   "lobster",
+   "shrimp",
+   "prawn",
+   "oyster",
+   "clam",
+   "scallop",
+   "krill",
+   "hermit crab",
+   "king crab"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hoofed animal": {
+  "ok": false,
+  "pos": "4/12",
+  "miss": [
+   "cow",
+   "horse",
+   "deer",
+   "goat",
+   "sheep",
+   "zebra",
+   "antelope",
+   "gazelle"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous place in Paris": {
+  "ok": false,
+  "pos": "3/8",
+  "miss": [
+   "louvre",
+   "montmartre",
+   "seine",
+   "versailles",
+   "pompidou centre"
+  ],
+  "wrong": [],
+  "none": [
+   "notre-dame",
+   "champs-elysees",
+   "sacre-coeur",
+   "musee d'orsay"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous place in New York City": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous zoo or aquarium": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "smithsonian national zoo",
+   "seaworld",
+   "berlin zoo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state nickname": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "last frontier"
+  ],
+  "wrong": [],
+  "none": [
+   "aloha state",
+   "show me state",
+   "peach state"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous company founder": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a member of the British royal family": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "princess charlotte",
+   "prince philip",
+   "camilla"
+  ],
+  "wrong": [],
+  "none": [
+   "meghan markle"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US vice president": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "dick cheney",
+   "george h.w. bush"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous military leader": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "patton",
+   "attila the hun"
+  ],
+  "wrong": [],
+  "none": [
+   "douglas macarthur"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous chef": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "julia child",
+   "guy fieri",
+   "martha stewart"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a news anchor or journalist": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an astronaut": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "chris hadfield"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US Supreme Court justice": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "john roberts"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a '90s band or artist": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "nirvana",
+   "no doubt",
+   "green day",
+   "smashing pumpkins"
+  ],
+  "wrong": [],
+  "none": [
+   "tlc",
+   "boyz ii men"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a jazz musician": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "john coltrane"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song you'd sing to a child": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "twinkle twinkle little star",
+   "the itsy bitsy spider",
+   "mary had a little lamb"
+  ],
+  "wrong": [],
+  "none": [
+   "old macdonald had a farm",
+   "wheels on the bus",
+   "abc song",
+   "row row row your boat"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a punk or emo band": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "paramore"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a heavy metal band": {
+  "ok": false,
+  "pos": "3/11",
+  "miss": [
+   "black sabbath",
+   "slayer",
+   "megadeth",
+   "slipknot",
+   "pantera",
+   "motorhead",
+   "def leppard",
+   "tool"
+  ],
+  "wrong": [],
+  "none": [
+   "system of a down"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Latin music star": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "shakira",
+   "ricky martin",
+   "selena",
+   "pitbull"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an anime": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "naruto",
+   "one piece",
+   "death note",
+   "bleach",
+   "spirited away"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a crime or cop show": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "cops",
+   "castle"
+  ],
+  "wrong": [],
+  "none": [
+   "csi",
+   "ncis",
+   "brooklyn nine-nine",
+   "chicago p.d."
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a doctor or hospital show": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "er",
+   "new amsterdam"
+  ],
+  "wrong": [],
+  "none": [
+   "doogie howser",
+   "m*a*s*h"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Disney Channel show": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "lizzie mcguire",
+   "sonny with a chance"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Nickelodeon show": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "spongebob squarepants",
+   "icarly",
+   "the fairly oddparents",
+   "hey arnold"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an '80s movie": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "ghostbusters",
+   "top gun",
+   "die hard",
+   "the goonies",
+   "dirty dancing"
+  ],
+  "wrong": [],
+  "none": [
+   "back to the future",
+   "e.t.",
+   "raiders of the lost ark"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a '90s movie": {
+  "ok": false,
+  "pos": "0/12",
+  "miss": [
+   "titanic",
+   "jurassic park",
+   "the lion king",
+   "forrest gump",
+   "home alone",
+   "pulp fiction",
+   "the matrix",
+   "toy story",
+   "fight club",
+   "the shawshank redemption",
+   "clueless",
+   "independence day"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a comedy movie": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "bridesmaids",
+   "home alone",
+   "ghostbusters",
+   "the mask"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie based on a book": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "harry potter",
+   "the hunger games",
+   "the godfather",
+   "jurassic park",
+   "the shining",
+   "forrest gump"
+  ],
+  "wrong": [],
+  "none": [
+   "the lord of the rings",
+   "to kill a mockingbird"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a fantasy movie": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "harry potter",
+   "labyrinth",
+   "the hobbit",
+   "narnia",
+   "willow",
+   "the neverending story"
+  ],
+  "wrong": [],
+  "none": [
+   "the lord of the rings"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a mobile game": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "angry birds",
+   "among us"
+  ],
+  "wrong": [],
+  "none": [
+   "temple run",
+   "words with friends"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a shooter video game": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "call of duty",
+   "halo",
+   "overwatch",
+   "destiny",
+   "gears of war"
+  ],
+  "wrong": [],
+  "none": [
+   "fortnite",
+   "counter-strike"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a baseball legend": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an NFL quarterback": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a playground game": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "four square",
+   "dodgeball",
+   "kickball",
+   "jump rope",
+   "tetherball",
+   "duck duck goose"
+  ],
+  "wrong": [],
+  "none": [
+   "freeze tag"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cereal mascot": {
+  "ok": true,
+  "pos": "2/4",
+  "miss": [
+   "cap'n crunch",
+   "count chocula"
+  ],
+  "wrong": [],
+  "none": [
+   "the trix rabbit",
+   "lucky the leprechaun",
+   "snap crackle and pop",
+   "buzz bee",
+   "sonny the cuckoo bird",
+   "chip the cookie hound",
+   "dig'em frog",
+   "the cinnamon toast crunch chefs"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a luxury fashion brand": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "chanel",
+   "dior",
+   "balenciaga",
+   "fendi",
+   "saint laurent"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a video game company": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "sony",
+   "sega",
+   "ea",
+   "rockstar",
+   "valve"
+  ],
+  "wrong": [],
+  "none": [
+   "activision",
+   "ubisoft",
+   "epic games"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name something in the solar system": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "pluto",
+   "asteroid belt"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a part of a computer": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "cpu",
+   "ram",
+   "power supply",
+   "fan"
+  ],
+  "wrong": [],
+  "none": [
+   "usb port",
+   "speakers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a vitamin or mineral": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "vitamin c",
+   "vitamin d",
+   "calcium",
+   "iron",
+   "zinc",
+   "potassium",
+   "magnesium"
+  ],
+  "wrong": [],
+  "none": [
+   "vitamin a"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a school supply": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "pencil",
+   "pen",
+   "backpack",
+   "glue",
+   "scissors",
+   "crayons",
+   "calculator"
+  ],
+  "wrong": [],
+  "none": [
+   "markers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "take me home country roads",
+   "the gambler"
+  ],
+  "wrong": [],
+  "none": [
+   "man i feel like a woman"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a superhero TV show": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "wandavision",
+   "agents of shield"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with a sequel": {
+  "ok": false,
+  "pos": "3/11",
+  "miss": [
+   "toy story",
+   "shrek",
+   "the godfather",
+   "home alone",
+   "rocky",
+   "star wars",
+   "finding nemo",
+   "terminator"
+  ],
+  "wrong": [],
+  "none": [
+   "back to the future"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Billy Joel song": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "vienna",
+   "my life"
+  ],
+  "wrong": [],
+  "none": [
+   "she's always a woman",
+   "scenes from an italian restaurant",
+   "it's still rock and roll to me"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Eagles song": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "desperado"
+  ],
+  "wrong": [],
+  "none": [
+   "life in the fast lane",
+   "take it to the limit"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Backstreet Boys or NSYNC song": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "everybody",
+   "larger than life",
+   "as long as you love me",
+   "girlfriend",
+   "pop"
+  ],
+  "wrong": [],
+  "none": [
+   "quit playing games"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Post Malone song": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "sunflower",
+   "congratulations",
+   "psycho"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Doja Cat song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "woman",
+   "need to know",
+   "rules"
+  ],
+  "wrong": [],
+  "none": [
+   "boss b*tch"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a SZA song": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "saturn",
+   "supermodel"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Bad Bunny song": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "mia",
+   "yonaguni",
+   "la canción",
+   "safaera",
+   "monaco"
+  ],
+  "wrong": [],
+  "none": [
+   "callaita"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Imagine Dragons song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "enemy",
+   "bones",
+   "sharks"
+  ],
+  "wrong": [],
+  "none": [
+   "on top of the world"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Maroon 5 song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "sugar",
+   "memories",
+   "animals"
+  ],
+  "wrong": [],
+  "none": [
+   "harder to breathe"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Journey or Bon Jovi song": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "separate ways",
+   "wheel in the sky",
+   "always"
+  ],
+  "wrong": [],
+  "none": [
+   "livin' on a prayer",
+   "you give love a bad name",
+   "wanted dead or alive"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Beatles album": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ }
+}
