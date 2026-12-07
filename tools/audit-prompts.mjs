@@ -111,24 +111,27 @@ export function rows() {
 // counted over all of Wikidata in time. It's counted the way the live check finds answers instead: Wikidata's
 // search gives the top 500 items with the word in their English name, and SPARQL keeps those the rule accepts.
 // That's a lower bound (shown "≥N"), which is all the floor needs.
+// the search is narrowed to the rule's kind of item, or the top 500 hits for "night" would be anything but songs
+export const kindFilter = (where) => /wd:Q5\b/.test(where) ? "P31=Q5" : /wd:Q(7366|134556)\b/.test(where) ? "P31=Q7366|P31=Q134556|P31=Q105543609"
+  : /wd:Q11424\b/.test(where) ? "P31=Q11424|P31=Q24869|P31=Q202866" : "";
 export const nameWords = (rx) => { const m = /^\(\?<!\\w\)\(([^()]+)\)(?:\(\?:[^()]*\)\?)?\(\?!\\w\)$/.exec(rx || ""); return m ? m[1].split("|").filter((w) => /^[\w' .-]+$/.test(w)) : null; };
-export async function search(word, person) {
+export async function search(word, kind) {
   for (let t = 0; t < 4; t++) { // (the search API refuses bursts: wait and try again)
-    const hits = await searchOnce(word, person);
+    const hits = await searchOnce(word, kind);
     if (hits) return hits;
     await new Promise((r) => setTimeout(r, 5000 * (t + 1)));
   }
   return null;
 }
-function searchOnce(word, person) {
-  const q = new URLSearchParams({ action: "query", list: "search", srsearch: `inlabel:${word}@en${person ? " haswbstatement:P31=Q5" : ""}`, srlimit: "500", srnamespace: "0", srprop: "", format: "json" });
+function searchOnce(word, kind) {
+  const q = new URLSearchParams({ action: "query", list: "search", srsearch: `inlabel:${word}@en${kind ? " haswbstatement:" + kind : ""}`, srlimit: "500", srnamespace: "0", srprop: "", format: "json" });
   return new Promise((resolve) => execFile("curl", ["-s", "-m", "30", "-H", "User-Agent: vroomillion-prompt-audit/1.0 (trivia game data)", "https://www.wikidata.org/w/api.php?" + q],
     { maxBuffer: 8 << 20 }, (err, out) => { try { resolve(JSON.parse(out).query.search.map((x) => x.title)); } catch { resolve(null); } }));
 }
 async function searchCount(rule, key) {
   const ids = new Set();
   for (const w of nameWords(rule.titleRx).slice(0, 6)) {
-    const hits = await search(w, /wd:Q5\b/.test(rule.where));
+    const hits = await search(w, kindFilter(rule.where));
     if (!hits) return { error: "search" }; // (a failed search isn't "no items": the count is retried)
     for (const id of hits) ids.add(id);
     await new Promise((r) => setTimeout(r, 300)); // gently: Wikidata's search API throttles bursts

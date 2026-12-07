@@ -13,7 +13,7 @@
 // Results are cached in tools/.vroom-cache.json (git-ignored).
 import fs from "node:fs";
 import { execFile } from "node:child_process";
-import { rows, listsFor, nameWords, search } from "./audit-prompts.mjs";
+import { rows, listsFor, nameWords, search, kindFilter } from "./audit-prompts.mjs";
 import { checkQuery, BLOCK_RE } from "../src/check.js";
 import { CLASSES } from "../src/answer-classes.js";
 import { CATALOG_CLASSES } from "../src/catalog-classes.js";
@@ -76,7 +76,7 @@ async function candidateIn(rule, lists, lo, hi) {
   if (nameWords(rule.titleRx)) {
     const ids = new Set();
     for (const w of nameWords(rule.titleRx).slice(0, 6)) {
-      for (const id of (await search(w, /wd:Q5\b/.test(rule.where))) || []) ids.add(id);
+      for (const id of (await search(w, kindFilter(rule.where))) || []) ids.add(id);
       await new Promise((r) => setTimeout(r, 300));
     }
     if (!ids.size) return null;
