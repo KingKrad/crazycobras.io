@@ -50,7 +50,7 @@ const R = {
   "Name a country where French is spoken": { where: `${COUNTRY} ?i wdt:P37 wd:Q150.` },
   "Name a country with no coastline": { where: "?i wdt:P31 wd:Q123480. FILTER NOT EXISTS { ?i wdt:P576 ?gone. }" },
   "Name a country in the European Union": { where: `${COUNTRY} ?i p:P463 ?eu. ?eu ps:P463 wd:Q458. FILTER NOT EXISTS { ?eu pq:P582 ?left. }` },
-  "Name a city on the Mediterranean Sea": { where: "?i wdt:P206/(wdt:P361|wdt:P206)* wd:Q4918; wdt:P1082 ?pop. FILTER(?pop >= 5000) FILTER NOT EXISTS { ?i wdt:P31 wd:Q6256. }", exclude: "(\\b(county|district|region|municipality|province|governorate|department|island|islands|archipelago)$)|^(province|region|department|district|metropolitan city|governorate)\\s+of\\s", tiers: [80, 35] },
+  "Name a city on the Mediterranean Sea": { where: "?i wdt:P206/(wdt:P361|wdt:P206)* wd:Q4918; wdt:P1082 ?pop. FILTER(?pop >= 5000) FILTER NOT EXISTS { ?i wdt:P31 wd:Q6256. }", exclude: "(\\b(county|district|region|municipality|province|governorate|department|island|islands|archipelago)$)|^(province|region|department|district|metropolitan city|governorate)\\s+of\\s|^rome$", tiers: [80, 35] },
   // (a live population comparison is too slow for the 3-second check and Wikidata's populations mix city proper and
   // metro area, so the set was worked out once from live Wikidata, December 2026, keeping the clear cases)
   "Name a capital that isn't its country's biggest city": { where: "VALUES ?i { wd:Q61 wd:Q70 wd:Q987 wd:Q1140136 wd:Q167551 wd:Q1519 wd:Q1362 wd:Q239 wd:Q1491 wd:Q1520 wd:Q1848 wd:Q1858 wd:Q956 wd:Q1844 wd:Q3043 wd:Q23800 wd:Q3114 wd:Q2907 wd:Q2900 wd:Q1930 wd:Q5465 wd:Q3551 wd:Q3926 wd:Q2844 wd:Q3726 wd:Q3640 wd:Q23661 wd:Q3768 wd:Q37400 wd:Q3787 wd:Q3799 wd:Q37701 wd:Q39178 wd:Q3904 wd:Q515229 wd:Q41963 wd:Q3866 }" },
@@ -66,7 +66,9 @@ const R = {
   "Name a kids' TV show": { where: `{ ?i wdt:P136/wdt:P279* wd:Q1273568. } UNION { ?i wdt:P31/wdt:P279* wd:Q1273568. } UNION { ?i wdt:P31/wdt:P279* wd:Q5398426; wdt:P449 ?net. VALUES ?net { wd:Q154958 wd:Q708290 wd:Q178837 wd:Q936111 wd:Q3245159 } }`, tiers: [40, 15] },
   // (first appearance in a Disney work, not any appearance: Bugs Bunny is in Who Framed Roger Rabbit)
   "Name a Disney character": { where: `${CHARACTER} { ?i wdt:P31 ?dk. VALUES ?dk { wd:Q112078124 wd:Q112161269 } } UNION { ?i wdt:P4584 ?w. ?w wdt:P272 ?s. VALUES ?s { ${DISNEY} } } UNION { ?i wdt:P1441 ?w2. ?w2 wdt:P272 ?s2. VALUES ?s2 { ${DISNEY} } FILTER NOT EXISTS { ?i wdt:P4584 ?first. } }`, tiers: [30, 12] },
-  "Name a Disney princess": { where: named("Q95074", "Snow White", "Cinderella", "Aurora", "Princess Aurora", "Ariel", "Belle", "Jasmine", "Princess Jasmine", "Pocahontas", "Mulan", "Fa Mulan", "Tiana", "Rapunzel", "Merida", "Moana", "Raya"), exact: true, tiers: [30, 12] },
+  // the 13 Disney princesses, as fixed items (a name filter over every character was over the 3-second limit,
+  // and let in any other Belle or Jasmine)
+  "Name a Disney princess": { where: "VALUES ?i { wd:Q2739228 wd:Q2559332 wd:Q519034 wd:Q892442 wd:Q2502489 wd:Q951483 wd:Q2625989 wd:Q246838 wd:Q958289 wd:Q4902053 wd:Q6819227 wd:Q21233695 wd:Q115152605 }", exact: true, tiers: [30, 12] },
   "Name an NBA team": { where: "?i wdt:P118 wd:Q155223; wdt:P31/wdt:P279* wd:Q13393265.", tiers: [70, 50] },
   "Name a football (soccer) position": { where: "wd:Q201330 wdt:P31 ?pk. ?i wdt:P31 ?pk.", tiers: [40, 15] },
   "Name a school subject": { where: "{ ?i wdt:P31/wdt:P279* wd:Q362165. } UNION { ?i wdt:P31 wd:Q11862829. }", exact: true, tiers: [100, 40] },
@@ -130,7 +132,32 @@ const R = {
   "Name a song from a Christmas movie": { where: `{ ${SONG} } ?i (wdt:P1441|wdt:P361|wdt:P1433)/((wdt:P361|wdt:P4969)?) ?f. ?f wdt:P136 wd:Q28026639.`, tiers: [15, 6] },
   "Name a poem or story about Santa": { where: "?i wdt:P31/wdt:P279* ?lw. VALUES ?lw { wd:Q7725634 wd:Q571 wd:Q5185279 wd:Q49084 } ?i (wdt:P921|wdt:P674) wd:Q315796.", tiers: [15, 6] },
 };
-export const AUDIT_SOURCES = Object.fromEntries(Object.entries(R).map(([q, s]) => [q, { checkOnly: true, ...s }]));
+// Rules tried in the audit that failed their live test (tools/rule-tests.mjs: 5+ right answers accepted, every
+// wrong one rejected, a median lookup under the live check's 3 seconds). They stay written out above as a record
+// but aren't used: their prompts have no rule and are retired. The result is the reason.
+export const DROPPED = {
+  "Name a city on the Mediterranean Sea": "rule tried and dropped: right answers match, but the lookup takes 3.2–4.3 s (over the live check's 3 s)",
+  "Name a Frank Ocean, Khalid or Daniel Caesar song": "rule tried and dropped: accepts 2 of 9 well-known songs (most aren't on Wikidata as items)",
+  "Name an animal at the zoo": "rule tried and dropped: the walk through the animal family tree times out (0 of 7 found in 15 s)",
+  "Name a Ford model": "rule tried and dropped: accepts 3 of 7 (F-150, Model T, Explorer, GT40 are filed as truck or race-car series, not car models)",
+  "Name a hybrid car": "rule tried and dropped: accepts 1 of 7 (hybrids aren't marked by power source)",
+  "Name a BMW model": "rule tried and dropped: accepts 3 of 7 (3, 5 and 7 Series and Z4 aren't filed under BMW's brand)",
+  "Name a Christmas movie character": "rule tried and dropped: accepts 2 of 7 and lets James Bond in",
+  "Name a Christmas food or treat": "rule tried and dropped: accepts 4 of 7 (mince pie, gingerbread, lebkuchen aren't marked as Christmas food)",
+  "Name a car TV show or channel": "rule tried and dropped: accepts 3 of 7 (car shows have no genre of their own)",
+  "Name a character in The Nightmare Before Christmas": "rule tried and dropped: accepts 3 of 7 (Jack Skellington, Sally, Zero aren't linked to the film)",
+  "Name a character in Home Alone": "rule tried and dropped: accepts 4 of 7 (most of the family isn't on Wikidata)",
+  "Name a Christmas food from another country": "rule tried and dropped: accepts 4 of 7",
+  "Name a Christmas cookie or sweet": "rule tried and dropped: accepts 2 of 7",
+  "Name a city with a famous Christmas market or tree": "rule tried and dropped: accepts 4 of 7 (Vienna, Cologne, Prague's markets aren't linked to their cities)",
+  "Name a Christmas creature or monster": "rule tried and dropped: accepts 1 of 7 (Krampus, Yule Cat, Gryla have no shared class)",
+  "Name a Christmas decoration": "rule tried and dropped: accepts 4 of 7 (wreath, Advent wreath, nativity scene aren't filed as decorations)",
+  "Name a poem or story about Santa": "rule tried and dropped: accepts 2 of 7",
+  "Name a famous elf": "rule tried and dropped: the class-name match takes 3.8 s (over the live check's 3 s)",
+  "Name a song from a Christmas movie": "rule tried and dropped: accepts 0 of 7 (songs aren't linked to the films they're in)",
+};
+export const TRIED_SOURCES = Object.fromEntries(Object.entries(R).map(([q, s]) => [q, { checkOnly: true, ...s }]));
+export const AUDIT_SOURCES = Object.fromEntries(Object.entries(TRIED_SOURCES).filter(([q]) => !DROPPED[q]));
 
 // Prompts in play that can't connect to Wikidata, and why (tools/retire.mjs retires them: no rule). Word games
 // ("rhymes with", "a word with qu"...) aren't listed: they're judged by a dictionary in WORD PLAY, never Wikidata.
@@ -174,5 +201,5 @@ export const NOT_CONNECTABLE = {
   "Name a country on the equator": NOPROP + " (a country's coordinates are one point, so the equator test can't be made)",
 };
 // the daily-pool "something…" prompts (wild/, adjd/, verbd/, assocd/, placed/): open-ended or subjective by design
-export const notConnectableReason = (prompt, family) => NOT_CONNECTABLE[prompt]
+export const notConnectableReason = (prompt, family) => NOT_CONNECTABLE[prompt] || DROPPED[prompt]
   || (/^(adjd|assocd)\//.test(family) ? SUBJ : /^(wild|verbd|placed)\//.test(family) ? OPEN : null);

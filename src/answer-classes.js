@@ -389,6 +389,15 @@ export const CLASSES = {
   "exclude": null,
   "taxa": false
  },
+ "Name a fast food chain": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q18534. ?i wdt:P452|wdt:P31 ?x. VALUES ?x { wd:Q81799 wd:Q1751428 wd:Q18534 } } UNION { ?i wdt:P31 wd:Q1751428. ?i wdt:P452|wdt:P31 ?x. VALUES ?x { wd:Q81799 wd:Q1751428 wd:Q18534 } } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q18534 wd:Q1751428 wd:Q4830453 wd:Q11707 wd:Q1778821 } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
  "Name a chocolate bar or sweet": {
   "where": "{ ?i wdt:P31/wdt:P279* wd:Q185583.  } UNION { ?i wdt:P279+ wd:Q185583.  } UNION { ?i wdt:P31 wd:Q1190512.  } UNION { ?i wdt:P31 wd:Q431289; wdt:P1056/wdt:P279* wd:Q185583.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q185583 wd:Q1190512 wd:Q195 wd:Q1798714 } }",
   "tiers": [
@@ -640,6 +649,15 @@ export const CLASSES = {
   ],
   "exclude": null,
   "taxa": false
+ },
+ "Name a nut or seed": {
+  "where": "{ ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q11009 wd:Q2095 wd:Q16521 wd:Q40763 } }",
+  "tiers": [
+   60,
+   25
+  ],
+  "exclude": null,
+  "taxa": true
  },
  "Name a dessert": {
   "where": "{ ?i wdt:P279+ wd:Q182940.  } UNION { ?i wdt:P31/wdt:P279* wd:Q182940.  } UNION { ?i wdt:P279+ wd:Q13266.  } UNION { ?i wdt:P279+ wd:Q477248.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q182940 wd:Q13266 wd:Q477248 wd:Q2920963 } }",
@@ -4514,6 +4532,600 @@ export const CLASSES = {
   "tiers": [
    60,
    30
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a bird of prey": {
+  "where": "{ ?i (wdt:P171|wdt:P279)+ ?o. VALUES ?o { wd:Q21736 wd:Q25370 wd:Q25222 } }",
+  "tiers": [
+   60,
+   25
+  ],
+  "exclude": null,
+  "taxa": true
+ },
+ "Name a country that borders China": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } wd:Q148 p:P47 ?bst. ?bst ps:P47 ?i. FILTER NOT EXISTS { ?bst (pq:P31|pq:P5102) wd:Q3089219. } FILTER NOT EXISTS { ?bst pq:P805 ?bi. ?bi wdt:P31 wd:Q3089219. FILTER NOT EXISTS { ?bi wdt:P31 wd:Q15104814. } } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a country that borders Russia": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } wd:Q159 p:P47 ?bst. ?bst ps:P47 ?i. FILTER NOT EXISTS { ?bst (pq:P31|pq:P5102) wd:Q3089219. } FILTER NOT EXISTS { ?bst pq:P805 ?bi. ?bi wdt:P31 wd:Q3089219. FILTER NOT EXISTS { ?bi wdt:P31 wd:Q15104814. } } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": "^sweden$",
+  "taxa": false
+ },
+ "Name a country that borders Brazil": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } wd:Q155 p:P47 ?bst. ?bst ps:P47 ?i. FILTER NOT EXISTS { ?bst (pq:P31|pq:P5102) wd:Q3089219. } FILTER NOT EXISTS { ?bst pq:P805 ?bi. ?bi wdt:P31 wd:Q3089219. FILTER NOT EXISTS { ?bi wdt:P31 wd:Q15104814. } } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a country that borders France": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } wd:Q142 p:P47 ?bst. ?bst ps:P47 ?i. FILTER NOT EXISTS { ?bst (pq:P31|pq:P5102) wd:Q3089219. } FILTER NOT EXISTS { ?bst pq:P805 ?bi. ?bi wdt:P31 wd:Q3089219. FILTER NOT EXISTS { ?bi wdt:P31 wd:Q15104814. } } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": "^(solomon islands)$",
+  "taxa": false
+ },
+ "Name a country that borders Germany": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } wd:Q183 p:P47 ?bst. ?bst ps:P47 ?i. FILTER NOT EXISTS { ?bst (pq:P31|pq:P5102) wd:Q3089219. } FILTER NOT EXISTS { ?bst pq:P805 ?bi. ?bi wdt:P31 wd:Q3089219. FILTER NOT EXISTS { ?bi wdt:P31 wd:Q15104814. } } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": "^(sweden|united kingdom|uk|great britain|britain)$",
+  "taxa": false
+ },
+ "Name a university": {
+  "where": "{ ?i wdt:P31 wd:Q3918. }",
+  "tiers": [
+   83,
+   69
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a famous ship": {
+  "where": "{ ?k rdfs:label \"ocean liner\"@en. ?i wdt:P31 ?k.  } UNION { ?i wdt:P31 wd:Q11446.  }",
+  "tiers": [
+   27,
+   21
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a country where people drive on the left": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } ?i wdt:P1622 ?side. VALUES ?side { wd:Q11920728 } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a country where Spanish is spoken": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } ?i wdt:P37 wd:Q1321. }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a country where French is spoken": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } ?i wdt:P37 wd:Q150. }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a country with no coastline": {
+  "where": "{ ?i wdt:P31 wd:Q123480. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a country in the European Union": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } ?i p:P463 ?eu. ?eu ps:P463 wd:Q458. FILTER NOT EXISTS { ?eu pq:P582 ?left. } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a capital that isn't its country's biggest city": {
+  "where": "{ VALUES ?i { wd:Q61 wd:Q70 wd:Q987 wd:Q1140136 wd:Q167551 wd:Q1519 wd:Q1362 wd:Q239 wd:Q1491 wd:Q1520 wd:Q1848 wd:Q1858 wd:Q956 wd:Q1844 wd:Q3043 wd:Q23800 wd:Q3114 wd:Q2907 wd:Q2900 wd:Q1930 wd:Q5465 wd:Q3551 wd:Q3926 wd:Q2844 wd:Q3726 wd:Q3640 wd:Q23661 wd:Q3768 wd:Q37400 wd:Q3787 wd:Q3799 wd:Q37701 wd:Q39178 wd:Q3904 wd:Q515229 wd:Q41963 wd:Q3866 } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a US state capital that isn't the state's biggest city": {
+  "where": "{ VALUES ?i { wd:Q24861 wd:Q28515 wd:Q28180 wd:Q28218 wd:Q16559 wd:Q42735 wd:Q28848 wd:Q38555 wd:Q18013 wd:Q28237 wd:Q40881 wd:Q28603 wd:Q28260 wd:Q41057 wd:Q43788 wd:Q41087 wd:Q38453 wd:Q25330 wd:Q25280 wd:Q28271 wd:Q43421 wd:Q38733 wd:Q40747 wd:Q37066 wd:Q37043 wd:Q43919 wd:Q33486 wd:Q29364 wd:Q28249 } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Nordic country": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } ?i wdt:P361 wd:Q52062. }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a country with a red and white flag": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } ?i wdt:P163 ?flag. ?flag wdt:P462 wd:Q3142, wd:Q23444. FILTER NOT EXISTS { ?flag wdt:P462 ?other. FILTER(?other NOT IN (wd:Q3142, wd:Q23444)) } }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a famous queen": {
+  "where": "{ VALUES ?k { wd:Q19643 wd:Q719039 } ?i wdt:P39 ?pos. ?pos wdt:P279* ?k. }",
+  "tiers": [
+   50,
+   20
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a famous detective": {
+  "where": "{ ?i wdt:P31 wd:Q3656924.  } UNION { ?i wdt:P106 wd:Q842782; wdt:P31 wd:Q15632617.  }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Disney song": {
+  "where": "{ { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. ?i wdt:P175 ?perf. } ?i (wdt:P361|wdt:P1441|wdt:P144|wdt:P1433|wdt:P264)/((wdt:P361|wdt:P144|wdt:P4969)?) ?w. ?w (wdt:P272|wdt:P264|wdt:P750|wdt:P31) ?s. VALUES ?s { wd:Q191224 wd:Q1047410 wd:Q127552 wd:Q7414 wd:Q54860 } }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a movie with an animal in the title": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q11424. }",
+  "tiers": [
+   60,
+   30
+  ],
+  "exclude": null,
+  "taxa": false,
+  "titleRx": "(?<!\\w)(lions?|tigers?|bears?|wol(f|ves)|dogs?|cats?|birds?|eagles?|hawks?|falcons?|sharks?|fish(es)?|snakes?|spiders?|bats?|horses?|bulls?|cows?|pigs?|ducks?|chickens?|hens?|lambs?|sheep|goats?|monkeys?|apes?|gorillas?|kong|elephants?|mice|mouse|rats?|rabbits?|bunny|bunnies|fox(es)?|deer|frogs?|whales?|dolphins?|swans?|crows?|ravens?|owls?|bees?|ants?|butterfl(y|ies)|moths?|beetles?|scorpions?|panthers?|leopards?|jaguars?|cheetahs?|cougars?|pumas?|lynx|hippos?|rhinos?|zebras?|giraffes?|camels?|llamas?|pandas?|koalas?|kangaroos?|penguins?|parrots?|pelicans?|flamingos?|turtles?|tortoises?|lizards?|crocodiles?|alligators?|gators?|dinosaurs?|octopus|squid|crabs?|lobsters?|shrimps?|seals?|otters?|beavers?|badgers?|squirrels?|hamsters?|mules?|donkeys?|ponies|pony|stallions?|mustangs?|colts?|broncos?|vipers?|cobras?|pythons?|rattlesnakes?|hornets?|wasps?|mosquitos?|flies|fly|worms?|snails?|jays?|robins?|sparrows?|doves?|pigeons?|vultures?|condors?|buffalo(es)?|bison|moose|elks?|stags?|reindeer|caribou|yaks?|oxen|ox|weasels?|ferrets?|hedgehogs?|mammoths?|piranhas?|barracudas?|stingrays?|eels?|salmon|trout|marlins?|kittens?|puppy|puppies|cubs?|calf|ducklings?|batman|catwoman|spider-man)(?!\\w)"
+ },
+ "Name a kids' TV show": {
+  "where": "{ ?i wdt:P136/wdt:P279* wd:Q1273568.  } UNION { ?i wdt:P31/wdt:P279* wd:Q1273568.  } UNION { ?i wdt:P31/wdt:P279* wd:Q5398426; wdt:P449 ?net. VALUES ?net { wd:Q154958 wd:Q708290 wd:Q178837 wd:Q936111 wd:Q3245159 }  }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Disney character": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q95074. { ?i wdt:P31 ?dk. VALUES ?dk { wd:Q112078124 wd:Q112161269 } } UNION { ?i wdt:P4584 ?w. ?w wdt:P272 ?s. VALUES ?s { wd:Q191224 wd:Q1047410 wd:Q127552 wd:Q7414 wd:Q54860 } } UNION { ?i wdt:P1441 ?w2. ?w2 wdt:P272 ?s2. VALUES ?s2 { wd:Q191224 wd:Q1047410 wd:Q127552 wd:Q7414 wd:Q54860 } FILTER NOT EXISTS { ?i wdt:P4584 ?first. } } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Disney princess": {
+  "where": "{ VALUES ?i { wd:Q2739228 wd:Q2559332 wd:Q519034 wd:Q892442 wd:Q2502489 wd:Q951483 wd:Q2625989 wd:Q246838 wd:Q958289 wd:Q4902053 wd:Q6819227 wd:Q21233695 wd:Q115152605 } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false,
+  "exact": true
+ },
+ "Name an NBA team": {
+  "where": "{ ?i wdt:P118 wd:Q155223; wdt:P31/wdt:P279* wd:Q13393265. }",
+  "tiers": [
+   70,
+   50
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a football (soccer) position": {
+  "where": "{ wd:Q201330 wdt:P31 ?pk. ?i wdt:P31 ?pk. }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a school subject": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q362165.  } UNION { ?i wdt:P31 wd:Q11862829.  }",
+  "tiers": [
+   100,
+   40
+  ],
+  "exclude": null,
+  "taxa": false,
+  "exact": true
+ },
+ "Name a type of jewellery": {
+  "where": "{ ?i wdt:P279+ wd:Q161439. }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a perfume": {
+  "where": "{ ?i wdt:P31 wd:Q131746. }",
+  "tiers": [
+   7,
+   5
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a zodiac sign": {
+  "where": "{ ?i wdt:P31 wd:Q1795024. }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false,
+  "exact": true
+ },
+ "Name a famous robot": {
+  "where": "{ ?i wdt:P31 wd:Q11012.  } UNION { ?i wdt:P31/wdt:P279 wd:Q11012.  }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a train": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q19832486.  } UNION { ?i wdt:P279+ wd:Q19832486.  }",
+  "tiers": [
+   13,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a German car brand": {
+  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q183. }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a British car brand": {
+  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q145. }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name an Italian car brand": {
+  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q38. }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Japanese car brand": {
+  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q17. }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name an American car brand": {
+  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q30. }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a car company founder": {
+  "where": "{ ?c wdt:P112 ?i. ?c wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P31 wd:Q5. }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a car designer or engineer": {
+  "where": "{ ?i wdt:P31 wd:Q5. { ?i wdt:P106/wdt:P279* ?o. VALUES ?o { wd:Q11295636 wd:Q48351861 } } UNION { ?i wdt:P800 ?w. ?w wdt:P31/wdt:P279* ?ck. VALUES ?ck { wd:Q3231690 wd:Q59773381 } } UNION { ?c wdt:P112 ?i. ?c wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } } UNION { ?i wdt:P106/wdt:P279* ?eo. VALUES ?eo { wd:Q81096 wd:Q5322166 } ?i wdt:P108/wdt:P31/wdt:P279* wd:Q786820. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Chevrolet model": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q3231690. { ?i wdt:P1716 wd:Q29570. } UNION { ?i wdt:P176 ?mk; rdfs:label ?ml. FILTER(lang(?ml) = \"en\" && STRSTARTS(LCASE(STR(?ml)), \"chevrolet \")) FILTER NOT EXISTS { ?i wdt:P1716 ?brand. FILTER(?brand != wd:Q29570) } } } UNION { ?i wdt:P31/wdt:P279* wd:Q59773381. { ?i wdt:P1716 wd:Q29570. } UNION { ?i wdt:P176 ?mk; rdfs:label ?ml. FILTER(lang(?ml) = \"en\" && STRSTARTS(LCASE(STR(?ml)), \"chevrolet \")) FILTER NOT EXISTS { ?i wdt:P1716 ?brand. FILTER(?brand != wd:Q29570) } } }",
+  "tiers": [
+   25,
+   10
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Toyota model": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q3231690. { ?i wdt:P1716 wd:Q53268. } UNION { ?i wdt:P176 ?mk; rdfs:label ?ml. FILTER(lang(?ml) = \"en\" && STRSTARTS(LCASE(STR(?ml)), \"toyota \")) FILTER NOT EXISTS { ?i wdt:P1716 ?brand. FILTER(?brand != wd:Q53268) } } } UNION { ?i wdt:P31/wdt:P279* wd:Q59773381. { ?i wdt:P1716 wd:Q53268. } UNION { ?i wdt:P176 ?mk; rdfs:label ?ml. FILTER(lang(?ml) = \"en\" && STRSTARTS(LCASE(STR(?ml)), \"toyota \")) FILTER NOT EXISTS { ?i wdt:P1716 ?brand. FILTER(?brand != wd:Q53268) } } }",
+  "tiers": [
+   25,
+   10
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Honda model": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q3231690. { ?i wdt:P1716 wd:Q9584. } UNION { ?i wdt:P176 ?mk; rdfs:label ?ml. FILTER(lang(?ml) = \"en\" && STRSTARTS(LCASE(STR(?ml)), \"honda \")) FILTER NOT EXISTS { ?i wdt:P1716 ?brand. FILTER(?brand != wd:Q9584) } } } UNION { ?i wdt:P31/wdt:P279* wd:Q59773381. { ?i wdt:P1716 wd:Q9584. } UNION { ?i wdt:P176 ?mk; rdfs:label ?ml. FILTER(lang(?ml) = \"en\" && STRSTARTS(LCASE(STR(?ml)), \"honda \")) FILTER NOT EXISTS { ?i wdt:P1716 ?brand. FILTER(?brand != wd:Q9584) } } }",
+  "tiers": [
+   25,
+   10
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a muscle car": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q3231690. ?i (wdt:P279|wdt:P31)/wdt:P279* ?mc. VALUES ?mc { wd:Q1072763 wd:Q1463541 } } UNION { ?i wdt:P31/wdt:P279* wd:Q59773381. ?i (wdt:P279|wdt:P31)/wdt:P279* ?mc. VALUES ?mc { wd:Q1072763 wd:Q1463541 } }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a minivan or people carrier": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q3231690. ?i wdt:P279+ ?mv. VALUES ?mv { wd:Q223189 wd:Q1762136 } } UNION { ?i wdt:P31/wdt:P279* wd:Q59773381. ?i wdt:P279+ ?mv. VALUES ?mv { wd:Q223189 wd:Q1762136 } }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name an electric car brand or model": {
+  "where": "{ { ?i wdt:P31/wdt:P279* wd:Q3231690. } UNION { ?i wdt:P31/wdt:P279* wd:Q59773381. } ?i wdt:P279+ ?ev. VALUES ?ev { wd:Q193692 wd:Q1076882 }  } UNION { ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P1056/wdt:P279* wd:Q193692.  }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a JDM car": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q3231690. ?i wdt:P176 ?mk. ?mk wdt:P17 wd:Q17. } UNION { ?i wdt:P31/wdt:P279* wd:Q59773381. ?i wdt:P176 ?mk. ?mk wdt:P17 wd:Q17. }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a car with an animal name": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q3231690.  } UNION { ?i wdt:P31/wdt:P279* wd:Q59773381.  }",
+  "tiers": [
+   25,
+   10
+  ],
+  "exclude": null,
+  "taxa": false,
+  "titleRx": "(?<!\\w)(lions?|tigers?|bears?|wol(f|ves)|dogs?|cats?|birds?|eagles?|hawks?|falcons?|sharks?|fish(es)?|snakes?|spiders?|bats?|horses?|bulls?|cows?|pigs?|ducks?|chickens?|hens?|lambs?|sheep|goats?|monkeys?|apes?|gorillas?|kong|elephants?|mice|mouse|rats?|rabbits?|bunny|bunnies|fox(es)?|deer|frogs?|whales?|dolphins?|swans?|crows?|ravens?|owls?|bees?|ants?|butterfl(y|ies)|moths?|beetles?|scorpions?|panthers?|leopards?|jaguars?|cheetahs?|cougars?|pumas?|lynx|hippos?|rhinos?|zebras?|giraffes?|camels?|llamas?|pandas?|koalas?|kangaroos?|penguins?|parrots?|pelicans?|flamingos?|turtles?|tortoises?|lizards?|crocodiles?|alligators?|gators?|dinosaurs?|octopus|squid|crabs?|lobsters?|shrimps?|seals?|otters?|beavers?|badgers?|squirrels?|hamsters?|mules?|donkeys?|ponies|pony|stallions?|mustangs?|colts?|broncos?|vipers?|cobras?|pythons?|rattlesnakes?|hornets?|wasps?|mosquitos?|flies|fly|worms?|snails?|jays?|robins?|sparrows?|doves?|pigeons?|vultures?|condors?|buffalo(es)?|bison|moose|elks?|stags?|reindeer|caribou|yaks?|oxen|ox|weasels?|ferrets?|hedgehogs?|mammoths?|piranhas?|barracudas?|stingrays?|eels?|salmon|trout|marlins?|kittens?|puppy|puppies|cubs?|calf|ducklings?|batman|catwoman|spider-man|stingray|impala|barracuda|beetle|rabbit|pinto|charger|marlin|thunderbird|firebird|raptor|bronco|ram|gazelle|cobra|viper|mustang)(?!\\w)"
+ },
+ "Name a Formula 1 world champion": {
+  "where": "{ ?s wdt:P3450 wd:Q1968; wdt:P1346 ?i. ?i wdt:P31 wd:Q5. }",
+  "tiers": [
+   80,
+   50
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a motorsport series or famous race": {
+  "where": "{ ?i wdt:P641/wdt:P279* wd:Q5367. ?i wdt:P31/wdt:P279* ?ev. VALUES ?ev { wd:Q13406554 wd:Q623109 wd:Q18608583 wd:Q24050099 } }",
+  "tiers": [
+   25,
+   10
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a famous movie or TV car": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q15707563.  } UNION { ?i wdt:P279+ wd:Q15707563.  }",
+  "tiers": [
+   15,
+   6
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a type of fuel": {
+  "where": "{ { ?i wdt:P31/wdt:P279* wd:Q42501. } UNION { ?i wdt:P279+ wd:Q42501. }  } UNION { ?i wdt:P366/wdt:P279* wd:Q42501.  }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false,
+  "exact": true
+ },
+ "Name a part of an engine": {
+  "where": "{ ?i wdt:P361+ ?en. VALUES ?en { wd:Q12757 wd:Q630010 wd:Q44167 } }",
+  "tiers": [
+   30,
+   10
+  ],
+  "exclude": null,
+  "taxa": false,
+  "exact": true
+ },
+ "Name a Christmas carol": {
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q503354 }  } UNION { ?i wdt:P136 wd:Q503354.  }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a song about Santa": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q7366.  } UNION { ?i wdt:P31/wdt:P279* wd:Q134556.  } UNION { ?i wdt:P31 wd:Q105543609. ?i wdt:P175 ?perf.  }",
+  "tiers": [
+   15,
+   6
+  ],
+  "exclude": null,
+  "taxa": false,
+  "titleRx": "(?<!\\w)(santa|claus|kringle|nicholas|st\\.? nick|saint nick)(?!\\w)"
+ },
+ "Name a Christmas pop song": {
+  "where": "{ { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. ?i wdt:P175 ?perf. } ?i wdt:P136 ?xg. VALUES ?xg { wd:Q1443316 wd:Q503354 } ?i wdt:P175 ?by. }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Christmas movie from the '80s or '90s": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q11424. ?i wdt:P136 wd:Q28026639; wdt:P577 ?d. FILTER(YEAR(?d) >= 1980 && YEAR(?d) <= 1999) FILTER NOT EXISTS { ?i wdt:P577 ?d0. FILTER(YEAR(?d0) < 1980) } }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Christmas movie from 2000 or later": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q11424. ?i wdt:P136 wd:Q28026639; wdt:P577 ?d. FILTER(YEAR(?d) >= 2000) FILTER NOT EXISTS { ?i wdt:P577 ?d0. FILTER(YEAR(?d0) < 2000) } }",
+  "tiers": [
+   40,
+   15
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a character in A Christmas Carol": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q95074. ?i wdt:P1441 wd:Q62879. }",
+  "tiers": [
+   70,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Christmas cartoon or TV special": {
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q1261214 wd:Q506240 wd:Q202866 wd:Q21191270 } { ?i wdt:P136 ?g. VALUES ?g { wd:Q28026639 } } UNION { ?i wdt:P921 wd:Q19809. } }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a singer with a famous Christmas album": {
+  "where": "{ ?alb wdt:P31/wdt:P279* wd:Q482994; wdt:P136 wd:Q1443316; wdt:P175 ?i. }",
+  "tiers": [
+   60,
+   25
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name something you hang on a Christmas tree": {
+  "where": "{ ?i wdt:P279+ wd:Q641364.  } UNION { ?i wdt:P31 wd:Q641364.  }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false,
+  "exact": true
+ },
+ "Name a Christmas tradition": {
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q717040 } }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Christmas tradition from another country": {
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q717040 } }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a kind of Christmas tree": {
+  "where": "{ ?i wdt:P171+ ?g. VALUES ?g { wd:Q25350 wd:Q26782 wd:Q12024 wd:Q158771 } ?i wdt:P105 wd:Q7432. }",
+  "tiers": [
+   25,
+   10
+  ],
+  "exclude": null,
+  "taxa": true
+ },
+ "Name a country where Christmas is in summer": {
+  "where": "{ ?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. } ?i p:P625/psv:P625/wikibase:geoLatitude ?lat. FILTER(?lat < -5) }",
+  "tiers": [
+   70,
+   25
   ],
   "exclude": null,
   "taxa": false
