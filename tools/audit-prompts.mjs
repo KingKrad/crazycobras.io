@@ -112,7 +112,15 @@ export function rows() {
 // search gives the top 500 items with the word in their English name, and SPARQL keeps those the rule accepts.
 // That's a lower bound (shown "≥N"), which is all the floor needs.
 export const nameWords = (rx) => { const m = /^\(\?<!\\w\)\(([^()]+)\)(?:\(\?:[^()]*\)\?)?\(\?!\\w\)$/.exec(rx || ""); return m ? m[1].split("|").filter((w) => /^[\w' .-]+$/.test(w)) : null; };
-export function search(word, person) {
+export async function search(word, person) {
+  for (let t = 0; t < 4; t++) { // (the search API refuses bursts: wait and try again)
+    const hits = await searchOnce(word, person);
+    if (hits) return hits;
+    await new Promise((r) => setTimeout(r, 5000 * (t + 1)));
+  }
+  return null;
+}
+function searchOnce(word, person) {
   const q = new URLSearchParams({ action: "query", list: "search", srsearch: `inlabel:${word}@en${person ? " haswbstatement:P31=Q5" : ""}`, srlimit: "500", srnamespace: "0", srprop: "", format: "json" });
   return new Promise((resolve) => execFile("curl", ["-s", "-m", "30", "-H", "User-Agent: vroomillion-prompt-audit/1.0 (trivia game data)", "https://www.wikidata.org/w/api.php?" + q],
     { maxBuffer: 8 << 20 }, (err, out) => { try { resolve(JSON.parse(out).query.search.map((x) => x.title)); } catch { resolve(null); } }));
