@@ -10,9 +10,11 @@
 const kind = (...qs) => qs.map((q) => `{ ?i wdt:P31/wdt:P279* wd:${q}. } UNION { ?i wdt:P279+ wd:${q}. }`).join(" UNION ");
 const inst = (...qs) => `?i wdt:P31/wdt:P279* ?k. VALUES ?k { ${qs.map((q) => "wd:" + q).join(" ")} }`;
 const COUNTRY = "?i wdt:P31 wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. }";
+// (a few sea borders carry no qualifier at all, Russia–Sweden, Germany–UK: those rules exclude them by name)
 // a land neighbour: a "shares border with" statement that isn't a sea border (the qualifiers or the border
-// item it points to say maritime boundary: China and Japan, Russia and Japan, France and the UK)
-const landBorder = (c) => `${COUNTRY} wd:${c} p:P47 ?bst. ?bst ps:P47 ?i. FILTER NOT EXISTS { ?bst (pq:P31|pq:P5102) wd:Q3089219. } FILTER NOT EXISTS { ?bst pq:P805 ?bi. ?bi wdt:P31 wd:Q3089219. }`;
+// item it points to is only a maritime boundary: China and Japan, Russia and Japan, France and the UK; a border
+// item filed as both land and maritime boundary, like France–Spain, is a land border)
+const landBorder = (c) => `${COUNTRY} wd:${c} p:P47 ?bst. ?bst ps:P47 ?i. FILTER NOT EXISTS { ?bst (pq:P31|pq:P5102) wd:Q3089219. } FILTER NOT EXISTS { ?bst pq:P805 ?bi. ?bi wdt:P31 wd:Q3089219. FILTER NOT EXISTS { ?bi wdt:P31 wd:Q15104814. } }`;
 const FILM = "?i wdt:P31/wdt:P279* wd:Q11424.";
 const SONG = "{ ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. ?i wdt:P175 ?perf. }";
 const CHARACTER = "?i wdt:P31/wdt:P279* wd:Q95074.";
@@ -37,10 +39,10 @@ const R = {
   "Name a bird of prey": { where: "?i (wdt:P171|wdt:P279)+ ?o. VALUES ?o { wd:Q21736 wd:Q25370 wd:Q25222 }", taxa: true, tiers: [60, 25] },
   // ---- places
   "Name a country that borders China": { where: landBorder("Q148") },
-  "Name a country that borders Russia": { where: landBorder("Q159") },
+  "Name a country that borders Russia": { where: landBorder("Q159"), exclude: "^sweden$" },
   "Name a country that borders Brazil": { where: landBorder("Q155") },
-  "Name a country that borders France": { where: landBorder("Q142") },
-  "Name a country that borders Germany": { where: landBorder("Q183") },
+  "Name a country that borders France": { where: landBorder("Q142"), exclude: "^(solomon islands)$" },
+  "Name a country that borders Germany": { where: landBorder("Q183"), exclude: "^(sweden|united kingdom|uk|great britain|britain)$" },
   "Name a university": { where: inst("Q3918"), tiers: [80, 35] },
   "Name a famous ship": { where: inst("Q11446", "Q852190", "Q16708006"), tiers: [40, 15] },
   "Name a country where people drive on the left": { where: `${COUNTRY} ?i wdt:P1622 ?side. VALUES ?side { wd:Q11920728 }` },

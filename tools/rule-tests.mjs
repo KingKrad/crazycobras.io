@@ -132,7 +132,7 @@ export async function judge(rule, answer) {
   const ms = rows.ms ?? 15000; // (the last try's own time: waiting out a 429 isn't the rule's fault)
   if (rows.error) return { error: rows.error, ms };
   const row = rows[0];
-  if (!row) return { found: false };
+  if (!row) return { found: false, ms };
   const label = String(row.l.value).replace(/\s*\([^)]*\)\s*/g, " ").trim().toLowerCase();
   const ex = rule.exclude ? new RegExp(rule.exclude, "i") : null;
   const title = rule.titleRx ? new RegExp(rule.titleRx, "i") : null;
