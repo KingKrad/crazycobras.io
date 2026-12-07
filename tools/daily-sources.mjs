@@ -13,6 +13,7 @@
 // (tools/daily-order.mjs --swap-unruled, catalog/ruled.js).
 import { FAMILIES } from "../public/vroomillion/js/catalog/index.js";
 import { CATALOG_CLASSES } from "../src/catalog-classes.js";
+import { AUDIT_SOURCES } from "./audit-sources.mjs"; // rules written in the prompt audit (tested in tools/rule-tests.mjs)
 const kind = (...qs) => qs.map((q) => `{ ?i wdt:P31/wdt:P279* wd:${q}. } UNION { ?i wdt:P279+ wd:${q}. }`).join(" UNION ");
 const inst = (...qs) => qs.map((q) => `{ ?i wdt:P31 wd:${q}. }`).join(" UNION ");
 const COUNTRY = "?i wdt:P31/wdt:P279* wd:Q6256. FILTER NOT EXISTS { ?i wdt:P576 ?gone. }"; // (not a former country)
@@ -118,4 +119,5 @@ for (const f of FAMILIES) for (const p of f.prompts) {
   }
 }
 R["Name a Bryan Cranston or Aaron Paul movie or show"] = { where: `?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q11424 wd:Q5398426 } ?i wdt:P161 ?p. ?p wdt:P106 wd:Q33999. ?p rdfs:label ?pn. FILTER(lang(?pn) = "en" && STR(?pn) IN ("Bryan Cranston", "Aaron Paul"))`, tiers: [60, 30] };
+for (const [q, src] of Object.entries(AUDIT_SOURCES)) R[q] ??= src;
 export const DAILY_SOURCES = Object.fromEntries(Object.entries(R).filter(([q]) => !CATALOG_CLASSES[q]).map(([q, s]) => [q, { checkOnly: true, ...s }]));

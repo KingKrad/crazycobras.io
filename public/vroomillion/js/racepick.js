@@ -9,7 +9,7 @@
 import { FAMILIES, TOPICS } from "./catalog/index.js";
 import { DAILY_START, DAILY_ORDER } from "./catalog/daily-order.js";
 import { DAILY_EXTRA } from "./catalog/daily-extra.js";
-import { RETIRED } from "./catalog/retired.js";
+import { RETIRED, RETIRED_PROMPTS, WORD_RETIRED } from "./catalog/retired.js";
 import { RULED } from "./catalog/ruled.js";
 
 export const FAM_PREFIX = "F:";
@@ -44,15 +44,15 @@ export const wordKind = (f) => {
 // so it never spoils a day that's coming up
 const DAILY_PLACED = new Set(DAILY_ORDER.flatMap((r) => r.split(",")));
 const wordPlay = (f) => isWordGame(f) && (f.pools.includes("main") || f.pools.includes("daily")) && !DAILY_PLACED.has(f.id);
-// Unlimited skips retired families (only a short hand-written list can check them: tools/retire.mjs);
-// CHRISTMAS keeps every prompt. A daily race is stricter: it only plays a family whose every wording has a
-// Wikidata rule (catalog/ruled.js), so any right answer to a daily prompt can be checked.
-const KEEPS_ALL = new Set(["xmas"]);
+// Every mode skips retired families: none of their wordings has a Wikidata rule, so nothing but a short
+// written list could check an answer (tools/retire.mjs). WORD PLAY judges its word games against a dictionary
+// instead, and skips only those with nothing but a short written list (WORD_RETIRED). A daily race is
+// stricter: it only plays a family whose every wording has a Wikidata rule (catalog/ruled.js).
 export const dailyOk = (f) => RULED.has(f.id);
 export const poolFamilies = (mode, fams = FAMILIES) => {
   const pool = POOL[mode] || "main";
-  if (pool === "words") return fams.filter((f) => wordPlay(f) && !RETIRED.has(f.id));
-  return fams.filter((f) => f.pools.includes(pool) && (KEEPS_ALL.has(pool) || !RETIRED.has(f.id)) && (pool !== "daily" || dailyOk(f)) && !(pool === "main" && isWordGame(f)));
+  if (pool === "words") return fams.filter((f) => wordPlay(f) && !WORD_RETIRED.has(f.id));
+  return fams.filter((f) => f.pools.includes(pool) && !RETIRED.has(f.id) && (pool !== "daily" || dailyOk(f)) && !(pool === "main" && isWordGame(f)));
 };
 
 // seen: the history list; returns families in play order, each with the prompt text to ask
@@ -125,10 +125,13 @@ export function pickRace(mode, seen, n = 7, rng = Math.random, opts = {}) {
   return picked.map((f) => ({ family: f, prompt: choosePrompt(f, rng, opts.has) }));
 }
 
-// a family's wording for this race: any of its prompts that the game has answers for
+// a family's wording for this race: any of its prompts that the game has answers for, never a retired
+// wording (one Wikidata can't check: catalog/retired.js RETIRED_PROMPTS)
 export function choosePrompt(f, rng = Math.random, has = null) {
-  const list = has ? f.prompts.filter((p) => has(p)) : f.prompts;
-  const from = list.length ? list : f.prompts;
+  const live = f.prompts.filter((p) => !RETIRED_PROMPTS.has(p));
+  const ok = live.length ? live : f.prompts;
+  const list = has ? ok.filter((p) => has(p)) : ok;
+  const from = list.length ? list : ok;
   return from[Math.floor(rng() * from.length)];
 }
 
