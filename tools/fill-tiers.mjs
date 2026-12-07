@@ -39,7 +39,8 @@ const labelOk = (rule, label) => {
   const ex = rule.exclude ? new RegExp(rule.exclude, "i") : null;
   const title = rule.titleRx ? new RegExp(rule.titleRx, "i") : null;
   return label.length >= 2 && label.length <= 40 && /\p{L}/u.test(label) && !/[:;()\[\]{}]/.test(label)
-    && !BLOCK_RE.test(label) && !(ex && ex.test(label)) && !(title && !title.test(label));
+    // a trailing " no" reads as a leftover "not this" note in hand lists (test/vroomillion.test.js)
+    && !/ no$/i.test(label) && !BLOCK_RE.test(label) && !(ex && ex.test(label)) && !(title && !title.test(label));
 };
 
 async function itemsOf(rule) {
