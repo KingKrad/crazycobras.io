@@ -4689,15 +4689,6 @@ export const CLASSES = {
   "exclude": null,
   "taxa": false
  },
- "Name a famous queen": {
-  "where": "{ ?i wdt:P31 wd:Q5; wdt:P21 wd:Q6581072. { ?i wdt:P97 ?t. } UNION { ?i wdt:P39 ?t. } ?t (wdt:P31|wdt:P279)* ?q. VALUES ?q { wd:Q16511993 wd:Q19643 wd:Q719039 wd:Q116 wd:Q15697206 wd:Q37110 } }",
-  "tiers": [
-   70,
-   30
-  ],
-  "exclude": null,
-  "taxa": false
- },
  "Name a famous detective": {
   "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q3656924 }  } UNION { ?i wdt:P106/wdt:P279* ?o. VALUES ?o { wd:Q842782 wd:Q1058617 }  }",
   "tiers": [
@@ -4830,7 +4821,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a German car brand": {
-  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q183. }",
+  "where": "{ ?i wdt:P17|wdt:P495 wd:Q183. ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } }",
   "tiers": [
    40,
    15
@@ -4839,7 +4830,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a British car brand": {
-  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q145. }",
+  "where": "{ ?i wdt:P17|wdt:P495 wd:Q145. ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } }",
   "tiers": [
    40,
    15
@@ -4848,7 +4839,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name an Italian car brand": {
-  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q38. }",
+  "where": "{ ?i wdt:P17|wdt:P495 wd:Q38. ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } }",
   "tiers": [
    40,
    15
@@ -4857,7 +4848,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a Japanese car brand": {
-  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q17. }",
+  "where": "{ ?i wdt:P17|wdt:P495 wd:Q17. ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } }",
   "tiers": [
    40,
    15
@@ -4866,7 +4857,7 @@ export const CLASSES = {
   "taxa": false
  },
  "Name an American car brand": {
-  "where": "{ ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } ?i wdt:P17|wdt:P495 wd:Q30. }",
+  "where": "{ ?i wdt:P17|wdt:P495 wd:Q30. ?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 } }",
   "tiers": [
    40,
    15

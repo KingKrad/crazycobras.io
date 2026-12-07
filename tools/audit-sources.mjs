@@ -24,7 +24,8 @@ const CAR_MODEL = "{ ?i wdt:P31/wdt:P279* wd:Q3231690. } UNION { ?i wdt:P31/wdt:
 // Chevrolets). Not a Lexus for Toyota, nor a Mini for BMW: those are other brands.
 const modelOf = (maker, name) => `${CAR_MODEL} { ?i wdt:P1716 wd:${maker}. } UNION { ?i wdt:P176 ?mk; rdfs:label ?ml. FILTER(lang(?ml) = "en" && STRSTARTS(LCASE(STR(?ml)), "${name} ")) FILTER NOT EXISTS { ?i wdt:P1716 ?brand. FILTER(?brand != wd:${maker}) } }`;
 const MAKER = "?i wdt:P31/wdt:P279* ?mk. VALUES ?mk { wd:Q786820 wd:Q10429667 }"; // automobile manufacturer, car brand
-const makerIn = (country) => `${MAKER} ?i wdt:P17|wdt:P495 wd:${country}.`;
+// (the country first: walking the class tree first runs past the live check's 3 seconds)
+const makerIn = (country) => `?i wdt:P17|wdt:P495 wd:${country}. ${MAKER}`;
 // an item of a kind with one of these exact English names (a fixed, well-known set with no class of its own)
 const named = (kindQ, ...names) => `?i wdt:P31/wdt:P279* wd:${kindQ}. ?i rdfs:label ?nm. FILTER(lang(?nm) = "en" && STR(?nm) IN (${names.map((n) => JSON.stringify(n)).join(", ")}))`;
 const DISNEY = "wd:Q191224 wd:Q1047410 wd:Q127552 wd:Q7414 wd:Q54860"; // Walt Disney Pictures / Animation Studios, Pixar, the Company, Walt Disney Records
@@ -136,6 +137,7 @@ const R = {
 // wrong one rejected, a median lookup under the live check's 3 seconds). They stay written out above as a record
 // but aren't used: their prompts have no rule and are retired. The result is the reason.
 export const DROPPED = {
+  "Name a famous queen": "rule tried and dropped: right answers match, but the lookup takes 3.2–3.5 s (over the live check's 3 s); the older rule accepted 3 of 7",
   "Name a city on the Mediterranean Sea": "rule tried and dropped: right answers match, but the lookup takes 3.2–4.3 s (over the live check's 3 s)",
   "Name a Frank Ocean, Khalid or Daniel Caesar song": "rule tried and dropped: accepts 2 of 9 well-known songs (most aren't on Wikidata as items)",
   "Name an animal at the zoo": "rule tried and dropped: the walk through the animal family tree times out (0 of 7 found in 15 s)",
