@@ -1,4 +1,5 @@
 // Pure game rules: answer judging, rarity tiers and payouts. No DOM in here.
+import { mergeCards } from "./cardrop/cards.js";
 
 export const TIERS = [
   { id: 0, name: "STALLED", short: "STALL", rarity: "NOT ON THE LIST", metres: 0, blurb: "Not on the list. The engine coughs." },
@@ -766,6 +767,7 @@ export function mergeProgress(local, remote) {
   out.carXp = { ...(other.carXp || {}) };
   for (const [car, xp] of Object.entries(base.carXp || {})) out.carXp[car] = Math.max(out.carXp[car] || 0, Number(xp) || 0);
   out.collect = [...new Set([...(base.collect || []), ...(other.collect || [])])];
+  out.cards = mergeCards(base.cards, other.cards); // CAR DROPS: the higher count of each car card
   // the RACE ARCHIVE: every logged race from either device, the best distance on each, and the unlock
   out.raceLog = { ...(other.raceLog || {}), ...(base.raceLog || {}) };
   out.raceBest = { ...(other.raceBest || {}) };

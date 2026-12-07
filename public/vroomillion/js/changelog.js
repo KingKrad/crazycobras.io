@@ -3,6 +3,17 @@
 // id: unique, newest first (date plus a letter if there's more than one that day).
 export const CHANGELOG = [
   {
+    id: "2026-12-07a",
+    date: "Dec 7, 2026",
+    title: "CAR DROPS",
+    items: [
+      "Every right answer now reveals a car card: watch it shake, light up, then turn over.",
+      "The rarer your answer, the rarer the car: COMMON, RARE, EPIC or LEGENDARY.",
+      "Collect them all in the new CAR COLLECTION in your GARAGE. Duplicates stack up as a count.",
+      "Tap or press any key to skip the reveal.",
+    ],
+  },
+  {
     id: "2026-12-03b",
     date: "Dec 3, 2026",
     title: "A SIMPLER MENU",

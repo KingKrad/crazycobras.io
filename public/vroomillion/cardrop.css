@@ -1,0 +1,127 @@
+/* CAR DROPS (js/cardrop): the car card reveal after a right answer, and the collection screen.
+   Only transform and opacity animate, so it stays smooth on phones. */
+
+.cd-reveal {
+  --cd-now: var(--cd-col);
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  pointer-events: none; /* taps reach the window listener that skips it */
+  background: radial-gradient(circle at 50% 50%, rgba(10, 6, 24, 0.55), rgba(0, 0, 0, 0.82));
+  opacity: 0; transition: opacity 0.18s ease-out;
+}
+.cd-reveal.in { opacity: 1; }
+.cd-reveal.out { opacity: 0; transition: opacity 0.22s ease-in; }
+.cd-reveal > * { grid-area: 1 / 1; }
+
+/* the light burst behind the card: dark at first, the rarity colour on the hint, biggest for LEGENDARY */
+.cd-burst {
+  width: 70vmin; height: 70vmin; border-radius: 50%;
+  background: radial-gradient(circle, var(--cd-glow) 0%, var(--cd-now) 22%, transparent 62%);
+  opacity: 0; transform: scale(0.3);
+  transition: transform var(--cd-hint-ms) cubic-bezier(.2, .8, .2, 1), opacity 0.25s;
+  will-change: transform, opacity;
+}
+.cd-reveal[data-beat="hint"] .cd-burst { opacity: 0.55; transform: scale(calc(0.6 * var(--cd-burst))); }
+.cd-reveal[data-beat="full"] .cd-burst { opacity: 0.85; transform: scale(var(--cd-burst)); transition-duration: 0.35s; }
+
+/* rays turn slowly behind EPIC and LEGENDARY cards */
+.cd-rays {
+  width: 90vmin; height: 90vmin; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, var(--cd-now) 0deg 7deg, transparent 7deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 65%); mask: radial-gradient(circle, #000 0%, transparent 65%);
+  transition: opacity 0.3s;
+}
+.cd-reveal.r3[data-beat="full"] .cd-rays, .cd-reveal.r4[data-beat="full"] .cd-rays,
+.cd-reveal.r4[data-beat="hint"] .cd-rays { opacity: 0.35; animation: cd-spin 9s linear infinite; }
+.cd-reveal.r4[data-beat="full"] .cd-rays { opacity: 0.6; }
+@keyframes cd-spin { to { transform: rotate(360deg); } }
+
+/* sparks fly out when the card turns over (more of them for rarer cards) */
+.cd-sparks i {
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px;
+  background: var(--cd-glow); box-shadow: 0 0 8px var(--cd-now);
+  opacity: 0; transform: rotate(var(--a)) translateY(0);
+}
+.cd-sparks { position: relative; width: 0; height: 0; }
+.cd-reveal[data-beat="full"] .cd-sparks i { animation: cd-spark 0.7s ease-out forwards; }
+@keyframes cd-spark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1.4); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--d) - 90px)) scale(0.4); }
+}
+
+/* the card: slides up face down, shakes, then turns over */
+.cd-card {
+  width: min(250px, 68vw); aspect-ratio: 5 / 7; perspective: 900px;
+  transform: translateY(40vh) scale(0.8); transition: transform 0.38s cubic-bezier(.2, 1.3, .4, 1);
+}
+.cd-reveal.in .cd-card { transform: none; }
+.cd-reveal.out .cd-card { transform: translateY(-18vh) scale(0.55); transition: transform 0.24s ease-in; }
+.cd-reveal[data-beat="hint"] .cd-inner { animation: cd-shake 0.16s steps(2) infinite; }
+.cd-reveal.r1[data-beat="hint"] .cd-inner { animation-iteration-count: 2; }
+@keyframes cd-shake { 0% { transform: translateX(-3px) rotate(-1deg); } 100% { transform: translateX(3px) rotate(1deg); } }
+.cd-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(.3, 1.4, .5, 1);
+}
+.cd-reveal[data-beat="full"] .cd-inner { transform: rotateY(180deg); animation: none; }
+.cd-reveal.r4[data-beat="full"] .cd-inner { transition-duration: 0.6s; }
+.cd-back, .cd-front {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  border: 4px solid #3a3352; background: #120d22; box-shadow: 0 0 0 3px #000; padding: 12px; text-align: center;
+}
+.cd-back {
+  background: repeating-linear-gradient(45deg, #1a1430 0 10px, #140f26 10px 20px);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cd-reveal[data-beat="hint"] .cd-back { border-color: var(--cd-now); box-shadow: 0 0 0 3px #000, 0 0 26px var(--cd-now); }
+.cd-back .cd-q { font-family: "Bungee", sans-serif; font-size: 44px; color: #3a3352; text-shadow: 3px 3px 0 #000; }
+.cd-reveal[data-beat="hint"] .cd-q { color: var(--cd-now); }
+.cd-sil { filter: brightness(0); opacity: 0.85; }
+.cd-sprite { image-rendering: pixelated; image-rendering: crisp-edges; max-width: 100%; height: auto; }
+
+.cd-front { transform: rotateY(180deg); border-color: var(--rc, #c4c1d4); box-shadow: 0 0 0 3px #000, 0 0 30px var(--rc, #c4c1d4); }
+.cd-front.r1, .cd-tile.r1, .cd-tally-r.r1 { --rc: var(--t1); }
+.cd-front.r2, .cd-tile.r2, .cd-tally-r.r2 { --rc: var(--t3); }
+.cd-front.r3, .cd-tile.r3, .cd-tally-r.r3 { --rc: var(--t4); }
+.cd-front.r4, .cd-tile.r4, .cd-tally-r.r4 { --rc: var(--t5); }
+.cd-front.r4 { background: radial-gradient(circle at 50% 35%, #3a2a08, #120d22 70%); }
+.cd-rar { font-family: "Bungee", sans-serif; font-size: 13px; letter-spacing: 2px; color: #000; background: var(--rc); padding: 3px 10px; }
+.cd-name { font-family: "Bungee", sans-serif; font-size: 16px; line-height: 1.15; color: #fff; text-shadow: 2px 2px 0 #000; }
+.cd-count { font-size: 11px; color: var(--rc); min-height: 1em; }
+.cd-count.new { color: var(--t5, #ffd23f); font-family: "Bungee", sans-serif; }
+.cd-ans { font-size: 10px; color: #b9b2d6; }
+.cd-skip { align-self: end; margin-bottom: 9vh; font-size: 10px; color: rgba(255, 255, 255, 0.55); letter-spacing: 2px; }
+
+/* reduced motion: nothing moves; the same beats as short fades */
+.cd-reveal.calm .cd-card, .cd-reveal.calm.in .cd-card, .cd-reveal.calm.out .cd-card { transform: none; transition: none; }
+.cd-reveal.calm .cd-inner { transition: none; animation: none !important; }
+.cd-reveal.calm .cd-burst { transition: opacity 0.15s; transform: scale(1); }
+.cd-reveal.calm .cd-rays, .cd-reveal.calm .cd-sparks { display: none; }
+.cd-reveal.calm .cd-back, .cd-reveal.calm .cd-front { transition: opacity 0.15s; }
+.cd-reveal.calm[data-beat="full"] .cd-inner { transform: none; }
+.cd-reveal.calm .cd-front { transform: none; opacity: 0; }
+.cd-reveal.calm[data-beat="full"] .cd-front { opacity: 1; }
+.cd-reveal.calm[data-beat="full"] .cd-back { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .cd-reveal *, .cd-reveal { animation: none !important; }
+}
+
+/* the collection screen */
+.cd-open { width: 100%; margin: 8px 0 4px; }
+.cars-pop .gift-box { max-height: 86vh; overflow-y: auto; width: min(640px, 94vw); }
+.cd-tally { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.cd-tally-r { font-size: 10px; padding: 3px 7px; border: 2px solid var(--rc); color: var(--rc); background: #000; }
+.cd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.cd-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px;
+  background: #120d22; border: 3px solid #2a2440; text-align: center;
+}
+.cd-tile.owned { border-color: var(--rc); box-shadow: 0 0 12px color-mix(in srgb, var(--rc) 45%, transparent); }
+.cd-tile-rar { font-size: 9px; letter-spacing: 1px; color: var(--rc); }
+.cd-tile.locked .cd-tile-rar { opacity: 0.6; }
+.cd-tile-name { font-size: 10px; color: #fff; min-height: 2.4em; line-height: 1.2; }
+.cd-tile.locked .cd-tile-name { color: #6f6a80; }
+.cd-tile-sub { font-size: 9px; color: #b9b2d6; }
+.cd-tile.owned .cd-tile-sub { color: var(--rc); font-family: "Bungee", sans-serif; font-size: 11px; }
+.cd-tile .cd-sil { opacity: 0.55; }
