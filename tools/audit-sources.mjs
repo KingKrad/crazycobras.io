@@ -31,6 +31,9 @@ const named = (kindQ, ...names) => `?i wdt:P31/wdt:P279* wd:${kindQ}. ?i rdfs:la
 const DISNEY = "wd:Q191224 wd:Q1047410 wd:Q127552 wd:Q7414 wd:Q54860"; // Walt Disney Pictures / Animation Studios, Pixar, the Company, Walt Disney Records
 const ANIMALS = "lions?|tigers?|bears?|wol(f|ves)|dogs?|cats?|birds?|eagles?|hawks?|falcons?|sharks?|fish(es)?|snakes?|spiders?|bats?|horses?|bulls?|cows?|pigs?|ducks?|chickens?|hens?|lambs?|sheep|goats?|monkeys?|apes?|gorillas?|kong|elephants?|mice|mouse|rats?|rabbits?|bunny|bunnies|fox(es)?|deer|frogs?|whales?|dolphins?|swans?|crows?|ravens?|owls?|bees?|ants?|butterfl(y|ies)|moths?|beetles?|scorpions?|panthers?|leopards?|jaguars?|cheetahs?|cougars?|pumas?|lynx|hippos?|rhinos?|zebras?|giraffes?|camels?|llamas?|pandas?|koalas?|kangaroos?|penguins?|parrots?|pelicans?|flamingos?|turtles?|tortoises?|lizards?|crocodiles?|alligators?|gators?|dinosaurs?|octopus|squid|crabs?|lobsters?|shrimps?|seals?|otters?|beavers?|badgers?|squirrels?|hamsters?|mules?|donkeys?|ponies|pony|stallions?|mustangs?|colts?|broncos?|vipers?|cobras?|pythons?|rattlesnakes?|hornets?|wasps?|mosquitos?|flies|fly|worms?|snails?|jays?|robins?|sparrows?|doves?|pigeons?|vultures?|condors?|buffalo(es)?|bison|moose|elks?|stags?|reindeer|caribou|yaks?|oxen|ox|weasels?|ferrets?|hedgehogs?|mammoths?|piranhas?|barracudas?|stingrays?|eels?|salmon|trout|marlins?|kittens?|puppy|puppies|cubs?|calf|ducklings?|batman|catwoman|spider-man";
 
+// a song (or single, or composition) the artist performs, by the artist's item: the older rules found the artist
+// by English Wikipedia title, and "Queen", "Nirvana", "Oasis" are disambiguation pages there (0 songs matched)
+const artistSong = (q) => `?i wdt:P175 wd:${q}. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. }`;
 const R = {
   // ---- food
   "Name a fast food chain": { where: `{ ${inst("Q18509232")} } UNION { ?i wdt:P452 wd:Q81799. }`, tiers: [60, 25] },
@@ -132,11 +135,30 @@ const R = {
   "Name a country where Christmas is in summer": { where: `${COUNTRY} ?i p:P625/psv:P625/wikibase:geoLatitude ?lat. FILTER(?lat < -5)` },
   "Name a song from a Christmas movie": { where: `{ ${SONG} } ?i (wdt:P1441|wdt:P361|wdt:P1433)/((wdt:P361|wdt:P4969)?) ?f. ?f wdt:P136 wd:Q28026639.`, tiers: [15, 6] },
   "Name a poem or story about Santa": { where: "?i wdt:P31/wdt:P279* ?lw. VALUES ?lw { wd:Q7725634 wd:Q571 wd:Q5185279 wd:Q49084 } ?i (wdt:P921|wdt:P674) wd:Q315796.", tiers: [15, 6] },
+  // ---- repaired: older rules that matched almost nothing (tools/audit-prompts.mjs counts)
+  "Name a Queen song": { where: artistSong("Q15862"), tiers: [30, 12] },
+  "Name a Dua Lipa song": { where: artistSong("Q21914464"), tiers: [30, 12] },
+  "Name a Green Day song": { where: artistSong("Q47871"), tiers: [30, 12] },
+  "Name a Harry Styles song": { where: artistSong("Q3626966"), tiers: [30, 12] },
+  "Name a Metallica song": { where: artistSong("Q15920"), tiers: [30, 12] },
+  "Name a Nirvana song": { where: artistSong("Q11649"), tiers: [30, 12] },
+  "Name a Sabrina Carpenter song": { where: artistSong("Q7396400"), tiers: [30, 12] },
+  "Name a Whitney Houston song": { where: artistSong("Q34389"), tiers: [30, 12] },
+  "Name an Oasis song": { where: artistSong("Q382890"), tiers: [30, 12] },
+  "Name a Frank Sinatra song": { where: artistSong("Q40912"), tiers: [30, 12] },
+  "Name a Led Zeppelin song": { where: artistSong("Q2331"), tiers: [30, 12] },
+  "Name a Radiohead song": { where: artistSong("Q44190"), tiers: [30, 12] },
+  "Name a song by The Who": { where: artistSong("Q93346"), tiers: [30, 12] },
+  // (Shakespeare's plays are filed as "dramatic work", which the older rule left out: it didn't accept Hamlet)
+  "Name a Shakespeare play": { where: "?i wdt:P50 wd:Q692; wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q25379 wd:Q116476516 }", tiers: [40, 20] },
+  "Name an Office (US) character": { where: `${CHARACTER} { ?i wdt:P1441 wd:Q23831. } UNION { ?i wdt:P1080 wd:Q23831. }`, tiers: [20, 8] },
+  "Name a Lord of the Rings character": { where: `${CHARACTER} ?i wdt:P1441 ?w. ?w (wdt:P361|wdt:P179|wdt:P144)* wd:Q15228.`, tiers: [40, 15] },
 };
 // Rules tried in the audit that failed their live test (tools/rule-tests.mjs: 5+ right answers accepted, every
 // wrong one rejected, a median lookup under the live check's 3 seconds). They stay written out above as a record
 // but aren't used: their prompts have no rule and are retired. The result is the reason.
 export const DROPPED = {
+  "Name a Frank Sinatra song": "repair tried and dropped: accepts 4 of 7 (his best-known recordings are covers, filed under their writers, not under Sinatra); the older rule and the 184-answer list stay",
   "Name a famous queen": "rule tried and dropped: right answers match, but the lookup takes 3.2–3.5 s (over the live check's 3 s); the older rule accepted 3 of 7",
   "Name a city on the Mediterranean Sea": "rule tried and dropped: right answers match, but the lookup takes 3.2–4.3 s (over the live check's 3 s)",
   "Name a Frank Ocean, Khalid or Daniel Caesar song": "rule tried and dropped: accepts 2 of 9 well-known songs (most aren't on Wikidata as items)",

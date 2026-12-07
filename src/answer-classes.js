@@ -48,10 +48,10 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a Shakespeare play": {
-  "where": "{ ?i wdt:P50 wd:Q692; wdt:P31/wdt:P279* wd:Q25379. }",
+  "where": "{ ?i wdt:P50 wd:Q692; wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q25379 wd:Q116476516 } }",
   "tiers": [
-   70,
-   25
+   40,
+   20
   ],
   "exclude": null,
   "taxa": false
@@ -949,10 +949,10 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a Harry Styles song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Harry Styles\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. }",
+  "where": "{ ?i wdt:P175 wd:Q3626966. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
   "tiers": [
-   70,
-   25
+   30,
+   12
   ],
   "exclude": null,
   "taxa": false
@@ -1003,10 +1003,10 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a song by The Who": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"The Who\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. }",
+  "where": "{ ?i wdt:P175 wd:Q93346. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
   "tiers": [
-   70,
-   25
+   30,
+   12
   ],
   "exclude": null,
   "taxa": false
@@ -1075,10 +1075,10 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a Lord of the Rings character": {
-  "where": "{ ?u_wp schema:about ?u; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Middle-earth\"@en. ?i wdt:P1080 ?u. }",
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q95074. ?i wdt:P1441 ?w. ?w (wdt:P361|wdt:P179|wdt:P144)* wd:Q15228. }",
   "tiers": [
-   70,
-   25
+   40,
+   15
   ],
   "exclude": null,
   "taxa": false
@@ -5122,6 +5122,105 @@ export const CLASSES = {
   "exclude": null,
   "taxa": false
  },
+ "Name a Queen song": {
+  "where": "{ ?i wdt:P175 wd:Q15862. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Dua Lipa song": {
+  "where": "{ ?i wdt:P175 wd:Q21914464. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Green Day song": {
+  "where": "{ ?i wdt:P175 wd:Q47871. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Metallica song": {
+  "where": "{ ?i wdt:P175 wd:Q15920. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Nirvana song": {
+  "where": "{ ?i wdt:P175 wd:Q11649. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Sabrina Carpenter song": {
+  "where": "{ ?i wdt:P175 wd:Q7396400. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Whitney Houston song": {
+  "where": "{ ?i wdt:P175 wd:Q34389. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name an Oasis song": {
+  "where": "{ ?i wdt:P175 wd:Q382890. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Led Zeppelin song": {
+  "where": "{ ?i wdt:P175 wd:Q2331. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name a Radiohead song": {
+  "where": "{ ?i wdt:P175 wd:Q44190. { ?i wdt:P31/wdt:P279* wd:Q7366. } UNION { ?i wdt:P31/wdt:P279* wd:Q134556. } UNION { ?i wdt:P31 wd:Q105543609. } }",
+  "tiers": [
+   30,
+   12
+  ],
+  "exclude": null,
+  "taxa": false
+ },
+ "Name an Office (US) character": {
+  "where": "{ ?i wdt:P31/wdt:P279* wd:Q95074. { ?i wdt:P1441 wd:Q23831. } UNION { ?i wdt:P1080 wd:Q23831. } }",
+  "tiers": [
+   20,
+   8
+  ],
+  "exclude": null,
+  "taxa": false
+ },
  "Name a famous composer": {
   "where": "{ ?i wdt:P106 wd:Q36834. }",
   "tiers": [
@@ -5550,15 +5649,6 @@ export const CLASSES = {
   "tiers": [
    36,
    32
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
- "Name a Queen song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Queen\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   38,
-   33
   ],
   "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
   "taxa": false
@@ -6508,33 +6598,6 @@ export const CLASSES = {
   "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
   "taxa": false
  },
- "Name an Oasis song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Oasis\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   13,
-   11
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
- "Name a Nirvana song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Nirvana\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   21,
-   15
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
- "Name a Metallica song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Metallica\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   25,
-   22
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
  "Name an AC/DC song": {
   "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"AC/DC\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
   "tiers": [
@@ -6549,15 +6612,6 @@ export const CLASSES = {
   "tiers": [
    11,
    9
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
- "Name a Whitney Houston song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Whitney Houston\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   11,
-   8
   ],
   "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
   "taxa": false
@@ -6652,15 +6706,6 @@ export const CLASSES = {
   "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
   "taxa": false
  },
- "Name a Led Zeppelin song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Led Zeppelin\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   24,
-   17
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
  "Name a Red Hot Chili Peppers song": {
   "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Red Hot Chili Peppers\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
   "tiers": [
@@ -6670,29 +6715,11 @@ export const CLASSES = {
   "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
   "taxa": false
  },
- "Name a Green Day song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Green Day\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   18,
-   11
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
  "Name a Linkin Park song": {
   "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Linkin Park\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
   "tiers": [
    26,
    19
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
- "Name a Radiohead song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Radiohead\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   15,
-   11
   ],
   "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
   "taxa": false
@@ -6724,28 +6751,10 @@ export const CLASSES = {
   "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
   "taxa": false
  },
- "Name a Dua Lipa song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Dua Lipa\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   17,
-   14
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
  "Name an Olivia Rodrigo song": {
   "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Olivia Rodrigo\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
   "tiers": [
    10,
-   8
-  ],
-  "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
-  "taxa": false
- },
- "Name a Sabrina Carpenter song": {
-  "where": "{ ?a_wp schema:about ?a; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"Sabrina Carpenter\"@en. ?i wdt:P175 ?a; wdt:P31/wdt:P279* wd:Q7366. FILTER NOT EXISTS { ?i wdt:P175 ?o. FILTER(?o != ?a) } }",
-  "tiers": [
-   11,
    8
   ],
   "exclude": "piano sonata|^silent night$|^jingle bells$|^white christmas$|^amazing grace$|^the star-spangled banner$",
@@ -7062,15 +7071,6 @@ export const CLASSES = {
   "tiers": [
    12,
    2
-  ],
-  "exclude": null,
-  "taxa": false
- },
- "Name an Office (US) character": {
-  "where": "{ ?u_wp schema:about ?u; schema:isPartOf <https://en.wikipedia.org/>; schema:name \"The Office\"@en. { ?i wdt:P1080 ?u. } UNION { ?i wdt:P1441 ?u. } ?i wdt:P31/wdt:P279* wd:Q95074. }",
-  "tiers": [
-   4,
-   3
   ],
   "exclude": null,
   "taxa": false
