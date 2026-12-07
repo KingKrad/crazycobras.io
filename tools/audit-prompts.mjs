@@ -111,8 +111,8 @@ export function rows() {
 // counted over all of Wikidata in time. It's counted the way the live check finds answers instead: Wikidata's
 // search gives the top 500 items with the word in their English name, and SPARQL keeps those the rule accepts.
 // That's a lower bound (shown "≥N"), which is all the floor needs.
-const nameWords = (rx) => { const m = /^\(\?<!\\w\)\(([^()]+)\)(?:\(\?:[^()]*\)\?)?\(\?!\\w\)$/.exec(rx || ""); return m ? m[1].split("|").filter((w) => /^[\w' .-]+$/.test(w)) : null; };
-function search(word, person) {
+export const nameWords = (rx) => { const m = /^\(\?<!\\w\)\(([^()]+)\)(?:\(\?:[^()]*\)\?)?\(\?!\\w\)$/.exec(rx || ""); return m ? m[1].split("|").filter((w) => /^[\w' .-]+$/.test(w)) : null; };
+export function search(word, person) {
   const q = new URLSearchParams({ action: "query", list: "search", srsearch: `inlabel:${word}@en${person ? " haswbstatement:P31=Q5" : ""}`, srlimit: "500", srnamespace: "0", srprop: "", format: "json" });
   return new Promise((resolve) => execFile("curl", ["-s", "-m", "30", "-H", "User-Agent: vroomillion-prompt-audit/1.0 (trivia game data)", "https://www.wikidata.org/w/api.php?" + q],
     { maxBuffer: 8 << 20 }, (err, out) => { try { resolve(JSON.parse(out).query.search.map((x) => x.title)); } catch { resolve(null); } }));

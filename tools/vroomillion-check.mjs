@@ -13,7 +13,7 @@
 // Results are cached in tools/.vroom-cache.json (git-ignored).
 import fs from "node:fs";
 import { execFile } from "node:child_process";
-import { rows, listsFor } from "./audit-prompts.mjs";
+import { rows, listsFor, nameWords, search } from "./audit-prompts.mjs";
 import { checkQuery, BLOCK_RE } from "../src/check.js";
 import { CLASSES } from "../src/answer-classes.js";
 import { CATALOG_CLASSES } from "../src/catalog-classes.js";
@@ -64,7 +64,19 @@ async function lookup(rule, entry) {
 // a real, obscure item of the rule's that isn't on the list yet: in 3-8 Wikipedias, a plain English name
 async function candidate(rule, lists) {
   const have = new Set(lists.flat().flatMap((e) => e.split("|").map(normalize)));
-  const q = `SELECT ?i ?l ?n WHERE { ${rule.where} ?i wikibase:sitelinks ?n. FILTER(?n >= 3 && ?n <= 8) ?i rdfs:label ?l. FILTER(lang(?l) = "en") } LIMIT 3000`;
+  // (a rule over names, "a famous person named Paul", can't be scanned in time: Wikidata's search gives the
+  // items with the name first, as for the counts in tools/audit-prompts.mjs)
+  let only = "";
+  if (nameWords(rule.titleRx)) {
+    const ids = new Set();
+    for (const w of nameWords(rule.titleRx).slice(0, 6)) {
+      for (const id of (await search(w, /wd:Q5\b/.test(rule.where))) || []) ids.add(id);
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    if (!ids.size) return null;
+    only = `VALUES ?i { ${[...ids].map((x) => "wd:" + x).join(" ")} } `;
+  }
+  const q = `SELECT ?i ?l ?n WHERE { ${only}${rule.where} ?i wikibase:sitelinks ?n. FILTER(?n >= 3 && ?n <= 8) ?i rdfs:label ?l. FILTER(lang(?l) = "en") } LIMIT 3000`;
   const r = await ask(q, 65);
   if (r.error || !r.length) return null;
   const ok = r.map((x) => ({ l: x.l.value, n: Number(x.n.value) }))
