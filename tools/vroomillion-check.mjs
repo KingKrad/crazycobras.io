@@ -8,9 +8,8 @@
 //   - is obscure: covered by fewer Wikipedias than the rule's FAST LANE line (tiers[1]), the coverage at which
 //     the live check itself would only give it TURBO
 //   node tools/vroomillion-check.mjs            report (docs/vroomillion-vroomillions.json)
-//   node tools/vroomillion-check.mjs --fix      also give each prompt with none, or a well-known one, a new
-//        Vroomillion: a real item of the rule's that isn't on the list, in 3-8 Wikipedias (the old one, if
-//        any, stays on the list as a TURBO). Only answer files (answers/<slug>.json) are changed.
+//   node tools/vroomillion-check.mjs --fix      also give each prompt with none a Vroomillion: a real item of the
+//        rule's that isn't on the list, in 3-8 Wikipedias. Only answer files (answers/<slug>.json) are changed.
 // Results are cached in tools/.vroom-cache.json (git-ignored).
 import fs from "node:fs";
 import { execFile } from "node:child_process";
@@ -95,14 +94,14 @@ async function main() {
       if (v.answer) Object.assign(res, await lookup(rule, v.entry));
       res.problem = !v.answer ? "none" : v.count !== 1 ? "shadowed" : v.inJackpot ? "jackpot" : res.error ? null : !res.found ? "not found under the rule" : res.n >= line ? `well known (${res.n} Wikipedias, FAST LANE line ${line})` : null;
       // fix: no Vroomillion, or a well-known one, in an answer file
-      if (FIX && res.problem && (res.problem === "none" || res.problem.startsWith("well known") || res.problem === "shadowed") && r.list.startsWith("answers/")) {
+      // (only where there's none: a Vroomillion a person picked that Wikipedia covers widely is left alone and listed
+      // for review, as a film like The Hustler can be rare for players however many Wikipedias have it)
+      if (FIX && res.problem === "none" && r.list.startsWith("answers/")) {
         const file = new URL(answerSlug(r.prompt) + ".json", ANS);
         const d = JSON.parse(fs.readFileSync(file, "utf8"));
         const pick = await candidate(rule, d.a);
         if (pick) {
           while (d.a.length < 5) d.a.push([]);
-          // the old written Vroomillions stay on the list, one tier down (TURBO)
-          d.a[3] = [...d.a[3], ...d.a[4]];
           d.a[4] = [pick.answer];
           fs.writeFileSync(file, JSON.stringify(d));
           res.fixed = pick;

@@ -115,11 +115,16 @@ const nameWords = (rx) => { const m = /^\(\?<!\\w\)\(([^()]+)\)(?:\(\?:[^()]*\)\
 function search(word, person) {
   const q = new URLSearchParams({ action: "query", list: "search", srsearch: `inlabel:${word}@en${person ? " haswbstatement:P31=Q5" : ""}`, srlimit: "500", srnamespace: "0", srprop: "", format: "json" });
   return new Promise((resolve) => execFile("curl", ["-s", "-m", "30", "-H", "User-Agent: vroomillion-prompt-audit/1.0 (trivia game data)", "https://www.wikidata.org/w/api.php?" + q],
-    { maxBuffer: 8 << 20 }, (err, out) => { try { resolve(JSON.parse(out).query.search.map((x) => x.title)); } catch { resolve([]); } }));
+    { maxBuffer: 8 << 20 }, (err, out) => { try { resolve(JSON.parse(out).query.search.map((x) => x.title)); } catch { resolve(null); } }));
 }
 async function searchCount(rule, key) {
   const ids = new Set();
-  for (const w of nameWords(rule.titleRx).slice(0, 6)) for (const id of await search(w, /wd:Q5\b/.test(rule.where))) ids.add(id);
+  for (const w of nameWords(rule.titleRx).slice(0, 6)) {
+    const hits = await search(w, /wd:Q5\b/.test(rule.where));
+    if (!hits) return { error: "search" }; // (a failed search isn't "no items": the count is retried)
+    for (const id of hits) ids.add(id);
+    await new Promise((r) => setTimeout(r, 300)); // gently: Wikidata's search API throttles bursts
+  }
   if (!ids.size) return 0;
   return count(key.replace(/^SELECT \(COUNT\(DISTINCT \?i\) AS \?n\) WHERE \{ /, `SELECT (COUNT(DISTINCT ?i) AS ?n) WHERE { VALUES ?i { ${[...ids].map((x) => "wd:" + x).join(" ")} } `));
 }
