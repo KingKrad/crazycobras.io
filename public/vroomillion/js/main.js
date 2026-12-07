@@ -1557,6 +1557,10 @@ api("config").then(({ body }) => {
   renderMeNews();
   signInWith = body.signIn || {};
   trialOffer = body.trialOffer === true;
+  // the real number of players in the last 24 hours, on the home screen's event card
+  const playing = Number.isInteger(body.playing) && body.playing > 0 ? body.playing : 0;
+  $("ev-playing").textContent = playing ? `${playing.toLocaleString("en-US")} playing` : "";
+  $("ev-playing").classList.toggle("hidden", !playing);
   if (current === "paywall") renderPaywall();
   if (!account && (signInWith.google || signInWith.apple)) { if (current === "account") renderAccount(); if (current === "paywall") renderPaywall(); }
 }).catch(() => {});

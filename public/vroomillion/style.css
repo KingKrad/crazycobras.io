@@ -2371,3 +2371,12 @@ body:not([data-screen="title"]) .home-menu { display: none; }
 @media (max-width: 600px) {
   body[data-screen="title"] .title-info { text-align: center; white-space: normal; max-width: calc(100vw - 124px); margin-left: auto; margin-right: auto; line-height: 1.5; }
 }
+
+/* the event card: the name (and what you win) on the left, today's real player count on the right */
+#s-title .event-card .ev-name { display: grid; gap: 3px; margin: 0; }
+#s-title .event-card .ev-name small { font-size: 11px; color: var(--home-dim); letter-spacing: 0.04em; }
+#s-title .event-card .ev-playing { margin-left: auto; display: flex; align-items: center; gap: 7px; font-family: var(--font-body); font-weight: 700; font-size: 12px; color: var(--home-dim); white-space: nowrap; }
+#s-title .event-card .ev-playing::before { content: ""; width: 7px; height: 7px; background: var(--home-acc); box-shadow: 0 0 6px var(--home-acc); animation: ev-live 1.6s steps(2) infinite; }
+#s-title .event-card .ev-playing.hidden { display: none; }
+@keyframes ev-live { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { #s-title .event-card .ev-playing::before { animation: none; } }

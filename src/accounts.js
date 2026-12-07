@@ -303,6 +303,22 @@ export async function passesBotCheck(request, env, token, fetchImpl = fetch) {
   }
 }
 
+// players today: devices that played (and so saved) in the last 24 hours. Every device backs its save up
+// as it plays (device.js), account or not, so this is everyone. Kept for a minute per worker.
+let playingCache = { at: 0, n: null };
+let playingIndexed = false;
+async function playingNow(env) {
+  if (!env.DB) return null;
+  const now = Date.now();
+  if (now - playingCache.at < 60000) return playingCache.n;
+  try {
+    if (!playingIndexed) { await env.DB.prepare("CREATE INDEX IF NOT EXISTS device_saves_updated ON device_saves (updated)").run(); playingIndexed = true; }
+    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM device_saves WHERE updated > ?").bind(now - 86400000).first();
+    playingCache = { at: now, n: row ? row.n : null };
+  } catch { playingCache = { at: now, n: null }; } // no device saves table yet
+  return playingCache.n;
+}
+
 // GET /api/vroomillion/config -> settings the page needs before it can show the sign-up form.
 export async function handleConfig(request, env) {
   if (request.method !== "GET") return json({ error: "Method not allowed." }, 405);
@@ -312,6 +328,7 @@ export async function handleConfig(request, env) {
     signIn: oauthProviders(env), // which "Continue with..." buttons to show
     trialOffer: trialOfferOpen(env), // the launch offer (24 hours of Unlimited for new accounts) is on
     announcement: await announcement(env), // the title-screen message set on the admin screen
+    playing: await playingNow(env), // players in the last 24 hours, for the home screen
   });
 }
 
