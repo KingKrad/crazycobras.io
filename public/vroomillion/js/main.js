@@ -164,16 +164,24 @@ const persist = () => {
   save.savedAt = Date.now();
   const text = JSON.stringify(save);
   try { localStorage.setItem(SAVE_KEY, text); localStorage.setItem(BACKUP_KEY, text); } catch { /* storage full or private mode */ }
-  // the server copy, a few seconds after the last change
+  // the server copy, half a minute after the last change (leaving or hiding the page sends it at once).
+  // Each copy is a database write, so a burst of changes is sent once.
   clearTimeout(backupTimer);
-  backupTimer = setTimeout(sendBackup, 4000);
+  backupTimer = setTimeout(sendBackup, 30000);
 };
+let lastBackup = "";
 function sendBackup() {
   clearTimeout(backupTimer);
   backupTimer = 0;
-  try {
-    fetch("/api/vroomillion/device-save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ save }), keepalive: true }).catch(() => {});
-  } catch { /* offline or no server */ }
+  // nothing changed since the last copy (only the save time): skip it
+  const { savedAt, ...content } = save;
+  const text = JSON.stringify(content);
+  if (text !== lastBackup) {
+    try {
+      fetch("/api/vroomillion/device-save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ save }), keepalive: true })
+        .then((r) => { if (r.ok) lastBackup = text; }).catch(() => {});
+    } catch { /* offline or no server */ }
+  }
   // logged in: the account's copy too (only once this device has merged with it, so nothing is overwritten)
   if (account?.email && progressFor === account.email) {
     const { seen, acctSeen, seenMergedFor, progressOwner, ...progress } = save;
@@ -2005,6 +2013,7 @@ function reloadForUpdate() {
 }
 async function checkForUpdate() {
   if (BUILD === "dev" || updateReady) return reloadForUpdate();
+  if (document.hidden) return; // a background tab checks when it's shown again
   try {
     const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
     const v = r.ok ? (await r.json()).v : null;

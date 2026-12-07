@@ -113,7 +113,7 @@ export async function ensureSchema(db) {
   for (const col of ["google_sub", "apple_sub", "created_at", "last_seen"]) await db.prepare(`CREATE INDEX IF NOT EXISTS users_${col} ON users (${col})`).run();
   schemaReady = true;
 }
-export const resetSchemaFlagForTests = () => { schemaReady = false; };
+export const resetSchemaFlagForTests = () => { schemaReady = false; memoryCounts.clear(); };
 
 function readCookie(request) {
   const header = request.headers.get("cookie") || "";
@@ -231,8 +231,31 @@ export function clientIp(request, env) {
 // Exact rate limits, counted in D1. Cloudflare's rate-limit bindings are approximate and let bursts
 // through (counts sync in the background), so password guessing and payment checks are also counted
 // here. Keys are SHA-256 hashes (an IP or an email is never stored), and old windows are deleted.
+// Busy, low-stakes routes (polling, saves, stats) are counted in this Worker's memory instead of D1:
+// each D1 count is a row written, and those routes alone were using up D1's free daily writes.
+// A memory count is per Worker instance, so it is looser than D1's, which is fine for "slow down"
+// limits. Sign-in, payment, friend and report limits stay in D1, where the count is exact.
+const MEMORY_BUCKETS = new Set([
+  "online-ip", "friends-ip", "device-ip", "progress-ip", "seen-ip", "stats-ip", "missed-ip",
+  "race-ip", "offer-ip", "daily-ip", "board-ip", "curve-ip", "trial-ip",
+]);
+const memoryCounts = new Map();
+function underMemoryLimit(bucket, rawKey, limit, periodSec) {
+  const win = Math.floor(Date.now() / 1000 / periodSec);
+  if (memoryCounts.size > 20000) {
+    for (const [k, v] of memoryCounts) if (v.win < win) memoryCounts.delete(k);
+    if (memoryCounts.size > 20000) memoryCounts.clear();
+  }
+  const id = bucket + ":" + rawKey;
+  const entry = memoryCounts.get(id);
+  if (!entry || entry.win !== win) { memoryCounts.set(id, { win, count: 1 }); return 1 <= limit; }
+  entry.count++;
+  return entry.count <= limit;
+}
+
 export async function underLimit(env, bucket, rawKey, limit, periodSec) {
   if (!env.DB || !rawKey || rawKey === "unknown") return true;
+  if (MEMORY_BUCKETS.has(bucket)) return underMemoryLimit(bucket, rawKey, limit, periodSec);
   await ensureSchema(env.DB);
   const win = Math.floor(Date.now() / 1000 / periodSec);
   const key = await sha256(bucket + ":" + rawKey);

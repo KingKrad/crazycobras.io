@@ -88,3 +88,15 @@ test("exact limits: the 11th try in a minute is refused, per key, and keys are h
   assert.ok(!stored.includes("203.0.113"), "IPs are stored only as hashes");
   resetSchemaFlagForTests();
 });
+
+test("busy routes are counted in memory, not in D1", async () => {
+  resetSchemaFlagForTests();
+  const env = { DB: memDb() };
+  for (let i = 0; i < 120; i++) assert.equal(await underLimit(env, "online-ip", "203.0.113.7", 120, 60), true);
+  assert.equal(await underLimit(env, "online-ip", "203.0.113.7", 120, 60), false, "the 121st poll in a minute is refused");
+  assert.equal(await underLimit(env, "online-ip", "203.0.113.8", 120, 60), true, "another IP has its own count");
+  const table = env.DB.sql.prepare("SELECT name FROM sqlite_master WHERE name = 'rate_counts'").get();
+  const rows = table ? env.DB.sql.prepare("SELECT COUNT(*) AS n FROM rate_counts").get().n : 0;
+  assert.equal(rows, 0, "no rows written to D1");
+  resetSchemaFlagForTests();
+});
