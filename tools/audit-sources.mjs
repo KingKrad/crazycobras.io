@@ -226,4 +226,5 @@ export const NOT_CONNECTABLE = {
 };
 // the daily-pool "something…" prompts (wild/, adjd/, verbd/, assocd/, placed/): open-ended or subjective by design
 export const notConnectableReason = (prompt, family) => NOT_CONNECTABLE[prompt] || DROPPED[prompt]
+  || (/^Name a word\b/i.test(prompt) ? "word game: there is no Wikidata class of words with a given spelling" : null)
   || (/^(adjd|assocd)\//.test(family) ? SUBJ : /^(wild|verbd|placed)\//.test(family) ? OPEN : null);
