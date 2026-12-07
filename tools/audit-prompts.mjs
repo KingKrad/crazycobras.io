@@ -99,7 +99,7 @@ export function rows() {
         family: f.id, prompt: p, slug: answerSlug(p), pools: f.pools.join(" "), level: f.level,
         retired: RETIRED.has(f.id) || RETIRED_PROMPTS.has(p), hasRule: !!rule, where: rule?.where || null,
         exclude: rule?.exclude || null, exact: !!rule?.exact, titleRx: rule?.titleRx || null,
-        items, countFailed: key && cache[key]?.error ? cache[key].error : null, answers, list: from,
+        items, lower: !!(key && cache["lower:" + key]), countFailed: key && cache[key]?.error ? cache[key].error : null, answers, list: from,
         floor: items == null ? null : Math.min(FLOOR, items), vroom: vroomillion(a),
       });
     }
@@ -107,16 +107,35 @@ export function rows() {
   return out;
 }
 
+// A rule that matches names ("a famous person named Paul": every person whose name has the word) can't be
+// counted over all of Wikidata in time. It's counted the way the live check finds answers instead: Wikidata's
+// search gives the top 500 items with the word in their English name, and SPARQL keeps those the rule accepts.
+// That's a lower bound (shown "≥N"), which is all the floor needs.
+const nameWords = (rx) => { const m = /^\(\?<!\\w\)\(([^()]+)\)(?:\(\?:[^()]*\)\?)?\(\?!\\w\)$/.exec(rx || ""); return m ? m[1].split("|").filter((w) => /^[\w' .-]+$/.test(w)) : null; };
+function search(word, person) {
+  const q = new URLSearchParams({ action: "query", list: "search", srsearch: `inlabel:${word}@en${person ? " haswbstatement:P31=Q5" : ""}`, srlimit: "500", srnamespace: "0", srprop: "", format: "json" });
+  return new Promise((resolve) => execFile("curl", ["-s", "-m", "30", "-H", "User-Agent: vroomillion-prompt-audit/1.0 (trivia game data)", "https://www.wikidata.org/w/api.php?" + q],
+    { maxBuffer: 8 << 20 }, (err, out) => { try { resolve(JSON.parse(out).query.search.map((x) => x.title)); } catch { resolve([]); } }));
+}
+async function searchCount(rule, key) {
+  const ids = new Set();
+  for (const w of nameWords(rule.titleRx).slice(0, 6)) for (const id of await search(w, /wd:Q5\b/.test(rule.where))) ids.add(id);
+  if (!ids.size) return 0;
+  return count(key.replace(/^SELECT \(COUNT\(DISTINCT \?i\) AS \?n\) WHERE \{ /, `SELECT (COUNT(DISTINCT ?i) AS ?n) WHERE { VALUES ?i { ${[...ids].map((x) => "wd:" + x).join(" ")} } `));
+}
 async function countAll() {
-  const keys = [...new Set(rows().filter((r) => r.hasRule).map((r) => countQuery(CLASSES[r.prompt] || CATALOG_CLASSES[r.prompt])))]
-    .filter((k) => typeof cache[k] !== "number" && !(cache[k]?.error && !args.includes("--retry")));
+  const ruleOf = new Map();
+  for (const r of rows().filter((r) => r.hasRule)) { const rule = CLASSES[r.prompt] || CATALOG_CLASSES[r.prompt]; ruleOf.set(countQuery(rule), rule); }
+  const keys = [...ruleOf.keys()].filter((k) => typeof cache[k] !== "number" && !(cache[k]?.error && !args.includes("--retry")));
   console.log("patterns to count:", keys.length);
   let done = 0;
   const work = [...keys];
   await Promise.all([0, 1, 2, 3].map(async () => {
     while (work.length) {
       const k = work.shift();
-      cache[k] = await count(capped(k));
+      const rule = ruleOf.get(k);
+      if (nameWords(rule.titleRx)) { cache[k] = await searchCount(rule, k); if (typeof cache[k] === "number") cache["lower:" + k] = true; }
+      else cache[k] = await count(capped(k));
       if (++done % 25 === 0) { save(); console.log(done, "/", keys.length); }
     }
   }));
@@ -146,7 +165,7 @@ ${live.length} wordings in play (${new Set(live.map((r) => r.family)).size} fami
 `;
   const body = all.map((r) => {
     const low = r.hasRule && ((r.items != null && r.items < FLOOR) || (r.floor != null && r.answers < r.floor));
-    return `| ${esc(r.family)} | ${esc(r.prompt)}${r.retired ? " *(retired)*" : ""} | ${r.slug} | ${r.hasRule ? "yes" : "no"} | ${r.items != null ? (r.items >= CAP ? CAP + "+" : r.items) : r.countFailed ? "timeout" : r.hasRule ? "?" : "–"} | ${r.answers} | ${r.floor ?? "–"}${low ? " ⚠" : ""} | ${esc(r.vroom.answer ?? "none")}${r.vroom.count !== 1 ? ` ⚠${r.vroom.count}` : ""} | \`${esc((r.where || "").slice(0, 160))}${(r.where || "").length > 160 ? "…" : ""}\` |`;
+    return `| ${esc(r.family)} | ${esc(r.prompt)}${r.retired ? " *(retired)*" : ""} | ${r.slug} | ${r.hasRule ? "yes" : "no"} | ${r.items != null ? (r.items >= CAP ? CAP + "+" : (r.lower ? "≥" : "") + r.items) : r.countFailed ? "timeout" : r.hasRule ? "?" : "–"} | ${r.answers} | ${r.floor ?? "–"}${low ? " ⚠" : ""} | ${esc(r.vroom.answer ?? "none")}${r.vroom.count !== 1 ? ` ⚠${r.vroom.count}` : ""} | \`${esc((r.where || "").slice(0, 160))}${(r.where || "").length > 160 ? "…" : ""}\` |`;
   }).join("\n");
   fs.writeFileSync(new URL("../docs/vroomillion-prompt-audit.md", import.meta.url), head + body + "\n");
   console.log("table:", all.length, "rows");
