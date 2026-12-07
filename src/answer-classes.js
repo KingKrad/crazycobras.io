@@ -390,9 +390,9 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a fast food chain": {
-  "where": "{ ?i wdt:P31/wdt:P279* wd:Q18534. ?i wdt:P452|wdt:P31 ?x. VALUES ?x { wd:Q81799 wd:Q1751428 wd:Q18534 } } UNION { ?i wdt:P31 wd:Q1751428. ?i wdt:P452|wdt:P31 ?x. VALUES ?x { wd:Q81799 wd:Q1751428 wd:Q18534 } } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q18534 wd:Q1751428 wd:Q4830453 wd:Q11707 wd:Q1778821 } }",
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q18509232 }  } UNION { ?i wdt:P452 wd:Q81799.  }",
   "tiers": [
-   70,
+   60,
    25
   ],
   "exclude": null,
@@ -651,13 +651,13 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a nut or seed": {
-  "where": "{ ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q11009 wd:Q2095 wd:Q16521 wd:Q40763 } }",
+  "where": "{ ?i wdt:P279+ ?nk. VALUES ?nk { wd:Q11009 wd:Q40763 }  } UNION { ?i wdt:P31 ?nk2. VALUES ?nk2 { wd:Q11009 wd:Q40763 }  }",
   "tiers": [
-   60,
-   25
+   40,
+   15
   ],
-  "exclude": null,
-  "taxa": true
+  "exclude": "^(seed|nut|fruit|grain|cereal|rice|wheat|maize|corn|oat|barley)$",
+  "taxa": false
  },
  "Name a dessert": {
   "where": "{ ?i wdt:P279+ wd:Q182940.  } UNION { ?i wdt:P31/wdt:P279* wd:Q182940.  } UNION { ?i wdt:P279+ wd:Q13266.  } UNION { ?i wdt:P279+ wd:Q477248.  } UNION { ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { wd:Q182940 wd:Q13266 wd:Q477248 wd:Q2920963 } }",
@@ -4591,19 +4591,19 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a university": {
-  "where": "{ ?i wdt:P31 wd:Q3918. }",
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q3918 } }",
   "tiers": [
-   83,
-   69
+   80,
+   35
   ],
   "exclude": null,
   "taxa": false
  },
  "Name a famous ship": {
-  "where": "{ ?k rdfs:label \"ocean liner\"@en. ?i wdt:P31 ?k.  } UNION { ?i wdt:P31 wd:Q11446.  }",
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q11446 wd:Q852190 wd:Q16708006 } }",
   "tiers": [
-   27,
-   21
+   40,
+   15
   ],
   "exclude": null,
   "taxa": false
@@ -4690,19 +4690,19 @@ export const CLASSES = {
   "taxa": false
  },
  "Name a famous queen": {
-  "where": "{ VALUES ?k { wd:Q19643 wd:Q719039 } ?i wdt:P39 ?pos. ?pos wdt:P279* ?k. }",
+  "where": "{ ?i wdt:P31 wd:Q5; wdt:P21 wd:Q6581072. { ?i wdt:P97 ?t. } UNION { ?i wdt:P39 ?t. } ?t (wdt:P31|wdt:P279)* ?q. VALUES ?q { wd:Q16511993 wd:Q19643 wd:Q719039 wd:Q116 wd:Q15697206 wd:Q37110 } }",
   "tiers": [
-   50,
-   20
+   70,
+   30
   ],
   "exclude": null,
   "taxa": false
  },
  "Name a famous detective": {
-  "where": "{ ?i wdt:P31 wd:Q3656924.  } UNION { ?i wdt:P106 wd:Q842782; wdt:P31 wd:Q15632617.  }",
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q3656924 }  } UNION { ?i wdt:P106/wdt:P279* ?o. VALUES ?o { wd:Q842782 wd:Q1058617 }  }",
   "tiers": [
-   30,
-   12
+   40,
+   15
   ],
   "exclude": null,
   "taxa": false
@@ -4783,19 +4783,20 @@ export const CLASSES = {
   "exact": true
  },
  "Name a type of jewellery": {
-  "where": "{ ?i wdt:P279+ wd:Q161439. }",
+  "where": "{ ?i wdt:P279+ ?jk. VALUES ?jk { wd:Q161439 wd:Q2142903 } }",
   "tiers": [
    30,
-   12
+   10
   ],
   "exclude": null,
-  "taxa": false
+  "taxa": false,
+  "exact": true
  },
  "Name a perfume": {
-  "where": "{ ?i wdt:P31 wd:Q131746. }",
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q131746 }  } UNION { ?i wdt:P1056/wdt:P279* wd:Q131746.  }",
   "tiers": [
-   7,
-   5
+   20,
+   8
   ],
   "exclude": null,
   "taxa": false
@@ -4811,19 +4812,19 @@ export const CLASSES = {
   "exact": true
  },
  "Name a famous robot": {
-  "where": "{ ?i wdt:P31 wd:Q11012.  } UNION { ?i wdt:P31/wdt:P279 wd:Q11012.  }",
+  "where": "{ ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q18327510 wd:Q11012 }  } UNION { ?i wdt:P31/wdt:P279* ?rc. ?rc rdfs:label ?rl. FILTER(lang(?rl) = \"en\" && REGEX(?rl, \"\\b(robot|android|droid|cyborg|autobot|decepticon)s?$\", \"i\"))  }",
   "tiers": [
-   30,
-   12
+   25,
+   10
   ],
   "exclude": null,
   "taxa": false
  },
  "Name a train": {
-  "where": "{ ?i wdt:P31/wdt:P279* wd:Q19832486.  } UNION { ?i wdt:P279+ wd:Q19832486.  }",
+  "where": "{ { ?i wdt:P31/wdt:P279* wd:Q870. } UNION { ?i wdt:P279+ wd:Q870. }  } UNION { ?i wdt:P31/wdt:P279* ?k. VALUES ?k { wd:Q15141321 wd:Q93301 wd:Q89813111 }  }",
   "tiers": [
-   13,
-   8
+   25,
+   10
   ],
   "exclude": null,
   "taxa": false

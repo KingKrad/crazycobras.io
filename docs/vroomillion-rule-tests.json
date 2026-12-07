@@ -1,0 +1,5615 @@
+{
+ "Name a bird of prey": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 846,
+  "pos": [
+   {
+    "a": "golden eagle",
+    "found": true,
+    "label": "golden eagle",
+    "ms": 813
+   },
+   {
+    "a": "red-tailed hawk",
+    "found": true,
+    "label": "red-tailed hawk",
+    "ms": 818
+   },
+   {
+    "a": "peregrine falcon",
+    "found": true,
+    "label": "peregrine falcon",
+    "ms": 2564
+   },
+   {
+    "a": "osprey",
+    "found": false,
+    "ms": 213
+   },
+   {
+    "a": "barn owl",
+    "found": true,
+    "label": "western barn owl",
+    "ms": 4259
+   },
+   {
+    "a": "bald eagle",
+    "found": true,
+    "label": "bald eagle",
+    "ms": 846
+   },
+   {
+    "a": "kestrel",
+    "found": true,
+    "label": "kestrel",
+    "ms": 714
+   }
+  ],
+  "neg": [
+   {
+    "a": "robin",
+    "found": false,
+    "ms": 950
+   },
+   {
+    "a": "penguin",
+    "found": false,
+    "ms": 1014
+   },
+   {
+    "a": "parrot",
+    "found": false,
+    "ms": 766
+   },
+   {
+    "a": "swan",
+    "found": false,
+    "ms": 870
+   },
+   {
+    "a": "chicken",
+    "found": false,
+    "ms": 1060
+   },
+   {
+    "a": "pigeon",
+    "found": false,
+    "ms": 510
+   }
+  ]
+ },
+ "Name a fast food chain": {
+  "pass": false,
+  "posOk": 8,
+  "posN": 8,
+  "negBad": 6,
+  "negN": 7,
+  "medianMs": 1047,
+  "pos": [
+   {
+    "a": "McDonald's",
+    "found": true,
+    "label": "mcdonald's",
+    "ms": 1047
+   },
+   {
+    "a": "Burger King",
+    "found": true,
+    "label": "burger king",
+    "ms": 735
+   },
+   {
+    "a": "KFC",
+    "found": true,
+    "label": "kfc",
+    "ms": 838
+   },
+   {
+    "a": "Wendy's",
+    "found": true,
+    "label": "wendy's",
+    "ms": 6259
+   },
+   {
+    "a": "Taco Bell",
+    "found": true,
+    "label": "taco bell",
+    "ms": 750
+   },
+   {
+    "a": "Chick-fil-A",
+    "found": true,
+    "label": "chick-fil-a",
+    "ms": 833
+   },
+   {
+    "a": "Five Guys",
+    "found": true,
+    "label": "five guys",
+    "ms": 2550
+   },
+   {
+    "a": "Popeyes",
+    "found": true,
+    "label": "popeyes",
+    "ms": 1592
+   }
+  ],
+  "neg": [
+   {
+    "a": "Toyota",
+    "found": true,
+    "label": "toyota",
+    "ms": 1013
+   },
+   {
+    "a": "Walmart",
+    "found": true,
+    "label": "walmart",
+    "ms": 1931
+   },
+   {
+    "a": "Coca-Cola",
+    "found": true,
+    "label": "the coca-cola company",
+    "ms": 1258
+   },
+   {
+    "a": "pizza",
+    "found": false,
+    "ms": 701
+   },
+   {
+    "a": "IKEA",
+    "found": true,
+    "label": "ikea",
+    "ms": 1088
+   },
+   {
+    "a": "Big Mac",
+    "found": true,
+    "label": "mcgavock comprehensive high school",
+    "ms": 718
+   },
+   {
+    "a": "Nike",
+    "found": true,
+    "label": "nike",
+    "ms": 1828
+   }
+  ]
+ },
+ "Name a nut or seed": {
+  "pass": false,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 6,
+  "negN": 6,
+  "medianMs": 1209,
+  "pos": [
+   {
+    "a": "cashew",
+    "found": true,
+    "label": "cashew",
+    "ms": 780
+   },
+   {
+    "a": "peanut",
+    "found": true,
+    "label": "peanut",
+    "ms": 8648
+   },
+   {
+    "a": "sunflower seed",
+    "found": true,
+    "label": "sunflower seed",
+    "ms": 966
+   },
+   {
+    "a": "pistachio",
+    "found": true,
+    "label": "pistacia vera",
+    "ms": 3033
+   },
+   {
+    "a": "hazelnut",
+    "found": true,
+    "label": "hazelnut",
+    "ms": 13679
+   },
+   {
+    "a": "pumpkin seed",
+    "found": true,
+    "label": "pumpkin seed",
+    "ms": 1209
+   },
+   {
+    "a": "macadamia",
+    "found": true,
+    "label": "macadamia",
+    "ms": 11409
+   }
+  ],
+  "neg": [
+   {
+    "a": "pizza",
+    "found": true,
+    "label": "pizza",
+    "ms": 397
+   },
+   {
+    "a": "apple",
+    "found": true,
+    "label": "apple",
+    "ms": 1298
+   },
+   {
+    "a": "carrot",
+    "found": true,
+    "label": "carrot",
+    "ms": 428
+   },
+   {
+    "a": "bread",
+    "found": true,
+    "label": "bread",
+    "ms": 698
+   },
+   {
+    "a": "rice",
+    "found": true,
+    "label": "oryza sativa",
+    "ms": 1780
+   },
+   {
+    "a": "banana",
+    "found": true,
+    "label": "banana",
+    "ms": 1094
+   }
+  ]
+ },
+ "Name a country that borders Russia": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 467,
+  "pos": [
+   {
+    "a": "China",
+    "found": true,
+    "label": "people's republic of china",
+    "ms": 829
+   },
+   {
+    "a": "Ukraine",
+    "found": true,
+    "label": "ukraine",
+    "ms": 467
+   },
+   {
+    "a": "Finland",
+    "found": true,
+    "label": "finland",
+    "ms": 260
+   },
+   {
+    "a": "Norway",
+    "found": true,
+    "label": "norway",
+    "ms": 823
+   },
+   {
+    "a": "Mongolia",
+    "found": true,
+    "label": "mongolia",
+    "ms": 310
+   },
+   {
+    "a": "Georgia",
+    "found": true,
+    "label": "georgia",
+    "ms": 1028
+   },
+   {
+    "a": "Kazakhstan",
+    "found": true,
+    "label": "kazakhstan",
+    "ms": 668
+   }
+  ],
+  "neg": [
+   {
+    "a": "Germany",
+    "found": false,
+    "ms": 767
+   },
+   {
+    "a": "Japan",
+    "found": false,
+    "ms": 306
+   },
+   {
+    "a": "Sweden",
+    "found": false,
+    "label": "sweden",
+    "ms": 407
+   },
+   {
+    "a": "Canada",
+    "found": false,
+    "ms": 790
+   },
+   {
+    "a": "Turkey",
+    "found": false,
+    "ms": 419
+   },
+   {
+    "a": "Romania",
+    "found": false,
+    "ms": 352
+   }
+  ]
+ },
+ "Name a country that borders China": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 342,
+  "pos": [
+   {
+    "a": "India",
+    "found": true,
+    "label": "india",
+    "ms": 6122
+   },
+   {
+    "a": "Russia",
+    "found": true,
+    "label": "russia",
+    "ms": 484
+   },
+   {
+    "a": "Mongolia",
+    "found": true,
+    "label": "mongolia",
+    "ms": 257
+   },
+   {
+    "a": "North Korea",
+    "found": true,
+    "label": "north korea",
+    "ms": 682
+   },
+   {
+    "a": "Vietnam",
+    "found": true,
+    "label": "vietnam",
+    "ms": 551
+   },
+   {
+    "a": "Nepal",
+    "found": true,
+    "label": "nepal",
+    "ms": 317
+   },
+   {
+    "a": "Kazakhstan",
+    "found": true,
+    "label": "kazakhstan",
+    "ms": 277
+   }
+  ],
+  "neg": [
+   {
+    "a": "Japan",
+    "found": false,
+    "ms": 323
+   },
+   {
+    "a": "Thailand",
+    "found": false,
+    "ms": 286
+   },
+   {
+    "a": "Australia",
+    "found": false,
+    "ms": 1148
+   },
+   {
+    "a": "South Korea",
+    "found": false,
+    "ms": 496
+   },
+   {
+    "a": "Indonesia",
+    "found": false,
+    "ms": 342
+   },
+   {
+    "a": "Brazil",
+    "found": false,
+    "ms": 258
+   }
+  ]
+ },
+ "Name a country that borders Brazil": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 499,
+  "pos": [
+   {
+    "a": "Argentina",
+    "found": true,
+    "label": "argentina",
+    "ms": 232
+   },
+   {
+    "a": "Colombia",
+    "found": true,
+    "label": "colombia",
+    "ms": 258
+   },
+   {
+    "a": "Peru",
+    "found": true,
+    "label": "peru",
+    "ms": 335
+   },
+   {
+    "a": "Venezuela",
+    "found": true,
+    "label": "venezuela",
+    "ms": 567
+   },
+   {
+    "a": "Bolivia",
+    "found": true,
+    "label": "bolivia",
+    "ms": 372
+   },
+   {
+    "a": "Uruguay",
+    "found": true,
+    "label": "uruguay",
+    "ms": 683
+   },
+   {
+    "a": "Paraguay",
+    "found": true,
+    "label": "paraguay",
+    "ms": 518
+   }
+  ],
+  "neg": [
+   {
+    "a": "Chile",
+    "found": false,
+    "ms": 486
+   },
+   {
+    "a": "Ecuador",
+    "found": false,
+    "ms": 536
+   },
+   {
+    "a": "Mexico",
+    "found": false,
+    "ms": 499
+   },
+   {
+    "a": "Portugal",
+    "found": false,
+    "ms": 495
+   },
+   {
+    "a": "Cuba",
+    "found": false,
+    "ms": 4246
+   },
+   {
+    "a": "Spain",
+    "found": false,
+    "ms": 786
+   }
+  ]
+ },
+ "Name a country that borders France": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 533,
+  "pos": [
+   {
+    "a": "Spain",
+    "found": true,
+    "label": "spain",
+    "ms": 2264
+   },
+   {
+    "a": "Italy",
+    "found": true,
+    "label": "italy",
+    "ms": 315
+   },
+   {
+    "a": "Germany",
+    "found": true,
+    "label": "germany",
+    "ms": 3782
+   },
+   {
+    "a": "Belgium",
+    "found": true,
+    "label": "belgium",
+    "ms": 293
+   },
+   {
+    "a": "Switzerland",
+    "found": true,
+    "label": "switzerland",
+    "ms": 337
+   },
+   {
+    "a": "Luxembourg",
+    "found": true,
+    "label": "luxembourg",
+    "ms": 1324
+   },
+   {
+    "a": "Andorra",
+    "found": true,
+    "label": "andorra",
+    "ms": 533
+   }
+  ],
+  "neg": [
+   {
+    "a": "Portugal",
+    "found": false,
+    "ms": 262
+   },
+   {
+    "a": "Austria",
+    "found": false,
+    "ms": 783
+   },
+   {
+    "a": "Ireland",
+    "found": false,
+    "ms": 504
+   },
+   {
+    "a": "England",
+    "found": false,
+    "ms": 2015
+   },
+   {
+    "a": "Poland",
+    "found": false,
+    "ms": 374
+   },
+   {
+    "a": "Denmark",
+    "found": false,
+    "ms": 3194
+   }
+  ]
+ },
+ "Name a university": {
+  "pass": false,
+  "posOk": 1,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 481,
+  "pos": [
+   {
+    "a": "Harvard University",
+    "found": false,
+    "ms": 344
+   },
+   {
+    "a": "Yale University",
+    "found": false,
+    "ms": 333
+   },
+   {
+    "a": "University of Oxford",
+    "found": false,
+    "ms": 505
+   },
+   {
+    "a": "Stanford University",
+    "found": false,
+    "ms": 437
+   },
+   {
+    "a": "MIT",
+    "found": true,
+    "label": "massachusetts institute of technology",
+    "ms": 481
+   },
+   {
+    "a": "Sorbonne",
+    "found": false,
+    "ms": 546
+   },
+   {
+    "a": "University of Tokyo",
+    "found": false,
+    "ms": 210
+   }
+  ],
+  "neg": [
+   {
+    "a": "Eton College",
+    "found": false,
+    "ms": 372
+   },
+   {
+    "a": "Google",
+    "found": false,
+    "ms": 4379
+   },
+   {
+    "a": "London",
+    "found": false,
+    "ms": 485
+   },
+   {
+    "a": "Hogwarts",
+    "found": false,
+    "ms": 1074
+   },
+   {
+    "a": "Phillips Exeter Academy",
+    "found": false,
+    "ms": 583
+   },
+   {
+    "a": "Microsoft",
+    "found": false,
+    "ms": 370
+   }
+  ]
+ },
+ "Name a country that borders Germany": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 639,
+  "pos": [
+   {
+    "a": "France",
+    "found": true,
+    "label": "france",
+    "ms": 412
+   },
+   {
+    "a": "Poland",
+    "found": true,
+    "label": "poland",
+    "ms": 740
+   },
+   {
+    "a": "Austria",
+    "found": true,
+    "label": "austria",
+    "ms": 446
+   },
+   {
+    "a": "Denmark",
+    "found": true,
+    "label": "denmark",
+    "ms": 5031
+   },
+   {
+    "a": "Netherlands",
+    "found": false,
+    "ms": 3707
+   },
+   {
+    "a": "Czech Republic",
+    "found": true,
+    "label": "czech republic",
+    "ms": 413
+   },
+   {
+    "a": "Switzerland",
+    "found": true,
+    "label": "switzerland",
+    "ms": 3894
+   }
+  ],
+  "neg": [
+   {
+    "a": "Italy",
+    "found": false,
+    "ms": 2544
+   },
+   {
+    "a": "Spain",
+    "found": false,
+    "ms": 639
+   },
+   {
+    "a": "Hungary",
+    "found": false,
+    "ms": 307
+   },
+   {
+    "a": "Sweden",
+    "found": false,
+    "label": "sweden",
+    "ms": 347
+   },
+   {
+    "a": "Slovakia",
+    "found": false,
+    "ms": 243
+   },
+   {
+    "a": "Norway",
+    "found": false,
+    "ms": 691
+   }
+  ]
+ },
+ "Name a country where people drive on the left": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 541,
+  "pos": [
+   {
+    "a": "United Kingdom",
+    "found": true,
+    "label": "united kingdom",
+    "ms": 254
+   },
+   {
+    "a": "Australia",
+    "found": true,
+    "label": "australia",
+    "ms": 2442
+   },
+   {
+    "a": "Japan",
+    "found": true,
+    "label": "japan",
+    "ms": 580
+   },
+   {
+    "a": "India",
+    "found": true,
+    "label": "india",
+    "ms": 352
+   },
+   {
+    "a": "Ireland",
+    "found": true,
+    "label": "ireland",
+    "ms": 484
+   },
+   {
+    "a": "New Zealand",
+    "found": true,
+    "label": "new zealand",
+    "ms": 1157
+   },
+   {
+    "a": "Thailand",
+    "found": true,
+    "label": "thailand",
+    "ms": 634
+   }
+  ],
+  "neg": [
+   {
+    "a": "France",
+    "found": false,
+    "ms": 284
+   },
+   {
+    "a": "United States",
+    "found": false,
+    "ms": 3170
+   },
+   {
+    "a": "Germany",
+    "found": false,
+    "ms": 414
+   },
+   {
+    "a": "China",
+    "found": false,
+    "ms": 981
+   },
+   {
+    "a": "Brazil",
+    "found": false,
+    "ms": 541
+   },
+   {
+    "a": "Canada",
+    "found": false,
+    "ms": 387
+   }
+  ]
+ },
+ "Name a country where Spanish is spoken": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 536,
+  "pos": [
+   {
+    "a": "Spain",
+    "found": true,
+    "label": "spain",
+    "ms": 554
+   },
+   {
+    "a": "Mexico",
+    "found": true,
+    "label": "mexico",
+    "ms": 478
+   },
+   {
+    "a": "Argentina",
+    "found": true,
+    "label": "argentina",
+    "ms": 427
+   },
+   {
+    "a": "Colombia",
+    "found": true,
+    "label": "colombia",
+    "ms": 605
+   },
+   {
+    "a": "Peru",
+    "found": true,
+    "label": "peru",
+    "ms": 651
+   },
+   {
+    "a": "Chile",
+    "found": true,
+    "label": "chile",
+    "ms": 2337
+   },
+   {
+    "a": "Cuba",
+    "found": true,
+    "label": "cuba",
+    "ms": 280
+   }
+  ],
+  "neg": [
+   {
+    "a": "Brazil",
+    "found": false,
+    "ms": 406
+   },
+   {
+    "a": "Portugal",
+    "found": false,
+    "ms": 536
+   },
+   {
+    "a": "France",
+    "found": false,
+    "ms": 289
+   },
+   {
+    "a": "Italy",
+    "found": false,
+    "ms": 349
+   },
+   {
+    "a": "Philippines",
+    "found": false,
+    "ms": 542
+   },
+   {
+    "a": "Haiti",
+    "found": false,
+    "ms": 4046
+   }
+  ]
+ },
+ "Name a famous ship": {
+  "pass": false,
+  "posOk": 1,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 424,
+  "pos": [
+   {
+    "a": "Titanic",
+    "found": false,
+    "ms": 2508
+   },
+   {
+    "a": "Mayflower",
+    "found": false,
+    "ms": 397
+   },
+   {
+    "a": "HMS Victory",
+    "found": false,
+    "ms": 467
+   },
+   {
+    "a": "Queen Mary 2",
+    "found": true,
+    "label": "queen mary 2",
+    "ms": 267
+   },
+   {
+    "a": "Lusitania",
+    "found": false,
+    "ms": 2678
+   },
+   {
+    "a": "Bismarck",
+    "found": false,
+    "ms": 567
+   },
+   {
+    "a": "Cutty Sark",
+    "found": false,
+    "ms": 373
+   }
+  ],
+  "neg": [
+   {
+    "a": "Boeing 747",
+    "found": false,
+    "ms": 226
+   },
+   {
+    "a": "Apollo 11",
+    "found": false,
+    "ms": 294
+   },
+   {
+    "a": "Concorde",
+    "found": false,
+    "ms": 538
+   },
+   {
+    "a": "Ford Mustang",
+    "found": false,
+    "ms": 579
+   },
+   {
+    "a": "London",
+    "found": false,
+    "ms": 424
+   },
+   {
+    "a": "Moby Dick",
+    "found": false,
+    "ms": 386
+   }
+  ]
+ },
+ "Name a country where French is spoken": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 471,
+  "pos": [
+   {
+    "a": "France",
+    "found": true,
+    "label": "france",
+    "ms": 693
+   },
+   {
+    "a": "Canada",
+    "found": true,
+    "label": "canada",
+    "ms": 404
+   },
+   {
+    "a": "Belgium",
+    "found": true,
+    "label": "belgium",
+    "ms": 442
+   },
+   {
+    "a": "Switzerland",
+    "found": true,
+    "label": "switzerland",
+    "ms": 529
+   },
+   {
+    "a": "Senegal",
+    "found": true,
+    "label": "senegal",
+    "ms": 471
+   },
+   {
+    "a": "Haiti",
+    "found": true,
+    "label": "haiti",
+    "ms": 441
+   },
+   {
+    "a": "Madagascar",
+    "found": true,
+    "label": "madagascar",
+    "ms": 3560
+   }
+  ],
+  "neg": [
+   {
+    "a": "Spain",
+    "found": false,
+    "ms": 336
+   },
+   {
+    "a": "Germany",
+    "found": false,
+    "ms": 483
+   },
+   {
+    "a": "Brazil",
+    "found": false,
+    "ms": 1803
+   },
+   {
+    "a": "Mexico",
+    "found": false,
+    "ms": 375
+   },
+   {
+    "a": "Italy",
+    "found": false,
+    "ms": 364
+   },
+   {
+    "a": "Netherlands",
+    "found": false,
+    "ms": 4484
+   }
+  ]
+ },
+ "Name a country in the European Union": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 585,
+  "pos": [
+   {
+    "a": "France",
+    "found": true,
+    "label": "france",
+    "ms": 402
+   },
+   {
+    "a": "Germany",
+    "found": true,
+    "label": "germany",
+    "ms": 821
+   },
+   {
+    "a": "Italy",
+    "found": true,
+    "label": "italy",
+    "ms": 8793
+   },
+   {
+    "a": "Spain",
+    "found": true,
+    "label": "spain",
+    "ms": 541
+   },
+   {
+    "a": "Poland",
+    "found": true,
+    "label": "poland",
+    "ms": 746
+   },
+   {
+    "a": "Ireland",
+    "found": true,
+    "label": "ireland",
+    "ms": 585
+   },
+   {
+    "a": "Estonia",
+    "found": true,
+    "label": "estonia",
+    "ms": 7320
+   }
+  ],
+  "neg": [
+   {
+    "a": "Switzerland",
+    "found": false,
+    "ms": 1459
+   },
+   {
+    "a": "Norway",
+    "found": false,
+    "ms": 432
+   },
+   {
+    "a": "United Kingdom",
+    "found": false,
+    "ms": 485
+   },
+   {
+    "a": "Turkey",
+    "found": false,
+    "ms": 310
+   },
+   {
+    "a": "Iceland",
+    "found": false,
+    "ms": 333
+   },
+   {
+    "a": "Serbia",
+    "found": false,
+    "ms": 657
+   }
+  ]
+ },
+ "Name a country with no coastline": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 660,
+  "pos": [
+   {
+    "a": "Switzerland",
+    "found": true,
+    "label": "switzerland",
+    "ms": 531
+   },
+   {
+    "a": "Austria",
+    "found": true,
+    "label": "austria",
+    "ms": 357
+   },
+   {
+    "a": "Bolivia",
+    "found": true,
+    "label": "bolivia",
+    "ms": 660
+   },
+   {
+    "a": "Paraguay",
+    "found": false,
+    "ms": 426
+   },
+   {
+    "a": "Nepal",
+    "found": true,
+    "label": "nepal",
+    "ms": 4277
+   },
+   {
+    "a": "Mongolia",
+    "found": true,
+    "label": "mongolia",
+    "ms": 5676
+   },
+   {
+    "a": "Hungary",
+    "found": true,
+    "label": "hungary",
+    "ms": 670
+   }
+  ],
+  "neg": [
+   {
+    "a": "Italy",
+    "found": false,
+    "ms": 479
+   },
+   {
+    "a": "Peru",
+    "found": false,
+    "ms": 10841
+   },
+   {
+    "a": "Chile",
+    "found": false,
+    "ms": 4683
+   },
+   {
+    "a": "Germany",
+    "found": false,
+    "ms": 747
+   },
+   {
+    "a": "France",
+    "found": false,
+    "ms": 561
+   },
+   {
+    "a": "Japan",
+    "found": false,
+    "ms": 289
+   }
+  ]
+ },
+ "Name a capital that isn't its country's biggest city": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 2131,
+  "pos": [
+   {
+    "a": "Canberra",
+    "found": true,
+    "label": "canberra",
+    "ms": 461
+   },
+   {
+    "a": "Ottawa",
+    "found": true,
+    "label": "ottawa",
+    "ms": 12028
+   },
+   {
+    "a": "Brasília",
+    "found": true,
+    "label": "brasília",
+    "ms": 2498
+   },
+   {
+    "a": "Washington, D.C.",
+    "found": true,
+    "label": "washington, d.c.",
+    "ms": 383
+   },
+   {
+    "a": "Bern",
+    "found": true,
+    "label": "bern",
+    "ms": 405
+   },
+   {
+    "a": "Ankara",
+    "found": true,
+    "label": "ankara",
+    "ms": 7030
+   },
+   {
+    "a": "Abuja",
+    "found": true,
+    "label": "abuja",
+    "ms": 361
+   }
+  ],
+  "neg": [
+   {
+    "a": "Paris",
+    "found": false,
+    "ms": 13025
+   },
+   {
+    "a": "London",
+    "found": false,
+    "ms": 3425
+   },
+   {
+    "a": "Tokyo",
+    "found": false,
+    "ms": 3888
+   },
+   {
+    "a": "Madrid",
+    "found": false,
+    "ms": 226
+   },
+   {
+    "a": "Moscow",
+    "found": false,
+    "ms": 1726
+   },
+   {
+    "a": "Sydney",
+    "found": false,
+    "ms": 2131
+   }
+  ]
+ },
+ "Name a US state capital that isn't the state's biggest city": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 637,
+  "pos": [
+   {
+    "a": "Sacramento",
+    "found": true,
+    "label": "sacramento",
+    "ms": 307
+   },
+   {
+    "a": "Albany",
+    "found": true,
+    "label": "albany",
+    "ms": 1770
+   },
+   {
+    "a": "Tallahassee",
+    "found": true,
+    "label": "tallahassee",
+    "ms": 6668
+   },
+   {
+    "a": "Austin",
+    "found": true,
+    "label": "austin",
+    "ms": 6309
+   },
+   {
+    "a": "Harrisburg",
+    "found": true,
+    "label": "harrisburg",
+    "ms": 539
+   },
+   {
+    "a": "Springfield",
+    "found": true,
+    "label": "springfield",
+    "ms": 3465
+   },
+   {
+    "a": "Olympia",
+    "found": true,
+    "label": "olympia",
+    "ms": 443
+   }
+  ],
+  "neg": [
+   {
+    "a": "Boston",
+    "found": false,
+    "ms": 5899
+   },
+   {
+    "a": "Denver",
+    "found": false,
+    "ms": 240
+   },
+   {
+    "a": "Phoenix",
+    "found": false,
+    "ms": 1590
+   },
+   {
+    "a": "Los Angeles",
+    "found": false,
+    "ms": 637
+   },
+   {
+    "a": "Atlanta",
+    "found": false,
+    "ms": 274
+   },
+   {
+    "a": "Honolulu",
+    "found": false,
+    "ms": 277
+   }
+  ]
+ },
+ "Name a Nordic country": {
+  "pass": true,
+  "posOk": 5,
+  "posN": 5,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 596,
+  "pos": [
+   {
+    "a": "Sweden",
+    "found": true,
+    "label": "sweden",
+    "ms": 440
+   },
+   {
+    "a": "Norway",
+    "found": true,
+    "label": "norway",
+    "ms": 596
+   },
+   {
+    "a": "Denmark",
+    "found": true,
+    "label": "denmark",
+    "ms": 1826
+   },
+   {
+    "a": "Finland",
+    "found": true,
+    "label": "finland",
+    "ms": 546
+   },
+   {
+    "a": "Iceland",
+    "found": true,
+    "label": "iceland",
+    "ms": 421
+   }
+  ],
+  "neg": [
+   {
+    "a": "Germany",
+    "found": false,
+    "ms": 279
+   },
+   {
+    "a": "Estonia",
+    "found": false,
+    "ms": 352
+   },
+   {
+    "a": "Netherlands",
+    "found": false,
+    "ms": 858
+   },
+   {
+    "a": "Russia",
+    "found": false,
+    "ms": 14721
+   },
+   {
+    "a": "Scotland",
+    "found": false,
+    "ms": 7774
+   },
+   {
+    "a": "Poland",
+    "found": false,
+    "ms": 2475
+   }
+  ]
+ },
+ "Name a famous detective": {
+  "pass": false,
+  "posOk": 4,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1185,
+  "pos": [
+   {
+    "a": "Sherlock Holmes",
+    "found": false,
+    "ms": 1314
+   },
+   {
+    "a": "Hercule Poirot",
+    "found": true,
+    "label": "hercule poirot",
+    "ms": 13796
+   },
+   {
+    "a": "Miss Marple",
+    "found": true,
+    "label": "miss marple",
+    "ms": 5814
+   },
+   {
+    "a": "Columbo",
+    "found": true,
+    "label": "columbo",
+    "ms": 305
+   },
+   {
+    "a": "Nancy Drew",
+    "found": true,
+    "label": "nancy drew",
+    "ms": 3027
+   },
+   {
+    "a": "Philip Marlowe",
+    "found": false,
+    "ms": 1185
+   },
+   {
+    "a": "Inspector Clouseau",
+    "found": false,
+    "ms": 2671
+   }
+  ],
+  "neg": [
+   {
+    "a": "James Bond",
+    "found": false,
+    "ms": 672
+   },
+   {
+    "a": "Harry Potter",
+    "found": false,
+    "ms": 1663
+   },
+   {
+    "a": "Batman",
+    "found": false,
+    "ms": 299
+   },
+   {
+    "a": "Superman",
+    "found": false,
+    "ms": 470
+   },
+   {
+    "a": "Darth Vader",
+    "found": false,
+    "ms": 613
+   },
+   {
+    "a": "Frodo Baggins",
+    "found": false,
+    "ms": 235
+   }
+  ]
+ },
+ "Name a famous queen": {
+  "pass": false,
+  "posOk": 3,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 3289,
+  "pos": [
+   {
+    "a": "Elizabeth II",
+    "found": true,
+    "label": "elizabeth ii",
+    "ms": 3458
+   },
+   {
+    "a": "Cleopatra",
+    "found": false,
+    "ms": 3289
+   },
+   {
+    "a": "Queen Victoria",
+    "found": false,
+    "ms": 1836
+   },
+   {
+    "a": "Marie Antoinette",
+    "found": true,
+    "label": "marie antoinette",
+    "ms": 1289
+   },
+   {
+    "a": "Catherine the Great",
+    "found": false,
+    "ms": 5127
+   },
+   {
+    "a": "Mary, Queen of Scots",
+    "found": true,
+    "label": "mary, queen of scots",
+    "ms": 637
+   },
+   {
+    "a": "Nefertiti",
+    "found": false,
+    "ms": 5771
+   }
+  ],
+  "neg": [
+   {
+    "a": "Freddie Mercury",
+    "found": false,
+    "ms": 480
+   },
+   {
+    "a": "Beyoncé",
+    "found": false,
+    "ms": 1844
+   },
+   {
+    "a": "Henry VIII",
+    "found": false,
+    "ms": 10213
+   },
+   {
+    "a": "Madonna",
+    "found": false,
+    "ms": 7856
+   },
+   {
+    "a": "Napoleon",
+    "error": "502",
+    "ms": 15000
+   },
+   {
+    "a": "Joan of Arc",
+    "found": false,
+    "ms": 316
+   }
+  ]
+ },
+ "Name a country with a red and white flag": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 730,
+  "pos": [
+   {
+    "a": "Canada",
+    "found": true,
+    "label": "canada",
+    "ms": 711
+   },
+   {
+    "a": "Switzerland",
+    "found": true,
+    "label": "switzerland",
+    "ms": 682
+   },
+   {
+    "a": "Denmark",
+    "found": true,
+    "label": "denmark",
+    "ms": 851
+   },
+   {
+    "a": "Austria",
+    "found": true,
+    "label": "austria",
+    "ms": 334
+   },
+   {
+    "a": "Turkey",
+    "found": true,
+    "label": "turkey",
+    "ms": 8334
+   },
+   {
+    "a": "Peru",
+    "found": true,
+    "label": "peru",
+    "ms": 5396
+   },
+   {
+    "a": "Indonesia",
+    "found": true,
+    "label": "indonesia",
+    "ms": 10680
+   }
+  ],
+  "neg": [
+   {
+    "a": "France",
+    "found": false,
+    "ms": 276
+   },
+   {
+    "a": "Italy",
+    "found": false,
+    "ms": 5517
+   },
+   {
+    "a": "United States",
+    "found": false,
+    "ms": 210
+   },
+   {
+    "a": "Germany",
+    "found": false,
+    "ms": 1351
+   },
+   {
+    "a": "Brazil",
+    "found": false,
+    "ms": 730
+   },
+   {
+    "a": "Sweden",
+    "found": false,
+    "ms": 484
+   }
+  ]
+ },
+ "Name a kids' TV show": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 722,
+  "pos": [
+   {
+    "a": "SpongeBob SquarePants",
+    "found": true,
+    "label": "spongebob squarepants",
+    "ms": 2600
+   },
+   {
+    "a": "Peppa Pig",
+    "found": true,
+    "label": "peppa pig",
+    "ms": 310
+   },
+   {
+    "a": "Bluey",
+    "found": true,
+    "label": "bluey",
+    "ms": 722
+   },
+   {
+    "a": "Sesame Street",
+    "found": true,
+    "label": "sesame street",
+    "ms": 1404
+   },
+   {
+    "a": "Dora the Explorer",
+    "found": true,
+    "label": "dora the explorer",
+    "ms": 786
+   },
+   {
+    "a": "Paw Patrol",
+    "found": true,
+    "label": "paw patrol",
+    "ms": 497
+   },
+   {
+    "a": "Blue's Clues",
+    "found": true,
+    "label": "blue's clues",
+    "ms": 638
+   }
+  ],
+  "neg": [
+   {
+    "a": "Breaking Bad",
+    "found": false,
+    "ms": 558
+   },
+   {
+    "a": "The Sopranos",
+    "found": false,
+    "ms": 740
+   },
+   {
+    "a": "Game of Thrones",
+    "found": false,
+    "ms": 278
+   },
+   {
+    "a": "Friends",
+    "found": false,
+    "ms": 449
+   },
+   {
+    "a": "The Office",
+    "found": false,
+    "ms": 9626
+   },
+   {
+    "a": "Toy Story",
+    "found": false,
+    "ms": 9243
+   }
+  ]
+ },
+ "Name a Disney song": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 10,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1411,
+  "pos": [
+   {
+    "a": "Let It Go",
+    "found": true,
+    "label": "let it go",
+    "ms": 6461
+   },
+   {
+    "a": "Hakuna Matata",
+    "found": true,
+    "label": "hakuna matata",
+    "ms": 439
+   },
+   {
+    "a": "Under the Sea",
+    "found": true,
+    "label": "under the sea",
+    "ms": 4185
+   },
+   {
+    "a": "A Whole New World",
+    "found": false,
+    "ms": 9786
+   },
+   {
+    "a": "Circle of Life",
+    "found": true,
+    "label": "circle of life",
+    "ms": 1411
+   },
+   {
+    "a": "Be Our Guest",
+    "found": false,
+    "ms": 389
+   },
+   {
+    "a": "How Far I'll Go",
+    "found": true,
+    "label": "how far i'll go",
+    "ms": 523
+   },
+   {
+    "a": "Colors of the Wind",
+    "found": false,
+    "ms": 729
+   },
+   {
+    "a": "Part of Your World",
+    "found": false,
+    "ms": 394
+   },
+   {
+    "a": "Remember Me",
+    "found": true,
+    "label": "remember me",
+    "ms": 2481
+   }
+  ],
+  "neg": [
+   {
+    "a": "Bohemian Rhapsody",
+    "found": false,
+    "ms": 12934
+   },
+   {
+    "a": "Thriller",
+    "found": false,
+    "ms": 344
+   },
+   {
+    "a": "Hey Jude",
+    "found": false,
+    "ms": 836
+   },
+   {
+    "a": "Imagine",
+    "found": false,
+    "ms": 12435
+   },
+   {
+    "a": "Yesterday",
+    "found": false,
+    "ms": 602
+   },
+   {
+    "a": "Hotel California",
+    "found": false,
+    "ms": 4289
+   }
+  ]
+ },
+ "Name a movie with an animal in the title": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1224,
+  "pos": [
+   {
+    "a": "The Lion King",
+    "found": true,
+    "label": "the lion king",
+    "ms": 785
+   },
+   {
+    "a": "The Silence of the Lambs",
+    "found": true,
+    "label": "the silence of the lambs",
+    "ms": 1068
+   },
+   {
+    "a": "Snakes on a Plane",
+    "found": true,
+    "label": "snakes on a plane",
+    "ms": 3895
+   },
+   {
+    "a": "Black Swan",
+    "found": true,
+    "label": "black swan",
+    "ms": 4561
+   },
+   {
+    "a": "Reservoir Dogs",
+    "found": true,
+    "label": "reservoir dogs",
+    "ms": 498
+   },
+   {
+    "a": "Raging Bull",
+    "found": true,
+    "label": "raging bull",
+    "ms": 418
+   },
+   {
+    "a": "The Wolf of Wall Street",
+    "found": true,
+    "label": "the wolf of wall street",
+    "ms": 3675
+   }
+  ],
+  "neg": [
+   {
+    "a": "Titanic",
+    "found": false,
+    "label": "titanic",
+    "ms": 1586
+   },
+   {
+    "a": "Avatar",
+    "found": false,
+    "label": "avatar",
+    "ms": 1224
+   },
+   {
+    "a": "Inception",
+    "found": false,
+    "label": "inception",
+    "ms": 860
+   },
+   {
+    "a": "Frozen",
+    "found": false,
+    "label": "frozen",
+    "ms": 14675
+   },
+   {
+    "a": "The Godfather",
+    "found": false,
+    "label": "the godfather",
+    "ms": 2191
+   },
+   {
+    "a": "Casablanca",
+    "found": false,
+    "label": "casablanca",
+    "ms": 506
+   }
+  ]
+ },
+ "Name a Disney character": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 728,
+  "pos": [
+   {
+    "a": "Mickey Mouse",
+    "found": true,
+    "label": "mickey mouse",
+    "ms": 728
+   },
+   {
+    "a": "Donald Duck",
+    "found": true,
+    "label": "donald duck",
+    "ms": 1511
+   },
+   {
+    "a": "Goofy",
+    "found": true,
+    "label": "goofy",
+    "ms": 2131
+   },
+   {
+    "a": "Simba",
+    "found": false,
+    "ms": 317
+   },
+   {
+    "a": "Ariel",
+    "found": true,
+    "label": "ariel",
+    "ms": 1193
+   },
+   {
+    "a": "Elsa",
+    "found": true,
+    "label": "elsa",
+    "ms": 3180
+   },
+   {
+    "a": "Buzz Lightyear",
+    "found": true,
+    "label": "buzz lightyear",
+    "ms": 717
+   }
+  ],
+  "neg": [
+   {
+    "a": "Bugs Bunny",
+    "found": false,
+    "ms": 4074
+   },
+   {
+    "a": "Shrek",
+    "found": false,
+    "ms": 244
+   },
+   {
+    "a": "SpongeBob SquarePants",
+    "found": false,
+    "ms": 414
+   },
+   {
+    "a": "Homer Simpson",
+    "found": false,
+    "ms": 509
+   },
+   {
+    "a": "Superman",
+    "found": false,
+    "ms": 432
+   },
+   {
+    "a": "Pikachu",
+    "found": false,
+    "ms": 807
+   }
+  ]
+ },
+ "Name a Disney princess": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 545,
+  "pos": [
+   {
+    "a": "Cinderella",
+    "found": true,
+    "label": "cinderella",
+    "ms": 340
+   },
+   {
+    "a": "Ariel",
+    "found": true,
+    "label": "ariel",
+    "ms": 3148
+   },
+   {
+    "a": "Belle",
+    "found": false,
+    "ms": 545
+   },
+   {
+    "a": "Mulan",
+    "found": true,
+    "label": "mulan",
+    "ms": 303
+   },
+   {
+    "a": "Pocahontas",
+    "found": true,
+    "label": "pocahontas",
+    "ms": 2295
+   },
+   {
+    "a": "Rapunzel",
+    "found": true,
+    "label": "rapunzel",
+    "ms": 585
+   },
+   {
+    "a": "Moana",
+    "found": true,
+    "label": "moana",
+    "ms": 306
+   }
+  ],
+  "neg": [
+   {
+    "a": "Elsa",
+    "found": false,
+    "ms": 649
+   },
+   {
+    "a": "Fiona",
+    "found": false,
+    "ms": 508
+   },
+   {
+    "a": "Princess Peach",
+    "found": false,
+    "ms": 425
+   },
+   {
+    "a": "Princess Leia",
+    "found": false,
+    "ms": 216
+   },
+   {
+    "a": "Anastasia",
+    "found": false,
+    "ms": 4783
+   },
+   {
+    "a": "Zelda",
+    "found": false,
+    "ms": 13373
+   }
+  ]
+ },
+ "Name an NBA team": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 608,
+  "pos": [
+   {
+    "a": "Los Angeles Lakers",
+    "found": true,
+    "label": "los angeles lakers",
+    "ms": 359
+   },
+   {
+    "a": "Chicago Bulls",
+    "found": true,
+    "label": "chicago bulls",
+    "ms": 8887
+   },
+   {
+    "a": "Boston Celtics",
+    "found": true,
+    "label": "boston celtics",
+    "ms": 477
+   },
+   {
+    "a": "Golden State Warriors",
+    "found": true,
+    "label": "golden state warriors",
+    "ms": 608
+   },
+   {
+    "a": "Miami Heat",
+    "found": true,
+    "label": "miami heat",
+    "ms": 1129
+   },
+   {
+    "a": "San Antonio Spurs",
+    "found": true,
+    "label": "san antonio spurs",
+    "ms": 517
+   },
+   {
+    "a": "Toronto Raptors",
+    "found": true,
+    "label": "toronto raptors",
+    "ms": 6990
+   }
+  ],
+  "neg": [
+   {
+    "a": "New York Yankees",
+    "found": false,
+    "ms": 486
+   },
+   {
+    "a": "Dallas Cowboys",
+    "found": false,
+    "ms": 1914
+   },
+   {
+    "a": "Manchester United",
+    "found": false,
+    "ms": 292
+   },
+   {
+    "a": "Harlem Globetrotters",
+    "error": "000",
+    "ms": 15000
+   },
+   {
+    "a": "Chicago Cubs",
+    "found": false,
+    "ms": 1155
+   },
+   {
+    "a": "Toronto Maple Leafs",
+    "found": false,
+    "ms": 425
+   }
+  ]
+ },
+ "Name a type of jewellery": {
+  "pass": false,
+  "posOk": 0,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 580,
+  "pos": [
+   {
+    "a": "necklace",
+    "found": false,
+    "ms": 218
+   },
+   {
+    "a": "bracelet",
+    "found": false,
+    "ms": 320
+   },
+   {
+    "a": "earring",
+    "found": false,
+    "ms": 692
+   },
+   {
+    "a": "brooch",
+    "found": false,
+    "ms": 380
+   },
+   {
+    "a": "tiara",
+    "found": false,
+    "ms": 4122
+   },
+   {
+    "a": "anklet",
+    "found": false,
+    "ms": 2445
+   },
+   {
+    "a": "pendant",
+    "found": false,
+    "ms": 812
+   }
+  ],
+  "neg": [
+   {
+    "a": "hat",
+    "found": false,
+    "ms": 260
+   },
+   {
+    "a": "shoe",
+    "found": false,
+    "ms": 1164
+   },
+   {
+    "a": "scarf",
+    "found": false,
+    "ms": 1199
+   },
+   {
+    "a": "glove",
+    "found": false,
+    "ms": 580
+   },
+   {
+    "a": "sock",
+    "found": false,
+    "ms": 405
+   },
+   {
+    "a": "belt",
+    "found": false,
+    "ms": 330
+   }
+  ]
+ },
+ "Name a school subject": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 728,
+  "pos": [
+   {
+    "a": "mathematics",
+    "found": true,
+    "label": "mathematics",
+    "ms": 769
+   },
+   {
+    "a": "history",
+    "found": true,
+    "label": "study of history",
+    "ms": 1880
+   },
+   {
+    "a": "geography",
+    "found": true,
+    "label": "geography",
+    "ms": 1528
+   },
+   {
+    "a": "physics",
+    "found": true,
+    "label": "physics",
+    "ms": 1157
+   },
+   {
+    "a": "chemistry",
+    "found": true,
+    "label": "chemistry",
+    "ms": 405
+   },
+   {
+    "a": "biology",
+    "found": true,
+    "label": "biology",
+    "ms": 1526
+   },
+   {
+    "a": "physical education",
+    "found": true,
+    "label": "physical education",
+    "ms": 6316
+   }
+  ],
+  "neg": [
+   {
+    "a": "pizza",
+    "found": false,
+    "ms": 298
+   },
+   {
+    "a": "football",
+    "found": false,
+    "ms": 488
+   },
+   {
+    "a": "London",
+    "found": false,
+    "ms": 286
+   },
+   {
+    "a": "teacher",
+    "found": false,
+    "ms": 728
+   },
+   {
+    "a": "desk",
+    "found": false,
+    "ms": 307
+   },
+   {
+    "a": "car",
+    "found": false,
+    "ms": 549
+   }
+  ]
+ },
+ "Name a perfume": {
+  "pass": true,
+  "posOk": 5,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 534,
+  "pos": [
+   {
+    "a": "Chanel No. 5",
+    "found": true,
+    "label": "chanel no. 5",
+    "ms": 636
+   },
+   {
+    "a": "Shalimar",
+    "found": true,
+    "label": "shalimar",
+    "ms": 493
+   },
+   {
+    "a": "Opium",
+    "found": true,
+    "label": "opium",
+    "ms": 305
+   },
+   {
+    "a": "Angel",
+    "found": false,
+    "ms": 354
+   },
+   {
+    "a": "J'adore",
+    "found": true,
+    "label": "j'adore",
+    "ms": 14481
+   },
+   {
+    "a": "CK One",
+    "found": true,
+    "label": "ck one",
+    "ms": 1760
+   },
+   {
+    "a": "Poison",
+    "found": false,
+    "ms": 1170
+   }
+  ],
+  "neg": [
+   {
+    "a": "Coca-Cola",
+    "found": false,
+    "ms": 500
+   },
+   {
+    "a": "Nike",
+    "found": false,
+    "ms": 534
+   },
+   {
+    "a": "lipstick",
+    "found": false,
+    "ms": 301
+   },
+   {
+    "a": "shampoo",
+    "found": false,
+    "ms": 1944
+   },
+   {
+    "a": "Toyota",
+    "found": false,
+    "ms": 314
+   },
+   {
+    "a": "soap",
+    "found": false,
+    "ms": 655
+   }
+  ]
+ },
+ "Name a football (soccer) position": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 743,
+  "pos": [
+   {
+    "a": "goalkeeper",
+    "found": true,
+    "label": "goalkeeper",
+    "ms": 850
+   },
+   {
+    "a": "striker",
+    "found": true,
+    "label": "forward",
+    "ms": 13823
+   },
+   {
+    "a": "defender",
+    "found": true,
+    "label": "defender",
+    "ms": 1982
+   },
+   {
+    "a": "midfielder",
+    "found": true,
+    "label": "midfielder",
+    "ms": 2717
+   },
+   {
+    "a": "sweeper",
+    "found": true,
+    "label": "sweeper",
+    "ms": 243
+   },
+   {
+    "a": "winger",
+    "found": true,
+    "label": "winger",
+    "ms": 605
+   },
+   {
+    "a": "full-back",
+    "found": true,
+    "label": "full-back",
+    "ms": 2272
+   }
+  ],
+  "neg": [
+   {
+    "a": "quarterback",
+    "found": false,
+    "ms": 283
+   },
+   {
+    "a": "pitcher",
+    "found": false,
+    "ms": 503
+   },
+   {
+    "a": "point guard",
+    "found": false,
+    "ms": 507
+   },
+   {
+    "a": "referee",
+    "found": false,
+    "ms": 8049
+   },
+   {
+    "a": "linebacker",
+    "found": false,
+    "ms": 743
+   },
+   {
+    "a": "shortstop",
+    "found": false,
+    "ms": 170
+   }
+  ]
+ },
+ "Name a famous robot": {
+  "pass": false,
+  "posOk": 2,
+  "posN": 8,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1124,
+  "pos": [
+   {
+    "a": "R2-D2",
+    "found": true,
+    "label": "artoo-detoo",
+    "ms": 3260
+   },
+   {
+    "a": "C-3PO",
+    "found": true,
+    "label": "see-threepio",
+    "ms": 241
+   },
+   {
+    "a": "Optimus Prime",
+    "found": false,
+    "ms": 7414
+   },
+   {
+    "a": "Bender",
+    "found": false,
+    "ms": 683
+   },
+   {
+    "a": "Robby the Robot",
+    "found": false,
+    "ms": 1124
+   },
+   {
+    "a": "ASIMO",
+    "found": false,
+    "ms": 242
+   },
+   {
+    "a": "Marvin the Paranoid Android",
+    "found": false,
+    "ms": 226
+   },
+   {
+    "a": "Data",
+    "found": false,
+    "ms": 1208
+   }
+  ],
+  "neg": [
+   {
+    "a": "Darth Vader",
+    "found": false,
+    "ms": 1826
+   },
+   {
+    "a": "Superman",
+    "found": false,
+    "ms": 402
+   },
+   {
+    "a": "Iron Man",
+    "found": false,
+    "ms": 438
+   },
+   {
+    "a": "Pinocchio",
+    "found": false,
+    "ms": 1324
+   },
+   {
+    "a": "Frankenstein",
+    "found": false,
+    "ms": 3736
+   },
+   {
+    "a": "Spock",
+    "found": false,
+    "ms": 480
+   }
+  ]
+ },
+ "Name a train": {
+  "pass": false,
+  "posOk": 0,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 646,
+  "pos": [
+   {
+    "a": "Orient Express",
+    "found": false,
+    "ms": 872
+   },
+   {
+    "a": "Flying Scotsman",
+    "found": false,
+    "ms": 659
+   },
+   {
+    "a": "Shinkansen",
+    "found": false,
+    "ms": 262
+   },
+   {
+    "a": "Thomas the Tank Engine",
+    "found": false,
+    "ms": 646
+   },
+   {
+    "a": "Hogwarts Express",
+    "found": false,
+    "ms": 10147
+   },
+   {
+    "a": "Eurostar",
+    "found": false,
+    "ms": 785
+   },
+   {
+    "a": "TGV",
+    "found": false,
+    "ms": 514
+   }
+  ],
+  "neg": [
+   {
+    "a": "Boeing 747",
+    "found": false,
+    "ms": 306
+   },
+   {
+    "a": "Titanic",
+    "found": false,
+    "ms": 388
+   },
+   {
+    "a": "Ford Model T",
+    "found": false,
+    "ms": 1901
+   },
+   {
+    "a": "Concorde",
+    "found": false,
+    "ms": 314
+   },
+   {
+    "a": "London Underground station",
+    "found": false,
+    "ms": 811
+   },
+   {
+    "a": "Grand Central Terminal",
+    "found": false,
+    "ms": 424
+   }
+  ]
+ },
+ "Name a zodiac sign": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 975,
+  "pos": [
+   {
+    "a": "Leo",
+    "found": false,
+    "ms": 13874
+   },
+   {
+    "a": "Scorpio",
+    "found": true,
+    "label": "scorpio",
+    "ms": 975
+   },
+   {
+    "a": "Aries",
+    "found": true,
+    "label": "aries",
+    "ms": 7865
+   },
+   {
+    "a": "Virgo",
+    "found": true,
+    "label": "virgo",
+    "ms": 400
+   },
+   {
+    "a": "Capricorn",
+    "found": true,
+    "label": "capricorn",
+    "ms": 6085
+   },
+   {
+    "a": "Pisces",
+    "found": true,
+    "label": "pisces",
+    "ms": 352
+   },
+   {
+    "a": "Sagittarius",
+    "found": true,
+    "label": "sagittarius",
+    "ms": 274
+   }
+  ],
+  "neg": [
+   {
+    "a": "Orion",
+    "found": false,
+    "ms": 8172
+   },
+   {
+    "a": "Ursa Major",
+    "found": false,
+    "ms": 14375
+   },
+   {
+    "a": "Mars",
+    "found": false,
+    "ms": 1424
+   },
+   {
+    "a": "Dragon",
+    "found": false,
+    "ms": 415
+   },
+   {
+    "a": "Venus",
+    "found": false,
+    "ms": 651
+   },
+   {
+    "a": "Cassiopeia",
+    "found": false,
+    "ms": 233
+   }
+  ]
+ },
+ "Name a German car brand": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 670,
+  "pos": [
+   {
+    "a": "BMW",
+    "found": true,
+    "label": "bmw",
+    "ms": 1645
+   },
+   {
+    "a": "Mercedes-Benz",
+    "found": true,
+    "label": "mercedes-benz",
+    "ms": 580
+   },
+   {
+    "a": "Audi",
+    "found": true,
+    "label": "audi ag",
+    "ms": 708
+   },
+   {
+    "a": "Volkswagen",
+    "found": true,
+    "label": "volkswagen",
+    "ms": 582
+   },
+   {
+    "a": "Porsche",
+    "found": true,
+    "label": "porsche",
+    "ms": 693
+   },
+   {
+    "a": "Opel",
+    "found": true,
+    "label": "opel",
+    "ms": 808
+   },
+   {
+    "a": "Maybach",
+    "found": true,
+    "label": "maybach",
+    "ms": 6622
+   }
+  ],
+  "neg": [
+   {
+    "a": "Toyota",
+    "found": false,
+    "ms": 670
+   },
+   {
+    "a": "Ferrari",
+    "found": false,
+    "ms": 358
+   },
+   {
+    "a": "Ford",
+    "found": false,
+    "ms": 362
+   },
+   {
+    "a": "Volvo",
+    "found": false,
+    "ms": 2716
+   },
+   {
+    "a": "Renault",
+    "found": false,
+    "ms": 229
+   },
+   {
+    "a": "Fiat",
+    "found": false,
+    "ms": 458
+   }
+  ]
+ },
+ "Name a Japanese car brand": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 870,
+  "pos": [
+   {
+    "a": "Toyota",
+    "found": true,
+    "label": "toyota",
+    "ms": 899
+   },
+   {
+    "a": "Honda",
+    "found": true,
+    "label": "honda",
+    "ms": 1515
+   },
+   {
+    "a": "Nissan",
+    "found": true,
+    "label": "nissan",
+    "ms": 472
+   },
+   {
+    "a": "Mazda",
+    "found": true,
+    "label": "mazda",
+    "ms": 399
+   },
+   {
+    "a": "Subaru",
+    "found": true,
+    "label": "subaru",
+    "ms": 12556
+   },
+   {
+    "a": "Mitsubishi Motors",
+    "found": true,
+    "label": "mitsubishi motors",
+    "ms": 870
+   },
+   {
+    "a": "Lexus",
+    "found": true,
+    "label": "lexus",
+    "ms": 896
+   }
+  ],
+  "neg": [
+   {
+    "a": "Hyundai",
+    "found": false,
+    "ms": 1258
+   },
+   {
+    "a": "Kia",
+    "found": false,
+    "ms": 307
+   },
+   {
+    "a": "Ford",
+    "found": false,
+    "ms": 1807
+   },
+   {
+    "a": "BMW",
+    "found": false,
+    "ms": 793
+   },
+   {
+    "a": "Ferrari",
+    "found": false,
+    "ms": 302
+   },
+   {
+    "a": "Tesla",
+    "found": false,
+    "ms": 742
+   }
+  ]
+ },
+ "Name an Italian car brand": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1808,
+  "pos": [
+   {
+    "a": "Ferrari",
+    "found": true,
+    "label": "ferrari",
+    "ms": 13082
+   },
+   {
+    "a": "Lamborghini",
+    "found": true,
+    "label": "lamborghini",
+    "ms": 13368
+   },
+   {
+    "a": "Fiat",
+    "found": true,
+    "label": "fiat",
+    "ms": 533
+   },
+   {
+    "a": "Alfa Romeo",
+    "found": true,
+    "label": "alfa romeo",
+    "ms": 1852
+   },
+   {
+    "a": "Maserati",
+    "found": true,
+    "label": "maserati",
+    "ms": 1808
+   },
+   {
+    "a": "Lancia",
+    "found": true,
+    "label": "lancia",
+    "ms": 1522
+   },
+   {
+    "a": "Pagani",
+    "found": true,
+    "label": "pagani automobili",
+    "ms": 4189
+   }
+  ],
+  "neg": [
+   {
+    "a": "BMW",
+    "found": false,
+    "ms": 7008
+   },
+   {
+    "a": "Toyota",
+    "found": false,
+    "ms": 877
+   },
+   {
+    "a": "Ford",
+    "found": false,
+    "ms": 217
+   },
+   {
+    "a": "Bugatti",
+    "found": false,
+    "ms": 954
+   },
+   {
+    "a": "Renault",
+    "found": false,
+    "ms": 8386
+   },
+   {
+    "a": "Seat",
+    "found": false,
+    "ms": 302
+   }
+  ]
+ },
+ "Name a British car brand": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 705,
+  "pos": [
+   {
+    "a": "Rolls-Royce",
+    "found": true,
+    "label": "rolls-royce motor cars",
+    "ms": 628
+   },
+   {
+    "a": "Bentley",
+    "found": true,
+    "label": "bentley",
+    "ms": 839
+   },
+   {
+    "a": "Aston Martin",
+    "found": true,
+    "label": "aston martin lagonda",
+    "ms": 692
+   },
+   {
+    "a": "Jaguar",
+    "found": true,
+    "label": "jaguar cars",
+    "ms": 1554
+   },
+   {
+    "a": "Land Rover",
+    "found": true,
+    "label": "land rover",
+    "ms": 13964
+   },
+   {
+    "a": "Lotus",
+    "found": false,
+    "ms": 6152
+   },
+   {
+    "a": "McLaren",
+    "found": true,
+    "label": "mclaren automotive",
+    "ms": 804
+   }
+  ],
+  "neg": [
+   {
+    "a": "BMW",
+    "found": false,
+    "ms": 13531
+   },
+   {
+    "a": "Ferrari",
+    "found": false,
+    "ms": 705
+   },
+   {
+    "a": "Toyota",
+    "found": false,
+    "ms": 412
+   },
+   {
+    "a": "Ford",
+    "found": false,
+    "ms": 379
+   },
+   {
+    "a": "Volvo",
+    "found": false,
+    "ms": 598
+   },
+   {
+    "a": "Peugeot",
+    "found": false,
+    "ms": 421
+   }
+  ]
+ },
+ "Name an American car brand": {
+  "pass": false,
+  "posOk": 4,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 810,
+  "pos": [
+   {
+    "a": "Ford",
+    "found": false,
+    "ms": 505
+   },
+   {
+    "a": "Chevrolet",
+    "found": true,
+    "label": "chevrolet",
+    "ms": 810
+   },
+   {
+    "a": "Tesla",
+    "found": false,
+    "ms": 456
+   },
+   {
+    "a": "Jeep",
+    "found": true,
+    "label": "jeep",
+    "ms": 11701
+   },
+   {
+    "a": "Cadillac",
+    "found": true,
+    "label": "cadillac",
+    "ms": 2288
+   },
+   {
+    "a": "Dodge",
+    "found": false,
+    "ms": 2724
+   },
+   {
+    "a": "Buick",
+    "found": true,
+    "label": "buick",
+    "ms": 5298
+   }
+  ],
+  "neg": [
+   {
+    "a": "Toyota",
+    "found": false,
+    "ms": 361
+   },
+   {
+    "a": "BMW",
+    "found": false,
+    "ms": 301
+   },
+   {
+    "a": "Ferrari",
+    "found": false,
+    "ms": 6263
+   },
+   {
+    "a": "Volvo",
+    "found": false,
+    "ms": 337
+   },
+   {
+    "a": "Honda",
+    "found": false,
+    "ms": 214
+   },
+   {
+    "a": "Kia",
+    "found": false,
+    "ms": 8420
+   }
+  ]
+ },
+ "Name a car company founder": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 2467,
+  "pos": [
+   {
+    "a": "Henry Ford",
+    "found": true,
+    "label": "henry ford",
+    "ms": 952
+   },
+   {
+    "a": "Enzo Ferrari",
+    "found": true,
+    "label": "enzo ferrari",
+    "ms": 541
+   },
+   {
+    "a": "Ferdinand Porsche",
+    "found": true,
+    "label": "ferdinand porsche",
+    "ms": 958
+   },
+   {
+    "a": "Ferruccio Lamborghini",
+    "found": true,
+    "label": "ferruccio lamborghini",
+    "ms": 8412
+   },
+   {
+    "a": "Soichiro Honda",
+    "found": true,
+    "label": "sōichirō honda",
+    "ms": 9030
+   },
+   {
+    "a": "Kiichiro Toyoda",
+    "found": true,
+    "label": "kiichirō toyoda",
+    "ms": 2467
+   },
+   {
+    "a": "Louis Chevrolet",
+    "found": true,
+    "label": "louis chevrolet",
+    "ms": 6576
+   }
+  ],
+  "neg": [
+   {
+    "a": "Bill Gates",
+    "found": false,
+    "ms": 964
+   },
+   {
+    "a": "Steve Jobs",
+    "found": false,
+    "ms": 10444
+   },
+   {
+    "a": "Lewis Hamilton",
+    "found": false,
+    "ms": 674
+   },
+   {
+    "a": "Albert Einstein",
+    "found": false,
+    "ms": 481
+   },
+   {
+    "a": "Walt Disney",
+    "found": false,
+    "ms": 7707
+   },
+   {
+    "a": "Mark Zuckerberg",
+    "found": false,
+    "ms": 8460
+   }
+  ]
+ },
+ "Name a car designer or engineer": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1857,
+  "pos": [
+   {
+    "a": "Ferdinand Porsche",
+    "found": false,
+    "ms": 566
+   },
+   {
+    "a": "Giorgetto Giugiaro",
+    "found": true,
+    "label": "giorgetto giugiaro",
+    "ms": 2662
+   },
+   {
+    "a": "Gordon Murray",
+    "found": true,
+    "label": "gordon murray",
+    "ms": 1561
+   },
+   {
+    "a": "Adrian Newey",
+    "found": true,
+    "label": "adrian newey",
+    "ms": 3827
+   },
+   {
+    "a": "Ian Callum",
+    "found": true,
+    "label": "ian callum",
+    "ms": 3174
+   },
+   {
+    "a": "Marcello Gandini",
+    "found": true,
+    "label": "marcello gandini",
+    "ms": 6225
+   },
+   {
+    "a": "Battista Pininfarina",
+    "found": true,
+    "label": "battista farina",
+    "ms": 10656
+   }
+  ],
+  "neg": [
+   {
+    "a": "Lewis Hamilton",
+    "found": false,
+    "ms": 11213
+   },
+   {
+    "a": "Bill Gates",
+    "found": false,
+    "ms": 1186
+   },
+   {
+    "a": "Leonardo da Vinci",
+    "found": false,
+    "ms": 201
+   },
+   {
+    "a": "Steve Jobs",
+    "found": false,
+    "ms": 269
+   },
+   {
+    "a": "Michael Schumacher",
+    "found": false,
+    "ms": 1222
+   },
+   {
+    "a": "Albert Einstein",
+    "found": false,
+    "ms": 1857
+   }
+  ]
+ },
+ "Name a Chevrolet model": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 578,
+  "pos": [
+   {
+    "a": "Chevrolet Corvette",
+    "found": true,
+    "label": "chevrolet corvette",
+    "ms": 6276
+   },
+   {
+    "a": "Chevrolet Camaro",
+    "found": true,
+    "label": "chevrolet camaro",
+    "ms": 578
+   },
+   {
+    "a": "Chevrolet Silverado",
+    "found": true,
+    "label": "chevrolet silverado",
+    "ms": 1630
+   },
+   {
+    "a": "Chevrolet Impala",
+    "found": true,
+    "label": "chevrolet impala",
+    "ms": 1222
+   },
+   {
+    "a": "Chevrolet Malibu",
+    "found": true,
+    "label": "chevrolet malibu",
+    "ms": 7506
+   },
+   {
+    "a": "Chevrolet Tahoe",
+    "found": false,
+    "ms": 563
+   },
+   {
+    "a": "Chevrolet Bel Air",
+    "found": true,
+    "label": "chevrolet bel air",
+    "ms": 449
+   }
+  ],
+  "neg": [
+   {
+    "a": "Ford Mustang",
+    "found": false,
+    "ms": 330
+   },
+   {
+    "a": "Toyota Corolla",
+    "found": false,
+    "ms": 7384
+   },
+   {
+    "a": "Dodge Charger",
+    "found": false,
+    "ms": 347
+   },
+   {
+    "a": "Honda Accord",
+    "found": false,
+    "ms": 1180
+   },
+   {
+    "a": "Ford F-150",
+    "found": false,
+    "ms": 352
+   },
+   {
+    "a": "BMW X5",
+    "found": false,
+    "ms": 386
+   }
+  ]
+ },
+ "Name a Toyota model": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 576,
+  "pos": [
+   {
+    "a": "Toyota Camry",
+    "found": true,
+    "label": "toyota camry",
+    "ms": 502
+   },
+   {
+    "a": "Toyota Corolla",
+    "found": true,
+    "label": "toyota corolla",
+    "ms": 2515
+   },
+   {
+    "a": "Toyota Prius",
+    "found": true,
+    "label": "toyota prius",
+    "ms": 10250
+   },
+   {
+    "a": "Toyota RAV4",
+    "found": true,
+    "label": "toyota rav4",
+    "ms": 443
+   },
+   {
+    "a": "Toyota Supra",
+    "found": true,
+    "label": "toyota supra",
+    "ms": 576
+   },
+   {
+    "a": "Toyota Land Cruiser",
+    "found": true,
+    "label": "toyota land cruiser",
+    "ms": 4764
+   },
+   {
+    "a": "Toyota Hilux",
+    "found": true,
+    "label": "toyota hilux",
+    "ms": 2112
+   }
+  ],
+  "neg": [
+   {
+    "a": "Honda Civic",
+    "found": false,
+    "ms": 7803
+   },
+   {
+    "a": "Nissan Skyline",
+    "found": false,
+    "ms": 247
+   },
+   {
+    "a": "Ford Focus",
+    "found": false,
+    "ms": 301
+   },
+   {
+    "a": "Mazda MX-5",
+    "found": false,
+    "ms": 1396
+   },
+   {
+    "a": "Nissan Altima",
+    "found": false,
+    "ms": 392
+   },
+   {
+    "a": "Subaru Impreza",
+    "found": false,
+    "ms": 498
+   }
+  ]
+ },
+ "Name a Honda model": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 399,
+  "pos": [
+   {
+    "a": "Honda Civic",
+    "found": true,
+    "label": "honda civic",
+    "ms": 11322
+   },
+   {
+    "a": "Honda Accord",
+    "found": true,
+    "label": "honda accord",
+    "ms": 1092
+   },
+   {
+    "a": "Honda CR-V",
+    "found": true,
+    "label": "honda cr-v",
+    "ms": 366
+   },
+   {
+    "a": "Honda Odyssey",
+    "found": true,
+    "label": "honda odyssey",
+    "ms": 824
+   },
+   {
+    "a": "Honda NSX",
+    "found": true,
+    "label": "honda nsx",
+    "ms": 319
+   },
+   {
+    "a": "Honda Jazz",
+    "found": true,
+    "label": "honda fit",
+    "ms": 307
+   },
+   {
+    "a": "Honda S2000",
+    "found": false,
+    "ms": 222
+   }
+  ],
+  "neg": [
+   {
+    "a": "Toyota Camry",
+    "found": false,
+    "ms": 11581
+   },
+   {
+    "a": "Nissan Altima",
+    "found": false,
+    "ms": 256
+   },
+   {
+    "a": "Ford Focus",
+    "found": false,
+    "ms": 676
+   },
+   {
+    "a": "Nissan Sentra",
+    "found": false,
+    "ms": 399
+   },
+   {
+    "a": "Mazda 3",
+    "found": false,
+    "ms": 447
+   },
+   {
+    "a": "Subaru Outback",
+    "found": false,
+    "ms": 270
+   }
+  ]
+ },
+ "Name a muscle car": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 725,
+  "pos": [
+   {
+    "a": "Ford Mustang",
+    "found": true,
+    "label": "ford mustang",
+    "ms": 1965
+   },
+   {
+    "a": "Chevrolet Camaro",
+    "found": true,
+    "label": "chevrolet camaro",
+    "ms": 554
+   },
+   {
+    "a": "Dodge Challenger",
+    "found": true,
+    "label": "dodge challenger 2007",
+    "ms": 1807
+   },
+   {
+    "a": "Dodge Charger",
+    "found": true,
+    "label": "dodge charger",
+    "ms": 1568
+   },
+   {
+    "a": "Pontiac GTO",
+    "found": true,
+    "label": "pontiac gto",
+    "ms": 468
+   },
+   {
+    "a": "Plymouth Road Runner",
+    "found": true,
+    "label": "plymouth road runner",
+    "ms": 629
+   },
+   {
+    "a": "Chevrolet Chevelle",
+    "found": false,
+    "ms": 347
+   }
+  ],
+  "neg": [
+   {
+    "a": "Toyota Prius",
+    "found": false,
+    "ms": 546
+   },
+   {
+    "a": "Honda Civic",
+    "found": false,
+    "ms": 725
+   },
+   {
+    "a": "Ferrari F40",
+    "found": false,
+    "ms": 1441
+   },
+   {
+    "a": "Volkswagen Beetle",
+    "found": false,
+    "ms": 1083
+   },
+   {
+    "a": "Mini Cooper",
+    "found": false,
+    "ms": 2259
+   },
+   {
+    "a": "Tesla Model 3",
+    "found": false,
+    "ms": 667
+   }
+  ]
+ },
+ "Name an electric car brand or model": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 963,
+  "pos": [
+   {
+    "a": "Tesla Model 3",
+    "found": true,
+    "label": "tesla model 3",
+    "ms": 590
+   },
+   {
+    "a": "Nissan Leaf",
+    "found": true,
+    "label": "nissan leaf",
+    "ms": 2876
+   },
+   {
+    "a": "Tesla Model S",
+    "found": true,
+    "label": "tesla model s",
+    "ms": 1633
+   },
+   {
+    "a": "Chevrolet Bolt",
+    "found": true,
+    "label": "chevrolet bolt",
+    "ms": 697
+   },
+   {
+    "a": "BMW i3",
+    "found": true,
+    "label": "bmw i3",
+    "ms": 539
+   },
+   {
+    "a": "Rivian",
+    "found": true,
+    "label": "rivian",
+    "ms": 1165
+   },
+   {
+    "a": "Polestar",
+    "found": true,
+    "label": "polestar",
+    "ms": 963
+   }
+  ],
+  "neg": [
+   {
+    "a": "Ford Mustang",
+    "found": false,
+    "ms": 525
+   },
+   {
+    "a": "Toyota Corolla",
+    "found": false,
+    "ms": 5290
+   },
+   {
+    "a": "Ferrari F40",
+    "found": false,
+    "ms": 496
+   },
+   {
+    "a": "Jeep Wrangler",
+    "found": false,
+    "ms": 8780
+   },
+   {
+    "a": "Volvo 240",
+    "found": false,
+    "ms": 461
+   },
+   {
+    "a": "Dodge Viper",
+    "found": false,
+    "ms": 8884
+   }
+  ]
+ },
+ "Name a minivan or people carrier": {
+  "pass": true,
+  "posOk": 5,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 558,
+  "pos": [
+   {
+    "a": "Honda Odyssey",
+    "found": true,
+    "label": "honda odyssey",
+    "ms": 322
+   },
+   {
+    "a": "Toyota Sienna",
+    "found": true,
+    "label": "toyota sienna",
+    "ms": 428
+   },
+   {
+    "a": "Chrysler Pacifica",
+    "found": false,
+    "ms": 12300
+   },
+   {
+    "a": "Dodge Grand Caravan",
+    "found": true,
+    "label": "dodge caravan",
+    "ms": 1016
+   },
+   {
+    "a": "Renault Espace",
+    "found": true,
+    "label": "renault espace",
+    "ms": 1229
+   },
+   {
+    "a": "Kia Carnival",
+    "found": false,
+    "ms": 532
+   },
+   {
+    "a": "Volkswagen Sharan",
+    "found": true,
+    "label": "volkswagen sharan",
+    "ms": 474
+   }
+  ],
+  "neg": [
+   {
+    "a": "Ford Mustang",
+    "found": false,
+    "ms": 504
+   },
+   {
+    "a": "Porsche 911",
+    "found": false,
+    "ms": 1034
+   },
+   {
+    "a": "Toyota Corolla",
+    "found": false,
+    "ms": 5240
+   },
+   {
+    "a": "Jeep Wrangler",
+    "found": false,
+    "ms": 188
+   },
+   {
+    "a": "Ford F-150",
+    "found": false,
+    "ms": 5571
+   },
+   {
+    "a": "Mazda MX-5",
+    "found": false,
+    "ms": 558
+   }
+  ]
+ },
+ "Name a JDM car": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 415,
+  "pos": [
+   {
+    "a": "Toyota Supra",
+    "found": true,
+    "label": "toyota supra",
+    "ms": 989
+   },
+   {
+    "a": "Nissan Skyline",
+    "found": true,
+    "label": "nissan skyline",
+    "ms": 12804
+   },
+   {
+    "a": "Mazda RX-7",
+    "found": true,
+    "label": "mazda rx-7",
+    "ms": 415
+   },
+   {
+    "a": "Honda NSX",
+    "found": true,
+    "label": "honda nsx",
+    "ms": 515
+   },
+   {
+    "a": "Mitsubishi Lancer Evolution",
+    "found": true,
+    "label": "mitsubishi lancer evolution",
+    "ms": 402
+   },
+   {
+    "a": "Subaru Impreza WRX",
+    "found": true,
+    "label": "subaru impreza wrx",
+    "ms": 2503
+   },
+   {
+    "a": "Nissan Silvia",
+    "found": true,
+    "label": "nissan silvia",
+    "ms": 383
+   }
+  ],
+  "neg": [
+   {
+    "a": "Ford Mustang",
+    "found": false,
+    "ms": 5771
+   },
+   {
+    "a": "BMW M3",
+    "found": false,
+    "ms": 483
+   },
+   {
+    "a": "Hyundai i30",
+    "found": false,
+    "ms": 414
+   },
+   {
+    "a": "Volkswagen Golf",
+    "found": false,
+    "ms": 363
+   },
+   {
+    "a": "Ferrari F40",
+    "found": false,
+    "ms": 264
+   },
+   {
+    "a": "Chevrolet Corvette",
+    "found": false,
+    "ms": 364
+   }
+  ]
+ },
+ "Name something you hang on a Christmas tree": {
+  "pass": true,
+  "posOk": 5,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 446,
+  "pos": [
+   {
+    "a": "tinsel",
+    "found": true,
+    "label": "tinsel",
+    "ms": 420
+   },
+   {
+    "a": "Christmas ornament",
+    "found": true,
+    "label": "christmas ornament",
+    "ms": 333
+   },
+   {
+    "a": "Christmas lights",
+    "found": true,
+    "label": "christmas lights",
+    "ms": 627
+   },
+   {
+    "a": "bauble",
+    "found": true,
+    "label": "christmas bauble",
+    "ms": 356
+   },
+   {
+    "a": "garland",
+    "found": false,
+    "ms": 362
+   },
+   {
+    "a": "candy cane",
+    "found": false,
+    "ms": 6453
+   },
+   {
+    "a": "Christmas star",
+    "found": true,
+    "label": "froebel star",
+    "ms": 333
+   }
+  ],
+  "neg": [
+   {
+    "a": "pizza",
+    "found": false,
+    "ms": 446
+   },
+   {
+    "a": "car",
+    "found": false,
+    "ms": 594
+   },
+   {
+    "a": "hammer",
+    "found": false,
+    "ms": 383
+   },
+   {
+    "a": "chair",
+    "found": false,
+    "ms": 565
+   },
+   {
+    "a": "shoe",
+    "found": false,
+    "ms": 9056
+   },
+   {
+    "a": "laptop",
+    "found": false,
+    "ms": 496
+   }
+  ]
+ },
+ "Name a Formula 1 world champion": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 461,
+  "pos": [
+   {
+    "a": "Lewis Hamilton",
+    "found": true,
+    "label": "lewis hamilton",
+    "ms": 352
+   },
+   {
+    "a": "Max Verstappen",
+    "found": true,
+    "label": "max verstappen",
+    "ms": 448
+   },
+   {
+    "a": "Michael Schumacher",
+    "found": true,
+    "label": "michael schumacher",
+    "ms": 473
+   },
+   {
+    "a": "Ayrton Senna",
+    "found": true,
+    "label": "ayrton senna",
+    "ms": 309
+   },
+   {
+    "a": "Alain Prost",
+    "found": true,
+    "label": "alain prost",
+    "ms": 1734
+   },
+   {
+    "a": "Niki Lauda",
+    "found": true,
+    "label": "niki lauda",
+    "ms": 461
+   },
+   {
+    "a": "Juan Manuel Fangio",
+    "found": true,
+    "label": "juan manuel fangio",
+    "ms": 14533
+   }
+  ],
+  "neg": [
+   {
+    "a": "Stirling Moss",
+    "found": false,
+    "ms": 269
+   },
+   {
+    "a": "Charles Leclerc",
+    "found": false,
+    "ms": 289
+   },
+   {
+    "a": "Valentino Rossi",
+    "found": false,
+    "ms": 632
+   },
+   {
+    "a": "Dale Earnhardt",
+    "found": false,
+    "ms": 529
+   },
+   {
+    "a": "Rubens Barrichello",
+    "found": false,
+    "ms": 442
+   },
+   {
+    "a": "Mark Webber",
+    "found": false,
+    "ms": 13306
+   }
+  ]
+ },
+ "Name a motorsport series or famous race": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 787,
+  "pos": [
+   {
+    "a": "Formula One",
+    "found": true,
+    "label": "formula one",
+    "ms": 658
+   },
+   {
+    "a": "NASCAR Cup Series",
+    "found": true,
+    "label": "nascar cup series",
+    "ms": 629
+   },
+   {
+    "a": "IndyCar Series",
+    "found": true,
+    "label": "indycar series",
+    "ms": 706
+   },
+   {
+    "a": "Indianapolis 500",
+    "found": true,
+    "label": "indianapolis 500",
+    "ms": 1017
+   },
+   {
+    "a": "24 Hours of Le Mans",
+    "found": true,
+    "label": "24 hours of le mans",
+    "ms": 787
+   },
+   {
+    "a": "Monaco Grand Prix",
+    "found": true,
+    "label": "monaco grand prix",
+    "ms": 1452
+   },
+   {
+    "a": "World Rally Championship",
+    "found": true,
+    "label": "world rally championship",
+    "ms": 845
+   }
+  ],
+  "neg": [
+   {
+    "a": "Tour de France",
+    "found": false,
+    "ms": 647
+   },
+   {
+    "a": "Wimbledon",
+    "found": false,
+    "ms": 584
+   },
+   {
+    "a": "Super Bowl",
+    "found": false,
+    "ms": 13729
+   },
+   {
+    "a": "Boston Marathon",
+    "found": false,
+    "ms": 387
+   },
+   {
+    "a": "Olympic Games",
+    "found": false,
+    "ms": 5739
+   },
+   {
+    "a": "Kentucky Derby",
+    "found": false,
+    "ms": 2302
+   }
+  ]
+ },
+ "Name a famous movie or TV car": {
+  "pass": true,
+  "posOk": 5,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 657,
+  "pos": [
+   {
+    "a": "Herbie",
+    "found": true,
+    "label": "herbie",
+    "ms": 577
+   },
+   {
+    "a": "KITT",
+    "found": false,
+    "ms": 211
+   },
+   {
+    "a": "General Lee",
+    "found": true,
+    "label": "general lee",
+    "ms": 801
+   },
+   {
+    "a": "Batmobile",
+    "found": true,
+    "label": "batmobile",
+    "ms": 910
+   },
+   {
+    "a": "Lightning McQueen",
+    "found": true,
+    "label": "lightning mcqueen",
+    "ms": 770
+   },
+   {
+    "a": "Ecto-1",
+    "found": true,
+    "label": "ectomobile",
+    "ms": 958
+   },
+   {
+    "a": "Bumblebee",
+    "found": false,
+    "ms": 340
+   }
+  ],
+  "neg": [
+   {
+    "a": "Ford Mustang",
+    "found": false,
+    "ms": 657
+   },
+   {
+    "a": "Toyota Corolla",
+    "found": false,
+    "ms": 407
+   },
+   {
+    "a": "Batman",
+    "found": false,
+    "ms": 1050
+   },
+   {
+    "a": "Titanic",
+    "found": false,
+    "ms": 6434
+   },
+   {
+    "a": "R2-D2",
+    "found": false,
+    "ms": 341
+   },
+   {
+    "a": "Millennium Falcon",
+    "found": false,
+    "ms": 353
+   }
+  ]
+ },
+ "Name a car with an animal name": {
+  "pass": true,
+  "posOk": 5,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 601,
+  "pos": [
+   {
+    "a": "Ford Mustang",
+    "found": true,
+    "label": "ford mustang",
+    "ms": 3946
+   },
+   {
+    "a": "Dodge Viper",
+    "found": true,
+    "label": "dodge viper",
+    "ms": 13992
+   },
+   {
+    "a": "Plymouth Barracuda",
+    "found": true,
+    "label": "plymouth barracuda",
+    "ms": 7146
+   },
+   {
+    "a": "Chevrolet Impala",
+    "found": true,
+    "label": "chevrolet impala",
+    "ms": 323
+   },
+   {
+    "a": "AC Cobra",
+    "found": true,
+    "label": "ac cobra",
+    "ms": 447
+   },
+   {
+    "a": "Ford Bronco",
+    "error": "000",
+    "ms": 15000
+   },
+   {
+    "a": "Volkswagen Rabbit",
+    "found": false,
+    "label": "volkswagen golf mk5",
+    "ms": 1963
+   }
+  ],
+  "neg": [
+   {
+    "a": "Toyota Corolla",
+    "found": false,
+    "label": "toyota corolla",
+    "ms": 402
+   },
+   {
+    "a": "Honda Civic",
+    "found": false,
+    "label": "honda civic",
+    "ms": 1965
+   },
+   {
+    "a": "Ford Focus",
+    "found": false,
+    "label": "ford focus",
+    "ms": 369
+   },
+   {
+    "a": "BMW 3 Series",
+    "found": false,
+    "label": "bmw 3 series",
+    "ms": 385
+   },
+   {
+    "a": "Ferrari F40",
+    "found": false,
+    "label": "ferrari f40",
+    "ms": 601
+   },
+   {
+    "a": "Tesla Model S",
+    "found": false,
+    "label": "tesla model s",
+    "ms": 316
+   }
+  ]
+ },
+ "Name a type of fuel": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1071,
+  "pos": [
+   {
+    "a": "gasoline",
+    "found": true,
+    "label": "gasoline",
+    "ms": 1550
+   },
+   {
+    "a": "diesel fuel",
+    "found": true,
+    "label": "diesel fuel",
+    "ms": 7318
+   },
+   {
+    "a": "hydrogen",
+    "found": true,
+    "label": "hydrogen",
+    "ms": 712
+   },
+   {
+    "a": "ethanol",
+    "found": false,
+    "ms": 3089
+   },
+   {
+    "a": "kerosene",
+    "found": true,
+    "label": "kerosene",
+    "ms": 709
+   },
+   {
+    "a": "biodiesel",
+    "found": true,
+    "label": "biodiesel",
+    "ms": 1071
+   },
+   {
+    "a": "liquefied petroleum gas",
+    "found": true,
+    "label": "liquified petroleum gas",
+    "ms": 837
+   }
+  ],
+  "neg": [
+   {
+    "a": "water",
+    "found": false,
+    "ms": 1227
+   },
+   {
+    "a": "oxygen",
+    "found": false,
+    "ms": 921
+   },
+   {
+    "a": "engine oil",
+    "found": false,
+    "ms": 565
+   },
+   {
+    "a": "brake fluid",
+    "found": false,
+    "ms": 1311
+   },
+   {
+    "a": "sand",
+    "found": false,
+    "ms": 950
+   },
+   {
+    "a": "milk",
+    "found": false,
+    "ms": 2661
+   }
+  ]
+ },
+ "Name a part of an engine": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1602,
+  "pos": [
+   {
+    "a": "piston",
+    "found": true,
+    "label": "piston",
+    "ms": 1602
+   },
+   {
+    "a": "spark plug",
+    "found": true,
+    "label": "spark plug",
+    "ms": 3916
+   },
+   {
+    "a": "crankshaft",
+    "found": true,
+    "label": "crankshaft",
+    "ms": 2890
+   },
+   {
+    "a": "camshaft",
+    "found": true,
+    "label": "camshaft",
+    "ms": 527
+   },
+   {
+    "a": "cylinder head",
+    "found": true,
+    "label": "cylinder head",
+    "ms": 358
+   },
+   {
+    "a": "connecting rod",
+    "found": true,
+    "label": "connecting rod",
+    "ms": 2055
+   },
+   {
+    "a": "timing belt",
+    "found": false,
+    "ms": 327
+   }
+  ],
+  "neg": [
+   {
+    "a": "steering wheel",
+    "found": false,
+    "ms": 1091
+   },
+   {
+    "a": "windshield",
+    "found": false,
+    "ms": 441
+   },
+   {
+    "a": "tire",
+    "found": false,
+    "ms": 6749
+   },
+   {
+    "a": "seat belt",
+    "found": false,
+    "ms": 485
+   },
+   {
+    "a": "bumper",
+    "found": false,
+    "ms": 1845
+   },
+   {
+    "a": "headlamp",
+    "found": false,
+    "ms": 14808
+   }
+  ]
+ },
+ "Name a Christmas carol": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1819,
+  "pos": [
+   {
+    "a": "Silent Night",
+    "found": false,
+    "ms": 2162
+   },
+   {
+    "a": "Deck the Halls",
+    "found": true,
+    "label": "deck the halls",
+    "ms": 3474
+   },
+   {
+    "a": "Joy to the World",
+    "found": true,
+    "label": "joy to the world",
+    "ms": 575
+   },
+   {
+    "a": "O Holy Night",
+    "found": true,
+    "label": "minuit, chrétiens",
+    "ms": 608
+   },
+   {
+    "a": "Hark! The Herald Angels Sing",
+    "found": true,
+    "label": "hark! the herald angels sing",
+    "ms": 858
+   },
+   {
+    "a": "O Come, All Ye Faithful",
+    "found": true,
+    "label": "o come, all ye faithful",
+    "ms": 2626
+   },
+   {
+    "a": "Away in a Manger",
+    "found": true,
+    "label": "away in a manger",
+    "ms": 1347
+   }
+  ],
+  "neg": [
+   {
+    "a": "Bohemian Rhapsody",
+    "found": false,
+    "ms": 1107
+   },
+   {
+    "a": "Thriller",
+    "found": false,
+    "ms": 1108
+   },
+   {
+    "a": "Hey Jude",
+    "found": false,
+    "ms": 2706
+   },
+   {
+    "a": "Imagine",
+    "found": false,
+    "ms": 1819
+   },
+   {
+    "a": "Yesterday",
+    "found": false,
+    "ms": 1852
+   },
+   {
+    "a": "Let It Go",
+    "found": false,
+    "ms": 2889
+   }
+  ]
+ },
+ "Name a song about Santa": {
+  "pass": false,
+  "posOk": 4,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1028,
+  "pos": [
+   {
+    "a": "Santa Claus Is Comin' to Town",
+    "found": true,
+    "label": "santa claus is coming to town",
+    "ms": 2797
+   },
+   {
+    "a": "Here Comes Santa Claus",
+    "found": true,
+    "label": "here comes santa claus",
+    "ms": 720
+   },
+   {
+    "a": "Santa Baby",
+    "found": true,
+    "label": "santa baby",
+    "ms": 1028
+   },
+   {
+    "a": "I Saw Mommy Kissing Santa Claus",
+    "found": true,
+    "label": "i saw mommy kissing santa claus",
+    "ms": 2115
+   },
+   {
+    "a": "Santa Tell Me",
+    "found": false,
+    "ms": 250
+   },
+   {
+    "a": "Up on the Housetop",
+    "found": false,
+    "label": "up on the housetop",
+    "ms": 1045
+   },
+   {
+    "a": "Rudolph the Red-Nosed Reindeer",
+    "found": false,
+    "label": "rudolph the red-nosed reindeer",
+    "ms": 718
+   }
+  ],
+  "neg": [
+   {
+    "a": "Silent Night",
+    "found": false,
+    "label": "silent night",
+    "ms": 4408
+   },
+   {
+    "a": "Jingle Bell Rock",
+    "found": false,
+    "label": "jingle bell rock",
+    "ms": 725
+   },
+   {
+    "a": "Bohemian Rhapsody",
+    "found": false,
+    "label": "bohemian rhapsody",
+    "ms": 4292
+   },
+   {
+    "a": "Let It Snow",
+    "found": false,
+    "label": "let it snow! let it snow! let it snow!",
+    "ms": 2029
+   },
+   {
+    "a": "Thriller",
+    "found": false,
+    "ms": 813
+   },
+   {
+    "a": "Imagine",
+    "found": false,
+    "label": "imagine",
+    "ms": 490
+   }
+  ]
+ },
+ "Name a Christmas movie from the '80s or '90s": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 721,
+  "pos": [
+   {
+    "a": "Home Alone",
+    "found": true,
+    "label": "home alone",
+    "ms": 873
+   },
+   {
+    "a": "Home Alone 2: Lost in New York",
+    "found": true,
+    "label": "home alone 2: lost in new york",
+    "ms": 1327
+   },
+   {
+    "a": "National Lampoon's Christmas Vacation",
+    "found": true,
+    "label": "national lampoon's christmas vacation",
+    "ms": 721
+   },
+   {
+    "a": "A Christmas Story",
+    "found": true,
+    "label": "a christmas story",
+    "ms": 672
+   },
+   {
+    "a": "Scrooged",
+    "found": true,
+    "label": "scrooged",
+    "ms": 461
+   },
+   {
+    "a": "Jingle All the Way",
+    "found": true,
+    "label": "jingle all the way",
+    "ms": 855
+   },
+   {
+    "a": "The Santa Clause",
+    "found": true,
+    "label": "the santa clause",
+    "ms": 9096
+   }
+  ],
+  "neg": [
+   {
+    "a": "Elf",
+    "found": false,
+    "ms": 300
+   },
+   {
+    "a": "The Polar Express",
+    "found": false,
+    "ms": 432
+   },
+   {
+    "a": "Love Actually",
+    "found": false,
+    "ms": 3414
+   },
+   {
+    "a": "It's a Wonderful Life",
+    "found": false,
+    "ms": 790
+   },
+   {
+    "a": "Holiday Inn",
+    "found": false,
+    "ms": 557
+   },
+   {
+    "a": "Titanic",
+    "found": false,
+    "ms": 317
+   }
+  ]
+ },
+ "Name a character in A Christmas Carol": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 954,
+  "pos": [
+   {
+    "a": "Ebenezer Scrooge",
+    "found": true,
+    "label": "ebenezer scrooge",
+    "ms": 987
+   },
+   {
+    "a": "Tiny Tim",
+    "found": true,
+    "label": "tiny tim",
+    "ms": 1029
+   },
+   {
+    "a": "Bob Cratchit",
+    "found": true,
+    "label": "bob cratchit",
+    "ms": 873
+   },
+   {
+    "a": "Jacob Marley",
+    "found": true,
+    "label": "jacob marley",
+    "ms": 1054
+   },
+   {
+    "a": "Ghost of Christmas Past",
+    "found": true,
+    "label": "ghost of christmas past",
+    "ms": 954
+   },
+   {
+    "a": "Ghost of Christmas Present",
+    "found": true,
+    "label": "ghost of christmas present",
+    "ms": 6315
+   },
+   {
+    "a": "Fezziwig",
+    "found": false,
+    "ms": 371
+   }
+  ],
+  "neg": [
+   {
+    "a": "Oliver Twist",
+    "found": false,
+    "ms": 4368
+   },
+   {
+    "a": "the Grinch",
+    "found": false,
+    "ms": 327
+   },
+   {
+    "a": "Santa Claus",
+    "found": false,
+    "ms": 321
+   },
+   {
+    "a": "Kevin McCallister",
+    "found": false,
+    "ms": 249
+   },
+   {
+    "a": "Sherlock Holmes",
+    "found": false,
+    "ms": 2381
+   },
+   {
+    "a": "Harry Potter",
+    "found": false,
+    "ms": 337
+   }
+  ]
+ },
+ "Name a Christmas movie from 2000 or later": {
+  "pass": true,
+  "posOk": 5,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 657,
+  "pos": [
+   {
+    "a": "Elf",
+    "found": false,
+    "ms": 488
+   },
+   {
+    "a": "The Polar Express",
+    "found": true,
+    "label": "the polar express",
+    "ms": 1171
+   },
+   {
+    "a": "Love Actually",
+    "found": true,
+    "label": "love actually",
+    "ms": 5624
+   },
+   {
+    "a": "Klaus",
+    "found": false,
+    "ms": 306
+   },
+   {
+    "a": "Arthur Christmas",
+    "found": true,
+    "label": "arthur christmas",
+    "ms": 548
+   },
+   {
+    "a": "The Holiday",
+    "found": true,
+    "label": "the holiday",
+    "ms": 657
+   },
+   {
+    "a": "Bad Santa",
+    "found": true,
+    "label": "bad santa",
+    "ms": 3385
+   }
+  ],
+  "neg": [
+   {
+    "a": "Home Alone",
+    "found": false,
+    "ms": 328
+   },
+   {
+    "a": "A Christmas Story",
+    "found": false,
+    "ms": 8105
+   },
+   {
+    "a": "It's a Wonderful Life",
+    "found": false,
+    "ms": 3424
+   },
+   {
+    "a": "Scrooged",
+    "found": false,
+    "ms": 334
+   },
+   {
+    "a": "Titanic",
+    "found": false,
+    "ms": 314
+   },
+   {
+    "a": "Avatar",
+    "found": false,
+    "ms": 5402
+   }
+  ]
+ },
+ "Name a Christmas pop song": {
+  "pass": true,
+  "posOk": 5,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 570,
+  "pos": [
+   {
+    "a": "All I Want for Christmas Is You",
+    "found": true,
+    "label": "all i want for christmas is you",
+    "ms": 602
+   },
+   {
+    "a": "Last Christmas",
+    "found": false,
+    "ms": 818
+   },
+   {
+    "a": "Santa Tell Me",
+    "found": true,
+    "label": "santa tell me",
+    "ms": 387
+   },
+   {
+    "a": "Mistletoe",
+    "found": false,
+    "ms": 797
+   },
+   {
+    "a": "Underneath the Tree",
+    "found": true,
+    "label": "underneath the tree",
+    "ms": 719
+   },
+   {
+    "a": "Do They Know It's Christmas?",
+    "found": true,
+    "label": "do they know it's christmas?",
+    "ms": 460
+   },
+   {
+    "a": "Wonderful Christmastime",
+    "found": true,
+    "label": "wonderful christmastime / rudolph the red-nosed reggae",
+    "ms": 5393
+   }
+  ],
+  "neg": [
+   {
+    "a": "Bohemian Rhapsody",
+    "found": false,
+    "ms": 442
+   },
+   {
+    "a": "Thriller",
+    "found": false,
+    "ms": 570
+   },
+   {
+    "a": "Shape of You",
+    "found": false,
+    "ms": 546
+   },
+   {
+    "a": "Hey Jude",
+    "found": false,
+    "ms": 482
+   },
+   {
+    "a": "Imagine",
+    "found": false,
+    "ms": 482
+   },
+   {
+    "a": "Let It Go",
+    "found": false,
+    "ms": 3219
+   }
+  ]
+ },
+ "Name a Christmas cartoon or TV special": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1025,
+  "pos": [
+   {
+    "a": "A Charlie Brown Christmas",
+    "found": true,
+    "label": "a charlie brown christmas",
+    "ms": 413
+   },
+   {
+    "a": "How the Grinch Stole Christmas!",
+    "found": true,
+    "label": "dr. seuss' how the grinch stole christmas!",
+    "ms": 4362
+   },
+   {
+    "a": "Rudolph the Red-Nosed Reindeer",
+    "found": true,
+    "label": "rudolph the red-nosed reindeer",
+    "ms": 1025
+   },
+   {
+    "a": "Frosty the Snowman",
+    "found": true,
+    "label": "frosty the snowman",
+    "ms": 3946
+   },
+   {
+    "a": "The Snowman",
+    "found": true,
+    "label": "the snowman",
+    "ms": 5217
+   },
+   {
+    "a": "Santa Claus Is Comin' to Town",
+    "found": false,
+    "ms": 510
+   },
+   {
+    "a": "Mickey's Christmas Carol",
+    "found": true,
+    "label": "mickey's christmas carol",
+    "ms": 5035
+   }
+  ],
+  "neg": [
+   {
+    "a": "Home Alone",
+    "found": false,
+    "ms": 1617
+   },
+   {
+    "a": "Elf",
+    "found": false,
+    "ms": 6560
+   },
+   {
+    "a": "The Simpsons",
+    "found": false,
+    "ms": 990
+   },
+   {
+    "a": "Frozen",
+    "found": false,
+    "ms": 614
+   },
+   {
+    "a": "Toy Story",
+    "found": false,
+    "ms": 422
+   },
+   {
+    "a": "SpongeBob SquarePants",
+    "found": false,
+    "ms": 340
+   }
+  ]
+ },
+ "Name a Christmas tradition": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 8,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 1436,
+  "pos": [
+   {
+    "a": "Christmas tree",
+    "found": true,
+    "label": "christmas tree",
+    "ms": 491
+   },
+   {
+    "a": "Advent calendar",
+    "found": true,
+    "label": "24-day christmas calendar",
+    "ms": 590
+   },
+   {
+    "a": "Christmas stocking",
+    "found": true,
+    "label": "christmas stocking",
+    "ms": 2379
+   },
+   {
+    "a": "Christmas card",
+    "found": true,
+    "label": "christmas card",
+    "ms": 437
+   },
+   {
+    "a": "Advent wreath",
+    "found": true,
+    "label": "advent wreath",
+    "ms": 828
+   },
+   {
+    "a": "Yule log",
+    "found": false,
+    "ms": 3532
+   },
+   {
+    "a": "Christmas market",
+    "found": true,
+    "label": "christmas market",
+    "ms": 7700
+   },
+   {
+    "a": "wassailing",
+    "found": true,
+    "label": "wassailing",
+    "ms": 1504
+   }
+  ],
+  "neg": [
+   {
+    "a": "Halloween",
+    "found": false,
+    "ms": 2026
+   },
+   {
+    "a": "Easter egg",
+    "found": false,
+    "ms": 871
+   },
+   {
+    "a": "pizza",
+    "found": false,
+    "ms": 5990
+   },
+   {
+    "a": "football",
+    "found": false,
+    "ms": 1436
+   },
+   {
+    "a": "Thanksgiving",
+    "found": false,
+    "ms": 1351
+   },
+   {
+    "a": "fireworks",
+    "found": false,
+    "ms": 453
+   }
+  ]
+ },
+ "Name a Christmas tradition from another country": {
+  "pass": true,
+  "posOk": 5,
+  "posN": 8,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 947,
+  "pos": [
+   {
+    "a": "Krampusnacht",
+    "found": false,
+    "ms": 13921
+   },
+   {
+    "a": "Sinterklaas",
+    "found": true,
+    "label": "sinterklaas",
+    "ms": 722
+   },
+   {
+    "a": "La Befana",
+    "found": true,
+    "label": "befana",
+    "ms": 709
+   },
+   {
+    "a": "Yule Goat",
+    "found": true,
+    "label": "yule goat",
+    "ms": 525
+   },
+   {
+    "a": "Las Posadas",
+    "found": false,
+    "ms": 342
+   },
+   {
+    "a": "Saint Lucy's Day",
+    "found": false,
+    "ms": 709
+   },
+   {
+    "a": "Christmas market",
+    "found": true,
+    "label": "christmas market",
+    "ms": 595
+   },
+   {
+    "a": "Julbord",
+    "found": true,
+    "label": "julebord",
+    "ms": 1064
+   }
+  ],
+  "neg": [
+   {
+    "a": "Halloween",
+    "found": false,
+    "ms": 7194
+   },
+   {
+    "a": "Thanksgiving",
+    "found": false,
+    "ms": 1334
+   },
+   {
+    "a": "Diwali",
+    "found": false,
+    "ms": 1087
+   },
+   {
+    "a": "Ramadan",
+    "found": false,
+    "ms": 1094
+   },
+   {
+    "a": "pizza",
+    "found": false,
+    "ms": 504
+   },
+   {
+    "a": "Oktoberfest",
+    "found": false,
+    "ms": 947
+   }
+  ]
+ },
+ "Name a singer with a famous Christmas album": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 822,
+  "pos": [
+   {
+    "a": "Mariah Carey",
+    "found": true,
+    "label": "mariah carey",
+    "ms": 4680
+   },
+   {
+    "a": "Michael Bublé",
+    "found": true,
+    "label": "michael bublé",
+    "ms": 439
+   },
+   {
+    "a": "Bing Crosby",
+    "found": true,
+    "label": "bing crosby",
+    "ms": 1345
+   },
+   {
+    "a": "Nat King Cole",
+    "found": true,
+    "label": "nat king cole",
+    "ms": 360
+   },
+   {
+    "a": "Elvis Presley",
+    "found": true,
+    "label": "elvis presley",
+    "ms": 4140
+   },
+   {
+    "a": "Pentatonix",
+    "found": true,
+    "label": "pentatonix",
+    "ms": 418
+   },
+   {
+    "a": "Kelly Clarkson",
+    "found": true,
+    "label": "kelly clarkson",
+    "ms": 2411
+   }
+  ],
+  "neg": [
+   {
+    "a": "Eminem",
+    "found": false,
+    "ms": 4949
+   },
+   {
+    "a": "Kurt Cobain",
+    "found": false,
+    "ms": 822
+   },
+   {
+    "a": "Ozzy Osbourne",
+    "found": false,
+    "ms": 500
+   },
+   {
+    "a": "Jimi Hendrix",
+    "found": false,
+    "ms": 366
+   },
+   {
+    "a": "Albert Einstein",
+    "found": false,
+    "ms": 779
+   },
+   {
+    "a": "Tupac Shakur",
+    "found": false,
+    "ms": 2381
+   }
+  ]
+ },
+ "Name a country where Christmas is in summer": {
+  "pass": true,
+  "posOk": 7,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 321,
+  "pos": [
+   {
+    "a": "Australia",
+    "found": true,
+    "label": "australia",
+    "ms": 469
+   },
+   {
+    "a": "New Zealand",
+    "found": true,
+    "label": "new zealand",
+    "ms": 4535
+   },
+   {
+    "a": "South Africa",
+    "found": true,
+    "label": "south africa",
+    "ms": 214
+   },
+   {
+    "a": "Argentina",
+    "found": true,
+    "label": "argentina",
+    "ms": 237
+   },
+   {
+    "a": "Chile",
+    "found": true,
+    "label": "chile",
+    "ms": 344
+   },
+   {
+    "a": "Brazil",
+    "found": true,
+    "label": "brazil",
+    "ms": 314
+   },
+   {
+    "a": "Peru",
+    "found": true,
+    "label": "peru",
+    "ms": 321
+   }
+  ],
+  "neg": [
+   {
+    "a": "Canada",
+    "found": false,
+    "ms": 480
+   },
+   {
+    "a": "Russia",
+    "found": false,
+    "ms": 282
+   },
+   {
+    "a": "Norway",
+    "found": false,
+    "ms": 268
+   },
+   {
+    "a": "Germany",
+    "found": false,
+    "ms": 5501
+   },
+   {
+    "a": "United States",
+    "found": false,
+    "ms": 386
+   },
+   {
+    "a": "Japan",
+    "found": false,
+    "ms": 310
+   }
+  ]
+ },
+ "Name a kind of Christmas tree": {
+  "pass": true,
+  "posOk": 6,
+  "posN": 7,
+  "negBad": 0,
+  "negN": 6,
+  "medianMs": 864,
+  "pos": [
+   {
+    "a": "Fraser fir",
+    "found": true,
+    "label": "abies fraseri",
+    "ms": 770
+   },
+   {
+    "a": "Douglas fir",
+    "found": true,
+    "label": "pseudotsuga menziesii",
+    "ms": 595
+   },
+   {
+    "a": "balsam fir",
+    "found": true,
+    "label": "abies balsamea",
+    "ms": 459
+   },
+   {
+    "a": "noble fir",
+    "error": "000",
+    "ms": 15000
+   },
+   {
+    "a": "Norway spruce",
+    "found": true,
+    "label": "picea abies",
+    "ms": 1428
+   },
+   {
+    "a": "Nordmann fir",
+    "found": true,
+    "label": "abies nordmanniana",
+    "ms": 4417
+   },
+   {
+    "a": "blue spruce",
+    "found": true,
+    "label": "picea pungens",
+    "ms": 13639
+   }
+  ],
+  "neg": [
+   {
+    "a": "oak",
+    "found": false,
+    "ms": 2279
+   },
+   {
+    "a": "maple",
+    "found": false,
+    "ms": 578
+   },
+   {
+    "a": "palm",
+    "found": false,
+    "ms": 739
+   },
+   {
+    "a": "birch",
+    "found": false,
+    "ms": 405
+   },
+   {
+    "a": "willow",
+    "found": false,
+    "ms": 4324
+   },
+   {
+    "a": "apple tree",
+    "found": false,
+    "ms": 864
+   }
+  ]
+ }
+}
