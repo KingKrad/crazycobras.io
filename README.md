@@ -10,7 +10,7 @@ The game lives in `public/vroomillion/`; the site's home page (`/`) redirects th
 - **Settings:** the Worker's plain variables are in `wrangler.jsonc` (`TURNSTILE_SITE_KEY`, `ALLOWED_ORIGINS`). Secrets live in the Cloudflare dashboard: `STRIPE_SECRET_KEY`, `TURNSTILE_SECRET`, `ADMIN_EMAILS` and the sign-in secrets below.
 - **Turnstile:** the widget (Cloudflare dashboard → Turnstile) must list every address the game runs on.
 - Runs on Cloudflare's free plan.
-- The site used to be served by Vercel; `vercel.json` and `api/proxy.js` are left over from that and aren't used.
+- The site used to be served by Vercel. The Worker still trusts a forwarded player IP (`x-client-ip`) only when it comes with `PROXY_SECRET`; with that secret unset, it never does.
 
 ## How it works
 - **Modes:** 1P (solo; your distance is your score), 2P on one screen (answers hidden while typing), and ONLINE 1V1 (each on their own device; an Unlimited host makes a room, the friend joins free). Question modes: CLASSIC, GEARHEAD (cars) and HARD MODE (niche), plus WORD PLAY (rhymes and letters, with its own tile scene). GEARHEAD and HARD MODE are Unlimited-only with no free race (`LOCKED_DECKS` in `logic.js`); a free account gets exactly one WORD PLAY race, claimed server-side in `users.trials` (`src/trial.js`).
