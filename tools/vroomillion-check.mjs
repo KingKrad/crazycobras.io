@@ -62,7 +62,13 @@ async function lookup(rule, entry) {
   return { found: false };
 }
 // a real, obscure item of the rule's that isn't on the list yet: in 3-8 Wikipedias, a plain English name
+// (in 3-8 Wikipedias; failing that, up to 20 but always under the rule's FAST LANE line: "a famous person
+// named Paul" only accepts people in 8 or more, so a rare one there can have a few more)
 async function candidate(rule, lists) {
+  return (await candidateIn(rule, lists, 3, 8)) || (await candidateIn(rule, lists, 9, Math.min(20, (rule.tiers?.[1] ?? 25) - 1)));
+}
+async function candidateIn(rule, lists, lo, hi) {
+  if (hi < lo) return null;
   const have = new Set(lists.flat().flatMap((e) => e.split("|").map(normalize)));
   // (a rule over names, "a famous person named Paul", can't be scanned in time: Wikidata's search gives the
   // items with the name first, as for the counts in tools/audit-prompts.mjs)
@@ -76,7 +82,7 @@ async function candidate(rule, lists) {
     if (!ids.size) return null;
     only = `VALUES ?i { ${[...ids].map((x) => "wd:" + x).join(" ")} } `;
   }
-  const q = `SELECT ?i ?l ?n WHERE { ${only}${rule.where} ?i wikibase:sitelinks ?n. FILTER(?n >= 3 && ?n <= 8) ?i rdfs:label ?l. FILTER(lang(?l) = "en") } LIMIT 3000`;
+  const q = `SELECT ?i ?l ?n WHERE { ${only}${rule.where} ?i wikibase:sitelinks ?n. FILTER(?n >= ${lo} && ?n <= ${hi}) ?i rdfs:label ?l. FILTER(lang(?l) = "en") } LIMIT 3000`;
   const r = await ask(q, 65);
   if (r.error || !r.length) return null;
   const ok = r.map((x) => ({ l: x.l.value, n: Number(x.n.value) }))
@@ -86,7 +92,7 @@ async function candidate(rule, lists) {
   // the least covered of the plain names, checked again the way a player's answer would be (search ranking)
   for (const x of ok.slice(0, 6)) {
     const hit = await lookup(rule, x.l);
-    if (hit.found && hit.n <= 8) return { answer: x.l.toLowerCase(), n: hit.n };
+    if (hit.found && hit.n <= hi) return { answer: x.l.toLowerCase(), n: hit.n };
   }
   return null;
 }
