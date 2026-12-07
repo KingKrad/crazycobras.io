@@ -410,7 +410,7 @@ function fitScene() {
     // the title screen keeps the sky clear behind the neon sign and tagline
     chaseScene.clearTop = 0;
     if (current === "title") requestAnimationFrame(() => {
-      const tag = document.querySelector("#title-art .tagline");
+      const tag = document.querySelector("#title-art .title-info:not(:empty)") || document.querySelector("#title-art .tagline");
       if (current === "title" && tag) chaseScene.clearTop = Math.round((tag.getBoundingClientRect().bottom + 22) / css);
       // your car parks just above the buttons, wherever they end up on this screen
       const stack = document.querySelector("#s-title .title-bottom");
@@ -633,16 +633,17 @@ function drawDailyHero(today) {
   const done = dailyDone(save, today);
   const st = streakNow();
   const free = unlimitedNow() || FREE_PLAY;
-  // the streak, always shown under the big button (STREAK 0 is a start)
-  $("daily-meta").textContent = n ? (st ? `STREAK ${st} · DON'T BREAK IT` : "STREAK 0 · START ONE TODAY") : `STREAK ${st}`;
+  // today's race and the streak, bottom left under the big button (STREAK 0 is a start)
+  const dayLabel = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase();
+  $("daily-meta").textContent = `DAILY · ${dayLabel} · STREAK ${st}`;
+  // the info line under the sign: the whole game in one line
+  $("daily-status").textContent = `${(DAILY_LENGTH / 1000).toFixed(1)} km · 3:00 clock · rarer answers go further`;
   btn.classList.toggle("done", !n && free);
   const result = $("daily-result");
   result.textContent = "";
   result.classList.toggle("hidden", !!n);
   if (n) {
-    btn.textContent = "▶ HIT THE GAS";
-    // (the 3:00 clock is in the hook strip beside the button)
-    $("daily-status").textContent = save.races ? `${(DAILY_LENGTH / 1000).toFixed(1)} KM · FEWEST PROMPTS WINS` : `FREE · NO ACCOUNT NEEDED · ${(DAILY_LENGTH / 1000).toFixed(1)} KM`;
+    btn.textContent = "▶ HIT THE GAS ◀";
     btn.onclick = () => launchFromLine({ mode: "solo", daily: n });
   } else {
     // done: today's result takes the big spot, and racing on is the smaller button below it
@@ -654,7 +655,6 @@ function drawDailyHero(today) {
       h("span", { class: "dr-next", text: `BACK ON THE ROAD IN ${timeLeft()}` }),
       h("span", { class: "dr-link", text: "SEE TODAY'S LEADERBOARD ›" }));
     result.onclick = () => { audio.sfx.click(); show("board"); };
-    $("daily-status").textContent = "";
     // Unlimited players race again from here; everyone else can keep racing with Unlimited (the
     // leaderboard is a link just below)
     btn.textContent = free ? "▶ RACE AGAIN" : "▶ KEEP RACING — $5";
@@ -663,8 +663,10 @@ function drawDailyHero(today) {
   }
   // the teaser link is for new drivers; anyone can still watch it from HOW TO PLAY
   $("btn-teaser").classList.toggle("hidden", save.races > 0);
+  $("btn-how").classList.toggle("hidden", !(save.races > 0));
   // QUICK RACE (the mode and rules last used) is for Unlimited players; for everyone else it would only repeat the big button
   $("btn-1p").classList.toggle("hidden", !free);
+  $("btn-unl").classList.toggle("hidden", free);
 }
 
 // The start button: the menu fades away, the car revs and pulls off the line, and the race begins on
@@ -1943,6 +1945,12 @@ async function buyUnlimited() {
 const LOG_SEEN_KEY = "vroomillion.log-seen";
 const ME_SEEN_KEY = "vroomillion.me-seen";
 const newsKey = () => (CHANGELOG[0]?.id || "") + "|" + (announcementText || "");
+// the home menu button gets a dot when anything behind it does
+function menuDot() {
+  const any = !!document.querySelector("#tabbar .tab.dot, #tabbar .tab.has-dot");
+  $("btn-menu")?.classList.toggle("has-dot", any);
+  document.querySelector('#home-menu [data-go="board"]')?.classList.toggle("has-dot", !!document.querySelector('#tabbar .tab[data-tab="board"].dot'));
+}
 function renderMeNews(opened = false) {
   const box = $("me-news");
   box.textContent = "";
@@ -1952,6 +1960,8 @@ function renderMeNews(opened = false) {
   let seen = null;
   try { seen = localStorage.getItem(ME_SEEN_KEY); } catch {}
   document.querySelector('.tab[data-tab="account"]')?.classList.toggle("has-dot", seen !== newsKey());
+  $("menu-me")?.classList.toggle("has-dot", seen !== newsKey());
+  menuDot();
 }
 function logItems(entry) { return h("ul", { class: "log-items" }, ...entry.items.map((t) => h("li", { text: t }))); }
 function renderWhatsNew() {
@@ -2482,7 +2492,7 @@ async function joinFriendRace(inv) {
 let friendCounts = { requests: 0, invites: 0 };
 let friendsWaiting = false, questsWaiting = false;
 // QUESTS and FRIENDS both live under the PROGRESS tab: a quest to claim or a friend waiting puts the dot on it
-const progressDot = () => document.querySelector('#tabbar .tab[data-tab="board"]')?.classList.toggle("dot", friendsWaiting || questsWaiting);
+const progressDot = () => { document.querySelector('#tabbar .tab[data-tab="board"]')?.classList.toggle("dot", friendsWaiting || questsWaiting); menuDot(); };
 function showFriendDot() {
   const n = friendCounts.requests + friendCounts.invites;
   friendsWaiting = n > 0;
@@ -4827,6 +4837,16 @@ document.addEventListener("click", (e) => {
 });
 $("btn-home").addEventListener("click", () => { overlay(""); show("title"); });
 $("ico-sound").addEventListener("click", () => $("btn-sound").click());
+// UNLIMITED on the home screen (for players without it): the Free vs Unlimited page
+$("btn-unl").addEventListener("click", () => { audio.sfx.click(); openPaywall("home"); });
+// the menu, top left on the home screen
+{
+  const btn = $("btn-menu"), menu = $("home-menu");
+  const setMenu = (open) => { menu.classList.toggle("hidden", !open); btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); audio.sfx.click(); setMenu(menu.classList.contains("hidden")); });
+  document.addEventListener("click", (e) => { if (!menu.classList.contains("hidden") && (!menu.contains(e.target) || e.target.closest("button"))) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.classList.contains("hidden")) { setMenu(false); btn.focus(); } });
+}
 // QUICK RACE: straight into the next race, in the mode and rules last used (settings are one link away)
 $("btn-1p").addEventListener("click", () => {
   // no free race of this kind left, but today's daily race is still waiting: that's the free race, so play it
