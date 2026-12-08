@@ -24,13 +24,22 @@ import { NO_LIVE_RULE } from "./no-live-rule.mjs";
 import { MAX, sleep, sparql, BLOCK, latin, clean, tierFor, rawPage, fetchPages, branches, notKinds, fetchPrompt } from "./wd-lib.mjs";
 // The live answer check (src/check.js) uses the same rules: for each prompt, the SPARQL pattern an
 // item must match, its rarity thresholds and exclusions. Written to src/answer-classes.js.
+export const GENERIC_KINDS = new Set(["Q5", "Q95074", "Q215627", "Q729"]); // human, character, person, animal
 async function classesFile() {
   const out = {};
   const addRule = (prompt, src) => {
     if (!src || NO_LIVE_RULE[prompt]) return; // (a rule Wikidata can't back: tools/no-live-rule.mjs)
     const parts = [];
     if (src.where) parts.push(...branches(src.where).map((b) => `{ ${b} }`));
-    if (src.require) parts.push(`{ ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { ${src.require.map((q) => "wd:" + q).join(" ")} } }`);
+    // A generic kind ("a human", "a fictional character") listed in `require` is what the page lists were filtered by.
+    // Unioned into the live rule as it stood, it let ANY REAL PERSON pass as a "Simpsons character" or a "racing driver".
+    // Fictional characters are still let through (most are filed as "fictional human" or "television character", which the
+    // show-specific properties miss), but never an item that is itself a human being.
+    // (a prompt with no `where` of its own is defined by its `require`, whatever it names: that is unchanged)
+    const generic = src.where && !src.noGenericLive ? (src.require || []).filter((q) => GENERIC_KINDS.has(q)) : [];
+    const specific = (src.require || []).filter((q) => !(src.where && GENERIC_KINDS.has(q)));
+    if (specific.length) parts.push(`{ ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { ${specific.map((q) => "wd:" + q).join(" ")} } }`);
+    if (generic.length) parts.push(`{ ?i (wdt:P31|wdt:P279)/wdt:P279* ?ok. VALUES ?ok { ${generic.map((q) => "wd:" + q).join(" ")} } FILTER NOT EXISTS { ?i wdt:P31 wd:Q5 } }`);
     if (!parts.length) return;
     out[prompt] = { where: parts.join(" UNION "), tiers: src.tiers || [70, 25], exclude: src.exclude || null, taxa: !!src.taxa, ...(src.exact ? { exact: true } : {}), ...(src.titleRx ? { titleRx: src.titleRx } : {}) };
   };

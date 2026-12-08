@@ -15,8 +15,8 @@ import { drawVoxel } from "./voxel.js";
 //              at the pit stop and on the starting grid), or shrinks into a mode's own vehicle and dissolves
 //              into it, so the place's own car takes over without a jump. A trip FROM such a place starts
 //              with the same turn played backwards.
-//   6 UI       title, then panels, then buttons arrive (eased, faded, with a little overshoot), from the
-//              moment the car is nearly stopped.
+//   6 UI       title, then panels, then buttons arrive (ease-out fade and a 10px rise, no overshoot), starting
+//              at TIMING.uiAt: while the car is still driving, not after it stops.
 //
 // Cheap on purpose: the car, speed lines, smoke, glow and the camera pan are DOM elements moved only with
 // transform and opacity (no layout, no filters, no blur); the particle pools and the ghost canvases are
@@ -38,8 +38,11 @@ const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 // unturn: the turn out of the old place's pose (only where it isn't already a side view); turn: into the new one's.
 // The pan counts from the end of the unturn.
 export const TIMING = {
-  fresh:    { unturn: 0.26, leave: 0.40, gap: 0.28, brake: 0.62, settle: 0.30, turn: 0.44, hold: 0.07, panStart: 0.06, panEnd: 1.14 },
-  redirect: { unturn: 0.22, leave: 0.32, gap: 0.16, brake: 0.54, settle: 0.28, turn: 0.38, hold: 0.07, panStart: 0.00, panEnd: 0.86 },
+  // uiAt: seconds into the plan (counted after any unturn) when the interface starts to arrive. It does not wait for the car to stop:
+  // the panels fade in over the world while it slides past, so a tab tap shows something in about 100-220 ms and the whole
+  // trip is over in about 0.6 s (it was about 2.2 s, and the interface only appeared at the very end).
+  fresh:    { unturn: 0.12, leave: 0.14, gap: 0.05, brake: 0.26, settle: 0.16, turn: 0.22, hold: 0.0, panStart: 0.0, panEnd: 0.36, uiAt: 0.10 },
+  redirect: { unturn: 0.10, leave: 0.12, gap: 0.03, brake: 0.22, settle: 0.14, turn: 0.20, hold: 0.0, panStart: 0.0, panEnd: 0.30, uiAt: 0.06 },
 };
 export const CAR = {
   leavePower: 2.6,      // how hard the car pulls out: x = start + (way out) * (t/leave)^power (bigger = later, sharper kick)
@@ -53,15 +56,17 @@ export const CAR = {
   dissolveAt: 0.45,     // shrinking into a mode's own vehicle: that vehicle shows from this far in, and ours fades out
 };
 export const UI = {
-  // the interface, in the order it arrives. delay = seconds after the interface starts; step = extra delay per element
-  title:   { delay: 0.00, step: 0.04, dur: 0.46 },
-  panels:  { delay: 0.07, step: 0.05, dur: 0.48 },
-  buttons: { delay: 0.14, step: 0.045, dur: 0.46 },
-  rise: 22,                                  // px each element starts below its place
-  from: 0.94,                                // ...and the scale it starts at
-  ease: "cubic-bezier(0.18, 1.35, 0.4, 1)",  // y > 1 is the overshoot
-  fastBy: 0.6,                               // moving within the same place (no drive): the same arrival, this much faster
-  atBrake: 0.87,                             // the interface starts arriving this far through the braking
+  // the interface, in the order it arrives. delay = seconds after the interface starts; step = extra delay per element.
+  // Short, ease-out, opacity + transform only, and the stagger is capped (maxDelay) so a long screen never trails behind.
+  title:   { delay: 0.00, step: 0.02, dur: 0.20 },
+  panels:  { delay: 0.02, step: 0.025, dur: 0.20 },
+  buttons: { delay: 0.04, step: 0.02, dur: 0.20 },
+  maxDelay: 0.08,                            // no element waits longer than this to start
+  rise: 10,                                  // px each element starts below its place
+  from: 0.98,                                // ...and the scale it starts at
+  ease: "cubic-bezier(0.2, 0.8, 0.2, 1)",    // ease-out, no overshoot: it settles instead of wobbling
+  fastBy: 0.75,                              // moving within the same place (no drive): the same arrival, this much faster
+  atBrake: 0.87,                             // fallback: the interface starts arriving this far through the braking if uiAt has not
 };
 export const FX = {
   lines: 9, puffs: 10, linesLite: 5, puffsLite: 4, // pool sizes (fewer on a slow phone)
@@ -331,6 +336,7 @@ export function createDrive(host) {
   function groupOf(el) { return el.matches(TITLE_SEL) ? 0 : el.matches(BUTTON_SEL) ? 2 : 1; }
   function startUi(fast, fadeOnly) {
     st.uiOn = true;
+    body.classList.add("tx-ui"); // the screen shows (it was hidden while the car drove) and its own CSS arrival stands down: this one replaces it
     const sc = doc.querySelector(".screen.active");
     if (!sc) return;
     const shown = (e) => !e.matches(SKIP_UI) && (e.offsetParent !== null || getComputedStyle(e).position === "fixed");
@@ -346,7 +352,7 @@ export function createDrive(host) {
       // a panel's own box arrives with the panels; buttons start after the last panel
       const idx = seen[g]++;
       const lag = g === 2 ? UI.buttons.delay + Math.max(0, seen[1] - 1) * UI.panels.step * 0.5 : cfg.delay;
-      const delay = (el === sc ? 0 : lag + idx * cfg.step) * k, dur = cfg.dur * k;
+      const delay = (el === sc ? 0 : Math.min(UI.maxDelay, lag + idx * cfg.step)) * k, dur = cfg.dur * k;
       const keys = fadeOnly
         ? [{ opacity: 0 }, { opacity: 1 }]
         : [{ opacity: 0, transform: `translate3d(0,${UI.rise}px,0) scale(${UI.from})` }, { opacity: 1, transform: "none" }];
@@ -441,8 +447,8 @@ export function createDrive(host) {
     if (st.vis && st.phase !== "settle") { st.frameT += dt; if (st.frameT > 0.09) { st.frameT = 0; drawCar(st.frame ^ 1); } } // the wheels turn
     stepFx(dt, Math.max(speed, clamp(Math.abs(st.panVel) / 1.7, 0, 1) * 0.9), braking);
 
-    // the interface arrives when the car has nearly stopped
-    if (!st.uiOn && st.arrived) startUi(false, false);
+    // the interface arrives early in the trip (TIMING uiAt), over the moving world
+    if (!st.uiOn && (st.arrived || rt >= p.uiAt)) startUi(false, false);
     if (st.phase === "parked" && st.uiOn && st.t >= st.uiEnd + 0.02) finish();
   }
 
@@ -553,7 +559,7 @@ export function createDrive(host) {
     st.on = false; st.reduced = false; st.handed = true;
     cancelUi();
     root.classList.remove("on");
-    body.classList.remove("tx-run", "tx-drive");
+    body.classList.remove("tx-run", "tx-drive", "tx-ui");
     cv.style.transform = ""; if (hi) hi.style.transform = ""; ghost.style.transform = ghostHi.style.transform = "";
     ghost.style.opacity = ghostHi.style.opacity = "";
     showCar(false); flashOff(); showTurn(false); carEl.style.opacity = "1"; st.tgt = null;

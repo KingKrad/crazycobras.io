@@ -49,7 +49,7 @@ people/talkshow | 2 | daily |  | Name a talk show host | min=8 surnames w:?i wdt
 people/civilrights | 2 | daily | | Name a civil rights leader | | martin luther king jr, rosa parks, malcolm x, harriet tubman, frederick douglass, john lewis, nelson mandela, cesar chavez, medgar evers, ruby bridges, sojourner truth, w.e.b. du bois
 people/saint | 3 | hard | | Name a saint | | saint peter, saint paul, saint patrick, saint nicholas, saint francis, saint joan of arc, saint mary, saint john, saint christopher, saint valentine, saint george, saint anthony
 # music
-music/album | 1 | main | | Name a famous album | min=30 w:?i wdt:P31 wd:Q482994; wdt:P166 ?award. | thriller, abbey road, the dark side of the moon, back in black, rumours, nevermind, 1989, 21, purple rain, born in the usa, the wall, sgt. pepper's lonely hearts club band
+music/album | 1 | main | | Name a famous album | min=30 w:?i wdt:P31 wd:Q482994. | thriller, abbey road, the dark side of the moon, back in black, rumours, nevermind, 1989, 21, purple rain, born in the usa, the wall, sgt. pepper's lonely hearts club band
 music/rocksong | 2 | daily | | Name a rock band from the '70s | | led zeppelin, queen, pink floyd, the eagles, aerosmith, kiss, fleetwood mac, the who, black sabbath, ac/dc, lynyrd skynyrd, deep purple
 music/dj | 2 | daily |  | Name a DJ or producer | min=6 surnames w:?i wdt:P31 wd:Q5; wdt:P106 wd:Q130857; wdt:P136/wdt:P279* wd:Q9778. | calvin harris, david guetta, avicii, marshmello, skrillex, tiesto, diplo, deadmau5, zedd, kygo, steve aoki, martin garrix
 music/festival | 2 | daily | | Name a music festival | l:music festival | coachella, lollapalooza, glastonbury, bonnaroo, woodstock, burning man, tomorrowland, rolling loud, ultra, edc, austin city limits, governors ball

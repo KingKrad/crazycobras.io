@@ -1071,8 +1071,8 @@ ol.board li .link { padding: 0 4px; font-size: 7px; }
 .pp-nav { display: flex; align-items: center; gap: 14px; }
 .pp-label { font-size: 8px; color: var(--dim); min-width: 120px; text-align: center; }
 
-.pp-viewer { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5, 3, 15, 0.9); animation: fade-in 0.2s both; }
-.pp-viewer-box { width: min(92vw, 460px); max-height: 100%; overflow: auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: pp-pop 0.35s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.pp-viewer { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5, 3, 15, 0.9); animation: fade-in 0.18s ease-out both; }
+.pp-viewer-box { width: min(92vw, 460px); max-height: 100%; overflow: auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: menu-pop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .pp-shot { width: 100%; min-height: 200px; display: grid; place-items: center; font-size: 9px; color: var(--dim); }
 .pp-card { display: block; width: auto; max-width: 100%; max-height: 66vh; height: auto; box-shadow: 0 0 0 4px #000, 0 0 40px rgba(255, 79, 216, 0.35); }
 .pp-viewer-name { font-size: 11px; color: #fff; }
@@ -1181,7 +1181,7 @@ ol.board li .link { padding: 0 4px; font-size: 7px; }
 .bar.over .bar-fill { animation: rr-shine 0.8s steps(2) infinite; }
 .statline .num.inf { color: #ff4fd8; font-family: var(--font-title); font-size: 1.25em; text-shadow: 0 0 6px #ff4fd8, 0 0 14px #b31fd6; }
 body[data-screen="garage"] .stage { touch-action: pan-y; }
-.gift-pop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(5, 3, 15, 0.88); animation: fade-in 0.2s both; }
+.gift-pop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(5, 3, 15, 0.88); animation: fade-in 0.18s ease-out both; }
 .gift-box { width: min(92vw, 380px); display: grid; justify-items: center; gap: 14px; padding: 22px 16px; text-align: center; background: var(--panel); border: var(--px) solid var(--t5); box-shadow: 0 0 40px rgba(255, 210, 63, 0.45); animation: pp-pop 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
 .gift-kicker { font-size: 9px; color: var(--t5); }
 .gift-name { font-size: clamp(14px, 4.4vw, 20px); color: #fff; text-shadow: 3px 3px 0 #000; }
@@ -1237,7 +1237,7 @@ body[data-screen="garage"] .stage { touch-action: pan-y; }
 .levelup { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 10px; border: var(--px) solid var(--cyan); background: rgba(79, 209, 255, 0.08); margin: 10px 0; animation: pp-pop 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
 .levelup-t { font-size: 9px; color: var(--cyan); margin-bottom: 4px; }
 
-.car-reveal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(5, 3, 15, 0.92); animation: fade-in 0.2s both; --rc: var(--t1); }
+.car-reveal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(5, 3, 15, 0.92); animation: fade-in 0.18s ease-out both; --rc: var(--t1); }
 .car-reveal.r3 { --rc: var(--t3); } .car-reveal.r4 { --rc: var(--t4); } .car-reveal.r5 { --rc: var(--t5); }
 .cr-box { width: min(94vw, 420px); display: grid; justify-items: center; gap: 12px; padding: 20px 14px; background: var(--panel); border: var(--px) solid var(--rc); text-align: center; }
 .car-reveal.open .cr-box { box-shadow: 0 0 50px var(--rc); }
@@ -1345,9 +1345,9 @@ body:not([data-screen="race"]) main, body:not([data-screen="race"]) .topbar, bod
 body:not([data-screen="race"]):not([data-screen="title"]) .stage { filter: brightness(0.42) saturate(0.85); }
 body:not([data-screen="race"]):not([data-screen="title"]) .screen.active {
   background: rgba(13, 7, 32, 0.9); border: 3px solid var(--line); box-shadow: 0 0 0 3px #000, 0 18px 60px rgba(0, 0, 0, 0.6);
-  padding: 14px 14px 18px; margin: 8px auto 16px; max-width: 760px; animation: panel-up 0.28s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  padding: 14px 14px 18px; margin: 8px auto 16px; max-width: 760px; animation: panel-up 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-@keyframes panel-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes panel-up { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
 /* a dark band behind the top bar that runs the full width of the window, not just the page column */
 body:not([data-screen="race"]):not([data-screen="title"]) .topbar { border-image: linear-gradient(rgba(11, 6, 24, 0.72), rgba(11, 6, 24, 0.72)) fill 0 / 0 / 0 100vmax; margin: 0 -12px; padding: 10px 12px; }
 @media (max-width: 520px) {
@@ -1396,7 +1396,7 @@ body[data-screen="title"] .tagline { font-size: clamp(8px, 2.2vw, 13px); color: 
 
 
 /* pulling off the line: the menu fades away and the race takes over the same road */
-body.launching .title-bottom, body.launching .corner-btn, body.launching .title-art { opacity: 0; transform: translateY(24px); transition: opacity 0.45s, transform 0.45s; pointer-events: none; }
+body.launching .title-bottom, body.launching .corner-btn, body.launching .title-art { opacity: 0; transform: translateY(12px); transition: opacity 0.22s ease-out, transform 0.22s ease-out; pointer-events: none; }
 @media (max-width: 600px) {
   .corner-icons { grid-auto-flow: column; }
   body[data-screen="title"] .title-art { padding-top: calc(72px + env(safe-area-inset-top)); }
@@ -1975,11 +1975,11 @@ body.kb .crowd { display: none; }
 .quest-toast { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; z-index: 1100; transform: translateX(-50%);
   width: max-content; max-width: min(92vw, 520px); padding: 10px 16px 9px; text-align: center; pointer-events: none;
   background: #140b2e; border: 3px solid var(--yellow); box-shadow: 4px 4px 0 #000, 0 0 22px rgba(255, 210, 58, 0.35); }
-.quest-toast.in { animation: qt-in 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; pointer-events: auto; cursor: pointer; }
+.quest-toast.in { animation: qt-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; pointer-events: auto; cursor: pointer; }
 .qt-btn { display: block; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: center; cursor: inherit; }
 .qt-btn > span { display: block; }
 .qt-btn:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
-.quest-toast.out { animation: qt-out 0.3s ease-in both; }
+.quest-toast.out { animation: qt-out 0.18s ease-in both; }
 .qt-kicker { font-family: var(--font-title); font-size: 15px; color: var(--yellow); text-shadow: 2px 2px 0 #000; letter-spacing: 0.04em; }
 .qt-text { margin-top: 4px; font-size: 14px; color: #fff; line-height: 1.3; }
 .qt-hint { margin-top: 4px; font-size: 11px; color: #a99fd0; }
@@ -2142,8 +2142,9 @@ body[data-theme="words"] #btn-go, body[data-theme="words"] #btn-next { backgroun
 .tx-car { visibility: hidden; transform-origin: 50% 100%; will-change: transform; }
 .tx-car canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
 .tx-brake { left: -7%; bottom: 36%; width: 20%; height: 24%; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #ff6a58, rgba(255, 40, 40, 0.5) 45%, rgba(255, 40, 40, 0) 70%); }
-/* while the car drives, the new section's interface waits (the tab bar stays: tap another section to redirect) */
-body.tx-drive main .screen.active, body.tx-drive .title-art { visibility: hidden; }
+/* while the car drives, the new section's interface waits until drive.js starts its arrival (TIMING.uiAt, body.tx-ui);
+   before this it stayed hidden until the whole trip was over, so the arrival animation was never seen (the tab bar stays: tap another section to redirect) */
+body.tx-drive:not(.tx-ui) main .screen.active, body.tx-drive:not(.tx-ui) .title-art { visibility: hidden; }
 body.tx-run #scene, body.tx-run #scene-hi { will-change: transform; }
 .tx-turn { visibility: hidden; }
 
@@ -2283,6 +2284,20 @@ html[data-season="xmas"] .keep-racing.hot .kr-peek { border-color: #ffd23a; }
 .kr-compare { display: block; margin: 0 10px 10px; padding: 8px 0; min-height: 44px; font-size: 11px; text-align: left; }
 html[data-season="xmas"] .cmp thead th { border-bottom-color: #ffd23a; }
 
+/* ---------- menu motion: one arrival, short and ease-out (see docs/menu-motion.md) ---------- */
+@keyframes menu-pop { from { transform: translateY(8px) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+/* drive.js animates the screen's arrival itself (WAAPI, opacity + transform): the CSS arrival above would stack on top of it */
+body.tx-ui:not([data-screen="race"]) .screen.active { animation: none; }
+/* prefers-reduced-motion: menus and popups only fade (no slide, no pop), and the launch fade is a plain cross-fade */
+@media (prefers-reduced-motion: reduce) {
+  body:not(.tx-ui):not([data-screen="race"]):not([data-screen="title"]) .screen.active { animation: fade-in 0.12s ease-out both; }
+  .pp-viewer-box { animation: fade-in 0.12s ease-out both; }
+  .quest-toast.in { animation: fade-in 0.12s ease-out both; transform: translateX(-50%); }
+  .quest-toast.out { animation: none; opacity: 0; }
+  body .home-menu { animation: fade-in 0.12s ease-out both; }
+  body.launching .title-bottom, body.launching .corner-btn, body.launching .title-art { transform: none; transition: opacity 0.12s linear; }
+  .btn, .tab { transition: none; }
+}
 /* ---------- home screen layout ----------
    Menu top left; sound, settings and garage stacked top right; the sign, its tagline and a one-line
    info strip in the sky; then, at the bottom: HOW TO PLAY, the event card, the big button, and a

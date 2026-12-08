@@ -11,5 +11,6 @@ media/
 tools/.induced.json
 tools/.person-rules.json
 .verify-cache.json
+.rarity-views-cache.json
 tools/.audit-cache.json
 tools/.vroom-cache.json

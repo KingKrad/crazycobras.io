@@ -1,0 +1,5897 @@
+{
+ "P31": {
+  "prompts": 1550
+ },
+ "P279": {
+  "prompts": 1158
+ },
+ "Q11424": {
+  "prompts": 291
+ },
+ "P576": {
+  "prompts": 278
+ },
+ "Q7366": {
+  "prompts": 264
+ },
+ "P175": {
+  "prompts": 264
+ },
+ "Q5": {
+  "prompts": 251
+ },
+ "Q95074": {
+  "prompts": 245
+ },
+ "Q134556": {
+  "prompts": 204
+ },
+ "Q105543609": {
+  "label": "musical work/composition",
+  "prompts": 203
+ },
+ "P161": {
+  "prompts": 199
+ },
+ "P17": {
+  "prompts": 182
+ },
+ "Q2188189": {
+  "prompts": 146
+ },
+ "P131": {
+  "prompts": 121
+ },
+ "P725": {
+  "prompts": 105
+ },
+ "P57": {
+  "prompts": 91
+ },
+ "P1082": {
+  "prompts": 87
+ },
+ "Q515": {
+  "prompts": 65
+ },
+ "P495": {
+  "prompts": 61
+ },
+ "P1441": {
+  "prompts": 60
+ },
+ "P136": {
+  "prompts": 57
+ },
+ "P8345": {
+  "prompts": 54
+ },
+ "P179": {
+  "prompts": 52
+ },
+ "P106": {
+  "prompts": 50
+ },
+ "Q33506": {
+  "prompts": 47
+ },
+ "P30": {
+  "prompts": 44
+ },
+ "Q1093829": {
+  "prompts": 41
+ },
+ "Q15127012": {
+  "label": "town in the United States",
+  "prompts": 40
+ },
+ "Q1549591": {
+  "label": "big city",
+  "prompts": 40
+ },
+ "P674": {
+  "prompts": 40
+ },
+ "Q570116": {
+  "prompts": 38
+ },
+ "Q4989906": {
+  "prompts": 37
+ },
+ "Q811979": {
+  "prompts": 37
+ },
+ "Q12280": {
+  "prompts": 36
+ },
+ "Q22698": {
+  "prompts": 35
+ },
+ "Q16970": {
+  "prompts": 35
+ },
+ "Q746549": {
+  "prompts": 34
+ },
+ "P171": {
+  "prompts": 32
+ },
+ "P105": {
+  "prompts": 31
+ },
+ "Q7432": {
+  "prompts": 30
+ },
+ "Q5398426": {
+  "prompts": 29
+ },
+ "P225": {
+  "prompts": 26
+ },
+ "P166": {
+  "prompts": 25
+ },
+ "Q123705": {
+  "prompts": 24
+ },
+ "Q2095": {
+  "prompts": 23
+ },
+ "Q2198484": {
+  "prompts": 23
+ },
+ "Q15715406": {
+  "prompts": 23
+ },
+ "Q1638812": {
+  "prompts": 23
+ },
+ "Q7802": {
+  "prompts": 22
+ },
+ "Q131419": {
+  "prompts": 22
+ },
+ "Q182940": {
+  "prompts": 21
+ },
+ "Q477248": {
+  "prompts": 21
+ },
+ "Q2920963": {
+  "prompts": 21
+ },
+ "Q178359": {
+  "prompts": 21,
+  "label": "sauce"
+ },
+ "Q13276": {
+  "prompts": 20,
+  "label": "cake"
+ },
+ "Q28803": {
+  "prompts": 20,
+  "label": "sandwich"
+ },
+ "Q41415": {
+  "prompts": 20,
+  "label": "soup"
+ },
+ "Q192874": {
+  "prompts": 20,
+  "label": "noodle"
+ },
+ "Q9266": {
+  "prompts": 20,
+  "label": "salad"
+ },
+ "P1080": {
+  "prompts": 20,
+  "label": "from narrative universe"
+ },
+ "Q8495": {
+  "prompts": 20,
+  "label": "milk"
+ },
+ "Q4022": {
+  "prompts": 19,
+  "label": "river"
+ },
+ "Q19861951": {
+  "prompts": 19,
+  "label": "type of food or dish"
+ },
+ "Q20022": {
+  "prompts": 19,
+  "label": "Dogliani"
+ },
+ "Q1196152": {
+  "prompts": 19,
+  "label": "lutite"
+ },
+ "Q27849": {
+  "prompts": 19,
+  "label": "Vitali Kolomiytsev"
+ },
+ "Q38": {
+  "prompts": 18,
+  "label": "Italy"
+ },
+ "Q30": {
+  "prompts": 18,
+  "label": "United States"
+ },
+ "Q23442": {
+  "prompts": 18,
+  "label": "island"
+ },
+ "P449": {
+  "prompts": 18,
+  "label": "original broadcaster"
+ },
+ "Q6256": {
+  "prompts": 17,
+  "label": "country"
+ },
+ "Q46169": {
+  "prompts": 17,
+  "label": "national park"
+ },
+ "Q7725634": {
+  "prompts": 17,
+  "label": "literary work"
+ },
+ "Q7889": {
+  "prompts": 17,
+  "label": "video game"
+ },
+ "Q142": {
+  "prompts": 16,
+  "label": "France"
+ },
+ "P1435": {
+  "prompts": 16,
+  "label": "heritage designation"
+ },
+ "Q9259": {
+  "prompts": 16,
+  "label": "World Heritage Site"
+ },
+ "Q573344": {
+  "prompts": 16,
+  "label": "main stem"
+ },
+ "P577": {
+  "label": "publication date",
+  "prompts": 16
+ },
+ "P39": {
+  "prompts": 15,
+  "label": "position held"
+ },
+ "Q215380": {
+  "prompts": 15,
+  "label": "musical group"
+ },
+ "Q202866": {
+  "prompts": 14,
+  "label": "animated film"
+ },
+ "Q3624078": {
+  "prompts": 14,
+  "label": "sovereign state"
+ },
+ "Q183": {
+  "prompts": 13,
+  "label": "Germany"
+ },
+ "Q16": {
+  "prompts": 12,
+  "label": "Canada"
+ },
+ "Q8502": {
+  "prompts": 12,
+  "label": "mountain"
+ },
+ "Q23397": {
+  "prompts": 12,
+  "label": "lake"
+ },
+ "Q17": {
+  "prompts": 11,
+  "label": "Japan"
+ },
+ "Q29": {
+  "prompts": 11,
+  "label": "Spain"
+ },
+ "Q145": {
+  "prompts": 11,
+  "label": "United Kingdom"
+ },
+ "Q207326": {
+  "prompts": 11,
+  "label": "summit"
+ },
+ "Q96": {
+  "prompts": 10,
+  "label": "Mexico"
+ },
+ "Q48": {
+  "prompts": 10,
+  "label": "Asia"
+ },
+ "Q1288568": {
+  "prompts": 10,
+  "label": "modern language"
+ },
+ "Q16560": {
+  "prompts": 10,
+  "label": "palace"
+ },
+ "Q15": {
+  "prompts": 9,
+  "label": "Africa"
+ },
+ "Q18": {
+  "prompts": 9,
+  "label": "South America"
+ },
+ "P36": {
+  "prompts": 9,
+  "label": "capital"
+ },
+ "Q23413": {
+  "prompts": 9,
+  "label": "castle"
+ },
+ "P272": {
+  "prompts": 9,
+  "label": "production company"
+ },
+ "P118": {
+  "label": "league or competition",
+  "prompts": 9
+ },
+ "Q476028": {
+  "label": "association football club",
+  "prompts": 9
+ },
+ "P50": {
+  "prompts": 9,
+  "label": "author"
+ },
+ "Q34770": {
+  "label": "language",
+  "prompts": 9
+ },
+ "Q148": {
+  "prompts": 8,
+  "label": "People's Republic of China"
+ },
+ "Q668": {
+  "prompts": 8,
+  "label": "India"
+ },
+ "Q46": {
+  "prompts": 8,
+  "label": "Europe"
+ },
+ "Q155": {
+  "prompts": 8,
+  "label": "Brazil"
+ },
+ "Q39": {
+  "prompts": 8,
+  "label": "Switzerland"
+ },
+ "Q408": {
+  "prompts": 8,
+  "label": "Australia"
+ },
+ "P7937": {
+  "prompts": 8,
+  "label": "form of creative work"
+ },
+ "Q8261": {
+  "prompts": 8,
+  "label": "novel"
+ },
+ "Q47461344": {
+  "prompts": 8,
+  "label": "written work"
+ },
+ "Q49": {
+  "prompts": 7,
+  "label": "North America"
+ },
+ "Q159": {
+  "prompts": 7,
+  "label": "Russia"
+ },
+ "Q12973014": {
+  "label": "sports team",
+  "prompts": 7
+ },
+ "P150": {
+  "prompts": 7,
+  "label": "contains the administrative territorial entity"
+ },
+ "Q10943": {
+  "prompts": 6,
+  "label": "cheese"
+ },
+ "Q39367": {
+  "prompts": 6,
+  "label": "dog breed"
+ },
+ "Q34740": {
+  "prompts": 6,
+  "label": "genus"
+ },
+ "Q79": {
+  "prompts": 6,
+  "label": "Egypt"
+ },
+ "Q43": {
+  "prompts": 6,
+  "label": "Turkey"
+ },
+ "Q45": {
+  "prompts": 6,
+  "label": "Portugal"
+ },
+ "Q12518": {
+  "prompts": 6,
+  "label": "tower"
+ },
+ "Q11303": {
+  "prompts": 6,
+  "label": "skyscraper"
+ },
+ "Q8072": {
+  "prompts": 6,
+  "label": "volcano"
+ },
+ "Q3231690": {
+  "prompts": 6,
+  "label": "car model"
+ },
+ "Q60": {
+  "prompts": 6,
+  "label": "New York City"
+ },
+ "P1346": {
+  "prompts": 6,
+  "label": "winner"
+ },
+ "Q45762": {
+  "label": "dead language",
+  "prompts": 6
+ },
+ "Q38058796": {
+  "label": "extinct language",
+  "prompts": 6
+ },
+ "Q41": {
+  "prompts": 5,
+  "label": "Greece"
+ },
+ "P37": {
+  "prompts": 5,
+  "label": "official language"
+ },
+ "Q35657": {
+  "prompts": 5,
+  "label": "U.S. state"
+ },
+ "P400": {
+  "label": "platform",
+  "prompts": 5
+ },
+ "Q1297": {
+  "prompts": 5,
+  "label": "Chicago"
+ },
+ "P2044": {
+  "prompts": 5,
+  "label": "elevation above sea level"
+ },
+ "P580": {
+  "prompts": 5,
+  "label": "start time"
+ },
+ "Q46831": {
+  "prompts": 5,
+  "label": "mountain range"
+ },
+ "P1056": {
+  "prompts": 4,
+  "label": "product or material produced"
+ },
+ "Q884": {
+  "prompts": 4,
+  "label": "South Korea"
+ },
+ "Q35409": {
+  "prompts": 4,
+  "label": "family"
+ },
+ "Q851": {
+  "prompts": 4,
+  "label": "Saudi Arabia"
+ },
+ "P361": {
+  "prompts": 4,
+  "label": "part of"
+ },
+ "Q34": {
+  "prompts": 4,
+  "label": "Sweden"
+ },
+ "Q177220": {
+  "prompts": 4,
+  "label": "singer"
+ },
+ "Q170238": {
+  "prompts": 4,
+  "label": "sitcom"
+ },
+ "Q46970": {
+  "label": "airline",
+  "prompts": 4
+ },
+ "Q11344": {
+  "prompts": 4,
+  "label": "chemical element"
+ },
+ "Q482994": {
+  "prompts": 4,
+  "label": "album"
+ },
+ "Q40": {
+  "prompts": 4,
+  "label": "Austria"
+ },
+ "Q27": {
+  "prompts": 4,
+  "label": "Ireland"
+ },
+ "Q55": {
+  "prompts": 4,
+  "label": "Netherlands"
+ },
+ "Q90": {
+  "prompts": 4,
+  "label": "Paris"
+ },
+ "P3450": {
+  "prompts": 4,
+  "label": "sports season of league or competition"
+ },
+ "Q1490": {
+  "prompts": 4,
+  "label": "Tokyo"
+ },
+ "Q431289": {
+  "prompts": 3,
+  "label": "brand"
+ },
+ "Q43577": {
+  "prompts": 3,
+  "label": "cat breed"
+ },
+ "Q16521": {
+  "prompts": 3,
+  "label": "taxon"
+ },
+ "Q794": {
+  "prompts": 3,
+  "label": "Iran"
+ },
+ "Q801": {
+  "prompts": 3,
+  "label": "Israel"
+ },
+ "P206": {
+  "prompts": 3,
+  "label": "located in or next to body of water"
+ },
+ "Q21": {
+  "prompts": 3,
+  "label": "England"
+ },
+ "Q414": {
+  "prompts": 3,
+  "label": "Argentina"
+ },
+ "Q1028": {
+  "prompts": 3,
+  "label": "Morocco"
+ },
+ "Q34038": {
+  "prompts": 3,
+  "label": "waterfall"
+ },
+ "Q1028181": {
+  "prompts": 3,
+  "label": "painter"
+ },
+ "P123": {
+  "prompts": 3,
+  "label": "publisher"
+ },
+ "Q39546": {
+  "prompts": 3,
+  "label": "physical tool"
+ },
+ "Q8142": {
+  "prompts": 3,
+  "label": "currency"
+ },
+ "P176": {
+  "prompts": 3,
+  "label": "manufacturer"
+ },
+ "Q1420": {
+  "prompts": 3,
+  "label": "car"
+ },
+ "Q22": {
+  "prompts": 3,
+  "label": "Scotland"
+ },
+ "Q36": {
+  "prompts": 3,
+  "label": "Poland"
+ },
+ "Q20": {
+  "prompts": 3,
+  "label": "Norway"
+ },
+ "Q334": {
+  "prompts": 3,
+  "label": "Singapore"
+ },
+ "Q63952888": {
+  "label": "anime television series",
+  "prompts": 3
+ },
+ "Q43203": {
+  "prompts": 3,
+  "label": "Clint Eastwood"
+ },
+ "P2046": {
+  "prompts": 3,
+  "label": "area"
+ },
+ "P740": {
+  "prompts": 3,
+  "label": "location of formation"
+ },
+ "Q84": {
+  "prompts": 3,
+  "label": "London"
+ },
+ "P54": {
+  "prompts": 3,
+  "label": "member of sports team"
+ },
+ "Q1218": {
+  "prompts": 3,
+  "label": "Jerusalem"
+ },
+ "Q406": {
+  "prompts": 3,
+  "label": "Istanbul"
+ },
+ "Q656": {
+  "prompts": 3,
+  "label": "Saint Petersburg"
+ },
+ "Q13266": {
+  "prompts": 2,
+  "label": "cookie"
+ },
+ "Q869": {
+  "prompts": 2,
+  "label": "Thailand"
+ },
+ "Q6097": {
+  "prompts": 2,
+  "label": "tea"
+ },
+ "Q1160573": {
+  "prompts": 2,
+  "label": "horse breed"
+ },
+ "Q726": {
+  "prompts": 2,
+  "label": "horse"
+ },
+ "Q25371": {
+  "prompts": 2,
+  "label": "Chondrichthyes"
+ },
+ "Q144": {
+  "prompts": 2,
+  "label": "dog"
+ },
+ "Q796": {
+  "prompts": 2,
+  "label": "Iraq"
+ },
+ "Q810": {
+  "prompts": 2,
+  "label": "Jordan"
+ },
+ "Q822": {
+  "prompts": 2,
+  "label": "Lebanon"
+ },
+ "Q858": {
+  "prompts": 2,
+  "label": "Syria"
+ },
+ "Q846": {
+  "prompts": 2,
+  "label": "Qatar"
+ },
+ "Q112099": {
+  "prompts": 2,
+  "label": "island country"
+ },
+ "Q4916": {
+  "prompts": 2,
+  "label": "euro"
+ },
+ "Q150": {
+  "prompts": 2,
+  "label": "French"
+ },
+ "Q298": {
+  "prompts": 2,
+  "label": "Chile"
+ },
+ "Q258": {
+  "prompts": 2,
+  "label": "South Africa"
+ },
+ "Q1595289": {
+  "prompts": 2,
+  "label": "sacred mountain"
+ },
+ "Q165": {
+  "prompts": 2,
+  "label": "sea"
+ },
+ "Q1248784": {
+  "prompts": 2,
+  "label": "airport"
+ },
+ "Q901": {
+  "prompts": 2,
+  "label": "scientist"
+ },
+ "Q169470": {
+  "prompts": 2,
+  "label": "physicist"
+ },
+ "Q83440": {
+  "prompts": 2,
+  "label": "country music"
+ },
+ "Q36834": {
+  "prompts": 2,
+  "label": "composer"
+ },
+ "Q127552": {
+  "prompts": 2,
+  "label": "Pixar"
+ },
+ "Q102427": {
+  "prompts": 2,
+  "label": "Academy Award for Best Picture"
+ },
+ "Q907311": {
+  "prompts": 2,
+  "label": "Netflix"
+ },
+ "Q1152150": {
+  "prompts": 2,
+  "label": "DC Universe"
+ },
+ "Q1569167": {
+  "prompts": 2,
+  "label": "video game character"
+ },
+ "Q3966183": {
+  "prompts": 2,
+  "label": "Pokémon species"
+ },
+ "Q349": {
+  "prompts": 2,
+  "label": "sport"
+ },
+ "Q212434": {
+  "prompts": 2,
+  "label": "Olympic sport"
+ },
+ "Q847017": {
+  "label": "sports club",
+  "prompts": 2
+ },
+ "Q483110": {
+  "label": "stadium",
+  "prompts": 2
+ },
+ "P452": {
+  "label": "industry",
+  "prompts": 2
+ },
+ "Q4830453": {
+  "label": "business",
+  "prompts": 2
+ },
+ "Q11460": {
+  "label": "clothing",
+  "prompts": 2
+ },
+ "Q3220391": {
+  "label": "social networking service",
+  "prompts": 2
+ },
+ "Q2537": {
+  "label": "natural satellite",
+  "prompts": 2
+ },
+ "Q634": {
+  "prompts": 2,
+  "label": "planet"
+ },
+ "Q44559": {
+  "prompts": 2,
+  "label": "exoplanet"
+ },
+ "P397": {
+  "prompts": 2,
+  "label": "parent astronomical body"
+ },
+ "Q265868": {
+  "prompts": 2,
+  "label": "bone"
+ },
+ "Q3773693": {
+  "prompts": 2,
+  "label": "kitchen utensil"
+ },
+ "Q154038": {
+  "prompts": 2,
+  "label": "cookware and bakeware"
+ },
+ "Q1521410": {
+  "prompts": 2,
+  "label": "kitchenware"
+ },
+ "Q212920": {
+  "prompts": 2,
+  "label": "home appliance"
+ },
+ "Q132241": {
+  "prompts": 2,
+  "label": "festival"
+ },
+ "Q1428517": {
+  "prompts": 2,
+  "label": "place d'Armes"
+ },
+ "Q11399": {
+  "prompts": 2,
+  "label": "rock music"
+ },
+ "P571": {
+  "prompts": 2,
+  "label": "inception"
+ },
+ "Q1366112": {
+  "prompts": 2,
+  "label": "drama television series"
+ },
+ "Q18670161": {
+  "prompts": 2,
+  "label": "mascot"
+ },
+ "Q928": {
+  "prompts": 2,
+  "label": "Philippines"
+ },
+ "Q33": {
+  "prompts": 2,
+  "label": "Finland"
+ },
+ "Q31": {
+  "prompts": 2,
+  "label": "Belgium"
+ },
+ "Q41176": {
+  "prompts": 2,
+  "label": "building"
+ },
+ "Q639669": {
+  "label": "musician",
+  "prompts": 2
+ },
+ "Q959790": {
+  "label": "crime film",
+  "prompts": 2
+ },
+ "Q185029": {
+  "label": "first-person shooter",
+  "prompts": 2
+ },
+ "Q1941779": {
+  "label": "fashion house",
+  "prompts": 2
+ },
+ "Q35637": {
+  "prompts": 2,
+  "label": "Nobel Peace Prize"
+ },
+ "Q40791": {
+  "prompts": 2,
+  "label": "Sandra Bullock"
+ },
+ "Q40523": {
+  "prompts": 2,
+  "label": "Julia Roberts"
+ },
+ "Q172678": {
+  "prompts": 2,
+  "label": "Samuel L. Jackson"
+ },
+ "Q175535": {
+  "prompts": 2,
+  "label": "Matt Damon"
+ },
+ "Q218503": {
+  "prompts": 2,
+  "label": "Will Ferrell"
+ },
+ "Q47100": {
+  "prompts": 2,
+  "label": "Ben Stiller"
+ },
+ "Q618352": {
+  "prompts": 2,
+  "label": "Kevin Hart"
+ },
+ "Q192682": {
+  "prompts": 2,
+  "label": "Ryan Reynolds"
+ },
+ "Q503706": {
+  "prompts": 2,
+  "label": "Chris Pratt"
+ },
+ "Q34436": {
+  "prompts": 2,
+  "label": "Scarlett Johansson"
+ },
+ "Q189490": {
+  "prompts": 2,
+  "label": "Jennifer Lawrence"
+ },
+ "Q40026": {
+  "prompts": 2,
+  "label": "Sylvester Stallone"
+ },
+ "Q42869": {
+  "prompts": 2,
+  "label": "Nicolas Cage"
+ },
+ "Q164119": {
+  "prompts": 2,
+  "label": "Mark Wahlberg"
+ },
+ "Q43874": {
+  "prompts": 2,
+  "label": "Eddie Murphy"
+ },
+ "Q16473": {
+  "prompts": 2,
+  "label": "Steve Martin"
+ },
+ "Q178166": {
+  "prompts": 2,
+  "label": "Vin Diesel"
+ },
+ "Q129591": {
+  "prompts": 2,
+  "label": "Hugh Jackman"
+ },
+ "Q193815": {
+  "prompts": 2,
+  "label": "Ryan Gosling"
+ },
+ "Q1924847": {
+  "prompts": 2,
+  "label": "Margot Robbie"
+ },
+ "Q189489": {
+  "prompts": 2,
+  "label": "Zendaya"
+ },
+ "Q19877770": {
+  "prompts": 2,
+  "label": "Timothée Chalamet"
+ },
+ "Q2023710": {
+  "prompts": 2,
+  "label": "Tom Holland"
+ },
+ "Q41163": {
+  "prompts": 2,
+  "label": "Al Pacino"
+ },
+ "Q39792": {
+  "prompts": 2,
+  "label": "Jack Nicholson"
+ },
+ "Q65932": {
+  "prompts": 2,
+  "label": "Anthony Hopkins"
+ },
+ "Q202765": {
+  "prompts": 2,
+  "label": "Kate Winslet"
+ },
+ "Q44380": {
+  "prompts": 2,
+  "label": "Cameron Diaz"
+ },
+ "Q44063": {
+  "prompts": 2,
+  "label": "Reese Witherspoon"
+ },
+ "Q161916": {
+  "prompts": 2,
+  "label": "Owen Wilson"
+ },
+ "Q58444": {
+  "prompts": 2,
+  "label": "Liam Neeson"
+ },
+ "Q169963": {
+  "prompts": 2,
+  "label": "Jason Statham"
+ },
+ "Q165219": {
+  "prompts": 2,
+  "label": "Robert Downey Jr."
+ },
+ "Q178348": {
+  "prompts": 2,
+  "label": "Chris Evans"
+ },
+ "Q54314": {
+  "prompts": 2,
+  "label": "Chris Hemsworth"
+ },
+ "Q276525": {
+  "prompts": 2,
+  "label": "Paul Rudd"
+ },
+ "Q39476": {
+  "prompts": 2,
+  "label": "Emma Watson"
+ },
+ "Q37876": {
+  "prompts": 2,
+  "label": "Natalie Portman"
+ },
+ "Q36301": {
+  "prompts": 2,
+  "label": "Anne Hathaway"
+ },
+ "Q32522": {
+  "prompts": 2,
+  "label": "Jennifer Aniston"
+ },
+ "Q676094": {
+  "prompts": 2,
+  "label": "Drew Barrymore"
+ },
+ "Q483907": {
+  "prompts": 2,
+  "label": "Jack Black"
+ },
+ "Q29250": {
+  "prompts": 2,
+  "label": "Bill Murray"
+ },
+ "Q138005": {
+  "prompts": 2,
+  "label": "Michael Keaton"
+ },
+ "Q191966": {
+  "prompts": 2,
+  "label": "Gene Wilder"
+ },
+ "Q1033016": {
+  "prompts": 2,
+  "label": "Halle Berry"
+ },
+ "Q229181": {
+  "prompts": 2,
+  "label": "Viola Davis"
+ },
+ "Q45772": {
+  "prompts": 2,
+  "label": "Christian Bale"
+ },
+ "Q133313": {
+  "prompts": 2,
+  "label": "Jake Gyllenhaal"
+ },
+ "Q185140": {
+  "prompts": 2,
+  "label": "Joaquin Phoenix"
+ },
+ "Q4678990": {
+  "prompts": 2,
+  "label": "Adam Driver"
+ },
+ "Q37459": {
+  "prompts": 2,
+  "label": "Nicole Kidman"
+ },
+ "Q80966": {
+  "prompts": 2,
+  "label": "Cate Blanchett"
+ },
+ "Q102124": {
+  "prompts": 2,
+  "label": "Sigourney Weaver"
+ },
+ "Q41351": {
+  "prompts": 2,
+  "label": "Jodie Foster"
+ },
+ "Q49001": {
+  "prompts": 2,
+  "label": "Whoopi Goldberg"
+ },
+ "Q36949": {
+  "prompts": 2,
+  "label": "Robert De Niro"
+ },
+ "Q171905": {
+  "prompts": 2,
+  "label": "Jamie Foxx"
+ },
+ "Q342604": {
+  "prompts": 2,
+  "label": "Idris Elba"
+ },
+ "Q5066520": {
+  "prompts": 2,
+  "label": "Chadwick Boseman"
+ },
+ "Q3308007": {
+  "prompts": 2,
+  "label": "Michael B. Jordan"
+ },
+ "Q42229": {
+  "prompts": 2,
+  "label": "Mel Gibson"
+ },
+ "Q11930": {
+  "prompts": 2,
+  "label": "Kevin Costner"
+ },
+ "Q80046": {
+  "prompts": 2,
+  "label": "Charlize Theron"
+ },
+ "Q229254": {
+  "label": "Octavia Spencer",
+  "prompts": 2
+ },
+ "Q41871": {
+  "prompts": 2,
+  "label": "Paul Newman"
+ },
+ "Q34012": {
+  "prompts": 2,
+  "label": "Marlon Brando"
+ },
+ "Q42786": {
+  "prompts": 2,
+  "label": "Audrey Hepburn"
+ },
+ "Q16390": {
+  "prompts": 2,
+  "label": "Humphrey Bogart"
+ },
+ "Q83410": {
+  "prompts": 2,
+  "label": "Cary Grant"
+ },
+ "Q11637": {
+  "prompts": 2,
+  "label": "Judy Garland"
+ },
+ "Q159778": {
+  "prompts": 2,
+  "label": "Michelle Pfeiffer"
+ },
+ "Q174843": {
+  "prompts": 2,
+  "label": "Jeff Bridges"
+ },
+ "Q129817": {
+  "prompts": 2,
+  "label": "Russell Crowe"
+ },
+ "P2043": {
+  "prompts": 2,
+  "label": "length"
+ },
+ "Q33837": {
+  "prompts": 2,
+  "label": "archipelago"
+ },
+ "Q25": {
+  "prompts": 2,
+  "label": "Wales"
+ },
+ "P1086": {
+  "prompts": 2,
+  "label": "atomic number"
+ },
+ "Q471839": {
+  "prompts": 2,
+  "label": "science fiction film"
+ },
+ "Q172980": {
+  "prompts": 2,
+  "label": "Western film"
+ },
+ "P135": {
+  "prompts": 2,
+  "label": "movement"
+ },
+ "Q220": {
+  "prompts": 2,
+  "label": "Rome"
+ },
+ "Q237": {
+  "prompts": 2,
+  "label": "Vatican City"
+ },
+ "Q649": {
+  "prompts": 2,
+  "label": "Moscow"
+ },
+ "Q64": {
+  "prompts": 2,
+  "label": "Berlin"
+ },
+ "Q956": {
+  "prompts": 2,
+  "label": "Beijing"
+ },
+ "Q8646": {
+  "prompts": 2,
+  "label": "Hong Kong"
+ },
+ "Q8678": {
+  "prompts": 2,
+  "label": "Rio de Janeiro"
+ },
+ "Q61": {
+  "prompts": 2,
+  "label": "Washington, D.C."
+ },
+ "Q1741": {
+  "prompts": 2,
+  "label": "Vienna"
+ },
+ "Q1524": {
+  "prompts": 2,
+  "label": "Athens"
+ },
+ "Q1486": {
+  "prompts": 2,
+  "label": "Buenos Aires"
+ },
+ "Q270": {
+  "prompts": 2,
+  "label": "Warsaw"
+ },
+ "Q2841": {
+  "prompts": 2,
+  "label": "Bogotá"
+ },
+ "Q642878": {
+  "prompts": 2,
+  "label": "Marvel Cinematic Universe"
+ },
+ "Q13014087": {
+  "prompts": 2,
+  "label": "The Matrix"
+ },
+ "Q3314483": {
+  "prompts": 1,
+  "label": "fruit"
+ },
+ "Q13184": {
+  "prompts": 1,
+  "label": "berry"
+ },
+ "Q81513": {
+  "prompts": 1,
+  "label": "Citrus"
+ },
+ "Q11004": {
+  "prompts": 1,
+  "label": "vegetable"
+ },
+ "Q10514020": {
+  "prompts": 1,
+  "label": "potato dish"
+ },
+ "Q13360264": {
+  "prompts": 1,
+  "label": "pie"
+ },
+ "Q185583": {
+  "prompts": 1,
+  "label": "candy"
+ },
+ "Q1190512": {
+  "prompts": 1,
+  "label": "Stanislav Bunin"
+ },
+ "Q195": {
+  "prompts": 1,
+  "label": "chocolate"
+ },
+ "Q1798714": {
+  "prompts": 1,
+  "label": "Richard Herzog"
+ },
+ "Q44541": {
+  "prompts": 1,
+  "label": "pancake"
+ },
+ "Q1472481": {
+  "prompts": 1,
+  "label": "spread"
+ },
+ "Q207697": {
+  "prompts": 1,
+  "label": "diorama"
+ },
+ "Q167270": {
+  "prompts": 1,
+  "label": "trademark"
+ },
+ "Q42527": {
+  "prompts": 1,
+  "label": "spice"
+ },
+ "Q207123": {
+  "prompts": 1,
+  "label": "herb"
+ },
+ "P366": {
+  "prompts": 1,
+  "label": "has use"
+ },
+ "Q178": {
+  "prompts": 1,
+  "label": "pasta"
+ },
+ "Q6663": {
+  "prompts": 1,
+  "label": "hamburger"
+ },
+ "Q170478": {
+  "prompts": 1,
+  "label": "Bournemouth"
+ },
+ "Q2596997": {
+  "prompts": 1,
+  "label": "condiment"
+ },
+ "Q522171": {
+  "prompts": 1,
+  "label": "hot sauce"
+ },
+ "Q1445930": {
+  "prompts": 1,
+  "label": "St. Francis of Assisi Church, Vienna"
+ },
+ "Q13233": {
+  "prompts": 1,
+  "label": "ice cream"
+ },
+ "Q1139869": {
+  "prompts": 1,
+  "label": "Cribas"
+ },
+ "Q46383": {
+  "prompts": 1,
+  "label": "sushi"
+ },
+ "Q12117": {
+  "prompts": 1,
+  "label": "cereal"
+ },
+ "Q147538": {
+  "prompts": 1,
+  "label": "soft drink"
+ },
+ "Q15710813": {
+  "prompts": 1,
+  "label": "physical structure"
+ },
+ "Q2142283": {
+  "prompts": 1,
+  "label": "Ylitornio parish village"
+ },
+ "Q1155914": {
+  "prompts": 1,
+  "label": "Étriac"
+ },
+ "Q20932605": {
+  "prompts": 1,
+  "label": "fruit juice"
+ },
+ "Q134768": {
+  "prompts": 1,
+  "label": "cocktail"
+ },
+ "Q15075508": {
+  "prompts": 1,
+  "label": "beer brand"
+ },
+ "Q281": {
+  "prompts": 1,
+  "label": "whisky"
+ },
+ "Q5113": {
+  "prompts": 1,
+  "label": "bird"
+ },
+ "Q38829": {
+  "prompts": 1,
+  "label": "breed"
+ },
+ "Q12038335": {
+  "prompts": 1,
+  "label": "animal young"
+ },
+ "Q1516282": {
+  "prompts": 1,
+  "label": "juvenile"
+ },
+ "Q7377": {
+  "prompts": 1,
+  "label": "mammal"
+ },
+ "Q10811": {
+  "prompts": 1,
+  "label": "reptile"
+ },
+ "Q10908": {
+  "prompts": 1,
+  "label": "Amphibia"
+ },
+ "Q127282": {
+  "prompts": 1,
+  "label": "Actinopterygii"
+ },
+ "Q160830": {
+  "prompts": 1,
+  "label": "Sarcopterygii"
+ },
+ "Q25350": {
+  "prompts": 1,
+  "label": "Abies"
+ },
+ "Q1061": {
+  "prompts": 1,
+  "label": "Gujarat"
+ },
+ "Q1658": {
+  "prompts": 1,
+  "label": "Peene"
+ },
+ "Q146": {
+  "prompts": 1,
+  "label": "cat"
+ },
+ "Q9394": {
+  "prompts": 1,
+  "label": "rabbit"
+ },
+ "Q149017": {
+  "prompts": 1,
+  "label": "domestic rabbit"
+ },
+ "Q123141": {
+  "prompts": 1,
+  "label": "goldfish"
+ },
+ "Q79803": {
+  "prompts": 1,
+  "label": "guinea pig"
+ },
+ "Q2102": {
+  "prompts": 1,
+  "label": "snake"
+ },
+ "Q31431": {
+  "prompts": 1,
+  "label": "parrot"
+ },
+ "Q8329": {
+  "prompts": 1,
+  "label": "parakeet"
+ },
+ "Q121221": {
+  "prompts": 1,
+  "label": "Budgerigar"
+ },
+ "Q244770": {
+  "prompts": 1,
+  "label": "Gerbillinae"
+ },
+ "Q649817": {
+  "prompts": 1,
+  "label": "Mongolian gerbil"
+ },
+ "Q223044": {
+  "prompts": 1,
+  "label": "Testudines"
+ },
+ "Q46360": {
+  "prompts": 1,
+  "label": "Testudinidae"
+ },
+ "Q152": {
+  "prompts": 1,
+  "label": "fish"
+ },
+ "Q2751034": {
+  "prompts": 1,
+  "label": "mouse"
+ },
+ "Q6573": {
+  "prompts": 1,
+  "label": "Hamster"
+ },
+ "Q204175": {
+  "prompts": 1,
+  "label": "Mesocricetus auratus"
+ },
+ "Q178973": {
+  "prompts": 1,
+  "label": "Mustela putorius furo"
+ },
+ "Q192524": {
+  "prompts": 1,
+  "label": "Atlantic Canary"
+ },
+ "Q253941": {
+  "prompts": 1,
+  "label": "domestic canary"
+ },
+ "Q787": {
+  "prompts": 1,
+  "label": "pig"
+ },
+ "Q6120": {
+  "prompts": 1,
+  "label": "hedgehog"
+ },
+ "Q15720625": {
+  "prompts": 1,
+  "label": "fictional dog"
+ },
+ "Q26401003": {
+  "prompts": 1,
+  "label": "individual animal"
+ },
+ "P10241": {
+  "prompts": 1,
+  "label": "individual of taxon"
+ },
+ "Q774": {
+  "prompts": 1,
+  "label": "Guatemala"
+ },
+ "Q783": {
+  "prompts": 1,
+  "label": "Honduras"
+ },
+ "Q792": {
+  "prompts": 1,
+  "label": "El Salvador"
+ },
+ "Q811": {
+  "prompts": 1,
+  "label": "Nicaragua"
+ },
+ "Q800": {
+  "prompts": 1,
+  "label": "Costa Rica"
+ },
+ "Q804": {
+  "prompts": 1,
+  "label": "Panama"
+ },
+ "Q242": {
+  "prompts": 1,
+  "label": "Belize"
+ },
+ "Q878": {
+  "prompts": 1,
+  "label": "United Arab Emirates"
+ },
+ "Q817": {
+  "prompts": 1,
+  "label": "Kuwait"
+ },
+ "Q398": {
+  "prompts": 1,
+  "label": "Bahrain"
+ },
+ "Q842": {
+  "prompts": 1,
+  "label": "Oman"
+ },
+ "Q805": {
+  "prompts": 1,
+  "label": "Yemen"
+ },
+ "Q219060": {
+  "prompts": 1,
+  "label": "Palestine"
+ },
+ "Q229": {
+  "prompts": 1,
+  "label": "Cyprus"
+ },
+ "Q123480": {
+  "prompts": 1,
+  "label": "landlocked country"
+ },
+ "Q664609": {
+  "prompts": 1,
+  "label": "Caribbean"
+ },
+ "P706": {
+  "prompts": 1,
+  "label": "located in/on physical feature"
+ },
+ "P122": {
+  "prompts": 1,
+  "label": "basic form of government"
+ },
+ "Q7269": {
+  "prompts": 1,
+  "label": "monarchy"
+ },
+ "P38": {
+  "prompts": 1,
+  "label": "currency"
+ },
+ "Q1321": {
+  "prompts": 1,
+  "label": "Spanish"
+ },
+ "Q4918": {
+  "prompts": 1,
+  "label": "Mediterranean Sea"
+ },
+ "Q77": {
+  "prompts": 1,
+  "label": "Uruguay"
+ },
+ "Q1653": {
+  "prompts": 1,
+  "label": "Danube"
+ },
+ "Q3392": {
+  "prompts": 1,
+  "label": "Nile"
+ },
+ "Q3957": {
+  "prompts": 1,
+  "label": "town"
+ },
+ "Q11828004": {
+  "prompts": 1,
+  "label": "province of Canada"
+ },
+ "Q9357527": {
+  "prompts": 1,
+  "label": "territory of Canada"
+ },
+ "Q486972": {
+  "prompts": 1,
+  "label": "human settlement"
+ },
+ "Q179700": {
+  "prompts": 1,
+  "label": "statue"
+ },
+ "Q2977": {
+  "prompts": 1,
+  "label": "cathedral"
+ },
+ "Q79007": {
+  "prompts": 1,
+  "label": "street"
+ },
+ "Q2416723": {
+  "prompts": 1,
+  "label": "theme park"
+ },
+ "Q204832": {
+  "prompts": 1,
+  "label": "roller coaster"
+ },
+ "Q169358": {
+  "prompts": 1,
+  "label": "stratovolcano"
+ },
+ "Q1061151": {
+  "prompts": 1,
+  "label": "massif"
+ },
+ "Q429088": {
+  "prompts": 1,
+  "label": "mons"
+ },
+ "Q211302": {
+  "prompts": 1,
+  "label": "glacial lake"
+ },
+ "Q188025": {
+  "prompts": 1,
+  "label": "salt lake"
+ },
+ "Q3215290": {
+  "prompts": 1,
+  "label": "artificial lake"
+ },
+ "Q9019918": {
+  "prompts": 1,
+  "label": "endorheic lake"
+ },
+ "Q6341928": {
+  "prompts": 1,
+  "label": "rift lake"
+ },
+ "Q204324": {
+  "prompts": 1,
+  "label": "volcanic crater lake"
+ },
+ "Q4366834": {
+  "prompts": 1,
+  "label": "transboundary river"
+ },
+ "Q108822533": {
+  "prompts": 1,
+  "label": "border river"
+ },
+ "Q8514": {
+  "prompts": 1,
+  "label": "desert"
+ },
+ "Q9430": {
+  "prompts": 1,
+  "label": "ocean"
+ },
+ "Q35509": {
+  "prompts": 1,
+  "label": "cave"
+ },
+ "Q35666": {
+  "prompts": 1,
+  "label": "glacier"
+ },
+ "Q4421": {
+  "prompts": 1,
+  "label": "forest"
+ },
+ "Q40080": {
+  "prompts": 1,
+  "label": "beach"
+ },
+ "Q11696": {
+  "prompts": 1,
+  "label": "President of the United States"
+ },
+ "Q14211": {
+  "prompts": 1,
+  "label": "Prime Minister of the United Kingdom"
+ },
+ "Q18810062": {
+  "prompts": 1,
+  "label": "Monarch of England"
+ },
+ "Q839078": {
+  "prompts": 1,
+  "label": "Prime Minister of Canada"
+ },
+ "Q319145": {
+  "prompts": 1,
+  "label": "Prime Minister of Australia"
+ },
+ "Q191954": {
+  "prompts": 1,
+  "label": "President of the French Republic"
+ },
+ "Q842606": {
+  "prompts": 1,
+  "label": "Roman emperor"
+ },
+ "Q19546": {
+  "prompts": 1,
+  "label": "Pope"
+ },
+ "Q593644": {
+  "prompts": 1,
+  "label": "chemist"
+ },
+ "Q864503": {
+  "prompts": 1
+ },
+ "Q11063": {
+  "prompts": 1
+ },
+ "Q2374149": {
+  "prompts": 1
+ },
+ "Q520549": {
+  "prompts": 1
+ },
+ "Q205375": {
+  "prompts": 1
+ },
+ "Q38104": {
+  "prompts": 1
+ },
+ "Q4964182": {
+  "prompts": 1
+ },
+ "Q6625963": {
+  "prompts": 1
+ },
+ "Q4853732": {
+  "prompts": 1
+ },
+ "Q36180": {
+  "prompts": 1
+ },
+ "Q49757": {
+  "prompts": 1
+ },
+ "P800": {
+  "prompts": 1
+ },
+ "Q5185279": {
+  "prompts": 1
+ },
+ "Q3305213": {
+  "prompts": 1
+ },
+ "Q1281618": {
+  "prompts": 1
+ },
+ "Q42973": {
+  "prompts": 1
+ },
+ "Q11900058": {
+  "prompts": 1
+ },
+ "Q10729326": {
+  "prompts": 1
+ },
+ "Q15855449": {
+  "prompts": 1
+ },
+ "Q245068": {
+  "prompts": 1
+ },
+ "Q17125263": {
+  "prompts": 1
+ },
+ "Q13474373": {
+  "prompts": 1
+ },
+ "Q5741069": {
+  "prompts": 1
+ },
+ "Q216337": {
+  "prompts": 1
+ },
+ "Q641066": {
+  "prompts": 1
+ },
+ "Q9212979": {
+  "prompts": 1
+ },
+ "Q215048": {
+  "prompts": 1
+ },
+ "Q19464263": {
+  "prompts": 1
+ },
+ "Q213665": {
+  "prompts": 1
+ },
+ "Q2252262": {
+  "prompts": 1
+ },
+ "Q37073": {
+  "prompts": 1
+ },
+ "Q855091": {
+  "prompts": 1
+ },
+ "Q188451": {
+  "prompts": 1
+ },
+ "Q34379": {
+  "prompts": 1
+ },
+ "Q2743": {
+  "prompts": 1
+ },
+ "Q16929860": {
+  "prompts": 1
+ },
+ "Q7777570": {
+  "prompts": 1
+ },
+ "Q200092": {
+  "prompts": 1
+ },
+ "Q28026639": {
+  "prompts": 1
+ },
+ "Q1047410": {
+  "prompts": 1
+ },
+ "Q1535153": {
+  "prompts": 1
+ },
+ "Q24862": {
+  "prompts": 1
+ },
+ "Q182415": {
+  "prompts": 1
+ },
+ "Q2001305": {
+  "prompts": 1
+ },
+ "Q15711870": {
+  "prompts": 1
+ },
+ "Q15773317": {
+  "prompts": 1
+ },
+ "Q622435": {
+  "prompts": 1
+ },
+ "Q188784": {
+  "prompts": 1
+ },
+ "Q1114461": {
+  "prompts": 1
+ },
+ "Q1047698": {
+  "prompts": 1
+ },
+ "Q5410773": {
+  "prompts": 1,
+  "label": "Harry Potter universe"
+ },
+ "Q8337": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q1063426": {
+  "prompts": 1,
+  "label": "Charles-Philippe Larivière"
+ },
+ "Q462": {
+  "prompts": 1,
+  "label": "Star Wars"
+ },
+ "Q22092344": {
+  "prompts": 1,
+  "label": "Star Wars"
+ },
+ "Q886": {
+  "prompts": 1,
+  "label": "The Simpsons"
+ },
+ "Q16254052": {
+  "prompts": 1,
+  "label": "The Penguins of Madagascar: Dr. Blowhole Returns – Again!"
+ },
+ "Q5930": {
+  "prompts": 1,
+  "label": "Family Guy"
+ },
+ "Q16538": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q8076": {
+  "prompts": 1,
+  "label": "video game console"
+ },
+ "P170": {
+  "prompts": 1,
+  "label": "creator"
+ },
+ "P750": {
+  "prompts": 1,
+  "label": "distributed by"
+ },
+ "Q8093": {
+  "prompts": 1,
+  "label": "Nintendo"
+ },
+ "Q877517": {
+  "prompts": 1,
+  "label": "ball game"
+ },
+ "Q61065": {
+  "prompts": 1,
+  "label": "water sport"
+ },
+ "Q204686": {
+  "prompts": 1,
+  "label": "winter sport"
+ },
+ "Q11420": {
+  "prompts": 1,
+  "label": "judo"
+ },
+ "Q31629": {
+  "prompts": 1,
+  "label": "type of sport"
+ },
+ "Q768186": {
+  "label": "sports equipment",
+  "prompts": 1
+ },
+ "Q1215892": {
+  "label": null,
+  "prompts": 1
+ },
+ "Q9448": {
+  "label": "Premier League",
+  "prompts": 1
+ },
+ "Q18543": {
+  "label": "Major League Soccer",
+  "prompts": 1
+ },
+ "Q82595": {
+  "label": "Bundesliga",
+  "prompts": 1
+ },
+ "Q324867": {
+  "label": "La Liga",
+  "prompts": 1
+ },
+ "Q15804": {
+  "label": null,
+  "prompts": 1
+ },
+ "Q3665646": {
+  "label": "basketball player",
+  "prompts": 1
+ },
+ "Q155223": {
+  "label": "National Basketball Association",
+  "prompts": 1
+ },
+ "P2685": {
+  "label": "Basketball Reference NBA player ID",
+  "prompts": 1
+ },
+ "P3542": {
+  "label": "FIBA.com player ID (archived)",
+  "prompts": 1
+ },
+ "P3561": {
+  "label": "Pro Football Reference player ID",
+  "prompts": 1
+ },
+ "P3522": {
+  "label": "NHL.com player ID",
+  "prompts": 1
+ },
+ "Q10871364": {
+  "label": "baseball player",
+  "prompts": 1
+ },
+ "Q937857": {
+  "label": "association football player",
+  "prompts": 1
+ },
+ "P2446": {
+  "label": "Transfermarkt player ID",
+  "prompts": 1
+ },
+ "P536": {
+  "label": "Association of Tennis Professionals player ID",
+  "prompts": 1
+ },
+ "P597": {
+  "label": "Women's Tennis Association player ID",
+  "prompts": 1
+ },
+ "Q11338576": {
+  "label": "boxer",
+  "prompts": 1
+ },
+ "P1967": {
+  "label": "BoxRec boxer ID",
+  "prompts": 1
+ },
+ "Q10843402": {
+  "label": "swimmer",
+  "prompts": 1
+ },
+ "Q12299841": {
+  "label": "cricketer",
+  "prompts": 1
+ },
+ "Q14089670": {
+  "label": "rugby union player",
+  "prompts": 1
+ },
+ "Q2309784": {
+  "label": "sport cyclist",
+  "prompts": 1
+ },
+ "Q4144610": {
+  "label": "alpine skier",
+  "prompts": 1
+ },
+ "Q4009406": {
+  "label": "sprinter",
+  "prompts": 1
+ },
+ "Q13219587": {
+  "label": "figure skater",
+  "prompts": 1
+ },
+ "Q1618899": {
+  "label": "fashion label",
+  "prompts": 1
+ },
+ "Q12684": {
+  "label": "fashion",
+  "prompts": 1
+ },
+ "Q3661311": {
+  "label": "fashion house",
+  "prompts": 1
+ },
+ "Q507619": {
+  "label": "retail chain",
+  "prompts": 1
+ },
+ "Q202833": {
+  "label": "social media",
+  "prompts": 1
+ },
+ "Q1668024": {
+  "label": "service on Internet",
+  "prompts": 1
+ },
+ "Q35127": {
+  "label": "website",
+  "prompts": 1
+ },
+ "Q11032": {
+  "label": "newspaper",
+  "prompts": 1
+ },
+ "Q41298": {
+  "label": "magazine",
+  "prompts": 1
+ },
+ "Q19723451": {
+  "label": "smartphone model",
+  "prompts": 1
+ },
+ "Q17412622": {
+  "label": "car brand",
+  "prompts": 1
+ },
+ "Q786820": {
+  "label": "automobile manufacturer",
+  "prompts": 1
+ },
+ "Q128207": {
+  "prompts": 1,
+  "label": "terrestrial planet"
+ },
+ "Q8928": {
+  "prompts": 1,
+  "label": "constellation"
+ },
+ "Q318": {
+  "prompts": 1,
+  "label": "galaxy"
+ },
+ "Q319": {
+  "prompts": 1,
+  "label": "Jupiter"
+ },
+ "Q193": {
+  "prompts": 1,
+  "label": "Saturn"
+ },
+ "Q40218": {
+  "prompts": 1,
+  "label": "spacecraft"
+ },
+ "Q83437": {
+  "prompts": 1,
+  "label": "gemstone"
+ },
+ "Q8063": {
+  "prompts": 1,
+  "label": "rock"
+ },
+ "Q12089225": {
+  "prompts": 1,
+  "label": "mineral species"
+ },
+ "Q4936952": {
+  "prompts": 1,
+  "label": "anatomical structure"
+ },
+ "Q712378": {
+  "prompts": 1,
+  "label": "organ"
+ },
+ "Q55788864": {
+  "prompts": 1,
+  "label": "developmental defect during embryogenesis"
+ },
+ "Q66607": {
+  "prompts": 1,
+  "label": "Georg Wissowa"
+ },
+ "Q11663": {
+  "prompts": 1,
+  "label": "weather"
+ },
+ "Q1640824": {
+  "prompts": 1,
+  "label": "inscription"
+ },
+ "Q8102": {
+  "prompts": 1,
+  "label": "slang"
+ },
+ "Q8355": {
+  "prompts": 1,
+  "label": "violin"
+ },
+ "Q8074": {
+  "prompts": 1,
+  "label": "cloud"
+ },
+ "Q22988604": {
+  "prompts": 1,
+  "label": "mythological Greek character"
+ },
+ "Q16513881": {
+  "prompts": 1,
+  "label": "Norse deity"
+ },
+ "Q19606366": {
+  "prompts": 1,
+  "label": "Anaïs Bosio"
+ },
+ "Q146083": {
+  "prompts": 1,
+  "label": "Ancient Egyptian deity"
+ },
+ "Q2239243": {
+  "prompts": 1,
+  "label": "mythical creature"
+ },
+ "Q979507": {
+  "prompts": 1,
+  "label": "Hindu deity"
+ },
+ "Q198": {
+  "prompts": 1,
+  "label": "war"
+ },
+ "Q178561": {
+  "prompts": 1,
+  "label": "battle"
+ },
+ "Q9174": {
+  "prompts": 1,
+  "label": "religion"
+ },
+ "Q9143": {
+  "prompts": 1,
+  "label": "programming language"
+ },
+ "Q271680": {
+  "prompts": 1,
+  "label": "software framework"
+ },
+ "Q968159": {
+  "prompts": 1,
+  "label": "art movement"
+ },
+ "Q14745": {
+  "prompts": 1
+ },
+ "Q180516": {
+  "prompts": 1
+ },
+ "Q11422": {
+  "prompts": 1
+ },
+ "Q22676": {
+  "prompts": 1
+ },
+ "Q80151": {
+  "prompts": 1
+ },
+ "Q14952": {
+  "prompts": 1
+ },
+ "Q28823": {
+  "prompts": 1
+ },
+ "Q42889": {
+  "prompts": 1
+ },
+ "Q11446": {
+  "prompts": 1
+ },
+ "Q35872": {
+  "prompts": 1
+ },
+ "Q2235308": {
+  "prompts": 1
+ },
+ "Q15056993": {
+  "prompts": 1
+ },
+ "Q34486": {
+  "prompts": 1
+ },
+ "Q728": {
+  "prompts": 1
+ },
+ "Q12791": {
+  "prompts": 1
+ },
+ "Q12876": {
+  "prompts": 1
+ },
+ "Q131436": {
+  "prompts": 1
+ },
+ "Q142714": {
+  "prompts": 1
+ },
+ "Q699": {
+  "prompts": 1
+ },
+ "Q1123037": {
+  "prompts": 1
+ },
+ "Q692": {
+  "prompts": 1
+ },
+ "Q25379": {
+  "prompts": 1
+ },
+ "Q838795": {
+  "prompts": 1
+ },
+ "Q47728": {
+  "prompts": 1
+ },
+ "Q11639": {
+  "prompts": 1
+ },
+ "Q1047497": {
+  "prompts": 1
+ },
+ "Q1075": {
+  "prompts": 1
+ },
+ "Q16867315": {
+  "prompts": 1
+ },
+ "Q815741": {
+  "prompts": 1
+ },
+ "Q41207": {
+  "prompts": 1
+ },
+ "Q28640": {
+  "prompts": 1
+ },
+ "Q12737077": {
+  "prompts": 1
+ },
+ "Q1650915": {
+  "prompts": 1
+ },
+ "Q483501": {
+  "prompts": 1
+ },
+ "Q81096": {
+  "prompts": 1
+ },
+ "Q4164871": {
+  "prompts": 1
+ },
+ "Q1445650": {
+  "prompts": 1
+ },
+ "Q1197685": {
+  "prompts": 1
+ },
+ "Q2627975": {
+  "prompts": 1
+ },
+ "Q15275719": {
+  "prompts": 1
+ },
+ "Q17451": {
+  "prompts": 1
+ },
+ "Q103632": {
+  "prompts": 1
+ },
+ "Q43193": {
+  "prompts": 1
+ },
+ "Q15726210": {
+  "prompts": 1
+ },
+ "Q2140665": {
+  "prompts": 1
+ },
+ "Q34493": {
+  "prompts": 1
+ },
+ "Q23866334": {
+  "prompts": 1
+ },
+ "Q27586": {
+  "prompts": 1
+ },
+ "Q35886": {
+  "prompts": 1
+ },
+ "Q40993": {
+  "prompts": 1
+ },
+ "Q274586": {
+  "prompts": 1,
+  "label": "sports car"
+ },
+ "Q192152": {
+  "prompts": 1,
+  "label": "sport utility vehicle"
+ },
+ "Q215601": {
+  "prompts": 1,
+  "label": "pickup truck"
+ },
+ "Q860861": {
+  "prompts": 1,
+  "label": "sculpture"
+ },
+ "Q2576663": {
+  "prompts": 1,
+  "label": "engine configuration"
+ },
+ "Q44167": {
+  "prompts": 1,
+  "label": "engine"
+ },
+ "Q2424752": {
+  "prompts": 1,
+  "label": "product"
+ },
+ "Q1183543": {
+  "prompts": 1,
+  "label": "device"
+ },
+ "Q11019": {
+  "prompts": 1,
+  "label": "machine"
+ },
+ "Q752870": {
+  "prompts": 1,
+  "label": "motor vehicle"
+ },
+ "Q1327701": {
+  "prompts": 1,
+  "label": "power tool"
+ },
+ "Q2463005": {
+  "prompts": 1,
+  "label": "Willy Linthout"
+ },
+ "Q10841764": {
+  "prompts": 1,
+  "label": "Formula One driver"
+ },
+ "Q378622": {
+  "prompts": 1,
+  "label": "racing driver"
+ },
+ "Q10842936": {
+  "prompts": 1,
+  "label": "rally driver"
+ },
+ "P3927": {
+  "prompts": 1,
+  "label": "eWRC-results.com racer ID"
+ },
+ "P3928": {
+  "prompts": 1,
+  "label": "MotoGP racer ID"
+ },
+ "Q10497835": {
+  "prompts": 1,
+  "label": "Formula One team"
+ },
+ "Q2338524": {
+  "prompts": 1,
+  "label": "motorsport racing track"
+ },
+ "Q673687": {
+  "prompts": 1,
+  "label": "racing automobile"
+ },
+ "Q860750": {
+  "prompts": 1,
+  "label": "racing video game"
+ },
+ "Q34442": {
+  "prompts": 1,
+  "label": "road"
+ },
+ "Q12034432": {
+  "prompts": 1,
+  "label": "legume"
+ },
+ "Q165199": {
+  "prompts": 1,
+  "label": "chili pepper"
+ },
+ "Q21976260": {
+  "prompts": 1,
+  "label": "rice dish"
+ },
+ "Q1316209": {
+  "prompts": 1,
+  "label": "street food"
+ },
+ "Q28100194": {
+  "prompts": 1,
+  "label": "egg dish"
+ },
+ "Q9053": {
+  "prompts": 1,
+  "label": "pudding"
+ },
+ "Q192935": {
+  "prompts": 1,
+  "label": "seafood"
+ },
+ "Q881": {
+  "prompts": 1,
+  "label": "Vietnam"
+ },
+ "Q766": {
+  "prompts": 1,
+  "label": "Jamaica"
+ },
+ "Q241": {
+  "prompts": 1,
+  "label": "Cuba"
+ },
+ "Q754": {
+  "prompts": 1,
+  "label": "Trinidad and Tobago"
+ },
+ "Q790": {
+  "prompts": 1,
+  "label": "Haiti"
+ },
+ "Q786": {
+  "prompts": 1,
+  "label": "Dominican Republic"
+ },
+ "Q1183": {
+  "prompts": 1,
+  "label": "Puerto Rico"
+ },
+ "Q244": {
+  "prompts": 1,
+  "label": "Barbados"
+ },
+ "Q19359564": {
+  "prompts": 1,
+  "label": "hot beverage"
+ },
+ "Q282": {
+  "prompts": 1,
+  "label": "wine"
+ },
+ "Q215754": {
+  "prompts": 1,
+  "label": "energy drink"
+ },
+ "Q1049049": {
+  "prompts": 1,
+  "label": "bottled water"
+ },
+ "Q1439": {
+  "prompts": 1,
+  "label": "Texas"
+ },
+ "Q99": {
+  "prompts": 1,
+  "label": "California"
+ },
+ "Q812": {
+  "prompts": 1,
+  "label": "Florida"
+ },
+ "Q782": {
+  "prompts": 1,
+  "label": "Hawaii"
+ },
+ "Q1021386": {
+  "prompts": 1,
+  "label": "civil rights advocate"
+ },
+ "Q130857": {
+  "prompts": 1,
+  "label": "disc jockey"
+ },
+ "Q9778": {
+  "prompts": 1,
+  "label": "electronic music"
+ },
+ "Q868557": {
+  "prompts": 1,
+  "label": "music festival"
+ },
+ "Q45981": {
+  "prompts": 1,
+  "label": "rhythm and blues"
+ },
+ "Q1685451": {
+  "prompts": 1,
+  "label": "student society"
+ },
+ "Q1631129": {
+  "prompts": 1,
+  "label": "hotel chain"
+ },
+ "Q22687": {
+  "prompts": 1,
+  "label": "bank"
+ },
+ "Q112193867": {
+  "prompts": 1,
+  "label": "type of disease"
+ },
+ "Q175854": {
+  "prompts": 1,
+  "label": "phobia"
+ },
+ "Q8065": {
+  "prompts": 1,
+  "label": "natural disaster"
+ },
+ "Q2578402": {
+  "prompts": 1,
+  "label": "hand tool"
+ },
+ "Q123691907": {
+  "prompts": 1,
+  "label": "container"
+ },
+ "Q131207": {
+  "prompts": 1,
+  "label": "cosmetics"
+ },
+ "Q419": {
+  "prompts": 1,
+  "label": "Peru"
+ },
+ "Q262": {
+  "prompts": 1,
+  "label": "Algeria"
+ },
+ "Q948": {
+  "prompts": 1,
+  "label": "Tunisia"
+ },
+ "Q1016": {
+  "prompts": 1,
+  "label": "Libya"
+ },
+ "Q35": {
+  "prompts": 1,
+  "label": "Denmark"
+ },
+ "Q28": {
+  "prompts": 1,
+  "label": "Hungary"
+ },
+ "Q213": {
+  "prompts": 1,
+  "label": "Czech Republic"
+ },
+ "Q252": {
+  "prompts": 1,
+  "label": "Indonesia"
+ },
+ "Q833": {
+  "prompts": 1,
+  "label": "Malaysia"
+ },
+ "Q836": {
+  "prompts": 1,
+  "label": "Myanmar"
+ },
+ "Q424": {
+  "prompts": 1,
+  "label": "Cambodia"
+ },
+ "Q427457": {
+  "prompts": 1,
+  "label": "cooking oil"
+ },
+ "Q1626970": {
+  "prompts": 1,
+  "label": "milk substitute"
+ },
+ "Q949948": {
+  "prompts": 1,
+  "label": "sports drink"
+ },
+ "Q43501": {
+  "prompts": 1,
+  "label": "zoo"
+ },
+ "Q34763": {
+  "label": "peninsula",
+  "prompts": 1
+ },
+ "Q37901": {
+  "label": "strait",
+  "prompts": 1
+ },
+ "Q12284": {
+  "label": "canal",
+  "prompts": 1
+ },
+ "P112": {
+  "label": "founder",
+  "prompts": 1
+ },
+ "P53": {
+  "label": "family",
+  "prompts": 1
+ },
+ "Q81589": {
+  "label": "House of Windsor",
+  "prompts": 1
+ },
+ "Q11699": {
+  "label": "Vice President of the United States",
+  "prompts": 1
+ },
+ "Q189290": {
+  "label": "military officer",
+  "prompts": 1
+ },
+ "Q1930187": {
+  "label": "journalist",
+  "prompts": 1
+ },
+ "P2031": {
+  "label": "start of work period",
+  "prompts": 1
+ },
+ "Q3071": {
+  "label": null,
+  "prompts": 1
+ },
+ "Q219628": {
+  "label": "Anikó Für",
+  "prompts": 1
+ },
+ "Q38848": {
+  "label": "heavy metal music",
+  "prompts": 1
+ },
+ "Q18345375": {
+  "label": "Latin music",
+  "prompts": 1
+ },
+ "Q2321734": {
+  "label": "police procedural",
+  "prompts": 1
+ },
+ "Q178837": {
+  "label": "Disney Channel",
+  "prompts": 1
+ },
+ "Q154958": {
+  "label": "Nickelodeon",
+  "prompts": 1
+ },
+ "P144": {
+  "label": "based on",
+  "prompts": 1
+ },
+ "Q571": {
+  "label": "book",
+  "prompts": 1
+ },
+ "Q94": {
+  "label": "Android",
+  "prompts": 1
+ },
+ "Q48493": {
+  "label": null,
+  "prompts": 1
+ },
+ "Q1121542": {
+  "label": "mobile game",
+  "prompts": 1
+ },
+ "P641": {
+  "label": "sport",
+  "prompts": 1
+ },
+ "Q5369": {
+  "label": "baseball",
+  "prompts": 1
+ },
+ "P413": {
+  "label": "position played on team / speciality",
+  "prompts": 1
+ },
+ "Q1509934": {
+  "label": "children's game",
+  "prompts": 1
+ },
+ "Q7397": {
+  "label": "software",
+  "prompts": 1
+ },
+ "Q544": {
+  "label": "Solar System",
+  "prompts": 1
+ },
+ "Q3559": {
+  "label": "comet",
+  "prompts": 1
+ },
+ "Q3863": {
+  "label": "asteroid",
+  "prompts": 1
+ },
+ "Q523": {
+  "label": "star",
+  "prompts": 1
+ },
+ "Q3966": {
+  "label": "computer hardware",
+  "prompts": 1
+ },
+ "Q34956": {
+  "label": "vitamin",
+  "prompts": 1
+ },
+ "Q875696": {
+  "label": "stationery",
+  "prompts": 1
+ },
+ "Q7643432": {
+  "label": "superhero fiction",
+  "prompts": 1
+ },
+ "P156": {
+  "label": "followed by",
+  "prompts": 1
+ },
+ "P155": {
+  "label": "follows",
+  "prompts": 1
+ },
+ "Q194333": {
+  "label": "Billy Joel",
+  "prompts": 1
+ },
+ "Q189635": {
+  "label": "Eagles",
+  "prompts": 1
+ },
+ "Q17140": {
+  "label": "Backstreet Boys",
+  "prompts": 1
+ },
+ "Q154454": {
+  "label": "NSYNC",
+  "prompts": 1
+ },
+ "Q21621919": {
+  "label": null,
+  "prompts": 1
+ },
+ "Q51120673": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q16210722": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q44333953": {
+  "prompts": 1,
+  "label": "Bad Bunny"
+ },
+ "Q391348": {
+  "prompts": 1,
+  "label": "Imagine Dragons"
+ },
+ "Q182223": {
+  "prompts": 1,
+  "label": "Maroon 5"
+ },
+ "Q464749": {
+  "prompts": 1,
+  "label": "Journey"
+ },
+ "Q259254": {
+  "prompts": 1,
+  "label": "Bon Jovi"
+ },
+ "Q209956": {
+  "prompts": 1,
+  "label": "Weezer"
+ },
+ "Q26876": {
+  "prompts": 1,
+  "label": "Taylor Swift"
+ },
+ "Q1299": {
+  "prompts": 1,
+  "label": "The Beatles"
+ },
+ "Q170790": {
+  "prompts": 1,
+  "label": "mathematician"
+ },
+ "Q16232225": {
+  "prompts": 1,
+  "label": "Lizzo"
+ },
+ "Q29033668": {
+  "prompts": 1,
+  "label": "Cardi B"
+ },
+ "Q162202": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q165911": {
+  "prompts": 1,
+  "label": "Usher"
+ },
+ "Q155700": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q121507": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q44857": {
+  "prompts": 1,
+  "label": "John Legend"
+ },
+ "Q6096": {
+  "prompts": 1,
+  "label": "Snoop Dogg"
+ },
+ "Q6078": {
+  "prompts": 1,
+  "label": "Dr. Dre"
+ },
+ "Q62766": {
+  "prompts": 1,
+  "label": "Jay-Z"
+ },
+ "Q15615": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q6060": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q43432": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q14313": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q17198340": {
+  "prompts": 1,
+  "label": "Shawn Mendes"
+ },
+ "Q18810940": {
+  "prompts": 1,
+  "label": "Camila Cabello"
+ },
+ "Q83287": {
+  "prompts": 1,
+  "label": "Selena Gomez"
+ },
+ "Q41173": {
+  "prompts": 1,
+  "label": "Demi Lovato"
+ },
+ "Q4235": {
+  "prompts": 1,
+  "label": "Miley"
+ },
+ "Q160009": {
+  "prompts": 1,
+  "label": "Pink"
+ },
+ "Q33605": {
+  "prompts": 1,
+  "label": "Kesha"
+ },
+ "Q483507": {
+  "prompts": 1,
+  "label": "Kelly Clarkson"
+ },
+ "Q215546": {
+  "prompts": 1,
+  "label": "Carrie Underwood"
+ },
+ "Q23884740": {
+  "prompts": 1,
+  "label": "Luke Combs"
+ },
+ "Q29561472": {
+  "prompts": 1,
+  "label": "Morgan Wallen"
+ },
+ "Q216288": {
+  "prompts": 1,
+  "label": "Garth Brooks"
+ },
+ "Q131433": {
+  "prompts": 1,
+  "label": "Shania Twain"
+ },
+ "Q206112": {
+  "prompts": 1,
+  "label": "Willie Nelson"
+ },
+ "Q217160": {
+  "prompts": 1,
+  "label": "Kenny Rogers"
+ },
+ "Q125121": {
+  "prompts": 1,
+  "label": "Aretha Franklin"
+ },
+ "Q131814": {
+  "prompts": 1,
+  "label": "Tina Turner"
+ },
+ "Q131324": {
+  "prompts": 1,
+  "label": "Janet Jackson"
+ },
+ "Q43267": {
+  "prompts": 1,
+  "label": "The Jackson 5"
+ },
+ "Q12003": {
+  "prompts": 1,
+  "label": "Cher"
+ },
+ "Q5105": {
+  "prompts": 1,
+  "label": "Céline Dion"
+ },
+ "Q41594": {
+  "prompts": 1,
+  "label": "Christina Aguilera"
+ },
+ "Q40715": {
+  "prompts": 1,
+  "label": "Jennifer Lopez"
+ },
+ "Q43259": {
+  "prompts": 1,
+  "label": "No Doubt"
+ },
+ "Q483379": {
+  "prompts": 1,
+  "label": "Gwen Stefani"
+ },
+ "Q30449": {
+  "prompts": 1,
+  "label": "Avril Lavigne"
+ },
+ "Q485811": {
+  "prompts": 1,
+  "label": "Fall Out Boy"
+ },
+ "Q277551": {
+  "prompts": 1,
+  "label": "Panic! at the Disco"
+ },
+ "Q473466": {
+  "prompts": 1,
+  "label": "Paramore"
+ },
+ "Q483285": {
+  "prompts": 1,
+  "label": "My Chemical Romance"
+ },
+ "Q482477": {
+  "prompts": 1,
+  "label": "Blink-182"
+ },
+ "Q483718": {
+  "prompts": 1,
+  "label": "Foo Fighters"
+ },
+ "Q11895": {
+  "prompts": 1,
+  "label": "Guns N' Roses"
+ },
+ "Q126826": {
+  "prompts": 1,
+  "label": "Aerosmith"
+ },
+ "Q124179": {
+  "prompts": 1,
+  "label": "Kiss"
+ },
+ "Q190155": {
+  "prompts": 1,
+  "label": "Van Halen"
+ },
+ "Q182890": {
+  "prompts": 1,
+  "label": "Def Leppard"
+ },
+ "Q7857806": {
+  "prompts": 1,
+  "label": "Twenty One Pilots"
+ },
+ "Q1438730": {
+  "prompts": 1,
+  "label": "OneRepublic"
+ },
+ "Q482444": {
+  "prompts": 1,
+  "label": "Matchbox Twenty"
+ },
+ "Q282531": {
+  "prompts": 1,
+  "label": "Train"
+ },
+ "Q730046": {
+  "prompts": 1,
+  "label": "Goo Goo Dolls"
+ },
+ "Q483802": {
+  "prompts": 1,
+  "label": "Nickelback"
+ },
+ "Q308816": {
+  "prompts": 1,
+  "label": "Creed"
+ },
+ "Q183048": {
+  "prompts": 1,
+  "label": "The Beach Boys"
+ },
+ "Q484918": {
+  "prompts": 1,
+  "label": "Simon & Garfunkel"
+ },
+ "Q192463": {
+  "prompts": 1,
+  "label": "Creedence Clearwater Revival"
+ },
+ "Q311655": {
+  "prompts": 1,
+  "label": "Tom Petty"
+ },
+ "Q158462": {
+  "prompts": 1,
+  "label": "Lynyrd Skynyrd"
+ },
+ "Q733182": {
+  "prompts": 1,
+  "label": "Hall & Oates"
+ },
+ "Q504458": {
+  "prompts": 1,
+  "label": "Huey Lewis"
+ },
+ "Q153056": {
+  "prompts": 1,
+  "label": "Destiny's Child"
+ },
+ "Q742804": {
+  "prompts": 1,
+  "label": "TLC"
+ },
+ "Q42101": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q81328": {
+  "prompts": 1,
+  "label": "Harrison Ford"
+ },
+ "Q483118": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q229048": {
+  "prompts": 1,
+  "label": "Melissa McCarthy"
+ },
+ "Q2680": {
+  "prompts": 1,
+  "label": "Bruce Willis"
+ },
+ "Q10738": {
+  "prompts": 1,
+  "label": "Dwayne Johnson"
+ },
+ "Q13909": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q220308": {
+  "prompts": 1,
+  "label": "Seth Rogen"
+ },
+ "Q37150": {
+  "prompts": 1,
+  "label": "Lana Del Rey"
+ },
+ "Q13476175": {
+  "prompts": 1,
+  "label": "Lorde"
+ },
+ "Q18534249": {
+  "prompts": 1,
+  "label": "Halsey"
+ },
+ "Q181484": {
+  "prompts": 1,
+  "label": "Sia"
+ },
+ "Q15123969": {
+  "prompts": 1,
+  "label": "Sam Smith"
+ },
+ "Q42315001": {
+  "prompts": 1,
+  "label": "Lewis Capaldi"
+ },
+ "Q110281146": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q5084390": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q95129121": {
+  "prompts": 1,
+  "label": "Tate McRae"
+ },
+ "Q16233232": {
+  "prompts": 1,
+  "label": "Hozier"
+ },
+ "Q53832755": {
+  "prompts": 1,
+  "label": "Noah Kahan"
+ },
+ "Q106301562": {
+  "prompts": 1,
+  "label": "Gracie Abrams"
+ },
+ "Q134233": {
+  "prompts": 1,
+  "label": "Jonas Brothers"
+ },
+ "Q122020": {
+  "prompts": 1,
+  "label": "Hilary Duff"
+ },
+ "Q187844": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q213538": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q134541": {
+  "prompts": 1,
+  "label": "Black Eyed Peas"
+ },
+ "Q472595": {
+  "prompts": 1,
+  "label": "OutKast"
+ },
+ "Q155079": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q218992": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q221155": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q32849": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q193710": {
+  "prompts": 1,
+  "label": "Ne-Yo"
+ },
+ "Q200577": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q310763": {
+  "prompts": 1,
+  "label": "Shaggy"
+ },
+ "Q189991": {
+  "prompts": 1,
+  "label": "Gorillaz"
+ },
+ "Q185828": {
+  "prompts": 1,
+  "label": "Daft Punk"
+ },
+ "Q81637": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q505476": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q7721993": {
+  "prompts": 1,
+  "label": "The Chainsmokers"
+ },
+ "Q26334949": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q8298": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q207472": {
+  "prompts": 1,
+  "label": "Toto"
+ },
+ "Q204289": {
+  "prompts": 1,
+  "label": "Boston"
+ },
+ "Q229430": {
+  "prompts": 1,
+  "label": "Reba McEntire"
+ },
+ "Q464241": {
+  "prompts": 1,
+  "label": "Faith Hill"
+ },
+ "Q356487": {
+  "prompts": 1,
+  "label": "Tim McGraw"
+ },
+ "Q467526": {
+  "prompts": 1,
+  "label": "Kenny Chesney"
+ },
+ "Q139154": {
+  "prompts": 1,
+  "label": "Zac Brown Band"
+ },
+ "Q94831": {
+  "prompts": 1,
+  "label": "Blake Shelton"
+ },
+ "Q5108148": {
+  "prompts": 1,
+  "label": "Chris Stapleton"
+ },
+ "Q195439": {
+  "prompts": 1,
+  "label": "Jason Aldean"
+ },
+ "Q2783855": {
+  "prompts": 1,
+  "label": "Kacey Musgraves"
+ },
+ "Q62591281": {
+  "prompts": 1,
+  "label": "Lil Nas X"
+ },
+ "Q59268408": {
+  "prompts": 1,
+  "label": "Megan Thee Stallion"
+ },
+ "Q3445057": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q50527563": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q52151598": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q1239933": {
+  "prompts": 1,
+  "label": "Donald Glover"
+ },
+ "Q12470060": {
+  "prompts": 1,
+  "label": "Chance the Rapper"
+ },
+ "Q299138": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q272591": {
+  "prompts": 1,
+  "label": "Daddy Yankee"
+ },
+ "Q966845": {
+  "prompts": 1,
+  "label": "J Balvin"
+ },
+ "Q22001324": {
+  "prompts": 1,
+  "label": "Karol G"
+ },
+ "Q47122": {
+  "prompts": 1,
+  "label": "Enrique Iglesias"
+ },
+ "Q128799": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q26625": {
+  "prompts": 1,
+  "label": "Marc Anthony"
+ },
+ "Q25056945": {
+  "prompts": 1,
+  "label": "Blackpink"
+ },
+ "Q20645861": {
+  "prompts": 1,
+  "label": "Twice"
+ },
+ "Q113189277": {
+  "prompts": 1,
+  "label": "NewJeans"
+ },
+ "Q142701": {
+  "prompts": 1,
+  "label": "Pearl Jam"
+ },
+ "Q174817": {
+  "prompts": 1,
+  "label": "Soundgarden"
+ },
+ "Q484255": {
+  "prompts": 1,
+  "label": "Alice in Chains"
+ },
+ "Q184217": {
+  "prompts": 1,
+  "label": "The Smashing Pumpkins"
+ },
+ "Q157041": {
+  "prompts": 1,
+  "label": "The Offspring"
+ },
+ "Q591691": {
+  "prompts": 1,
+  "label": "Sublime"
+ },
+ "Q1777698": {
+  "prompts": 1,
+  "label": "Evanescence"
+ },
+ "Q45165": {
+  "prompts": 1,
+  "label": "System of a Down"
+ },
+ "Q131366": {
+  "prompts": 1,
+  "label": "Disturbed"
+ },
+ "Q486825": {
+  "prompts": 1,
+  "label": "Three Days Grace"
+ },
+ "Q1063812": {
+  "prompts": 1,
+  "label": "Shinedown"
+ },
+ "Q271984": {
+  "prompts": 1,
+  "label": "Breaking Benjamin"
+ },
+ "Q130311": {
+  "prompts": 1,
+  "label": "George Michael"
+ },
+ "Q744087": {
+  "prompts": 1,
+  "label": "Wham!"
+ },
+ "Q58381": {
+  "prompts": 1,
+  "label": "Duran Duran"
+ },
+ "Q1545": {
+  "prompts": 1,
+  "label": "Cyndi Lauper"
+ },
+ "Q725926": {
+  "prompts": 1,
+  "label": "Bananarama"
+ },
+ "Q1533339": {
+  "prompts": 1,
+  "label": "The Go-Go's"
+ },
+ "Q6107": {
+  "prompts": 1,
+  "label": "Tupac Shakur"
+ },
+ "Q179157": {
+  "prompts": 1,
+  "label": "The Notorious B.I.G."
+ },
+ "Q194220": {
+  "prompts": 1,
+  "label": "Nas"
+ },
+ "Q147077": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q313388": {
+  "prompts": 1,
+  "label": "Jonah Hill"
+ },
+ "Q218532": {
+  "prompts": 1,
+  "label": "John Candy"
+ },
+ "Q119798": {
+  "prompts": 1,
+  "label": "Michael Douglas"
+ },
+ "Q104266": {
+  "prompts": 1,
+  "label": "Mel Brooks"
+ },
+ "Q178882": {
+  "prompts": 1,
+  "label": "Kristen Bell"
+ },
+ "Q126599": {
+  "prompts": 1,
+  "label": "Kristen Stewart"
+ },
+ "Q953918": {
+  "prompts": 1,
+  "label": "Mumford & Sons"
+ },
+ "Q496101": {
+  "prompts": 1,
+  "label": "The Lumineers"
+ },
+ "Q217360": {
+  "prompts": 1,
+  "label": "Florence + the Machine"
+ },
+ "Q17403494": {
+  "prompts": 1,
+  "label": "Meghan Trainor"
+ },
+ "Q243639": {
+  "prompts": 1,
+  "label": "Jason Derulo"
+ },
+ "Q19810390": {
+  "prompts": 1,
+  "label": "Charlie Puth"
+ },
+ "Q52583": {
+  "prompts": 1,
+  "label": "Carly Rae Jepsen"
+ },
+ "Q31164": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q16185856": {
+  "prompts": 1,
+  "label": "Bebe Rexha"
+ },
+ "Q269091": {
+  "prompts": 1,
+  "label": "Tears for Fears"
+ },
+ "Q484427": {
+  "prompts": 1,
+  "label": "The Cure"
+ },
+ "Q482964": {
+  "prompts": 1,
+  "label": "Depeche Mode"
+ },
+ "Q294531": {
+  "prompts": 1,
+  "label": "Neil Diamond"
+ },
+ "Q302762": {
+  "prompts": 1,
+  "label": "Barry Manilow"
+ },
+ "Q26695": {
+  "prompts": 1,
+  "label": "Lionel Richie"
+ },
+ "Q189758": {
+  "prompts": 1,
+  "label": "Marvin Gaye"
+ },
+ "Q36290": {
+  "prompts": 1,
+  "label": "Diana Ross"
+ },
+ "Q310332": {
+  "prompts": 1,
+  "label": "Smokey Robinson"
+ },
+ "Q5950": {
+  "prompts": 1,
+  "label": "James Brown"
+ },
+ "Q544387": {
+  "prompts": 1,
+  "label": "Ray Charles"
+ },
+ "Q217839": {
+  "prompts": 1,
+  "label": "Otis Redding"
+ },
+ "Q215359": {
+  "prompts": 1,
+  "label": "Dean Martin"
+ },
+ "Q1779": {
+  "prompts": 1,
+  "label": "Louis Armstrong"
+ },
+ "Q137042": {
+  "prompts": 1,
+  "label": "Nat King Cole"
+ },
+ "Q106770023": {
+  "prompts": 1,
+  "label": "Zach Bryan"
+ },
+ "Q6176881": {
+  "prompts": 1,
+  "label": "Jelly Roll"
+ },
+ "Q106378786": {
+  "prompts": 1,
+  "label": "Lainey Wilson"
+ },
+ "Q125295750": {
+  "prompts": 1,
+  "label": "Shaboozey"
+ },
+ "Q110008128": {
+  "prompts": 1,
+  "label": "Benson Boone"
+ },
+ "Q105542333": {
+  "prompts": 1,
+  "label": "Teddy Swims"
+ },
+ "Q28843759": {
+  "prompts": 1,
+  "label": "Rosalía"
+ },
+ "Q117242724": {
+  "prompts": 1,
+  "label": "Peso Pluma"
+ },
+ "Q23543": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q46134670": {
+  "prompts": 1,
+  "label": "Stray Kids"
+ },
+ "Q494717": {
+  "prompts": 1,
+  "label": "EXO"
+ },
+ "Q282104": {
+  "prompts": 1,
+  "label": "BigBang"
+ },
+ "Q753598": {
+  "prompts": 1,
+  "label": "Rascal Flatts"
+ },
+ "Q389870": {
+  "prompts": 1,
+  "label": "Lady A"
+ },
+ "Q142636": {
+  "prompts": 1,
+  "label": "The Chicks"
+ },
+ "Q929683": {
+  "prompts": 1,
+  "label": "Brooks & Dunn"
+ },
+ "Q380927": {
+  "prompts": 1,
+  "label": "Alan Jackson"
+ },
+ "Q366584": {
+  "prompts": 1,
+  "label": "George Strait"
+ },
+ "Q297097": {
+  "prompts": 1,
+  "label": "Jack Johnson"
+ },
+ "Q192515": {
+  "prompts": 1,
+  "label": "Jason Mraz"
+ },
+ "Q215215": {
+  "prompts": 1,
+  "label": "John Mayer"
+ },
+ "Q775231": {
+  "prompts": 1,
+  "label": "Niall Horan"
+ },
+ "Q3624971": {
+  "prompts": 1,
+  "label": "Louis Tomlinson"
+ },
+ "Q3626950": {
+  "prompts": 1,
+  "label": "Zayn Malik"
+ },
+ "Q208026": {
+  "prompts": 1,
+  "label": "Tom Hardy"
+ },
+ "Q188955": {
+  "prompts": 1,
+  "label": "Matthew McConaughey"
+ },
+ "Q188459": {
+  "prompts": 1,
+  "label": "Goldie Hawn"
+ },
+ "Q42930": {
+  "prompts": 1,
+  "label": "Dustin Hoffman"
+ },
+ "Q26806": {
+  "prompts": 1,
+  "label": "Danny DeVito"
+ },
+ "Q20178": {
+  "prompts": 1,
+  "label": "Joe Pesci"
+ },
+ "Q4547": {
+  "prompts": 1,
+  "label": "Daniel Craig"
+ },
+ "Q81520": {
+  "prompts": 1,
+  "label": "Pierce Brosnan"
+ },
+ "Q4573": {
+  "prompts": 1,
+  "label": "Sean Connery"
+ },
+ "Q80938": {
+  "prompts": 1,
+  "label": "John Travolta"
+ },
+ "Q49004": {
+  "prompts": 1,
+  "label": "Patrick Swayze"
+ },
+ "Q311752": {
+  "prompts": 1,
+  "label": "Chris Farley"
+ },
+ "Q298658": {
+  "prompts": 1,
+  "label": "David Spade"
+ },
+ "Q192217": {
+  "prompts": 1,
+  "label": "Rob Schneider"
+ },
+ "Q103157": {
+  "prompts": 1,
+  "label": "Kurt Russell"
+ },
+ "Q187033": {
+  "prompts": 1,
+  "label": "Sally Field"
+ },
+ "Q228909": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q651231": {
+  "prompts": 1,
+  "label": "Boyz II Men"
+ },
+ "Q311241": {
+  "prompts": 1,
+  "label": "Bobby Brown"
+ },
+ "Q185465": {
+  "prompts": 1,
+  "label": "Paula Abdul"
+ },
+ "Q184697": {
+  "prompts": 1,
+  "label": "Gloria Estefan"
+ },
+ "Q233817": {
+  "prompts": 1,
+  "label": "Debbie Gibson"
+ },
+ "Q315547": {
+  "prompts": 1,
+  "label": "Keith Urban"
+ },
+ "Q39639": {
+  "prompts": 1,
+  "label": "Brad Paisley"
+ },
+ "Q617932": {
+  "prompts": 1,
+  "label": "Dierks Bentley"
+ },
+ "Q166197": {
+  "prompts": 1,
+  "label": "Luke Bryan"
+ },
+ "Q7793491": {
+  "prompts": 1,
+  "label": "Thomas Rhett"
+ },
+ "Q21620939": {
+  "prompts": 1,
+  "label": "Kane Brown"
+ },
+ "Q231233": {
+  "prompts": 1,
+  "label": "Miranda Lambert"
+ },
+ "Q256732": {
+  "prompts": 1,
+  "label": "Martina McBride"
+ },
+ "Q120533": {
+  "prompts": 1,
+  "label": "LeAnn Rimes"
+ },
+ "Q136591": {
+  "prompts": 1,
+  "label": "ZZ Top"
+ },
+ "Q364131": {
+  "prompts": 1,
+  "label": "Bob Seger"
+ },
+ "Q345431": {
+  "prompts": 1,
+  "label": "John Mellencamp"
+ },
+ "Q182655": {
+  "prompts": 1,
+  "label": "Rod Stewart"
+ },
+ "Q73437": {
+  "prompts": 1,
+  "label": "Billy Idol"
+ },
+ "Q482907": {
+  "prompts": 1,
+  "label": "Bryan Adams"
+ },
+ "Q219237": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q156305": {
+  "prompts": 1,
+  "label": "a-ha"
+ },
+ "Q485625": {
+  "prompts": 1,
+  "label": "Pet Shop Boys"
+ },
+ "Q275059": {
+  "prompts": 1,
+  "label": "Foreigner"
+ },
+ "Q590102": {
+  "prompts": 1,
+  "label": "Styx"
+ },
+ "Q845084": {
+  "prompts": 1,
+  "label": "REO Speedwagon"
+ },
+ "Q202741": {
+  "prompts": 1,
+  "label": "Blondie"
+ },
+ "Q858388": {
+  "prompts": 1,
+  "label": "The Cars"
+ },
+ "Q205001": {
+  "prompts": 1,
+  "label": "Talking Heads"
+ },
+ "Q178549": {
+  "prompts": 1,
+  "label": "Counting Crows"
+ },
+ "Q1155385": {
+  "prompts": 1,
+  "label": "Third Eye Blind"
+ },
+ "Q1476499": {
+  "prompts": 1,
+  "label": "Hootie & the Blowfish"
+ },
+ "Q130742": {
+  "prompts": 1,
+  "label": "Alanis Morissette"
+ },
+ "Q200586": {
+  "prompts": 1,
+  "label": "Sheryl Crow"
+ },
+ "Q229018": {
+  "prompts": 1,
+  "label": "Jewel"
+ },
+ "Q15897": {
+  "prompts": 1,
+  "label": "Amy Winehouse"
+ },
+ "Q549981": {
+  "prompts": 1,
+  "label": "Norah Jones"
+ },
+ "Q192587": {
+  "prompts": 1,
+  "label": "Duffy"
+ },
+ "Q47875": {
+  "prompts": 1,
+  "label": "Robbie Williams"
+ },
+ "Q152066": {
+  "prompts": 1,
+  "label": "Take That"
+ },
+ "Q151241": {
+  "prompts": 1,
+  "label": "Westlife"
+ },
+ "Q15459513": {
+  "prompts": 1,
+  "label": "George Ezra"
+ },
+ "Q717626": {
+  "prompts": 1,
+  "label": "James Arthur"
+ },
+ "Q26834366": {
+  "prompts": 1,
+  "label": "Rag'n'Bone Man"
+ },
+ "Q193676": {
+  "prompts": 1,
+  "label": "Ludacris"
+ },
+ "Q294449": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q313080": {
+  "prompts": 1,
+  "label": "Soulja Boy"
+ },
+ "Q223769": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q52440": {
+  "prompts": 1,
+  "label": "LL Cool J"
+ },
+ "Q159351": {
+  "prompts": 1,
+  "label": "Run-DMC"
+ },
+ "Q295923": {
+  "prompts": 1,
+  "label": "MC Hammer"
+ },
+ "Q313578": {
+  "prompts": 1,
+  "label": "Vanilla Ice"
+ },
+ "Q310357": {
+  "prompts": 1,
+  "label": "Coolio"
+ },
+ "Q163286": {
+  "prompts": 1,
+  "label": "Hugh Grant"
+ },
+ "Q162492": {
+  "prompts": 1,
+  "label": "Colin Firth"
+ },
+ "Q42581": {
+  "prompts": 1,
+  "label": "Keira Knightley"
+ },
+ "Q44467": {
+  "prompts": 1,
+  "label": "Orlando Bloom"
+ },
+ "Q190386": {
+  "prompts": 1,
+  "label": "Rachel McAdams"
+ },
+ "Q481832": {
+  "prompts": 1,
+  "label": "Amy Adams"
+ },
+ "Q125017": {
+  "prompts": 1,
+  "label": "Uma Thurman"
+ },
+ "Q167498": {
+  "prompts": 1,
+  "label": "Meg Ryan"
+ },
+ "Q186485": {
+  "prompts": 1,
+  "label": "Billy Crystal"
+ },
+ "Q45229": {
+  "prompts": 1,
+  "label": "Zac Efron"
+ },
+ "Q212064": {
+  "prompts": 1,
+  "label": "Channing Tatum"
+ },
+ "Q41548": {
+  "prompts": 1,
+  "label": "Antonio Banderas"
+ },
+ "Q125106": {
+  "prompts": 1,
+  "label": "Salma Hayek"
+ },
+ "Q39666": {
+  "prompts": 1,
+  "label": "Penélope Cruz"
+ },
+ "Q106997": {
+  "prompts": 1,
+  "label": "Jamie Lee Curtis"
+ },
+ "Q44903": {
+  "prompts": 1,
+  "label": "Lindsay Lohan"
+ },
+ "Q65214814": {
+  "prompts": 1,
+  "label": "Conan Gray"
+ },
+ "Q30122224": {
+  "prompts": 1,
+  "label": "Lauv"
+ },
+ "Q19560068": {
+  "prompts": 1,
+  "label": "Alec Benjamin"
+ },
+ "Q642988": {
+  "prompts": 1,
+  "label": "Jimmy Eat World"
+ },
+ "Q465075": {
+  "prompts": 1,
+  "label": "Yellowcard"
+ },
+ "Q909731": {
+  "prompts": 1,
+  "label": "All Time Low"
+ },
+ "Q192486": {
+  "prompts": 1,
+  "label": "Kings of Leon"
+ },
+ "Q271513": {
+  "prompts": 1,
+  "label": "The Fray"
+ },
+ "Q188407": {
+  "prompts": 1,
+  "label": "Snow Patrol"
+ },
+ "Q845790": {
+  "prompts": 1,
+  "label": "Lifehouse"
+ },
+ "Q873413": {
+  "prompts": 1,
+  "label": "Daughtry"
+ },
+ "Q175097": {
+  "prompts": 1,
+  "label": "3 Doors Down"
+ },
+ "Q156491": {
+  "prompts": 1,
+  "label": "Bonnie Tyler"
+ },
+ "Q152929": {
+  "prompts": 1,
+  "label": "Meat Loaf"
+ },
+ "Q1135315": {
+  "prompts": 1,
+  "label": "Survivor"
+ },
+ "Q831111": {
+  "prompts": 1
+ },
+ "Q489801": {
+  "prompts": 1
+ },
+ "Q48284": {
+  "prompts": 1
+ },
+ "Q909483": {
+  "prompts": 1
+ },
+ "Q2394249": {
+  "prompts": 1
+ },
+ "Q1572584": {
+  "prompts": 1
+ },
+ "Q233081": {
+  "prompts": 1
+ },
+ "Q234685": {
+  "prompts": 1
+ },
+ "Q488353": {
+  "prompts": 1
+ },
+ "Q48978": {
+  "prompts": 1
+ },
+ "Q207938": {
+  "label": "Owl City",
+  "prompts": 1
+ },
+ "Q838984": {
+  "label": "Fun",
+  "prompts": 1
+ },
+ "Q689": {
+  "label": "Bastille",
+  "prompts": 1
+ },
+ "Q3653206": {
+  "label": "Walk the Moon",
+  "prompts": 1
+ },
+ "Q61113": {
+  "label": "Foster the People",
+  "prompts": 1
+ },
+ "Q391969": {
+  "label": "MGMT",
+  "prompts": 1
+ },
+ "Q606879": {
+  "label": "Portugal. The Man",
+  "prompts": 1
+ },
+ "Q816452": {
+  "label": "Vampire Weekend",
+  "prompts": 1
+ },
+ "Q189694": {
+  "label": "Wesley Snipes",
+  "prompts": 1
+ },
+ "Q193048": {
+  "label": "Laurence Fishburne",
+  "prompts": 1
+ },
+ "Q272019": {
+  "label": "Don Cheadle",
+  "prompts": 1
+ },
+ "Q182763": {
+  "label": "Forest Whitaker",
+  "prompts": 1
+ },
+ "Q180942": {
+  "label": "Shia LaBeouf",
+  "prompts": 1
+ },
+ "Q80069": {
+  "label": "Megan Fox",
+  "prompts": 1
+ },
+ "Q28755": {
+  "label": "Matthew Broderick",
+  "prompts": 1
+ },
+ "Q103578": {
+  "label": "Macaulay Culkin",
+  "prompts": 1
+ },
+ "Q3454165": {
+  "label": "Kevin Bacon",
+  "prompts": 1
+ },
+ "Q95048": {
+  "label": "Tim Robbins",
+  "prompts": 1
+ },
+ "Q106706": {
+  "label": "Jeff Goldblum",
+  "prompts": 1
+ },
+ "Q315763": {
+  "label": "Bill Pullman",
+  "prompts": 1
+ },
+ "Q273136": {
+  "label": "Ryan Phillippe",
+  "prompts": 1
+ },
+ "Q309756": {
+  "label": "Freddie Prinze Jr.",
+  "prompts": 1
+ },
+ "Q103343": {
+  "label": "Jennifer Connelly",
+  "prompts": 1
+ },
+ "Q168763": {
+  "label": "Liv Tyler",
+  "prompts": 1
+ },
+ "Q690138": {
+  "label": "The Everly Brothers",
+  "prompts": 1
+ },
+ "Q5977": {
+  "label": "Buddy Holly",
+  "prompts": 1
+ },
+ "Q188426": {
+  "label": "Roy Orbison",
+  "prompts": 1
+ },
+ "Q5921": {
+  "label": "Chuck Berry",
+  "prompts": 1
+ },
+ "Q82222": {
+  "label": "Little Richard",
+  "prompts": 1
+ },
+ "Q202729": {
+  "label": "Jerry Lee Lewis",
+  "prompts": 1
+ },
+ "Q850290": {
+  "label": "Kool & The Gang",
+  "prompts": 1
+ },
+ "Q287206": {
+  "label": "Commodores",
+  "prompts": 1
+ },
+ "Q8349": {
+  "label": "\"Weird Al\" Yankovic",
+  "prompts": 1
+ },
+ "Q59727812": {
+  "label": null,
+  "prompts": 1
+ },
+ "Q23771950": {
+  "label": "Lil Uzi Vert",
+  "prompts": 1
+ },
+ "Q59209423": {
+  "label": "Roddy Ricch",
+  "prompts": 1
+ },
+ "Q16839267": {
+  "label": "Glass Animals",
+  "prompts": 1
+ },
+ "Q9619": {
+  "label": "Tame Impala",
+  "prompts": 1
+ },
+ "Q47996": {
+  "label": "alt-J",
+  "prompts": 1
+ },
+ "Q295919": {
+  "label": "Sam Cooke",
+  "prompts": 1
+ },
+ "Q346565": {
+  "label": "Bill Withers",
+  "prompts": 1
+ },
+ "Q313260": {
+  "label": "Al Green",
+  "prompts": 1
+ },
+ "Q229313": {
+  "label": "Jessica Chastain",
+  "prompts": 1
+ },
+ "Q238464": {
+  "label": "Simon Pegg",
+  "prompts": 1
+ },
+ "Q363400": {
+  "label": "Nick Frost",
+  "prompts": 1
+ },
+ "Q33999": {
+  "label": "actor",
+  "prompts": 1
+ },
+ "Q32045": {
+  "label": "Liam Hemsworth",
+  "prompts": 1
+ },
+ "Q217004": {
+  "label": "Josh Hutcherson",
+  "prompts": 1
+ },
+ "Q852435": {
+  "label": "Steely Dan",
+  "prompts": 1
+ },
+ "Q506670": {
+  "prompts": 1
+ },
+ "Q1137304": {
+  "prompts": 1
+ },
+ "Q1679412": {
+  "prompts": 1
+ },
+ "Q1545961": {
+  "prompts": 1
+ },
+ "Q214226": {
+  "prompts": 1
+ },
+ "Q159329": {
+  "prompts": 1
+ },
+ "Q223875": {
+  "prompts": 1
+ },
+ "Q80424": {
+  "prompts": 1
+ },
+ "Q180004": {
+  "prompts": 1
+ },
+ "Q768621": {
+  "prompts": 1
+ },
+ "Q301818": {
+  "prompts": 1
+ },
+ "Q191842": {
+  "prompts": 1
+ },
+ "Q310300": {
+  "prompts": 1
+ },
+ "Q217787": {
+  "prompts": 1
+ },
+ "Q154216": {
+  "prompts": 1
+ },
+ "Q59215": {
+  "prompts": 1
+ },
+ "Q83359": {
+  "prompts": 1
+ },
+ "Q3925": {
+  "prompts": 1
+ },
+ "Q161819": {
+  "prompts": 1
+ },
+ "Q159347": {
+  "prompts": 1
+ },
+ "Q36105": {
+  "prompts": 1
+ },
+ "Q73089": {
+  "prompts": 1
+ },
+ "Q100937": {
+  "prompts": 1
+ },
+ "Q218255": {
+  "prompts": 1
+ },
+ "Q176457": {
+  "prompts": 1
+ },
+ "Q204328": {
+  "prompts": 1
+ },
+ "Q356745": {
+  "prompts": 1
+ },
+ "Q248207": {
+  "prompts": 1
+ },
+ "Q180850": {
+  "prompts": 1
+ },
+ "Q221289": {
+  "prompts": 1
+ },
+ "Q4028": {
+  "prompts": 1
+ },
+ "Q622988": {
+  "prompts": 1
+ },
+ "Q133151": {
+  "prompts": 1
+ },
+ "Q47670": {
+  "prompts": 1
+ },
+ "Q42482": {
+  "prompts": 1
+ },
+ "Q550602": {
+  "prompts": 1
+ },
+ "Q486688": {
+  "prompts": 1
+ },
+ "Q1631685": {
+  "prompts": 1
+ },
+ "Q80304": {
+  "prompts": 1
+ },
+ "Q240767": {
+  "prompts": 1,
+  "label": "Limp Bizkit"
+ },
+ "Q254371": {
+  "prompts": 1,
+  "label": "Papa Roach"
+ },
+ "Q150943": {
+  "prompts": 1,
+  "label": "Gene Hackman"
+ },
+ "Q171736": {
+  "prompts": 1,
+  "label": "Robert Duvall"
+ },
+ "Q255070": {
+  "prompts": 1,
+  "label": "Diane Lane"
+ },
+ "Q188018": {
+  "prompts": 1,
+  "label": "Nick Nolte"
+ },
+ "Q160432": {
+  "prompts": 1,
+  "label": "Jude Law"
+ },
+ "Q165524": {
+  "prompts": 1,
+  "label": null
+ },
+ "Q23891": {
+  "prompts": 1,
+  "label": "Andrew Garfield"
+ },
+ "Q3087893": {
+  "prompts": 1,
+  "label": "Fifth Harmony"
+ },
+ "Q158419": {
+  "prompts": 1,
+  "label": "Little Mix"
+ },
+ "Q102385": {
+  "prompts": 1,
+  "label": "The Pussycat Dolls"
+ },
+ "Q575400": {
+  "prompts": 1,
+  "label": "Sugar Ray"
+ },
+ "Q740434": {
+  "prompts": 1,
+  "label": "Smash Mouth"
+ },
+ "Q371997": {
+  "prompts": 1,
+  "label": "Barenaked Ladies"
+ },
+ "Q483558": {
+  "prompts": 1,
+  "label": "Sum 41"
+ },
+ "Q485825": {
+  "prompts": 1,
+  "label": "Simple Plan"
+ },
+ "Q485220": {
+  "prompts": 1,
+  "label": "Good Charlotte"
+ },
+ "Q173180": {
+  "prompts": 1,
+  "label": "Franz Ferdinand"
+ },
+ "Q192308": {
+  "prompts": 1,
+  "label": "Kaiser Chiefs"
+ },
+ "Q211768": {
+  "prompts": 1,
+  "label": "The Kooks"
+ },
+ "Q16845512": {
+  "prompts": 1,
+  "label": "Kygo"
+ },
+ "Q21088": {
+  "prompts": 1,
+  "label": "Zedd"
+ },
+ "Q965455": {
+  "prompts": 1,
+  "label": "Alesso"
+ },
+ "Q153694": {
+  "prompts": 1,
+  "label": "Michael Bublé"
+ },
+ "Q218083": {
+  "prompts": 1,
+  "label": "Josh Groban"
+ },
+ "Q313755": {
+  "prompts": 1,
+  "label": "Harry Connick Jr."
+ },
+ "Q185165": {
+  "prompts": 1,
+  "label": "Olivia Newton-John"
+ },
+ "Q105460": {
+  "prompts": 1,
+  "label": "John Denver"
+ },
+ "Q435965": {
+  "prompts": 1,
+  "label": "Kenny Loggins"
+ },
+ "Q445438": {
+  "prompts": 1,
+  "label": "Christopher Cross"
+ },
+ "Q203223": {
+  "prompts": 1,
+  "label": "Ciara"
+ },
+ "Q294979": {
+  "prompts": 1,
+  "label": "Kelis"
+ },
+ "Q72832": {
+  "prompts": 1,
+  "label": "Cassie Ventura"
+ },
+ "Q219874": {
+  "prompts": 1,
+  "label": "Village People"
+ },
+ "Q1130581": {
+  "prompts": 1,
+  "label": "KC and the Sunshine Band"
+ },
+ "Q707161": {
+  "prompts": 1,
+  "label": "The Weather Girls"
+ },
+ "P403": {
+  "prompts": 1,
+  "label": "mouth of the watercourse"
+ },
+ "Q1497": {
+  "prompts": 1,
+  "label": "Mississippi River"
+ },
+ "Q7275": {
+  "prompts": 1,
+  "label": "state"
+ },
+ "P625": {
+  "prompts": 1,
+  "label": "coordinate location"
+ },
+ "P610": {
+  "prompts": 1,
+  "label": "highest point"
+ },
+ "Q26": {
+  "prompts": 1,
+  "label": "Northern Ireland"
+ },
+ "Q174193": {
+  "prompts": 1,
+  "label": "United Kingdom of Great Britain and Ireland"
+ },
+ "P246": {
+  "prompts": 1,
+  "label": "element symbol"
+ },
+ "Q324": {
+  "prompts": 1,
+  "label": "Uranus"
+ },
+ "Q332": {
+  "prompts": 1,
+  "label": "Neptune"
+ },
+ "Q157443": {
+  "prompts": 1,
+  "label": "comedy film"
+ },
+ "Q842256": {
+  "prompts": 1,
+  "label": "musical film"
+ },
+ "Q19020": {
+  "prompts": 1,
+  "label": "Academy Awards"
+ },
+ "P2142": {
+  "prompts": 1
+ },
+ "Q4917": {
+  "prompts": 1
+ },
+ "P2047": {
+  "prompts": 1
+ },
+ "P462": {
+  "prompts": 1
+ },
+ "Q838368": {
+  "prompts": 1
+ },
+ "P364": {
+  "prompts": 1
+ },
+ "P840": {
+  "prompts": 1
+ },
+ "P2437": {
+  "prompts": 1
+ },
+ "Q19610114": {
+  "prompts": 1
+ },
+ "Q10677": {
+  "prompts": 1
+ },
+ "Q184839": {
+  "prompts": 1
+ },
+ "Q8079": {
+  "prompts": 1
+ },
+ "Q744038": {
+  "prompts": 1
+ },
+ "Q846224": {
+  "prompts": 1
+ },
+ "Q54767": {
+  "prompts": 1
+ },
+ "Q584105": {
+  "prompts": 1
+ },
+ "Q2632782": {
+  "prompts": 1
+ },
+ "Q25930490": {
+  "prompts": 1
+ },
+ "Q25930495": {
+  "prompts": 1
+ },
+ "Q25930719": {
+  "prompts": 1
+ },
+ "P4584": {
+  "prompts": 1
+ },
+ "Q27118928": {
+  "prompts": 1
+ },
+ "Q1128609": {
+  "prompts": 1
+ },
+ "Q24925": {
+  "prompts": 1
+ },
+ "Q3238422": {
+  "prompts": 1
+ },
+ "Q12132683": {
+  "prompts": 1
+ },
+ "Q132311": {
+  "prompts": 1
+ },
+ "Q59342621": {
+  "prompts": 1
+ },
+ "Q326439": {
+  "prompts": 1
+ },
+ "P407": {
+  "prompts": 1
+ },
+ "Q7737": {
+  "prompts": 1
+ },
+ "Q15062348": {
+  "prompts": 1
+ },
+ "Q20443047": {
+  "prompts": 1
+ },
+ "Q16575965": {
+  "prompts": 1
+ },
+ "Q193606": {
+  "prompts": 1
+ },
+ "Q604725": {
+  "prompts": 1
+ },
+ "Q111984153": {
+  "prompts": 1
+ },
+ "Q1233720": {
+  "prompts": 1
+ },
+ "Q833633": {
+  "prompts": 1
+ },
+ "Q21198342": {
+  "prompts": 1
+ },
+ "Q65": {
+  "prompts": 1
+ },
+ "Q24826": {
+  "prompts": 1
+ },
+ "Q179191": {
+  "prompts": 1
+ },
+ "Q41254": {
+  "prompts": 1
+ },
+ "Q8361": {
+  "prompts": 1
+ },
+ "Q58483083": {
+  "prompts": 1
+ },
+ "P86": {
+  "prompts": 1
+ },
+ "Q7317": {
+  "prompts": 1
+ },
+ "Q7311": {
+  "prompts": 1
+ },
+ "Q254": {
+  "prompts": 1
+ },
+ "Q52954": {
+  "prompts": 1,
+  "label": "keyboard instrument"
+ },
+ "Q46190676": {
+  "prompts": 1,
+  "label": "tennis event"
+ },
+ "Q41520": {
+  "prompts": 1,
+  "label": "Wimbledon Championships"
+ },
+ "Q60874": {
+  "prompts": 1,
+  "label": "Australian Open"
+ },
+ "Q43605": {
+  "prompts": 1,
+  "label": "French Open"
+ },
+ "Q123577": {
+  "prompts": 1,
+  "label": "US Open"
+ },
+ "P2094": {
+  "prompts": 1,
+  "label": "competition class"
+ },
+ "Q16893072": {
+  "prompts": 1,
+  "label": "men's singles"
+ },
+ "Q16893403": {
+  "prompts": 1,
+  "label": "women's singles"
+ },
+ "Q166177": {
+  "prompts": 1,
+  "label": "Ballon d'Or"
+ },
+ "Q19317": {
+  "prompts": 1,
+  "label": "FIFA World Cup"
+ },
+ "P1344": {
+  "prompts": 1,
+  "label": "participant in"
+ },
+ "Q222047": {
+  "prompts": 1,
+  "label": "NBA Most Valuable Player Award"
+ },
+ "Q52454": {
+  "prompts": 1,
+  "label": "International Tennis Hall of Fame"
+ },
+ "Q1136687": {
+  "prompts": 1,
+  "label": "Hockey Hall of Fame"
+ },
+ "Q778412": {
+  "prompts": 1,
+  "label": "Pro Football Hall of Fame"
+ },
+ "Q280275": {
+  "prompts": 1,
+  "label": "Masters Tournament"
+ },
+ "Q33881": {
+  "prompts": 1,
+  "label": "Tour de France"
+ },
+ "P2501": {
+  "prompts": 1,
+  "label": "results"
+ },
+ "Q20882667": {
+  "prompts": 1,
+  "label": "overall winner general classification"
+ },
+ "Q1422": {
+  "prompts": 1,
+  "label": "Juventus FC"
+ },
+ "Q83459": {
+  "prompts": 1,
+  "label": "Brazil men's national football team"
+ },
+ "Q1968": {
+  "prompts": 1,
+  "label": "Formula One"
+ },
+ "P1083": {
+  "prompts": 1,
+  "label": "maximum capacity"
+ },
+ "Q1141795": {
+  "prompts": 1,
+  "label": "Kentucky Derby"
+ },
+ "Q17144": {
+  "prompts": 1,
+  "label": "Presidential Medal of Freedom"
+ },
+ "Q207826": {
+  "prompts": 1,
+  "label": "Time Person of the Year"
+ },
+ "Q44585": {
+  "prompts": 1,
+  "label": "Nobel Prize in Chemistry"
+ },
+ "Q80061": {
+  "prompts": 1,
+  "label": "Nobel Prize in Physiology or Medicine"
+ },
+ "Q37922": {
+  "prompts": 1,
+  "label": "Nobel Prize in Literature"
+ },
+ "Q133160": {
+  "prompts": 1,
+  "label": "Pritzker Architecture Prize"
+ },
+ "P27": {
+  "prompts": 1,
+  "label": "country of citizenship"
+ },
+ "Q170072": {
+  "prompts": 1,
+  "label": "Dutch Republic"
+ },
+ "Q29999": {
+  "prompts": 1,
+  "label": "Kingdom of the Netherlands"
+ },
+ "Q40415": {
+  "label": "Impressionism",
+  "prompts": 1
+ },
+ "Q37110": {
+  "label": "pharaoh",
+  "prompts": 1
+ },
+ "Q274948": {
+  "label": "Prime Minister of Japan",
+  "prompts": 1
+ },
+ "Q14213": {
+  "label": "United States Secretary of State",
+  "prompts": 1
+ },
+ "Q785304": {
+  "label": "Mayor of New York City",
+  "prompts": 1
+ },
+ "P19": {
+  "label": "place of birth",
+  "prompts": 1
+ },
+ "Q23306": {
+  "label": "Greater London",
+  "prompts": 1
+ },
+ "Q666242": {
+  "label": "flatbread",
+  "prompts": 1
+ },
+ "Q1854639": {
+  "label": "dumpling",
+  "prompts": 1
+ },
+ "Q1521067": {
+  "label": "spice mix",
+  "prompts": 1
+ },
+ "Q210167": {
+  "label": "video game developer",
+  "prompts": 1
+ },
+ "Q1137109": {
+  "label": "video game publisher",
+  "prompts": 1
+ },
+ "Q15081030": {
+  "label": "motorcycle manufacturer",
+  "prompts": 1
+ },
+ "Q1978718": {
+  "label": "unit of length",
+  "prompts": 1
+ },
+ "Q3647172": {
+  "label": "unit of mass",
+  "prompts": 1
+ },
+ "Q1302471": {
+  "label": "unit of volume",
+  "prompts": 1
+ },
+ "Q1790144": {
+  "label": "unit of time",
+  "prompts": 1
+ },
+ "Q19814": {
+  "label": "Romance",
+  "prompts": 1
+ },
+ "Q21200": {
+  "label": "Germanic languages",
+  "prompts": 1
+ },
+ "Q23526": {
+  "label": "Slavic",
+  "prompts": 1
+ },
+ "Q25293": {
+  "label": "Celtic languages",
+  "prompts": 1
+ },
+ "Q33577": {
+  "label": "Indo-Aryan",
+  "prompts": 1
+ },
+ "Q34090": {
+  "label": "Turkic",
+  "prompts": 1
+ },
+ "Q33146": {
+  "label": "Bantu",
+  "prompts": 1
+ },
+ "Q34049": {
+  "label": "Semitic",
+  "prompts": 1
+ },
+ "Q49228": {
+  "label": "Austronesian",
+  "prompts": 1
+ },
+ "Q33215": {
+  "label": "constructed language",
+  "prompts": 1
+ },
+ "Q34228": {
+  "label": "sign language",
+  "prompts": 1
+ },
+ "Q9779": {
+  "label": "alphabet",
+  "prompts": 1
+ },
+ "Q8192": {
+  "label": "writing system",
+  "prompts": 1
+ },
+ "P1366": {
+  "label": "replaced by",
+  "prompts": 1
+ },
+ "Q538": {
+  "label": "Insular Oceania",
+  "prompts": 1
+ },
+ "Q55643": {
+  "label": "Oceania",
+  "prompts": 1
+ },
+ "P47": {
+  "label": "shares border with",
+  "prompts": 1
+ },
+ "Q1860": {
+  "label": "English",
+  "prompts": 1
+ },
+ "Q13955": {
+  "label": "Arabic",
+  "prompts": 1
+ },
+ "Q5146": {
+  "label": "Portuguese",
+  "prompts": 1
+ },
+ "Q739": {
+  "label": "Colombia",
+  "prompts": 1
+ },
+ "Q189": {
+  "label": "Iceland",
+  "prompts": 1
+ },
+ "Q664": {
+  "label": "New Zealand",
+  "prompts": 1
+ },
+ "Q114": {
+  "label": "Kenya",
+  "prompts": 1
+ },
+ "Q797": {
+  "label": "Alaska",
+  "prompts": 1
+ },
+ "Q1384": {
+  "label": "New York",
+  "prompts": 1
+ },
+ "Q173": {
+  "label": "Alabama",
+  "prompts": 1
+ },
+ "Q1204": {
+  "label": "Illinois",
+  "prompts": 1
+ },
+ "Q1397": {
+  "prompts": 1,
+  "label": "Ohio"
+ },
+ "Q1428": {
+  "prompts": 1,
+  "label": "Georgia"
+ },
+ "Q1227": {
+  "prompts": 1,
+  "label": "Nevada"
+ },
+ "Q771": {
+  "prompts": 1,
+  "label": "Massachusetts"
+ },
+ "Q1391": {
+  "prompts": 1,
+  "label": "Maryland"
+ },
+ "Q1261": {
+  "prompts": 1,
+  "label": "Colorado"
+ },
+ "Q829": {
+  "prompts": 1,
+  "label": "Utah"
+ },
+ "Q1166": {
+  "prompts": 1,
+  "label": "Michigan"
+ },
+ "Q1509": {
+  "prompts": 1,
+  "label": "Tennessee"
+ },
+ "Q1415": {
+  "prompts": 1,
+  "label": "Indiana"
+ },
+ "Q1537": {
+  "prompts": 1,
+  "label": "Wisconsin"
+ },
+ "Q1558": {
+  "prompts": 1,
+  "label": "Kansas"
+ },
+ "Q1546": {
+  "prompts": 1,
+  "label": "Iowa"
+ },
+ "Q1588": {
+  "prompts": 1,
+  "label": "Louisiana"
+ },
+ "Q779": {
+  "prompts": 1,
+  "label": "Connecticut"
+ },
+ "Q1223": {
+  "prompts": 1,
+  "label": "Washington"
+ },
+ "Q1527": {
+  "prompts": 1,
+  "label": "Minnesota"
+ },
+ "Q1522": {
+  "prompts": 1,
+  "label": "New Mexico"
+ },
+ "Q1603": {
+  "prompts": 1,
+  "label": "Kentucky"
+ },
+ "Q1612": {
+  "prompts": 1,
+  "label": "Arkansas"
+ },
+ "Q1581": {
+  "prompts": 1,
+  "label": "Missouri"
+ },
+ "Q1221": {
+  "prompts": 1,
+  "label": "Idaho"
+ },
+ "Q1393": {
+  "prompts": 1,
+  "label": "Delaware"
+ },
+ "Q1649": {
+  "prompts": 1,
+  "label": "Oklahoma"
+ },
+ "Q1553": {
+  "prompts": 1,
+  "label": "Nebraska"
+ },
+ "Q1494": {
+  "prompts": 1,
+  "label": "Mississippi"
+ },
+ "Q16551": {
+  "prompts": 1,
+  "label": "Vermont"
+ },
+ "Q1212": {
+  "prompts": 1,
+  "label": "Montana"
+ },
+ "Q1214": {
+  "prompts": 1,
+  "label": "Wyoming"
+ },
+ "Q1456": {
+  "prompts": 1,
+  "label": "South Carolina"
+ },
+ "Q724": {
+  "prompts": 1,
+  "label": "Maine"
+ },
+ "Q759": {
+  "prompts": 1,
+  "label": "New Hampshire"
+ },
+ "Q1454": {
+  "prompts": 1,
+  "label": "North Carolina"
+ },
+ "Q1387": {
+  "prompts": 1,
+  "label": "Rhode Island"
+ },
+ "Q1211": {
+  "prompts": 1,
+  "label": "South Dakota"
+ },
+ "Q1207": {
+  "prompts": 1,
+  "label": "North Dakota"
+ },
+ "Q1322134": {
+  "prompts": 1,
+  "label": "gulf"
+ },
+ "Q1085": {
+  "prompts": 1,
+  "label": "Prague"
+ },
+ "Q597": {
+  "prompts": 1,
+  "label": "Lisbon"
+ },
+ "Q3130": {
+  "prompts": 1,
+  "label": "Sydney"
+ },
+ "Q1861": {
+  "prompts": 1,
+  "label": "Bangkok"
+ },
+ "Q85": {
+  "prompts": 1,
+  "label": "Cairo"
+ },
+ "Q8684": {
+  "prompts": 1,
+  "label": "Seoul"
+ },
+ "Q1781": {
+  "prompts": 1,
+  "label": "Budapest"
+ },
+ "Q1489": {
+  "prompts": 1,
+  "label": "Mexico City"
+ },
+ "Q34600": {
+  "prompts": 1,
+  "label": "Kyoto"
+ },
+ "Q8686": {
+  "prompts": 1,
+  "label": "Shanghai"
+ },
+ "Q1492": {
+  "prompts": 1,
+  "label": "Barcelona"
+ },
+ "Q1726": {
+  "prompts": 1,
+  "label": "Munich"
+ },
+ "Q1761": {
+  "prompts": 1,
+  "label": "Dublin"
+ },
+ "Q62": {
+  "prompts": 1,
+  "label": "San Francisco"
+ },
+ "Q641": {
+  "prompts": 1,
+  "label": "Venice"
+ },
+ "Q212": {
+  "prompts": 1,
+  "label": "Ukraine"
+ },
+ "Q235": {
+  "prompts": 1,
+  "label": "Monaco"
+ },
+ "Q1757": {
+  "prompts": 1,
+  "label": "Helsinki"
+ },
+ "Q1754": {
+  "prompts": 1,
+  "label": "Stockholm"
+ },
+ "Q1899": {
+  "prompts": 1,
+  "label": "Kyiv"
+ },
+ "Q150784": {
+  "prompts": 1,
+  "label": "canyon"
+ },
+ "Q38222": {
+  "prompts": 1,
+  "label": "George Lucas"
+ },
+ "Q4465": {
+  "prompts": 1,
+  "label": "Peter Jackson"
+ },
+ "Q23844": {
+  "prompts": 1,
+  "label": "George Clooney"
+ },
+ "Q216221": {
+  "prompts": 1,
+  "label": "Steve Carell"
+ },
+ "Q38119": {
+  "prompts": 1,
+  "label": "Daniel Radcliffe"
+ },
+ "Q22277803": {
+  "prompts": 1,
+  "label": "Florence Pugh"
+ },
+ "Q244674": {
+  "prompts": 1,
+  "label": "Benedict Cumberbatch"
+ },
+ "Q295803": {
+  "prompts": 1,
+  "label": "Tom Hiddleston"
+ },
+ "Q170510": {
+  "prompts": 1,
+  "label": "Ian McKellen"
+ },
+ "Q83492": {
+  "prompts": 1,
+  "label": "Gary Oldman"
+ },
+ "Q4616": {
+  "prompts": 1,
+  "label": "Marilyn Monroe"
+ },
+ "Q102462": {
+  "prompts": 1,
+  "label": "James Stewart"
+ },
+ "Q34851": {
+  "prompts": 1,
+  "label": "Elizabeth Taylor"
+ },
+ "Q40531": {
+  "prompts": 1,
+  "label": "John Wayne"
+ },
+ "Q40572": {
+  "prompts": 1,
+  "label": "Heath Ledger"
+ },
+ "Q484523": {
+  "prompts": 1,
+  "label": "Jared Leto"
+ },
+ "Q234471": {
+  "prompts": 1,
+  "label": "Margot Kidder"
+ },
+ "Q3840847": {
+  "prompts": 1,
+  "label": "Lupita Nyong'o"
+ },
+ "Q185654": {
+  "prompts": 1,
+  "label": "Gal Gadot"
+ },
+ "Q315271": {
+  "prompts": 1,
+  "label": "Jason Momoa"
+ },
+ "Q295498": {
+  "prompts": 1,
+  "label": "Henry Cavill"
+ },
+ "Q41422": {
+  "prompts": 1,
+  "label": "Mark Ruffalo"
+ },
+ "Q23365": {
+  "prompts": 1,
+  "label": "Jeremy Renner"
+ },
+ "Q234644": {
+  "prompts": 1,
+  "label": "Elizabeth Olsen"
+ },
+ "Q23466": {
+  "prompts": 1,
+  "label": "Chris Pine"
+ },
+ "Q190162": {
+  "prompts": 1,
+  "label": "Zoe Saldaña"
+ },
+ "Q44158": {
+  "prompts": 1,
+  "label": "Dave Bautista"
+ },
+ "Q231237": {
+  "prompts": 1,
+  "label": "Karen Gillan"
+ },
+ "Q14752155": {
+  "prompts": 1,
+  "label": "Pedro Pascal"
+ },
+ "Q336788": {
+  "prompts": 1,
+  "label": "Oscar Isaac"
+ },
+ "Q16738674": {
+  "prompts": 1,
+  "label": "Daisy Ridley"
+ },
+ "Q210447": {
+  "prompts": 1,
+  "label": "Mark Hamill"
+ },
+ "Q2316015": {
+  "prompts": 1,
+  "label": "Toy Story"
+ },
+ "Q2006869": {
+  "prompts": 1,
+  "label": "X-Men"
+ },
+ "Q1078084": {
+  "prompts": 1,
+  "label": "Rocky"
+ },
+ "Q5264979": {
+  "prompts": 1,
+  "label": "Despicable Me"
+ },
+ "Q1203222": {
+  "prompts": 1,
+  "label": "Shrek"
+ },
+ "Q23831": {
+  "prompts": 1,
+  "label": "The Office"
+ },
+ "Q83279": {
+  "prompts": 1,
+  "label": "SpongeBob SquarePants"
+ },
+ "Q232737": {
+  "prompts": 1,
+  "label": "The Walking Dead"
+ },
+ "Q192837": {
+  "prompts": 1,
+  "label": "Sherlock"
+ },
+ "Q23628": {
+  "prompts": 1,
+  "label": "The Sopranos"
+ },
+ "Q14925221": {
+  "prompts": 1,
+  "label": "Better Call Saul"
+ },
+ "Q106582931": {
+  "prompts": 1,
+  "label": "Squid Game"
+ },
+ "Q56876444": {
+  "prompts": 1,
+  "label": "The Mandalorian"
+ },
+ "Q48796994": {
+  "prompts": 1,
+  "label": "The Boys"
+ },
+ "Q29647346": {
+  "prompts": 1,
+  "label": "Money Heist"
+ },
+ "Q15659308": {
+  "prompts": 1,
+  "label": "Rick and Morty"
+ },
+ "Q53093": {
+  "prompts": 1,
+  "label": "Adventure Time"
+ },
+ "Q550555": {
+  "prompts": 1,
+  "label": "Gravity Falls"
+ },
+ "Q217679": {
+  "prompts": 1,
+  "label": "Phineas and Ferb"
+ },
+ "Q239937": {
+  "prompts": 1,
+  "label": "Pokémon"
+ },
+ "Q477916": {
+  "prompts": 1,
+  "label": "Dragon Ball Z"
+ },
+ "Q22126305": {
+  "prompts": 1,
+  "label": "Attack on Titan"
+ },
+ "Q152178": {
+  "prompts": 1,
+  "label": "Glee"
+ },
+ "Q208072": {
+  "prompts": 1,
+  "label": "That '70s Show"
+ },
+ "Q485668": {
+  "prompts": 1,
+  "label": "Scrubs"
+ },
+ "Q87131973": {
+  "prompts": 1,
+  "label": "The Last of Us"
+ },
+ "Q72930269": {
+  "prompts": 1,
+  "label": "House of the Dragon"
+ },
+ "Q39037": {
+  "prompts": 1,
+  "label": "The Fairly OddParents"
+ },
+ "Q304290": {
+  "prompts": 1,
+  "label": "Rugrats"
+ },
+ "Q1236206": {
+  "prompts": 1,
+  "label": "The Powerpuff Girls"
+ },
+ "Q2120540": {
+  "prompts": 1,
+  "label": "The Muppet Show"
+ },
+ "Q333156": {
+  "prompts": 1,
+  "label": "Power Rangers"
+ },
+ "Q48326845": {
+  "label": "Cobra Kai",
+  "prompts": 1
+ },
+ "Q2336369": {
+  "label": "Jurassic Park",
+  "prompts": 1
+ },
+ "Q194318": {
+  "label": "Pirates of the Caribbean",
+  "prompts": 1
+ },
+ "Q2562640": {
+  "label": "Indiana Jones",
+  "prompts": 1
+ },
+ "Q2261392": {
+  "label": "Madagascar",
+  "prompts": 1
+ },
+ "Q182153": {
+  "label": "Cars",
+  "prompts": 1
+ },
+ "Q55386504": {
+  "label": "The Incredibles",
+  "prompts": 1
+ },
+ "Q15885268": {
+  "label": "Finding Nemo",
+  "prompts": 1
+ },
+ "Q3225260": {
+  "label": "The Godfather",
+  "prompts": 1
+ },
+ "Q1211909": {
+  "label": "The Chronicles of Narnia",
+  "prompts": 1
+ },
+ "Q1140303": {
+  "label": "Disney Princess",
+  "prompts": 1
+ },
+ "Q54958752": {
+  "label": "Disney+",
+  "prompts": 1
+ },
+ "Q1630304": {
+  "label": "Hulu",
+  "prompts": 1
+ },
+ "Q13974": {
+  "label": "NBC",
+  "prompts": 1
+ },
+ "Q43380": {
+  "label": "CBS",
+  "prompts": 1
+ },
+ "Q169889": {
+  "label": "American Broadcasting Company",
+  "prompts": 1
+ },
+ "Q166419": {
+  "label": "Fox Broadcasting Company",
+  "prompts": 1
+ },
+ "Q212252": {
+  "label": "The CW",
+  "prompts": 1
+ },
+ "Q294660": {
+  "label": "AMC",
+  "prompts": 1
+ },
+ "Q708290": {
+  "label": "Cartoon Network",
+  "prompts": 1
+ },
+ "Q191472": {
+  "label": "BBC One",
+  "prompts": 1
+ },
+ "Q131439": {
+  "label": "Comedy Central",
+  "prompts": 1
+ },
+ "Q43359": {
+  "label": "MTV",
+  "prompts": 1
+ },
+ "Q4740856": {
+  "label": "Amazon Prime Video",
+  "prompts": 1
+ },
+ "Q62446736": {
+  "label": "Apple TV",
+  "prompts": 1
+ },
+ "Q500088": {
+  "label": "DreamWorks Animation",
+  "prompts": 1
+ },
+ "Q182950": {
+  "label": "Studio Ghibli",
+  "prompts": 1
+ },
+ "Q367466": {
+  "label": "Marvel Studios",
+  "prompts": 1
+ },
+ "Q1189512": {
+  "label": "Illumination",
+  "prompts": 1
+ },
+ "Q191224": {
+  "label": "Walt Disney Pictures",
+  "prompts": 1
+ },
+ "Q2484376": {
+  "label": "thriller film",
+  "prompts": 1
+ },
+ "Q846544": {
+  "label": "disaster film",
+  "prompts": 1
+ },
+ "Q2297927": {
+  "label": "spy film",
+  "prompts": 1
+ },
+ "Q103916": {
+  "label": "Academy Award for Best Actor",
+  "prompts": 1
+ },
+ "Q103618": {
+  "label": "Academy Award for Best Actress",
+  "prompts": 1
+ },
+ "Q106800": {
+  "label": "Academy Award for Best Animated Feature",
+  "prompts": 1
+ }
+}

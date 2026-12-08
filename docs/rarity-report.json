@@ -1,0 +1,4447 @@
+{
+ "policy": {
+  "up": [
+   {
+    "from": 3,
+    "ifViewsAtLeast": {
+     "m": 1,
+     "times": 2
+    },
+    "to": 2
+   },
+   {
+    "from": 4,
+    "ifViewsAtLeast": {
+     "m": 1,
+     "times": 1
+    },
+    "to": 2
+   },
+   {
+    "from": 4,
+    "ifViewsAtLeast": {
+     "m": 2,
+     "times": 1
+    },
+    "to": 3
+   },
+   {
+    "from": 5,
+    "ifViewsAtLeast": {
+     "m": 1,
+     "times": 1
+    },
+    "to": 2
+   },
+   {
+    "from": 5,
+    "ifViewsAtLeast": {
+     "m": 2,
+     "times": 1
+    },
+    "to": 3
+   }
+  ],
+  "down": [
+   {
+    "from": 1,
+    "ifViewsBelow": {
+     "m": 3,
+     "times": 0.1
+    },
+    "to": 3
+   },
+   {
+    "from": 2,
+    "ifViewsBelow": {
+     "m": 3,
+     "times": 0.05
+    },
+    "to": 3
+   }
+  ],
+  "minSample": 3,
+  "minViews": 1
+ },
+ "worksPromptsSkipped": 637,
+ "prompts": 340,
+ "answersChecked": 15135,
+ "answersMoved": 39,
+ "report": {
+  "Name a national park": {
+   "scope": "scheduled",
+   "medians": [
+    49128,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a famous scientist": {
+   "scope": "scheduled",
+   "medians": [
+    179057,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a famous explorer": {
+   "scope": "scheduled",
+   "medians": [
+    110002,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a magazine": {
+   "scope": "scheduled",
+   "medians": [
+    46627,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a bean or legume": {
+   "scope": "scheduled",
+   "medians": [
+    25668,
+    32203,
+    9272,
+    15585
+   ],
+   "looked": 43,
+   "withViews": 23,
+   "moves": []
+  },
+  "Name a type of chili pepper": {
+   "scope": "scheduled",
+   "medians": [
+    29193,
+    18304,
+    5096,
+    null
+   ],
+   "looked": 45,
+   "withViews": 26,
+   "moves": []
+  },
+  "Name a rice dish": {
+   "scope": "scheduled",
+   "medians": [
+    35673,
+    12914,
+    3381,
+    null
+   ],
+   "looked": 60,
+   "withViews": 35,
+   "moves": []
+  },
+  "Name a stew or curry": {
+   "scope": "scheduled",
+   "medians": [
+    42025,
+    11303,
+    2881,
+    null
+   ],
+   "looked": 60,
+   "withViews": 33,
+   "moves": []
+  },
+  "Name a street food": {
+   "scope": "scheduled",
+   "medians": [
+    31022,
+    26257,
+    973,
+    null
+   ],
+   "looked": 60,
+   "withViews": 15,
+   "moves": []
+  },
+  "Name a way to cook an egg": {
+   "scope": "scheduled",
+   "medians": [
+    12779,
+    8350,
+    4012,
+    null
+   ],
+   "looked": 60,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a type of seafood": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    8311,
+    1875
+   ],
+   "looked": 60,
+   "withViews": 16,
+   "moves": []
+  },
+  "Name a Vietnamese dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    1522,
+    1513
+   ],
+   "looked": 49,
+   "withViews": 15,
+   "moves": []
+  },
+  "Name a Turkish dish": {
+   "scope": "scheduled",
+   "medians": [
+    25238,
+    2664,
+    2212,
+    null
+   ],
+   "looked": 59,
+   "withViews": 24,
+   "moves": []
+  },
+  "Name a German dish": {
+   "scope": "scheduled",
+   "medians": [
+    16255,
+    16099,
+    6127,
+    2815
+   ],
+   "looked": 55,
+   "withViews": 29,
+   "moves": [
+    {
+     "answer": "kartoffelsalat",
+     "from": 1,
+     "to": 3,
+     "views": 254,
+     "why": "obscure"
+    }
+   ]
+  },
+  "Name a Brazilian dish": {
+   "scope": "scheduled",
+   "medians": [
+    11303,
+    null,
+    null,
+    null
+   ],
+   "looked": 47,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a Russian dish": {
+   "scope": "scheduled",
+   "medians": [
+    37369,
+    null,
+    4384,
+    null
+   ],
+   "looked": 42,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a Middle Eastern dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    17226,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 4,
+   "moves": []
+  },
+  "Name a Caribbean dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 43,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a kind of wine": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name an energy drink": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    772
+   ],
+   "looked": 44,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a brand of bottled water": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    2227
+   ],
+   "looked": 42,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a rodent": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 4,
+   "moves": []
+  },
+  "Name a marsupial": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    577,
+    1973,
+    null
+   ],
+   "looked": 59,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a Hawaiian island or place": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a place in Scotland": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a US First Lady": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 48,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a supermodel": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    110876,
+    null
+   ],
+   "looked": 60,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a civil rights leader": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    29546,
+    null
+   ],
+   "looked": 62,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a DJ or producer": {
+   "scope": "scheduled",
+   "medians": [
+    75966,
+    52102,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a music festival": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    180,
+    28
+   ],
+   "looked": 60,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a romantic comedy": {
+   "scope": "scheduled",
+   "medians": [
+    156198,
+    59437,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 16,
+   "moves": []
+  },
+  "Name a college sports team": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    2566
+   ],
+   "looked": 60,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a sports mascot": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a hotel chain": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 2,
+   "moves": []
+  },
+  "Name a bank": {
+   "scope": "scheduled",
+   "medians": [
+    68633,
+    26594,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 14,
+   "moves": []
+  },
+  "Name an illness or disease": {
+   "scope": "scheduled",
+   "medians": [
+    71391,
+    66961,
+    59889,
+    null
+   ],
+   "looked": 60,
+   "withViews": 24,
+   "moves": []
+  },
+  "Name a natural disaster": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    105685,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 4,
+   "moves": []
+  },
+  "Name a household appliance": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a hand tool": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a kind of container": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    189
+   ],
+   "looked": 60,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a makeup product": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    1810
+   ],
+   "looked": 60,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a Filipino dish": {
+   "scope": "scheduled",
+   "medians": [
+    14359,
+    3812,
+    1783,
+    null
+   ],
+   "looked": 55,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a Polish dish": {
+   "scope": "scheduled",
+   "medians": [
+    11874,
+    null,
+    null,
+    null
+   ],
+   "looked": 43,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a Peruvian dish": {
+   "scope": "scheduled",
+   "medians": [
+    4343,
+    null,
+    658,
+    null
+   ],
+   "looked": 40,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a North African dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    10128,
+    2083,
+    null
+   ],
+   "looked": 56,
+   "withViews": 15,
+   "moves": []
+  },
+  "Name a Scandinavian dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 54,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a Portuguese dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 44,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name an Argentine dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 23,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a Central European dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 52,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name an Irish dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 18,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a Southeast Asian dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 58,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a Persian dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 50,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a Canadian food": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 40,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name an Australian food": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 31,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a Belgian or Dutch food": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 51,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name an African dish": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    46182,
+    2204,
+    null
+   ],
+   "looked": 58,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a cooking oil or fat": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    1612
+   ],
+   "looked": 60,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a kind of milk": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 2,
+   "moves": []
+  },
+  "Name a sports drink": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    17453
+   ],
+   "looked": 59,
+   "withViews": 4,
+   "moves": []
+  },
+  "Name a shellfish or crustacean": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a hoofed animal": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a famous place in Paris": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    3824
+   ],
+   "looked": 62,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a famous zoo or aquarium": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 2,
+   "moves": []
+  },
+  "Name a US state nickname": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 45,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous company founder": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    62555
+   ],
+   "looked": 62,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a member of the British royal family": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    115779
+   ],
+   "looked": 62,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a US vice president": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    23206
+   ],
+   "looked": 48,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a famous military leader": {
+   "scope": "scheduled",
+   "medians": [
+    362288,
+    175196,
+    148126,
+    null
+   ],
+   "looked": 62,
+   "withViews": 28,
+   "moves": []
+  },
+  "Name a famous chef": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    31143,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a news anchor or journalist": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    8678
+   ],
+   "looked": 62,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name an astronaut": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    932
+   ],
+   "looked": 60,
+   "withViews": 4,
+   "moves": []
+  },
+  "Name a US Supreme Court justice": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 56,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a jazz musician": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    19766,
+    null
+   ],
+   "looked": 60,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a Latin music star": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 62,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a baseball legend": {
+   "scope": "scheduled",
+   "medians": [
+    98897,
+    25359,
+    null,
+    null
+   ],
+   "looked": 62,
+   "withViews": 15,
+   "moves": []
+  },
+  "Name an NFL quarterback": {
+   "scope": "scheduled",
+   "medians": [
+    158011,
+    99805,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a cereal mascot": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 62,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a luxury fashion brand": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    5747
+   ],
+   "looked": 62,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name something in the solar system": {
+   "scope": "scheduled",
+   "medians": [
+    165455,
+    38327,
+    66727,
+    null
+   ],
+   "looked": 62,
+   "withViews": 19,
+   "moves": [
+    {
+     "answer": "phobos",
+     "from": 2,
+     "to": 3,
+     "views": 1507,
+     "why": "obscure"
+    }
+   ]
+  },
+  "Name a part of a computer": {
+   "scope": "scheduled",
+   "medians": [
+    13755,
+    58266,
+    14599,
+    null
+   ],
+   "looked": 60,
+   "withViews": 13,
+   "moves": [
+    {
+     "answer": "iphone duo",
+     "from": 3,
+     "to": 2,
+     "views": 130693,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a vitamin or mineral": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 48,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a school supply": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 62,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Michael": {
+   "scope": "scheduled",
+   "medians": [
+    301142,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a famous person named Taylor": {
+   "scope": "scheduled",
+   "medians": [
+    189907,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a famous person named Nick or Nicole": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Joe or Joseph": {
+   "scope": "scheduled",
+   "medians": [
+    134575,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a famous person named Tony or Anthony": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Mark or Marc": {
+   "scope": "scheduled",
+   "medians": [
+    177624,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a famous person named Rachel or Rebecca": {
+   "scope": "scheduled",
+   "medians": [
+    193384,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a famous person named Justin, Jason or Josh": {
+   "scope": "scheduled",
+   "medians": [
+    343385,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a famous person named Adam or Brian": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Anna, Hannah or Grace": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Eddie, Freddie or Frank": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Bruce, Billy or Bill": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Harry, Henry or Jim": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Sean, Shawn or Sandra": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Kim or Kelly": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Michelle or Melissa": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Laura or Lauren": {
+   "scope": "scheduled",
+   "medians": [
+    130728,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a famous person named Jordan or Morgan": {
+   "scope": "scheduled",
+   "medians": [
+    120443,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a famous person named Jamie or Jenny": {
+   "scope": "scheduled",
+   "medians": [
+    201045,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a famous person named Drew or Dylan": {
+   "scope": "scheduled",
+   "medians": [
+    100987,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a famous person named Simon or Seth": {
+   "scope": "scheduled",
+   "medians": [
+    182425,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a famous person named Leo or Leonard": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Victoria or Diana": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Jackie or Jack-ie": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Martin or Patrick": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Kenny or Ricky": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Larry, Jerry or Gary": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Carl, Ray or Tim": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Phil, Ted or Greg": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 10,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Amanda or Natalie": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Aaron, Austin or Blake": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 2,
+   "moves": []
+  },
+  "Name a famous person named Eric, Derek or Ian": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Jeff, Jared or Jesse": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Keith, Kurt or Logan": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Tyler, Travis or Zach": {
+   "scope": "scheduled",
+   "medians": [
+    232790,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a famous person named Heather, Holly or Hailey": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Julia, Julie or Juliet": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Karen, Kristen or Kirsten": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Molly, Nancy or Sally": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Tina, Vanessa or Wendy": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Zoe, Chloe or Stella": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Abby, Allison or Ashley": {
+   "scope": "scheduled",
+   "medians": [
+    100987,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a famous person named Brooke, Bella or Bianca": {
+   "scope": "scheduled",
+   "medians": [
+    39933,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a famous person named Courtney, Christina or Crystal": {
+   "scope": "scheduled",
+   "medians": [
+    253637,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a famous person named Dana, Donna or Debbie": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Erin, Erica or Faith": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Gina, Gwen or Grace": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Naomi, Nora or Nina": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Penny, Paige or Paris": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Tracy, Tara or Tori": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Brad, Brett or Brian": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Carlos, Pablo or Pedro": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Neil or Norman": {
+   "scope": "scheduled",
+   "medians": [
+    164255,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a famous person named Todd, Troy or Trevor": {
+   "scope": "scheduled",
+   "medians": [
+    113045,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a famous person named Vince, Walter or Walt": {
+   "scope": "scheduled",
+   "medians": [
+    130641,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a famous person named Arnold or Albert": {
+   "scope": "scheduled",
+   "medians": [
+    55532,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a famous person named Calvin or Colin": {
+   "scope": "scheduled",
+   "medians": [
+    162661,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a famous person named Eli, Elliot or Ellen": {
+   "scope": "scheduled",
+   "medians": [
+    121843,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a famous person named Gordon, Graham or Howard": {
+   "scope": "scheduled",
+   "medians": [
+    69186,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a famous person named Joan, Joy or Judy": {
+   "scope": "scheduled",
+   "medians": [
+    130372,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a famous person named Kendall, Kendrick or Kelsey": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Lewis, Lionel or Lily": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a famous person named Marshall, Marvin or Martha": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Terry, Teresa or Tess": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Wesley, Xavier or Zane": {
+   "scope": "scheduled",
+   "medians": [
+    32631,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a famous person named Quincy, Quinn or Isabella": {
+   "scope": "scheduled",
+   "medians": [
+    150569,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a famous person named Lindsay, Sienna or Sierra": {
+   "scope": "scheduled",
+   "medians": [
+    91248,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a famous person named Alan or Alfred": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Cole, Connor or Colin": {
+   "scope": "scheduled",
+   "medians": [
+    108442,
+    null,
+    null,
+    null
+   ],
+   "looked": 11,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a famous person named Grant, Gavin or Garrett": {
+   "scope": "scheduled",
+   "medians": [
+    267150,
+    10787,
+    null,
+    null
+   ],
+   "looked": 54,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a famous person named Mason, Miles or Milo": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    6793
+   ],
+   "looked": 43,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a famous person named Val, Vera or Vivian": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 44,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Rita, Rosa or Rosie": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 12,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a famous person named Sasha, Selena or Serena": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 36,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a river over 1,000 km long (about 620 miles)": {
+   "scope": "scheduled",
+   "medians": [
+    64538,
+    24694,
+    32739,
+    null
+   ],
+   "looked": 60,
+   "withViews": 30,
+   "moves": [
+    {
+     "answer": "ural",
+     "from": 2,
+     "to": 3,
+     "views": 721,
+     "why": "obscure"
+    }
+   ]
+  },
+  "Name a river that flows into the Mississippi": {
+   "scope": "scheduled",
+   "medians": [
+    44913,
+    583,
+    null,
+    null
+   ],
+   "looked": 57,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a river in the US over 500 km long (about 310 miles)": {
+   "scope": "scheduled",
+   "medians": [
+    48849,
+    9950,
+    null,
+    null
+   ],
+   "looked": 55,
+   "withViews": 21,
+   "moves": []
+  },
+  "Name a lake bigger than 1,000 km² (about 390 square miles)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    23496
+   ],
+   "looked": 60,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a mountain over 7,000 m high (about 23,000 feet)": {
+   "scope": "scheduled",
+   "medians": [
+    44979,
+    7699,
+    2534,
+    null
+   ],
+   "looked": 60,
+   "withViews": 14,
+   "moves": []
+  },
+  "Name a volcano over 3,000 m high (about 9,800 feet)": {
+   "scope": "scheduled",
+   "medians": [
+    59438,
+    6357,
+    1498,
+    null
+   ],
+   "looked": 60,
+   "withViews": 22,
+   "moves": []
+  },
+  "Name an island bigger than 10,000 km² (about 3,900 square miles)": {
+   "scope": "scheduled",
+   "medians": [
+    123224,
+    43964,
+    19475,
+    null
+   ],
+   "looked": 54,
+   "withViews": 24,
+   "moves": [
+    {
+     "answer": "newfoundland",
+     "from": 3,
+     "to": 2,
+     "views": 272334,
+     "why": "famous"
+    },
+    {
+     "answer": "hawaii",
+     "from": 3,
+     "to": 2,
+     "views": 354345,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a country with more than 100 million people": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 16,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a country with fewer than 1 million people": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 38,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a country bigger than 1 million km² (about 386,000 square miles)": {
+   "scope": "scheduled",
+   "medians": [
+    360472,
+    390699,
+    199378,
+    152963
+   ],
+   "looked": 32,
+   "withViews": 20,
+   "moves": [
+    {
+     "answer": "taiwan",
+     "from": 4,
+     "to": 2,
+     "views": 492402,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a country with the letter Z in its name": {
+   "scope": "daily pool",
+   "medians": [
+    287011,
+    250768,
+    null,
+    null
+   ],
+   "looked": 15,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a country whose highest point is over 4,000 m (about 13,100 feet)": {
+   "scope": "scheduled",
+   "medians": [
+    320563,
+    474475,
+    353112,
+    202256
+   ],
+   "looked": 42,
+   "withViews": 31,
+   "moves": [
+    {
+     "answer": "kazakhstan",
+     "from": 4,
+     "to": 2,
+     "views": 360472,
+     "why": "famous"
+    },
+    {
+     "answer": "malaysia",
+     "from": 4,
+     "to": 2,
+     "views": 342448,
+     "why": "famous"
+    },
+    {
+     "answer": "myanmar",
+     "from": 4,
+     "to": 2,
+     "views": 360494,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a national park in Africa": {
+   "scope": "scheduled",
+   "medians": [
+    3818,
+    1177,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a dog breed from Germany": {
+   "scope": "scheduled",
+   "medians": [
+    39891,
+    30839,
+    13737,
+    3458
+   ],
+   "looked": 35,
+   "withViews": 32,
+   "moves": [
+    {
+     "answer": "pomeranian",
+     "from": 1,
+     "to": 3,
+     "views": 860,
+     "why": "obscure"
+    }
+   ]
+  },
+  "Name a dog breed from Britain or Ireland": {
+   "scope": "scheduled",
+   "medians": [
+    43913,
+    39070,
+    20534,
+    8791
+   ],
+   "looked": 53,
+   "withViews": 50,
+   "moves": []
+  },
+  "Name a deer (any species in the deer family)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 43,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a wild member of the dog family (wolves, foxes, jackals and more)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    6942
+   ],
+   "looked": 40,
+   "withViews": 14,
+   "moves": []
+  },
+  "Name a member of the weasel family (like otters and badgers)": {
+   "scope": "scheduled",
+   "medians": [
+    30323,
+    10022,
+    10804,
+    4431
+   ],
+   "looked": 43,
+   "withViews": 26,
+   "moves": [
+    {
+     "answer": "long-tailed weasel",
+     "from": 4,
+     "to": 3,
+     "views": 11187,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a turtle or tortoise (any species)": {
+   "scope": "scheduled",
+   "medians": [
+    21489,
+    4137,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 25,
+   "moves": []
+  },
+  "Name a snake in the viper or cobra families (like rattlesnakes and mambas)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    10062,
+    null,
+    null
+   ],
+   "looked": 58,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a penguin (any species)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 19,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a bird in the crow family (like jays and magpies)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    880,
+    1159
+   ],
+   "looked": 60,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a fish in the salmon family (salmon, trout and char)": {
+   "scope": "scheduled",
+   "medians": [
+    14254,
+    null,
+    2159,
+    null
+   ],
+   "looked": 42,
+   "withViews": 17,
+   "moves": []
+  },
+  "Name a dinosaur whose name ends in -saurus": {
+   "scope": "daily pool",
+   "medians": [
+    36061,
+    16066,
+    1756,
+    650
+   ],
+   "looked": 60,
+   "withViews": 27,
+   "moves": []
+  },
+  "Name one of the first 20 chemical elements (hydrogen to calcium)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 20,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a chemical element with an atomic number over 80 (heavier than mercury)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 38,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a chemical element whose symbol is one letter (like O for oxygen)": {
+   "scope": "daily pool",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 14,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a moon of Uranus or Neptune": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    1253,
+    6749,
+    3016
+   ],
+   "looked": 52,
+   "withViews": 15,
+   "moves": [
+    {
+     "answer": "despina",
+     "from": 2,
+     "to": 3,
+     "views": 282,
+     "why": "obscure"
+    },
+    {
+     "answer": "francisco",
+     "from": 4,
+     "to": 3,
+     "views": 3254,
+     "why": "famous"
+    },
+    {
+     "answer": "ferdinand",
+     "from": 4,
+     "to": 3,
+     "views": 3016,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a first-person shooter released before 2010": {
+   "scope": "scheduled",
+   "medians": [
+    32034,
+    null,
+    null,
+    null
+   ],
+   "looked": 54,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a Fire-type Pokémon (dual types count)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 56,
+   "withViews": 4,
+   "moves": []
+  },
+  "Name a Water-type Pokémon (dual types count)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    6656
+   ],
+   "looked": 60,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name an Electric-type Pokémon (dual types count)": {
+   "scope": "scheduled",
+   "medians": [
+    8095,
+    1612,
+    6656,
+    null
+   ],
+   "looked": 54,
+   "withViews": 10,
+   "moves": [
+    {
+     "answer": "toxel",
+     "from": 5,
+     "to": 3,
+     "views": 4925,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name one of the original 151 Pokémon (Generation I)": {
+   "scope": "scheduled",
+   "medians": [
+    18653,
+    null,
+    7266,
+    null
+   ],
+   "looked": 60,
+   "withViews": 15,
+   "moves": []
+  },
+  "Name a composer of the Baroque era (about 1600 to 1750)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    441
+   ],
+   "looked": 60,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a keyboard instrument (like the piano or accordion)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    2674
+   ],
+   "looked": 54,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a tennis player who has won a Grand Slam singles title": {
+   "scope": "scheduled",
+   "medians": [
+    131330,
+    46233,
+    14992,
+    null
+   ],
+   "looked": 60,
+   "withViews": 27,
+   "moves": []
+  },
+  "Name a footballer who has won the Ballon d'Or": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 43,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a player who won the men's FIFA World Cup": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name an NBA regular-season Most Valuable Player (MVP)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    36388
+   ],
+   "looked": 36,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a member of the International Tennis Hall of Fame": {
+   "scope": "scheduled",
+   "medians": [
+    92029,
+    16595,
+    5789,
+    null
+   ],
+   "looked": 60,
+   "withViews": 22,
+   "moves": []
+  },
+  "Name a member of the Hockey Hall of Fame": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a member of the Pro Football Hall of Fame": {
+   "scope": "scheduled",
+   "medians": [
+    110761,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a golfer who has won the Masters at Augusta": {
+   "scope": "scheduled",
+   "medians": [
+    14642,
+    null,
+    null,
+    3066
+   ],
+   "looked": 46,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a cyclist who has won the Tour de France (overall winner)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    1180,
+    299
+   ],
+   "looked": 49,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a footballer who has played for Juventus": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    61374,
+    13061,
+    null
+   ],
+   "looked": 60,
+   "withViews": 17,
+   "moves": []
+  },
+  "Name a footballer who has played for Brazil's national team": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a Formula One World Drivers' Champion": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 36,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a football club from the Netherlands": {
+   "scope": "scheduled",
+   "medians": [
+    34805,
+    13424,
+    null,
+    1062
+   ],
+   "looked": 48,
+   "withViews": 16,
+   "moves": []
+  },
+  "Name a football club from Portugal": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 53,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a football club from Turkey": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 53,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a stadium that holds over 60,000 people": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a horse that won the Kentucky Derby": {
+   "scope": "scheduled",
+   "medians": [
+    4003,
+    3014,
+    5153,
+    null
+   ],
+   "looked": 57,
+   "withViews": 22,
+   "moves": [
+    {
+     "answer": "justify",
+     "from": 1,
+     "to": 3,
+     "views": 146,
+     "why": "obscure"
+    },
+    {
+     "answer": "big brown",
+     "from": 1,
+     "to": 3,
+     "views": 82,
+     "why": "obscure"
+    },
+    {
+     "answer": "charismatic",
+     "from": 3,
+     "to": 2,
+     "views": 9774,
+     "why": "famous"
+    },
+    {
+     "answer": "hindoo",
+     "from": 3,
+     "to": 2,
+     "views": 29312,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a person who has won the Nobel Peace Prize": {
+   "scope": "scheduled",
+   "medians": [
+    263847,
+    90748,
+    27994,
+    null
+   ],
+   "looked": 57,
+   "withViews": 30,
+   "moves": []
+  },
+  "Name someone awarded the US Presidential Medal of Freedom": {
+   "scope": "scheduled",
+   "medians": [
+    551317,
+    324633,
+    230575,
+    null
+   ],
+   "looked": 60,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a person picked as Time magazine's Person of the Year": {
+   "scope": "scheduled",
+   "medians": [
+    734736,
+    null,
+    null,
+    28151
+   ],
+   "looked": 43,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a Nobel Prize winner in Chemistry": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    1949,
+    956
+   ],
+   "looked": 60,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a Nobel Prize winner in Physiology or Medicine": {
+   "scope": "scheduled",
+   "medians": [
+    23649,
+    5215,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a Nobel Prize winner in Literature": {
+   "scope": "scheduled",
+   "medians": [
+    320555,
+    62329,
+    23680,
+    null
+   ],
+   "looked": 58,
+   "withViews": 24,
+   "moves": []
+  },
+  "Name an architect who has won the Pritzker Prize": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    1539,
+    2926
+   ],
+   "looked": 48,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a painter from the Netherlands (any era)": {
+   "scope": "scheduled",
+   "medians": [
+    11933,
+    2340,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name an Impressionist painter": {
+   "scope": "scheduled",
+   "medians": [
+    10742,
+    8640,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 16,
+   "moves": []
+  },
+  "Name a pharaoh of ancient Egypt": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a prime minister of Japan": {
+   "scope": "scheduled",
+   "medians": [
+    21030,
+    null,
+    5208,
+    null
+   ],
+   "looked": 51,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a US Secretary of State": {
+   "scope": "scheduled",
+   "medians": [
+    132549,
+    98206,
+    33116,
+    null
+   ],
+   "looked": 56,
+   "withViews": 27,
+   "moves": []
+  },
+  "Name a famous person born in London": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a cheese from France": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a cheese from Italy": {
+   "scope": "scheduled",
+   "medians": [
+    23294,
+    1343,
+    null,
+    null
+   ],
+   "looked": 57,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a cheese from the UK or Ireland": {
+   "scope": "scheduled",
+   "medians": [
+    6159,
+    null,
+    520,
+    null
+   ],
+   "looked": 48,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a cheese from Switzerland, Germany, Austria or the Netherlands": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    5478
+   ],
+   "looked": 53,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a cheese from Spain, Portugal or Greece": {
+   "scope": "scheduled",
+   "medians": [
+    2753,
+    null,
+    405,
+    null
+   ],
+   "looked": 54,
+   "withViews": 16,
+   "moves": []
+  },
+  "Name a sausage from Germany": {
+   "scope": "scheduled",
+   "medians": [
+    4557,
+    1161,
+    1516,
+    null
+   ],
+   "looked": 28,
+   "withViews": 15,
+   "moves": [
+    {
+     "answer": "thüringer rotwurst",
+     "from": 4,
+     "to": 2,
+     "views": 25031,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a sausage or salami from Spain, Italy or Portugal": {
+   "scope": "scheduled",
+   "medians": [
+    25031,
+    null,
+    null,
+    null
+   ],
+   "looked": 45,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a flatbread (tortillas and crispbreads count too)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 55,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a bread or pastry from France or Italy": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    411
+   ],
+   "looked": 53,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a bread or bake from Germany, Austria or Switzerland": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 37,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a dumpling (ravioli and gnocchi count too)": {
+   "scope": "scheduled",
+   "medians": [
+    24887,
+    9033,
+    3480,
+    2105
+   ],
+   "looked": 53,
+   "withViews": 20,
+   "moves": []
+  },
+  "Name a dessert from France": {
+   "scope": "scheduled",
+   "medians": [
+    11933,
+    null,
+    null,
+    2904
+   ],
+   "looked": 42,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a spice blend or seasoning mix": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 42,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a sauce from France or Italy": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    4386
+   ],
+   "looked": 51,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a tea from China": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 30,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name an airline based in Europe (old ones count too)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    6983,
+    null
+   ],
+   "looked": 60,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name an airline based in Asia (Russia and Turkey count, old ones too)": {
+   "scope": "scheduled",
+   "medians": [
+    48424,
+    40457,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 21,
+   "moves": []
+  },
+  "Name an airline based in North or South America (old ones count too)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 57,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a fashion house from Italy or France": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 42,
+   "withViews": 2,
+   "moves": []
+  },
+  "Name a motorcycle maker from Italy or Japan": {
+   "scope": "scheduled",
+   "medians": [
+    26603,
+    3706,
+    null,
+    2129
+   ],
+   "looked": 35,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a unit of length (any system, old or new)": {
+   "scope": "scheduled",
+   "medians": [
+    24060,
+    16623,
+    6259,
+    35075
+   ],
+   "looked": 55,
+   "withViews": 22,
+   "moves": [
+    {
+     "answer": "yottametre",
+     "from": 4,
+     "to": 2,
+     "views": 35075,
+     "why": "famous"
+    },
+    {
+     "answer": "hand",
+     "from": 4,
+     "to": 3,
+     "views": 23697,
+     "why": "famous"
+    },
+    {
+     "answer": "cicero",
+     "from": 4,
+     "to": 2,
+     "views": 112779,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a unit of weight or mass": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 53,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a unit of volume": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 51,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a unit of time": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    6485
+   ],
+   "looked": 53,
+   "withViews": 14,
+   "moves": []
+  },
+  "Name a Romance language or dialect (descended from Latin)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    5578
+   ],
+   "looked": 53,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a Germanic language or dialect (old ones count too)": {
+   "scope": "scheduled",
+   "medians": [
+    3334,
+    27114,
+    7771,
+    null
+   ],
+   "looked": 55,
+   "withViews": 15,
+   "moves": [
+    {
+     "answer": "icelandic",
+     "from": 1,
+     "to": 3,
+     "views": 601,
+     "why": "obscure"
+    },
+    {
+     "answer": "faroese",
+     "from": 1,
+     "to": 3,
+     "views": 319,
+     "why": "obscure"
+    },
+    {
+     "answer": "crimean gothic",
+     "from": 3,
+     "to": 2,
+     "views": 7771,
+     "why": "famous"
+    },
+    {
+     "answer": "middle high german",
+     "from": 3,
+     "to": 2,
+     "views": 7813,
+     "why": "famous"
+    },
+    {
+     "answer": "cimbrian",
+     "from": 4,
+     "to": 2,
+     "views": 6922,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a Slavic language (old ones count too)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 42,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a Celtic language (ancient ones count too)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 27,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name an Indo-Aryan language (the family that includes Hindi)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 59,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a Turkic language (old ones count too)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    1265
+   ],
+   "looked": 52,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a Bantu language (spoken across central and southern Africa)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    141
+   ],
+   "looked": 60,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a Semitic language (ancient ones count too)": {
+   "scope": "scheduled",
+   "medians": [
+    55613,
+    4991,
+    5799,
+    null
+   ],
+   "looked": 57,
+   "withViews": 18,
+   "moves": [
+    {
+     "answer": "mehri",
+     "from": 2,
+     "to": 3,
+     "views": 194,
+     "why": "obscure"
+    }
+   ]
+  },
+  "Name an Austronesian language (from the Pacific, Madagascar or Southeast Asia)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a sign language (any country's)": {
+   "scope": "scheduled",
+   "medians": [
+    3328,
+    502,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name an alphabet or writing system (like runes)": {
+   "scope": "scheduled",
+   "medians": [
+    83266,
+    34280,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 23,
+   "moves": []
+  },
+  "Name a currency that was replaced by the euro": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 26,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a currency used in Africa (past or present)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 52,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a currency used in Asia, past or present (Russia and Turkey count)": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    5290,
+    6867
+   ],
+   "looked": 53,
+   "withViews": 22,
+   "moves": []
+  },
+  "Name a dog breed from France": {
+   "scope": "scheduled",
+   "medians": [
+    38376,
+    3467,
+    1741,
+    null
+   ],
+   "looked": 46,
+   "withViews": 24,
+   "moves": []
+  },
+  "Name a dog breed from Asia (Russia and Turkey count too)": {
+   "scope": "scheduled",
+   "medians": [
+    37739,
+    12049,
+    5356,
+    null
+   ],
+   "looked": 54,
+   "withViews": 24,
+   "moves": [
+    {
+     "answer": "tosa",
+     "from": 2,
+     "to": 3,
+     "views": 237,
+     "why": "obscure"
+    },
+    {
+     "answer": "kangal shepherd dog",
+     "from": 3,
+     "to": 2,
+     "views": 82543,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a cat breed from the USA": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 27,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a state, province or region of the United States": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 46,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a river in Europe": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 42,
+   "withViews": 2,
+   "moves": []
+  },
+  "Name a lake in Asia": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    11755,
+    454,
+    null
+   ],
+   "looked": 60,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a river in Africa": {
+   "scope": "scheduled",
+   "medians": [
+    22218,
+    2117,
+    143,
+    null
+   ],
+   "looked": 60,
+   "withViews": 21,
+   "moves": []
+  },
+  "Name a lake in North America": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    11599,
+    1401,
+    null
+   ],
+   "looked": 60,
+   "withViews": 24,
+   "moves": []
+  },
+  "Name a waterfall in North America": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    157,
+    77
+   ],
+   "looked": 60,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a lake in South America": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    146,
+    29
+   ],
+   "looked": 60,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a river in France": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a river in the United States": {
+   "scope": "scheduled",
+   "medians": [
+    44913,
+    9717,
+    2052,
+    null
+   ],
+   "looked": 60,
+   "withViews": 30,
+   "moves": []
+  },
+  "Name a river in Russia": {
+   "scope": "scheduled",
+   "medians": [
+    14765,
+    null,
+    null,
+    33
+   ],
+   "looked": 60,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a river in India": {
+   "scope": "scheduled",
+   "medians": [
+    36589,
+    null,
+    null,
+    187
+   ],
+   "looked": 60,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a river in China": {
+   "scope": "scheduled",
+   "medians": [
+    31908,
+    null,
+    null,
+    48
+   ],
+   "looked": 60,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a river in Spain": {
+   "scope": "scheduled",
+   "medians": [
+    10108,
+    371,
+    53,
+    null
+   ],
+   "looked": 60,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a river in Brazil": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    14
+   ],
+   "looked": 60,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a lake in the United States": {
+   "scope": "scheduled",
+   "medians": [
+    34490,
+    23496,
+    null,
+    540
+   ],
+   "looked": 60,
+   "withViews": 25,
+   "moves": []
+  },
+  "Name a lake in Canada": {
+   "scope": "scheduled",
+   "medians": [
+    11278,
+    5356,
+    null,
+    84
+   ],
+   "looked": 60,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a lake in the United Kingdom": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a lake in Switzerland": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a bay or gulf": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    1121
+   ],
+   "looked": 59,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a river in the world": {
+   "scope": "scheduled",
+   "medians": [
+    64538,
+    24741,
+    9297,
+    null
+   ],
+   "looked": 60,
+   "withViews": 30,
+   "moves": []
+  },
+  "Name a volcano in Europe": {
+   "scope": "scheduled",
+   "medians": [
+    7681,
+    3120,
+    240,
+    null
+   ],
+   "looked": 60,
+   "withViews": 27,
+   "moves": []
+  },
+  "Name a mountain range in Europe": {
+   "scope": "scheduled",
+   "medians": [
+    39293,
+    8003,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 22,
+   "moves": []
+  },
+  "Name a mountain in Asia": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    27
+   ],
+   "looked": 45,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a volcano in Asia": {
+   "scope": "scheduled",
+   "medians": [
+    6357,
+    5599,
+    368,
+    null
+   ],
+   "looked": 60,
+   "withViews": 24,
+   "moves": []
+  },
+  "Name a mountain range in Asia": {
+   "scope": "scheduled",
+   "medians": [
+    41340,
+    7827,
+    1094,
+    null
+   ],
+   "looked": 60,
+   "withViews": 18,
+   "moves": []
+  },
+  "Name a volcano in North America": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a mountain range in North America": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    1904,
+    1027
+   ],
+   "looked": 60,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a mountain in the United States": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    289
+   ],
+   "looked": 60,
+   "withViews": 15,
+   "moves": []
+  },
+  "Name a mountain in Japan": {
+   "scope": "scheduled",
+   "medians": [
+    4380,
+    805,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 15,
+   "moves": []
+  },
+  "Name a mountain in Mexico": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 57,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a mountain in Canada": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    45,
+    57
+   ],
+   "looked": 60,
+   "withViews": 12,
+   "moves": []
+  },
+  "Name a mountain range": {
+   "scope": "scheduled",
+   "medians": [
+    55338,
+    36463,
+    8882,
+    2211
+   ],
+   "looked": 60,
+   "withViews": 33,
+   "moves": []
+  },
+  "Name a famous mountain": {
+   "scope": "scheduled",
+   "medians": [
+    85429,
+    49494,
+    29633,
+    14925
+   ],
+   "looked": 56,
+   "withViews": 33,
+   "moves": [
+    {
+     "answer": "mount rainier",
+     "from": 4,
+     "to": 3,
+     "views": 71418,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name an island that belongs to France": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 59,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name an island that belongs to the United States": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name an island that belongs to Japan": {
+   "scope": "scheduled",
+   "medians": [
+    43964,
+    null,
+    null,
+    230
+   ],
+   "looked": 60,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name an island that belongs to India": {
+   "scope": "scheduled",
+   "medians": [
+    2606,
+    5824,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name an island that belongs to Mexico": {
+   "scope": "scheduled",
+   "medians": [
+    8527,
+    null,
+    null,
+    null
+   ],
+   "looked": 55,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name an island that belongs to China": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 2,
+   "moves": []
+  },
+  "Name an island that belongs to Canada": {
+   "scope": "scheduled",
+   "medians": [
+    23141,
+    968,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name an island that belongs to Spain": {
+   "scope": "scheduled",
+   "medians": [
+    27570,
+    2057,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name an island that belongs to the United Kingdom": {
+   "scope": "scheduled",
+   "medians": [
+    123224,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a landmark or sight in Paris": {
+   "scope": "scheduled",
+   "medians": [
+    8850,
+    11428,
+    2445,
+    null
+   ],
+   "looked": 60,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a landmark or sight in London": {
+   "scope": "scheduled",
+   "medians": [
+    11278,
+    3181,
+    null,
+    null
+   ],
+   "looked": 54,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a landmark or sight in Rome": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    11648,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a landmark or sight in Moscow": {
+   "scope": "scheduled",
+   "medians": [
+    4485,
+    2358,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 11,
+   "moves": []
+  },
+  "Name a landmark or sight in Rio de Janeiro": {
+   "scope": "scheduled",
+   "medians": [
+    782,
+    581,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a landmark or sight in Jerusalem": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    1759,
+    null
+   ],
+   "looked": 60,
+   "withViews": 4,
+   "moves": []
+  },
+  "Name a landmark or sight in Washington, D.C.": {
+   "scope": "scheduled",
+   "medians": [
+    16888,
+    4591,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 17,
+   "moves": []
+  },
+  "Name a landmark or sight in Vienna": {
+   "scope": "scheduled",
+   "medians": [
+    3972,
+    5318,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 20,
+   "moves": []
+  },
+  "Name a landmark or sight in Istanbul": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    1121,
+    111
+   ],
+   "looked": 60,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a landmark or sight in Chicago": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    4696,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a landmark or sight in Lisbon": {
+   "scope": "scheduled",
+   "medians": [
+    14586,
+    2742,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a landmark or sight in Bangkok": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 59,
+   "withViews": 2,
+   "moves": []
+  },
+  "Name a landmark or sight in Seoul": {
+   "scope": "scheduled",
+   "medians": [
+    10015,
+    4217,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 19,
+   "moves": []
+  },
+  "Name a landmark or sight in Shanghai": {
+   "scope": "scheduled",
+   "medians": [
+    8673,
+    1142,
+    null,
+    238
+   ],
+   "looked": 60,
+   "withViews": 18,
+   "moves": [
+    {
+     "answer": "shanghai south railway station",
+     "from": 5,
+     "to": 3,
+     "views": 1285,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a landmark or sight in Munich": {
+   "scope": "scheduled",
+   "medians": [
+    3954,
+    9833,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a landmark or sight in San Francisco": {
+   "scope": "scheduled",
+   "medians": [
+    20928,
+    1297,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a landmark or sight in Venice": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    349
+   ],
+   "looked": 60,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a UNESCO World Heritage Site in Italy": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 53,
+   "withViews": 6,
+   "moves": []
+  },
+  "Name a UNESCO World Heritage Site in Germany": {
+   "scope": "scheduled",
+   "medians": [
+    7602,
+    2067,
+    2826,
+    null
+   ],
+   "looked": 53,
+   "withViews": 15,
+   "moves": []
+  },
+  "Name a UNESCO World Heritage Site in India": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 45,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a UNESCO World Heritage Site in China": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    1090
+   ],
+   "looked": 49,
+   "withViews": 10,
+   "moves": []
+  },
+  "Name a national park in the United States": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    7201,
+    6981
+   ],
+   "looked": 49,
+   "withViews": 13,
+   "moves": []
+  },
+  "Name a national park in Russia": {
+   "scope": "scheduled",
+   "medians": [
+    302,
+    null,
+    null,
+    null
+   ],
+   "looked": 48,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a national park in Mexico": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 46,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name a national park in Australia": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    123
+   ],
+   "looked": 60,
+   "withViews": 7,
+   "moves": []
+  },
+  "Name a castle or palace in Italy": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 1,
+   "moves": []
+  },
+  "Name a castle or palace in Ukraine": {
+   "scope": "scheduled",
+   "medians": [
+    1576,
+    307,
+    null,
+    null
+   ],
+   "looked": 59,
+   "withViews": 9,
+   "moves": []
+  },
+  "Name a castle or palace in Switzerland": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    51
+   ],
+   "looked": 60,
+   "withViews": 5,
+   "moves": []
+  },
+  "Name a museum in Saint Petersburg": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 46,
+   "withViews": 0,
+   "moves": []
+  },
+  "Name an airport in the United States": {
+   "scope": "scheduled",
+   "medians": [
+    57003,
+    32983,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 19,
+   "moves": []
+  },
+  "Name a canyon or gorge": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "looked": 57,
+   "withViews": 3,
+   "moves": []
+  },
+  "Name a western": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    null,
+    null,
+    1925
+   ],
+   "looked": 60,
+   "withViews": 14,
+   "moves": []
+  },
+  "Name a thriller": {
+   "scope": "scheduled",
+   "medians": [
+    null,
+    206106,
+    null,
+    null
+   ],
+   "looked": 60,
+   "withViews": 8,
+   "moves": []
+  },
+  "Name a Best Picture winner": {
+   "scope": "scheduled",
+   "medians": [
+    114799,
+    null,
+    null,
+    86654
+   ],
+   "looked": 55,
+   "withViews": 8,
+   "moves": [
+    {
+     "answer": "everything everywhere all at once",
+     "from": 4,
+     "to": 2,
+     "views": 207334,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a Best Actor Oscar winner": {
+   "scope": "scheduled",
+   "medians": [
+    598688,
+    274169,
+    354538,
+    181638
+   ],
+   "looked": 54,
+   "withViews": 38,
+   "moves": [
+    {
+     "answer": "brendan fraser",
+     "from": 4,
+     "to": 3,
+     "views": 319370,
+     "why": "famous"
+    },
+    {
+     "answer": "rami malek",
+     "from": 4,
+     "to": 3,
+     "views": 321239,
+     "why": "famous"
+    }
+   ]
+  },
+  "Name a Best Actress Oscar winner": {
+   "scope": "scheduled",
+   "medians": [
+    333932,
+    423426,
+    280504,
+    176219
+   ],
+   "looked": 53,
+   "withViews": 38,
+   "moves": [
+    {
+     "answer": "emma thompson",
+     "from": 4,
+     "to": 2,
+     "views": 442427,
+     "why": "famous"
+    },
+    {
+     "answer": "jessica chastain",
+     "from": 4,
+     "to": 2,
+     "views": 690907,
+     "why": "famous"
+    }
+   ]
+  }
+ }
+}

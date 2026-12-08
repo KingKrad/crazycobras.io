@@ -1,0 +1,11012 @@
+{
+ "Name a fruit": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "strawberry",
+   "cherry"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a berry": {
+  "ok": false,
+  "pos": "0/5",
+  "miss": [
+   "strawberry",
+   "blueberry",
+   "raspberry",
+   "blackberry",
+   "cranberry"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a citrus fruit": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "lime"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a vegetable": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "onion",
+   "peas",
+   "corn"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of potato dish": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "roast potatoes",
+   "hash browns"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cheese": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "swiss"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dessert": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "cake"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pie or tart": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "lemon meringue"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of cake": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "red velvet"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cookie or biscuit": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "chocolate chip",
+   "shortbread",
+   "digestive"
+  ],
+  "wrong": [],
+  "none": [
+   "oatmeal raisin"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a chocolate bar or sweet": {
+  "ok": false,
+  "pos": "3/8",
+  "miss": [
+   "kitkat",
+   "mars",
+   "skittles",
+   "maltesers",
+   "haribo"
+  ],
+  "wrong": [],
+  "none": [
+   "m&ms",
+   "reeses",
+   "hersheys",
+   "dairy milk"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a breakfast food": {
+  "ok": false,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [
+   "pancakes",
+   "waffles"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of pancake": {
+  "ok": false,
+  "pos": "0/6",
+  "miss": [
+   "buttermilk",
+   "blueberry",
+   "chocolate chip",
+   "crepe",
+   "banana",
+   "american"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name something you put on toast": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "avocado"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a breakfast cereal": {
+  "ok": false,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [
+   "toyota",
+   "pizza"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a herb or spice": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "oregano",
+   "mint"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pasta shape": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "lasagne"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pizza topping": {
+  "ok": false,
+  "pos": "9/11",
+  "miss": [
+   "olives",
+   "peppers"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sandwich": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "tuna"
+  ],
+  "wrong": [],
+  "none": [
+   "blt",
+   "ham and cheese",
+   "peanut butter and jelly"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sauce or condiment": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "salsa"
+  ],
+  "wrong": [],
+  "none": [
+   "bbq sauce"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hot sauce": {
+  "ok": true,
+  "pos": "2/3",
+  "miss": [
+   "cholula"
+  ],
+  "wrong": [],
+  "none": [
+   "frank's redhot",
+   "buffalo sauce"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a soup": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "chicken noodle",
+   "french onion"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of bread": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "sourdough",
+   "baguette"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of noodle": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dumpling": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of salad": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of sausage": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "hot dog"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an ice cream flavour": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "vanilla",
+   "chocolate",
+   "strawberry",
+   "cookie dough"
+  ],
+  "wrong": [],
+  "none": [
+   "mint choc chip",
+   "salted caramel"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Italian dish": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Mexican dish": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "chili"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chinese food": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "orange chicken",
+   "dumplings"
+  ],
+  "wrong": [],
+  "none": [
+   "egg rolls",
+   "kung pao chicken"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Japanese dish": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of sushi": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Indian dish": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "biryani",
+   "naan",
+   "samosa"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a French dish": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "baguette"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Korean dish": {
+  "ok": false,
+  "pos": "1/4",
+  "miss": [
+   "kimchi",
+   "bibimbap",
+   "bulgogi"
+  ],
+  "wrong": [],
+  "none": [
+   "korean bbq"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Thai dish": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Spanish dish": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "churros",
+   "tortilla española"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Greek dish": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a British food": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "fish and chips",
+   "full english",
+   "sunday roast",
+   "beans on toast"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an American food": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "m&m's"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a soft drink": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "coke",
+   "fanta",
+   "lemonade"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a fruit juice": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cocktail": {
+  "ok": false,
+  "pos": "7/8",
+  "miss": [
+   "pina colada"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [
+   "long island iced tea"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a coffee drink": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of tea": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a beer brand": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "bud light",
+   "coors",
+   "miller"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a bird": {
+  "ok": false,
+  "pos": "2/12",
+  "miss": [
+   "eagle",
+   "pigeon",
+   "parrot",
+   "owl",
+   "penguin",
+   "chicken",
+   "duck",
+   "sparrow",
+   "seagull",
+   "swan"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an owl": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a parrot": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "macaw",
+   "cockatoo",
+   "lovebird"
+  ],
+  "wrong": [],
+  "none": [
+   "african grey"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a breed of cat": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "tabby"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dog breed": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dinosaur": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a horse breed": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous horse": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "black beauty",
+   "trigger",
+   "silver"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a farm animal": {
+  "ok": false,
+  "pos": "0/7",
+  "miss": [
+   "cow",
+   "pig",
+   "sheep",
+   "chicken",
+   "horse",
+   "goat",
+   "duck"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a baby animal": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a monkey or ape": {
+  "ok": false,
+  "pos": "1/6",
+  "miss": [
+   "gorilla",
+   "orangutan",
+   "baboon",
+   "spider monkey",
+   "capuchin"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a reptile or amphibian": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "snake",
+   "lizard",
+   "turtle",
+   "frog"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a snake": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "python",
+   "cobra",
+   "rattlesnake",
+   "anaconda"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a frog": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "kermit"
+  ],
+  "wrong": [],
+  "none": [
+   "poison dart frog"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of fish": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "salmon",
+   "shark",
+   "trout",
+   "clownfish"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a shark": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an animal that lives in the ocean": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 10,
+  "error": null
+ },
+ "Name a whale or dolphin": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an insect": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "ladybug"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a butterfly": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "blue morpho"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a spider": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "black widow",
+   "daddy longlegs"
+  ],
+  "wrong": [],
+  "none": [
+   "jumping spider"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pet": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous dog": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "snoopy",
+   "clifford",
+   "goofy"
+  ],
+  "wrong": [],
+  "none": [
+   "scooby-doo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "china"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in Europe": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in Asia": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "china"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in Africa": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in North America": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in South America": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in Central America": {
+  "ok": true,
+  "pos": "2/3",
+  "miss": [
+   "mexico"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country in the Middle East": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a landlocked country": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an island country": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "australia"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Caribbean island or country": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country with a king, queen or emperor": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country that uses the euro": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country where French is an official language": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country where Spanish is an official language": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country on the Mediterranean Sea": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country that has hosted the FIFA World Cup": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "usa"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "washington, d.c."
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city in Europe": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city in Asia": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city in Africa": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a capital city in South America": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state that borders Canada": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state on the Mississippi River": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state capital": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in the USA": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "new york",
+   "washington"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in Europe": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "madrid"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a French city": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a German city": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Spanish city": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "madrid",
+   "seville",
+   "valencia"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Italian city": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city on the Danube": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in Asia": {
+  "ok": false,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [
+   "toyota"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chinese city": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Japanese city": {
+  "ok": false,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [
+   "toyota"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Indian city": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in Africa": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city on the Nile": {
+  "ok": true,
+  "pos": "2/3",
+  "miss": [
+   "luxor"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city in South America": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Brazilian city": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a city or town in the UK": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "manchester"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Canadian city": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Canadian province or territory": {
+  "ok": true,
+  "pos": "3/3",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Mexican city": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Australian city or town": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Olympic host city": {
+  "ok": false,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [
+   "toyota"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous landmark": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "great wall of china",
+   "pyramids",
+   "colosseum",
+   "mount rushmore",
+   "golden gate bridge"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a world wonder": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "pyramids of giza"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous statue": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous tower": {
+  "ok": false,
+  "pos": "0/5",
+  "miss": [
+   "eiffel tower",
+   "leaning tower of pisa",
+   "big ben",
+   "burj khalifa",
+   "tower of london"
+  ],
+  "wrong": [],
+  "none": [
+   "cn tower"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a castle": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "cinderella castle",
+   "hogwarts",
+   "buckingham palace"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cathedral": {
+  "ok": false,
+  "pos": "1/5",
+  "miss": [
+   "st. peter's basilica",
+   "westminster abbey",
+   "sagrada família",
+   "st. basil's cathedral"
+  ],
+  "wrong": [],
+  "none": [
+   "notre-dame"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a skyscraper": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "mirante do vale"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous bridge": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous street": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "fifth avenue",
+   "hollywood boulevard"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a museum": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "the louvre",
+   "the met",
+   "smithsonian",
+   "natural history museum"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a theme park": {
+  "ok": false,
+  "pos": "1/4",
+  "miss": [
+   "universal studios",
+   "six flags",
+   "legoland"
+  ],
+  "wrong": [],
+  "none": [
+   "disney world",
+   "seaworld"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a roller coaster": {
+  "ok": false,
+  "pos": "1/5",
+  "miss": [
+   "kingda ka",
+   "millennium force",
+   "steel vengeance",
+   "the beast"
+  ],
+  "wrong": [],
+  "none": [
+   "top thrill dragster"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a mountain": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a volcano": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "kilauea"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a lake": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a river": {
+  "ok": true,
+  "pos": "2/4",
+  "miss": [
+   "amazon",
+   "mississippi"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an island": {
+  "ok": false,
+  "pos": "3/9",
+  "miss": [
+   "hawaii",
+   "jamaica",
+   "madagascar",
+   "greenland",
+   "bali",
+   "cuba"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a desert": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "antarctic",
+   "kalahari"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an ocean or sea": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a waterfall": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous forest": {
+  "ok": true,
+  "pos": "2/3",
+  "miss": [
+   "amazon"
+  ],
+  "wrong": [],
+  "none": [
+   "redwood forest",
+   "the hundred acre wood"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a national park": {
+  "ok": false,
+  "pos": "0/10",
+  "miss": [
+   "yellowstone",
+   "yosemite",
+   "zion",
+   "glacier",
+   "the everglades",
+   "arches",
+   "rocky mountain",
+   "acadia",
+   "joshua tree",
+   "denali"
+  ],
+  "wrong": [],
+  "none": [
+   "the grand canyon",
+   "the great smoky mountains"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous beach": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "miami beach",
+   "waikiki",
+   "malibu"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an airport": {
+  "ok": false,
+  "pos": "0/3",
+  "miss": [
+   "lax",
+   "heathrow",
+   "changi"
+  ],
+  "wrong": [],
+  "none": [
+   "jfk",
+   "o'hare",
+   "hartsfield-jackson",
+   "dubai international"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a language": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US president": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US founding father": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Roman emperor": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an empire": {
+  "ok": false,
+  "pos": "1/6",
+  "miss": [
+   "roman empire",
+   "british empire",
+   "mongol empire",
+   "persian empire",
+   "byzantine empire"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous scientist": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "isaac newton",
+   "marie curie",
+   "galileo",
+   "stephen hawking",
+   "jane goodall"
+  ],
+  "wrong": [],
+  "none": [
+   "neil degrasse tyson"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an inventor": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "benjamin franklin",
+   "leonardo da vinci"
+  ],
+  "wrong": [],
+  "none": [
+   "the wright brothers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a philosopher": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous author": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "j.k. rowling"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a poet": {
+  "ok": false,
+  "pos": "0/7",
+  "miss": [
+   "william shakespeare",
+   "edgar allan poe",
+   "robert frost",
+   "maya angelou",
+   "emily dickinson",
+   "walt whitman",
+   "dr. seuss"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous novel": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "nineteen eighty-four"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a painter": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "leonardo da vinci"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous painting": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "the scream",
+   "the last supper",
+   "sunflowers"
+  ],
+  "wrong": [],
+  "none": [
+   "girl with a pearl earring"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous explorer": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "lewis and clark",
+   "neil armstrong"
+  ],
+  "wrong": [],
+  "none": [
+   "vasco da gama"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous pirate": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a magician": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "penn & teller"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a comedian": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "jerry seinfeld"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous YouTuber": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "dude perfect"
+  ],
+  "wrong": [],
+  "none": [
+   "mrbeast",
+   "ishowspeed"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pro wrestler": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "the rock"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a band": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "the rolling stones"
+  ],
+  "wrong": [],
+  "none": [
+   "ac/dc"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a boy band or girl group": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "bts"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a K-pop group": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "bts",
+   "exo"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rapper": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "tupac"
+  ],
+  "wrong": [],
+  "none": [
+   "jay-z",
+   "the notorious b.i.g.",
+   "nicki minaj",
+   "lil wayne"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a pop singer": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "beyoncé",
+   "lady gaga",
+   "dua lipa",
+   "billie eilish"
+  ],
+  "wrong": [],
+  "none": [
+   "justin bieber"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country singer": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous guitarist": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous composer": {
+  "ok": false,
+  "pos": "0/6",
+  "miss": [
+   "mozart",
+   "beethoven",
+   "bach",
+   "chopin",
+   "tchaikovsky",
+   "vivaldi"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a musical genre": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a musical instrument": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a musical": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "hamilton",
+   "les miserables",
+   "mamma mia",
+   "matilda"
+  ],
+  "wrong": [],
+  "none": [
+   "the phantom of the opera"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Christmas song": {
+  "ok": true,
+  "pos": "2/4",
+  "miss": [
+   "jingle bells",
+   "last christmas"
+  ],
+  "wrong": [],
+  "none": [
+   "all i want for christmas is you",
+   "rudolph the red-nosed reindeer"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with a colour in the title": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "purple rain",
+   "yellow submarine"
+  ],
+  "wrong": [],
+  "none": [
+   "blue (da ba dee)"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a horror movie": {
+  "ok": false,
+  "pos": "6/8",
+  "miss": [
+   "the exorcist",
+   "the shining"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Christmas movie": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "home alone",
+   "the grinch"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an animated movie": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "toy story",
+   "shrek",
+   "finding nemo",
+   "aladdin"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Disney animated movie": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "aladdin",
+   "beauty and the beast",
+   "the little mermaid",
+   "cinderella",
+   "snow white",
+   "moana"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Pixar movie": {
+  "ok": false,
+  "pos": "2/7",
+  "miss": [
+   "toy story",
+   "finding nemo",
+   "the incredibles",
+   "up",
+   "inside out"
+  ],
+  "wrong": [],
+  "none": [
+   "monsters inc",
+   "wall-e"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a superhero movie": {
+  "ok": false,
+  "pos": "1/5",
+  "miss": [
+   "the avengers",
+   "the dark knight",
+   "iron man",
+   "black panther"
+  ],
+  "wrong": [],
+  "none": [
+   "spider-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Marvel movie": {
+  "ok": false,
+  "pos": "3/6",
+  "miss": [
+   "iron man",
+   "black panther",
+   "thor"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [
+   "avengers endgame",
+   "avengers infinity war",
+   "spider-man",
+   "guardians of the galaxy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Best Picture Oscar winner": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "the silence of the lambs",
+   "the bridge on the river kwai"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with a number in the title": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "toy story 2",
+   "seven"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a TV sitcom": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "two and a half men",
+   "brooklyn nine-nine"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Netflix series": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "ozark"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a reality TV show": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "survivor",
+   "american idol"
+  ],
+  "wrong": [],
+  "none": [
+   "keeping up with the kardashians"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a TV channel": {
+  "ok": false,
+  "pos": "0/2",
+  "miss": [
+   "fox",
+   "abc"
+  ],
+  "wrong": [],
+  "none": [
+   "cnn",
+   "nbc",
+   "cbs",
+   "bbc",
+   "espn",
+   "hbo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cartoon character": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "tom and jerry"
+  ],
+  "wrong": [],
+  "none": [
+   "spongebob",
+   "scooby-doo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Looney Tunes character": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "road runner",
+   "wile e. coyote"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a superhero": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "spider-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a superpower": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "flying",
+   "teleportation",
+   "mind reading",
+   "super speed"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a video game": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "mario",
+   "call of duty",
+   "pokemon",
+   "fifa",
+   "zelda",
+   "sonic"
+  ],
+  "wrong": [],
+  "none": [
+   "fortnite",
+   "pac-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a video game character": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "pikachu"
+  ],
+  "wrong": [],
+  "none": [
+   "pac-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a video game console": {
+  "ok": true,
+  "pos": "2/4",
+  "miss": [
+   "playstation",
+   "xbox"
+  ],
+  "wrong": [],
+  "none": [
+   "nintendo switch"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sport": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sport played with a ball": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Olympic sport": {
+  "ok": false,
+  "pos": "2/10",
+  "miss": [
+   "swimming",
+   "gymnastics",
+   "track and field",
+   "tennis",
+   "volleyball",
+   "boxing",
+   "diving",
+   "running"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a water sport": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a winter sport": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a martial art or combat sport": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "mma"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a piece of sports equipment": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "bat",
+   "helmet"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a football (soccer) club": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "barcelona",
+   "chelsea",
+   "arsenal",
+   "juventus"
+  ],
+  "wrong": [],
+  "none": [
+   "psg"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Premier League club": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "manchester united f.c.",
+   "liverpool f.c.",
+   "arsenal f.c.",
+   "manchester city f.c."
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous athlete": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "usain bolt",
+   "lebron james"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an NBA player": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "lebron james"
+  ],
+  "wrong": [],
+  "none": [
+   "shaquille o'neal",
+   "pau gasol"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a basketball player": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "lebron james"
+  ],
+  "wrong": [],
+  "none": [
+   "shaquille o'neal"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an NFL player (past or present)": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an NHL player (past or present)": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "connor mcdavid"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a baseball player": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "derek jeter"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous footballer": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tennis player": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a golfer": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "rory mcilroy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a boxer": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "conor mcgregor"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a swimmer": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a stadium": {
+  "ok": false,
+  "pos": "3/7",
+  "miss": [
+   "madison square garden",
+   "yankee stadium",
+   "camp nou",
+   "old trafford"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a clothing brand": {
+  "ok": false,
+  "pos": "2/11",
+  "miss": [
+   "nike",
+   "adidas",
+   "zara",
+   "puma",
+   "levis",
+   "gap",
+   "louis vuitton",
+   "ralph lauren",
+   "under armour"
+  ],
+  "wrong": [],
+  "none": [
+   "h&m"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a store or retailer": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "amazon",
+   "ikea"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tech company": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "apple",
+   "meta"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a social media app or website": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "tiktok",
+   "instagram",
+   "twitter"
+  ],
+  "wrong": [],
+  "none": [
+   "youtube",
+   "whatsapp"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a social network": {
+  "ok": true,
+  "pos": "3/4",
+  "miss": [
+   "tiktok"
+  ],
+  "wrong": [],
+  "none": [
+   "vk",
+   "linkedin"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a website": {
+  "ok": false,
+  "pos": "2/8",
+  "miss": [
+   "google",
+   "amazon",
+   "wikipedia",
+   "instagram",
+   "reddit",
+   "twitter"
+  ],
+  "wrong": [],
+  "none": [
+   "youtube"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an airline": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "delta"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a newspaper": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "the new york times",
+   "the wall street journal"
+  ],
+  "wrong": [],
+  "none": [
+   "usa today"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a magazine": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "people",
+   "national geographic",
+   "sports illustrated",
+   "gq"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a smartphone": {
+  "ok": false,
+  "pos": "0/1",
+  "miss": [
+   "samsung galaxy"
+  ],
+  "wrong": [],
+  "none": [
+   "iphone",
+   "google pixel"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a car brand": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "ford",
+   "mercedes",
+   "tesla"
+  ],
+  "wrong": [],
+  "none": [
+   "bmw"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a planet, moon or dwarf planet": {
+  "ok": false,
+  "pos": "1/10",
+  "miss": [
+   "earth",
+   "mars",
+   "jupiter",
+   "saturn",
+   "venus",
+   "mercury",
+   "neptune",
+   "uranus",
+   "pluto"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a spacecraft": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "apollo 11",
+   "hubble",
+   "voyager"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a chemical element": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a gemstone": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous diamond": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "orlov"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a body part": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a bone": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "ivory"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a medicine": {
+  "ok": false,
+  "pos": "1/5",
+  "miss": [
+   "aspirin",
+   "ibuprofen",
+   "penicillin",
+   "insulin"
+  ],
+  "wrong": [],
+  "none": [
+   "antibiotics"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of weather": {
+  "ok": false,
+  "pos": "1/10",
+  "miss": [
+   "rain",
+   "snow",
+   "sun",
+   "wind",
+   "cloudy",
+   "storm",
+   "hail",
+   "thunder",
+   "lightning"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of cloud": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "nimbus"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tree": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "pine",
+   "palm",
+   "birch"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a flower": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "lily"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a figure from Greek mythology": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Norse god": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Egyptian god": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a mythical being": {
+  "ok": false,
+  "pos": "1/7",
+  "miss": [
+   "unicorn",
+   "mermaid",
+   "vampire",
+   "werewolf",
+   "fairy",
+   "ghost"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a war": {
+  "ok": false,
+  "pos": "1/6",
+  "miss": [
+   "world war i",
+   "vietnam war",
+   "civil war",
+   "cold war",
+   "revolutionary war"
+  ],
+  "wrong": [],
+  "none": [
+   "world war ii"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous battle": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "pearl harbor",
+   "battle of britain"
+  ],
+  "wrong": [],
+  "none": [
+   "d-day",
+   "battle of the alamo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a religion": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name something you find in a kitchen": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "oven",
+   "sink",
+   "knife"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a kitchen utensil": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "knife"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a piece of furniture": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a room in a house": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a toy": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "barbie",
+   "rubik's cube"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an item of clothing": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of shoe": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "boots",
+   "sandals"
+  ],
+  "wrong": [],
+  "none": [
+   "flip flops",
+   "loafers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hat": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a fabric": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "cotton",
+   "wool",
+   "leather",
+   "polyester"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of boat or ship": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "kayak"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a weapon": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "knife",
+   "axe"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sword": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tank": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "panzer iv",
+   "tiger ii"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a board game": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "cluedo"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a card game": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "snap"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Dr. Seuss book": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 14,
+  "error": null
+ },
+ "Name a Roald Dahl book": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 8,
+  "error": null
+ },
+ "Name a fairy tale": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "sleeping beauty",
+   "goldilocks"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a nursery rhyme": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "twinkle twinkle little star",
+   "humpty dumpty",
+   "mary had a little lamb"
+  ],
+  "wrong": [],
+  "none": [
+   "old macdonald"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hobby": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "reading",
+   "gaming",
+   "fishing"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dance": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "hip hop"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a dance move": {
+  "ok": false,
+  "pos": "1/3",
+  "miss": [
+   "the twist",
+   "the macarena"
+  ],
+  "wrong": [],
+  "none": [
+   "the moonwalk",
+   "the floss",
+   "the dab",
+   "the robot"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hairstyle": {
+  "ok": true,
+  "pos": "5/7",
+  "miss": [
+   "braids",
+   "bun"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a colour": {
+  "ok": false,
+  "pos": "3/9",
+  "miss": [
+   "red",
+   "blue",
+   "green",
+   "yellow",
+   "black",
+   "orange"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a shape": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "star"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a currency": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a job": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "lawyer",
+   "dentist"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a holiday or celebration": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a festival": {
+  "ok": false,
+  "pos": "1/7",
+  "miss": [
+   "christmas",
+   "halloween",
+   "coachella",
+   "mardi gras",
+   "oktoberfest",
+   "thanksgiving"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a truck or lorry maker": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "mercedes-benz"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a motorbike brand": {
+  "ok": false,
+  "pos": "2/5",
+  "miss": [
+   "yamaha",
+   "kawasaki",
+   "suzuki"
+  ],
+  "wrong": [],
+  "none": [
+   "harley-davidson",
+   "bmw"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a motorcycle": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "yamaha yzf-r1",
+   "bmw s1000rr",
+   "honda cbr1100xx",
+   "yamaha v-max and vmax",
+   "yamaha yzr-m1",
+   "suzuki gs500",
+   "yamaha yzf-r125"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a car body style": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "pickup",
+   "van"
+  ],
+  "wrong": [],
+  "none": [
+   "suv"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a part of a car": {
+  "ok": false,
+  "pos": "8/9",
+  "miss": [
+   "brakes"
+  ],
+  "wrong": [
+   "pizza"
+  ],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a tool you'd find in a garage": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "hammer",
+   "wrench",
+   "saw",
+   "pliers"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous racing driver (any series)": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rally driver": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a motorcycle racer": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Formula 1 team (past or present)": {
+  "ok": false,
+  "pos": "0/3",
+  "miss": [
+   "ferrari",
+   "mercedes",
+   "red bull"
+  ],
+  "wrong": [],
+  "none": [
+   "mclaren"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous race track": {
+  "ok": false,
+  "pos": "1/6",
+  "miss": [
+   "monaco",
+   "silverstone",
+   "le mans",
+   "indianapolis",
+   "daytona"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a race car": {
+  "ok": true,
+  "pos": "4/4",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "mclaren mcl39",
+   "mclaren m9a"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a racing video game": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "the need for speed",
+   "need for speed payback",
+   "need for speed ii",
+   "need for speed heat",
+   "need for speed rivals"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous road or driving route": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "route 66",
+   "autobahn"
+  ],
+  "wrong": [],
+  "none": [
+   "champs-elysees"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a bean or legume": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "green bean",
+   "soybean",
+   "pea",
+   "peanut",
+   "lima bean",
+   "baked beans"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of chili pepper": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "cayenne",
+   "serrano",
+   "chipotle",
+   "scotch bonnet",
+   "bell pepper",
+   "anaheim"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rice dish": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "jambalaya"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a stew or curry": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "chili",
+   "curry",
+   "chicken tikka masala",
+   "pot roast"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a street food": {
+  "ok": false,
+  "pos": "5/12",
+  "miss": [
+   "pretzel",
+   "falafel",
+   "crepe",
+   "empanada",
+   "samosa",
+   "corn dog",
+   "elote"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a way to cook an egg": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "scrambled eggs",
+   "fried egg",
+   "boiled egg",
+   "egg salad",
+   "sunny side up"
+  ],
+  "wrong": [],
+  "none": [
+   "deviled eggs",
+   "eggs benedict",
+   "over easy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a type of seafood": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "lobster",
+   "crab",
+   "tuna",
+   "squid",
+   "octopus"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Vietnamese dish": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "banh mi"
+  ],
+  "wrong": [],
+  "none": [
+   "banh xeo",
+   "com tam",
+   "bun bo hue",
+   "cha gio",
+   "ca kho to"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Turkish dish": {
+  "ok": false,
+  "pos": "2/10",
+  "miss": [
+   "doner kebab",
+   "baklava",
+   "kofta",
+   "shish kebab",
+   "lahmacun",
+   "turkish delight",
+   "dolma",
+   "borek"
+  ],
+  "wrong": [],
+  "none": [
+   "iskender kebab"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a German dish": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "sauerkraut",
+   "schnitzel",
+   "spätzle",
+   "strudel"
+  ],
+  "wrong": [],
+  "none": [
+   "black forest cake",
+   "kartoffelsalat",
+   "apfelstrudel"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Brazilian dish": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "feijoada",
+   "picanha",
+   "pastel"
+  ],
+  "wrong": [],
+  "none": [
+   "pao de queijo",
+   "acai bowl"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Russian dish": {
+  "ok": false,
+  "pos": "1/9",
+  "miss": [
+   "borscht",
+   "beef stroganoff",
+   "blini",
+   "pelmeni",
+   "pirozhki",
+   "caviar",
+   "shashlik",
+   "kasha"
+  ],
+  "wrong": [],
+  "none": [
+   "chicken kiev"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Middle Eastern dish": {
+  "ok": false,
+  "pos": "3/12",
+  "miss": [
+   "hummus",
+   "falafel",
+   "shawarma",
+   "baba ghanoush",
+   "fattoush",
+   "shakshuka",
+   "pita",
+   "kebab",
+   "labneh"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Caribbean dish": {
+  "ok": false,
+  "pos": "3/9",
+  "miss": [
+   "rice and peas",
+   "ackee and saltfish",
+   "plantains",
+   "cuban sandwich",
+   "curry goat",
+   "ropa vieja"
+  ],
+  "wrong": [],
+  "none": [
+   "conch fritters"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a kind of wine": {
+  "ok": false,
+  "pos": "4/12",
+  "miss": [
+   "rose",
+   "prosecco",
+   "chardonnay",
+   "cabernet sauvignon",
+   "pinot noir",
+   "sauvignon blanc",
+   "riesling",
+   "malbec"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an energy drink": {
+  "ok": false,
+  "pos": "1/12",
+  "miss": [
+   "monster",
+   "rockstar",
+   "bang",
+   "celsius",
+   "prime",
+   "5-hour energy",
+   "nos",
+   "full throttle",
+   "reign",
+   "ghost",
+   "burn"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a brand of bottled water": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "fiji",
+   "poland spring",
+   "voss",
+   "la croix"
+  ],
+  "wrong": [],
+  "none": [
+   "essentia",
+   "nestle pure life"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rodent": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "squirrel",
+   "chipmunk",
+   "porcupine",
+   "chinchilla",
+   "prairie dog"
+  ],
+  "wrong": [],
+  "none": [
+   "gerbil"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a marsupial": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 13,
+  "error": null
+ },
+ "Name a New York City neighborhood": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "harlem",
+   "soho",
+   "chelsea",
+   "williamsburg"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Hawaiian island or place": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "big island",
+   "waikiki"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a place in Scotland": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US First Lady": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "jacqueline kennedy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a supermodel": {
+  "ok": false,
+  "pos": "5/12",
+  "miss": [
+   "tyra banks",
+   "claudia schiffer",
+   "gigi hadid",
+   "bella hadid",
+   "kendall jenner",
+   "adriana lima",
+   "twiggy"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a talk show host": {
+  "ok": false,
+  "pos": "3/10",
+  "miss": [
+   "jimmy kimmel",
+   "stephen colbert",
+   "david letterman",
+   "jay leno",
+   "johnny carson",
+   "james corden",
+   "seth meyers"
+  ],
+  "wrong": [],
+  "none": [
+   "ellen degeneres",
+   "conan o'brien"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a civil rights leader": {
+  "ok": false,
+  "pos": "2/10",
+  "miss": [
+   "harriet tubman",
+   "frederick douglass",
+   "john lewis",
+   "nelson mandela",
+   "cesar chavez",
+   "medgar evers",
+   "ruby bridges",
+   "sojourner truth"
+  ],
+  "wrong": [],
+  "none": [
+   "martin luther king jr",
+   "w.e.b. du bois"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous album": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "abbey road",
+   "the dark side of the moon",
+   "back in black",
+   "rumours",
+   "purple rain"
+  ],
+  "wrong": [],
+  "none": [
+   "born in the usa"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a rock band from the '70s": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "ac/dc"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a DJ or producer": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "calvin harris"
+  ],
+  "wrong": [],
+  "none": [
+   "david guetta",
+   "avicii",
+   "marshmello",
+   "skrillex",
+   "tiesto"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a music festival": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "woodstock",
+   "burning man",
+   "rolling loud",
+   "ultra",
+   "austin city limits"
+  ],
+  "wrong": [],
+  "none": [
+   "edc"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an R&B singer": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "chris brown"
+  ],
+  "wrong": [],
+  "none": [
+   "beyonce",
+   "alicia keys",
+   "the weeknd",
+   "sza",
+   "mary j. blige",
+   "ne-yo",
+   "frank ocean"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a TV game show": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "jeopardy",
+   "who wants to be a millionaire",
+   "deal or no deal",
+   "wipeout",
+   "the chase",
+   "survivor",
+   "card sharks"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a TV drama series": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "grey's anatomy",
+   "this is us",
+   "house",
+   "er",
+   "euphoria",
+   "succession"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a romantic comedy": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "when harry met sally",
+   "10 things i hate about you",
+   "pretty woman",
+   "hitch",
+   "clueless"
+  ],
+  "wrong": [],
+  "none": [
+   "sleepless in seattle"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sci-fi movie": {
+  "ok": false,
+  "pos": "3/10",
+  "miss": [
+   "star wars",
+   "the matrix",
+   "avatar",
+   "alien",
+   "jurassic park",
+   "the terminator",
+   "dune"
+  ],
+  "wrong": [],
+  "none": [
+   "e.t.",
+   "back to the future"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a war movie": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "apocalypse now",
+   "platoon",
+   "full metal jacket",
+   "dunkirk",
+   "black hawk down",
+   "top gun",
+   "pearl harbor"
+  ],
+  "wrong": [],
+  "none": [
+   "the hurt locker"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a crime or gangster movie": {
+  "ok": false,
+  "pos": "2/12",
+  "miss": [
+   "the godfather",
+   "goodfellas",
+   "pulp fiction",
+   "the departed",
+   "casino",
+   "ocean's eleven",
+   "heat",
+   "the irishman",
+   "reservoir dogs",
+   "the usual suspects"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a college sports team": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "unc tar heels",
+   "usc trojans",
+   "lsu tigers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sports mascot": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "rocky",
+   "uga"
+  ],
+  "wrong": [],
+  "none": [
+   "the stanford tree",
+   "brutus buckeye"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hotel chain": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "hilton",
+   "sheraton",
+   "westin",
+   "la quinta"
+  ],
+  "wrong": [],
+  "none": [
+   "ritz-carlton"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a bank": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "chase",
+   "capital one",
+   "pnc"
+  ],
+  "wrong": [],
+  "none": [
+   "hsbc",
+   "td bank",
+   "us bank"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an illness or disease": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "measles"
+  ],
+  "wrong": [],
+  "none": [
+   "covid"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a natural disaster": {
+  "ok": false,
+  "pos": "2/12",
+  "miss": [
+   "earthquake",
+   "tornado",
+   "hurricane",
+   "flood",
+   "volcanic eruption",
+   "wildfire",
+   "avalanche",
+   "blizzard",
+   "landslide",
+   "mudslide"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a household appliance": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "dryer"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hand tool": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "hammer",
+   "saw",
+   "tape measure",
+   "level",
+   "mallet",
+   "hacksaw"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a kind of container": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a makeup product": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "foundation",
+   "primer"
+  ],
+  "wrong": [],
+  "none": [
+   "eyeshadow"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Filipino dish": {
+  "ok": false,
+  "pos": "3/10",
+  "miss": [
+   "lumpia",
+   "sinigang",
+   "lechon",
+   "sisig",
+   "kare-kare",
+   "bibingka",
+   "ube"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Polish dish": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "pierogi",
+   "barszcz",
+   "obwarzanek"
+  ],
+  "wrong": [],
+  "none": [
+   "golabki",
+   "paczki",
+   "placki"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Peruvian dish": {
+  "ok": false,
+  "pos": "3/7",
+  "miss": [
+   "ceviche",
+   "causa",
+   "rocoto relleno",
+   "chicha morada"
+  ],
+  "wrong": [],
+  "none": [
+   "aji de gallina",
+   "pollo a la brasa",
+   "papa a la huancaina"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a North African dish": {
+  "ok": false,
+  "pos": "3/8",
+  "miss": [
+   "couscous",
+   "tagine",
+   "shakshuka",
+   "merguez",
+   "chebakia"
+  ],
+  "wrong": [],
+  "none": [
+   "msemen",
+   "kefta"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Scandinavian dish": {
+  "ok": false,
+  "pos": "2/8",
+  "miss": [
+   "swedish meatballs",
+   "gravlax",
+   "lutefisk",
+   "lingonberry jam",
+   "lefse",
+   "pickled herring"
+  ],
+  "wrong": [],
+  "none": [
+   "surstromming",
+   "aebleskiver"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Portuguese dish": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "bacalhau",
+   "piri piri chicken",
+   "cataplana",
+   "arroz de marisco"
+  ],
+  "wrong": [],
+  "none": [
+   "chourico"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Argentine dish": {
+  "ok": false,
+  "pos": "1/9",
+  "miss": [
+   "empanada",
+   "asado",
+   "dulce de leche",
+   "milanesa",
+   "alfajor",
+   "provoleta",
+   "locro",
+   "matambre"
+  ],
+  "wrong": [],
+  "none": [
+   "choripan"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Central European dish": {
+  "ok": false,
+  "pos": "2/8",
+  "miss": [
+   "goulash",
+   "wiener schnitzel",
+   "sachertorte",
+   "chicken paprikash",
+   "dumplings",
+   "raclette"
+  ],
+  "wrong": [],
+  "none": [
+   "apfelstrudel",
+   "kolache"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Irish dish": {
+  "ok": false,
+  "pos": "1/9",
+  "miss": [
+   "soda bread",
+   "colcannon",
+   "boxty",
+   "shepherd's pie",
+   "black pudding",
+   "coddle",
+   "champ",
+   "barmbrack"
+  ],
+  "wrong": [],
+  "none": [
+   "corned beef and cabbage"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Southeast Asian dish": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "nasi goreng",
+   "laksa",
+   "nasi lemak",
+   "mee goreng",
+   "hainanese chicken rice",
+   "roti canai"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Persian dish": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "kebab",
+   "tahdig"
+  ],
+  "wrong": [],
+  "none": [
+   "fesenjan",
+   "zereshk polo",
+   "joojeh kabab",
+   "sholeh zard"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Canadian food": {
+  "ok": false,
+  "pos": "2/9",
+  "miss": [
+   "poutine",
+   "maple syrup",
+   "bannock",
+   "tourtiere",
+   "beaver tail",
+   "caesar",
+   "montreal-style bagel"
+  ],
+  "wrong": [],
+  "none": [
+   "ketchup chips"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Australian food": {
+  "ok": false,
+  "pos": "3/10",
+  "miss": [
+   "vegemite",
+   "lamington",
+   "pavlova",
+   "meat pie",
+   "tim tam",
+   "anzac biscuit",
+   "chiko roll"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Belgian or Dutch food": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "french fries",
+   "speculoos",
+   "bitterballen",
+   "hagelslag",
+   "gouda"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an African dish": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "injera",
+   "jollof rice",
+   "biltong",
+   "couscous",
+   "doro wat"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cooking oil or fat": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "butter",
+   "lard",
+   "ghee"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a kind of milk": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "chocolate milk",
+   "buttermilk",
+   "strawberry milk"
+  ],
+  "wrong": [],
+  "none": [
+   "2%",
+   "lactose-free"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a sports drink": {
+  "ok": false,
+  "pos": "2/6",
+  "miss": [
+   "prime",
+   "propel",
+   "pedialyte",
+   "g2"
+  ],
+  "wrong": [],
+  "none": [
+   "bodyarmor",
+   "vitaminwater",
+   "liquid i.v.",
+   "electrolit",
+   "nuun",
+   "all sport"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a shellfish or crustacean": {
+  "ok": false,
+  "pos": "2/12",
+  "miss": [
+   "crab",
+   "lobster",
+   "shrimp",
+   "prawn",
+   "oyster",
+   "clam",
+   "scallop",
+   "krill",
+   "hermit crab",
+   "king crab"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a hoofed animal": {
+  "ok": false,
+  "pos": "4/12",
+  "miss": [
+   "cow",
+   "horse",
+   "deer",
+   "goat",
+   "sheep",
+   "zebra",
+   "antelope",
+   "gazelle"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous place in Paris": {
+  "ok": false,
+  "pos": "3/8",
+  "miss": [
+   "louvre",
+   "montmartre",
+   "seine",
+   "versailles",
+   "pompidou centre"
+  ],
+  "wrong": [],
+  "none": [
+   "notre-dame",
+   "champs-elysees",
+   "sacre-coeur",
+   "musee d'orsay"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous place in New York City": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous zoo or aquarium": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "smithsonian national zoo",
+   "seaworld",
+   "berlin zoo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US state nickname": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "last frontier"
+  ],
+  "wrong": [],
+  "none": [
+   "aloha state",
+   "show me state",
+   "peach state"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous company founder": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a member of the British royal family": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "princess charlotte",
+   "prince philip",
+   "camilla"
+  ],
+  "wrong": [],
+  "none": [
+   "meghan markle"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US vice president": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "dick cheney",
+   "george h.w. bush"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous military leader": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "patton",
+   "attila the hun"
+  ],
+  "wrong": [],
+  "none": [
+   "douglas macarthur"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous chef": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "julia child",
+   "guy fieri",
+   "martha stewart"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a news anchor or journalist": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an astronaut": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "chris hadfield"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a US Supreme Court justice": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "john roberts"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a '90s band or artist": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "nirvana",
+   "no doubt",
+   "green day",
+   "smashing pumpkins"
+  ],
+  "wrong": [],
+  "none": [
+   "tlc",
+   "boyz ii men"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a jazz musician": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "john coltrane"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song you'd sing to a child": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "twinkle twinkle little star",
+   "the itsy bitsy spider",
+   "mary had a little lamb"
+  ],
+  "wrong": [],
+  "none": [
+   "old macdonald had a farm",
+   "wheels on the bus",
+   "abc song",
+   "row row row your boat"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a punk or emo band": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "paramore"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a heavy metal band": {
+  "ok": false,
+  "pos": "3/11",
+  "miss": [
+   "black sabbath",
+   "slayer",
+   "megadeth",
+   "slipknot",
+   "pantera",
+   "motorhead",
+   "def leppard",
+   "tool"
+  ],
+  "wrong": [],
+  "none": [
+   "system of a down"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Latin music star": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "shakira",
+   "ricky martin",
+   "selena",
+   "pitbull"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an anime": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "naruto",
+   "one piece",
+   "death note",
+   "bleach",
+   "spirited away"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a crime or cop show": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "cops",
+   "castle"
+  ],
+  "wrong": [],
+  "none": [
+   "csi",
+   "ncis",
+   "brooklyn nine-nine",
+   "chicago p.d."
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a doctor or hospital show": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "er",
+   "new amsterdam"
+  ],
+  "wrong": [],
+  "none": [
+   "doogie howser",
+   "m*a*s*h"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Disney Channel show": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "lizzie mcguire",
+   "sonny with a chance"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Nickelodeon show": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "spongebob squarepants",
+   "icarly",
+   "the fairly oddparents",
+   "hey arnold"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an '80s movie": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "ghostbusters",
+   "top gun",
+   "die hard",
+   "the goonies",
+   "dirty dancing"
+  ],
+  "wrong": [],
+  "none": [
+   "back to the future",
+   "e.t.",
+   "raiders of the lost ark"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a '90s movie": {
+  "ok": false,
+  "pos": "0/12",
+  "miss": [
+   "titanic",
+   "jurassic park",
+   "the lion king",
+   "forrest gump",
+   "home alone",
+   "pulp fiction",
+   "the matrix",
+   "toy story",
+   "fight club",
+   "the shawshank redemption",
+   "clueless",
+   "independence day"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a comedy movie": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "bridesmaids",
+   "home alone",
+   "ghostbusters",
+   "the mask"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie based on a book": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "harry potter",
+   "the hunger games",
+   "the godfather",
+   "jurassic park",
+   "the shining",
+   "forrest gump"
+  ],
+  "wrong": [],
+  "none": [
+   "the lord of the rings",
+   "to kill a mockingbird"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a fantasy movie": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "harry potter",
+   "labyrinth",
+   "the hobbit",
+   "narnia",
+   "willow",
+   "the neverending story"
+  ],
+  "wrong": [],
+  "none": [
+   "the lord of the rings"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a mobile game": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "angry birds",
+   "among us"
+  ],
+  "wrong": [],
+  "none": [
+   "temple run",
+   "words with friends"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a shooter video game": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "call of duty",
+   "halo",
+   "overwatch",
+   "destiny",
+   "gears of war"
+  ],
+  "wrong": [],
+  "none": [
+   "fortnite",
+   "counter-strike"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a baseball legend": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an NFL quarterback": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a playground game": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "four square",
+   "dodgeball",
+   "kickball",
+   "jump rope",
+   "tetherball",
+   "duck duck goose"
+  ],
+  "wrong": [],
+  "none": [
+   "freeze tag"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a cereal mascot": {
+  "ok": true,
+  "pos": "2/4",
+  "miss": [
+   "cap'n crunch",
+   "count chocula"
+  ],
+  "wrong": [],
+  "none": [
+   "the trix rabbit",
+   "lucky the leprechaun",
+   "snap crackle and pop",
+   "buzz bee",
+   "sonny the cuckoo bird",
+   "chip the cookie hound",
+   "dig'em frog",
+   "the cinnamon toast crunch chefs"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a luxury fashion brand": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "chanel",
+   "dior",
+   "balenciaga",
+   "fendi",
+   "saint laurent"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a video game company": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "sony",
+   "sega",
+   "ea",
+   "rockstar",
+   "valve"
+  ],
+  "wrong": [],
+  "none": [
+   "activision",
+   "ubisoft",
+   "epic games"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name something in the solar system": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "pluto",
+   "asteroid belt"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a part of a computer": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "cpu",
+   "ram",
+   "power supply",
+   "fan"
+  ],
+  "wrong": [],
+  "none": [
+   "usb port",
+   "speakers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a vitamin or mineral": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "vitamin c",
+   "vitamin d",
+   "calcium",
+   "iron",
+   "zinc",
+   "potassium",
+   "magnesium"
+  ],
+  "wrong": [],
+  "none": [
+   "vitamin a"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a school supply": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "pencil",
+   "pen",
+   "backpack",
+   "glue",
+   "scissors",
+   "crayons",
+   "calculator"
+  ],
+  "wrong": [],
+  "none": [
+   "markers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a country song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "take me home country roads",
+   "the gambler"
+  ],
+  "wrong": [],
+  "none": [
+   "man i feel like a woman"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a superhero TV show": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "wandavision",
+   "agents of shield"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with a sequel": {
+  "ok": false,
+  "pos": "3/11",
+  "miss": [
+   "toy story",
+   "shrek",
+   "the godfather",
+   "home alone",
+   "rocky",
+   "star wars",
+   "finding nemo",
+   "terminator"
+  ],
+  "wrong": [],
+  "none": [
+   "back to the future"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Billy Joel song": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "vienna",
+   "my life"
+  ],
+  "wrong": [],
+  "none": [
+   "she's always a woman",
+   "scenes from an italian restaurant",
+   "it's still rock and roll to me"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Eagles song": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "desperado"
+  ],
+  "wrong": [],
+  "none": [
+   "life in the fast lane",
+   "take it to the limit"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Backstreet Boys or NSYNC song": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "everybody",
+   "larger than life",
+   "as long as you love me",
+   "girlfriend",
+   "pop"
+  ],
+  "wrong": [],
+  "none": [
+   "quit playing games"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Post Malone song": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "sunflower",
+   "congratulations",
+   "psycho"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Doja Cat song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "woman",
+   "need to know",
+   "rules"
+  ],
+  "wrong": [],
+  "none": [
+   "boss b*tch"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a SZA song": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "saturn",
+   "supermodel"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Bad Bunny song": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "mia",
+   "yonaguni",
+   "la canción",
+   "safaera",
+   "monaco"
+  ],
+  "wrong": [],
+  "none": [
+   "callaita"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Imagine Dragons song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "enemy",
+   "bones",
+   "sharks"
+  ],
+  "wrong": [],
+  "none": [
+   "on top of the world"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Maroon 5 song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "sugar",
+   "memories",
+   "animals"
+  ],
+  "wrong": [],
+  "none": [
+   "harder to breathe"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Journey or Bon Jovi song": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "separate ways",
+   "wheel in the sky",
+   "always"
+  ],
+  "wrong": [],
+  "none": [
+   "livin' on a prayer",
+   "you give love a bad name",
+   "wanted dead or alive"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Beatles album": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Michael": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "michael caine"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Taylor": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "taylor ward"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"heart\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "heartbreaker",
+   "heartless"
+  ],
+  "wrong": [],
+  "none": [
+   "total eclipse of the heart",
+   "owner of a lonely heart",
+   "a heart like yours",
+   "heart-shaped box"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"dance\" in the title": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "dancing queen",
+   "dancing on my own",
+   "private dancer",
+   "tiny dancer"
+  ],
+  "wrong": [],
+  "none": [
+   "dancing in the dark",
+   "save the last dance for me",
+   "i wanna dance with somebody"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"man\" in the title": {
+  "ok": false,
+  "pos": "0/8",
+  "miss": [
+   "iron man",
+   "superman",
+   "rain man",
+   "the wolfman",
+   "man of steel",
+   "the karate kid",
+   "jerry maguire",
+   "the elephant man"
+  ],
+  "wrong": [],
+  "none": [
+   "spider-man",
+   "ant-man",
+   "pac-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"love\" in the title": {
+  "ok": true,
+  "pos": "5/7",
+  "miss": [
+   "crazy stupid love",
+   "shakespeare in love"
+  ],
+  "wrong": [],
+  "none": [
+   "punch-drunk love",
+   "love simon",
+   "from russia with love",
+   "p.s. i love you",
+   "i love you man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"night\" or \"day\" in the title": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "the dark knight",
+   "independence day",
+   "a nightmare on elm street",
+   "twilight",
+   "28 days later"
+  ],
+  "wrong": [],
+  "none": [
+   "night at the museum",
+   "a night at the roxbury"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Nick or Nicole": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "nick cannon",
+   "nicolas cage"
+  ],
+  "wrong": [],
+  "none": [
+   "nicki minaj"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Joe or Joseph": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "joseph gordon-levitt",
+   "joe dimaggio"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"rock\" or \"roll\" in the title": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "rockstar",
+   "let's rock"
+  ],
+  "wrong": [],
+  "none": [
+   "rock you like a hurricane",
+   "roll with it",
+   "rock this town"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"party\" or \"celebrate\" in the title": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "celebration",
+   "fight for your right to party",
+   "birthday",
+   "partition",
+   "block party"
+  ],
+  "wrong": [],
+  "none": [
+   "party in the usa",
+   "last friday night",
+   "the party song"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"star\" or \"sky\" in the title": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "twinkle twinkle little star",
+   "starboy",
+   "starman",
+   "rockstar",
+   "sky high",
+   "superstar",
+   "stars"
+  ],
+  "wrong": [],
+  "none": [
+   "ghost in the sky"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"king\" or \"queen\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "kingdom of heaven",
+   "kingsman"
+  ],
+  "wrong": [],
+  "none": [
+   "the king's speech",
+   "the return of the king",
+   "the fisher king"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"little\" or \"big\" in the title": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "big",
+   "the little mermaid",
+   "big hero 6",
+   "the big lebowski",
+   "the big short"
+  ],
+  "wrong": [],
+  "none": [
+   "little miss sunshine"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Tony or Anthony": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Mark or Marc": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "mark mcgwire",
+   "mark ronson"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Rachel or Rebecca": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "rachel ray",
+   "rebel wilson"
+  ],
+  "wrong": [],
+  "none": [
+   "rachel mcadams"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Max or Jake": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "max verstappen",
+   "jake peralta"
+  ],
+  "wrong": [],
+  "none": [
+   "jake from state farm",
+   "max from the grinch"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"beautiful\" or \"pretty\" in the title": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "pretty boy",
+   "isn't she lovely"
+  ],
+  "wrong": [],
+  "none": [
+   "beautiful in white"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"fly\" or \"high\" in the title": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "higher love",
+   "sky high",
+   "rocket man"
+  ],
+  "wrong": [],
+  "none": [
+   "fly me to the moon",
+   "learn to fly",
+   "fly like an eagle"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"dark\" or \"black\" in the title": {
+  "ok": false,
+  "pos": "5/12",
+  "miss": [
+   "the dark knight",
+   "black panther",
+   "men in black",
+   "dark shadows",
+   "zero dark thirty",
+   "darkest hour",
+   "black hawk down"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Justin, Jason or Josh": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "justin bieber",
+   "justin timberlake"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Adam or Brian": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "bryan cranston"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Anna, Hannah or Grace": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "hannah montana",
+   "anne hathaway",
+   "ana de armas",
+   "princess anne",
+   "anne frank",
+   "ariana grande"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Eddie, Freddie or Frank": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "frankie valli",
+   "eddie munson",
+   "freddy krueger"
+  ],
+  "wrong": [],
+  "none": [
+   "frank ocean",
+   "freddie prinze jr"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Bruce, Billy or Bill": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "billie eilish"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Harry, Henry or Jim": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "jimmy fallon",
+   "harrison ford",
+   "jimi hendrix"
+  ],
+  "wrong": [],
+  "none": [
+   "henry viii"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Sean, Shawn or Sandra": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "sean paul",
+   "shaun white"
+  ],
+  "wrong": [],
+  "none": [
+   "sandra day o'connor"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"cry\" or \"tears\" in the title": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "cry me a river",
+   "cry baby"
+  ],
+  "wrong": [],
+  "none": [
+   "crying in the club",
+   "tears of a clown"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"car\" or \"drive\" in the title": {
+  "ok": false,
+  "pos": "4/12",
+  "miss": [
+   "drive",
+   "cars",
+   "drivers license",
+   "little red corvette",
+   "mustang sally",
+   "pink cadillac",
+   "i drove all night",
+   "red barchetta"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"rain\" or \"storm\" in the title": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "umbrella",
+   "stormy weather"
+  ],
+  "wrong": [],
+  "none": [
+   "singin' in the rain",
+   "set fire to the rain",
+   "rhythm of the rain",
+   "riders on the storm",
+   "have you ever seen the rain",
+   "raindrops keep falling on my head"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"war\" or \"fight\" in the title": {
+  "ok": false,
+  "pos": "0/9",
+  "miss": [
+   "star wars",
+   "fight club",
+   "war horse",
+   "warcraft",
+   "wargames",
+   "the warriors",
+   "the fighter",
+   "war dogs",
+   "civil war"
+  ],
+  "wrong": [],
+  "none": [
+   "war of the worlds",
+   "the war of the roses",
+   "fighting with my family"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"fast\" or \"speed\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "faster",
+   "furious 7"
+  ],
+  "wrong": [],
+  "none": [
+   "the fast and the furious",
+   "fast times at ridgemont high",
+   "need for speed",
+   "speed 2"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"girl\" or \"lady\" in the title": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "girl interrupted"
+  ],
+  "wrong": [],
+  "none": [
+   "the girl on the train",
+   "lady and the tramp",
+   "girls just want to have fun"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Kim or Kelly": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "lil kim"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Michelle or Melissa": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "michelle tanner"
+  ],
+  "wrong": [],
+  "none": [
+   "melissa mccarthy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Laura or Lauren": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "laura croft",
+   "lara croft"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Jordan or Morgan": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "jordan clarkson",
+   "piers morgan"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Jamie or Jenny": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "jamie fraser",
+   "jenny craig"
+  ],
+  "wrong": [],
+  "none": [
+   "jenny mccarthy",
+   "jenny from the block"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Drew or Dylan": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "dylan o'brien",
+   "dylan mcdermott"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Simon or Seth": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "simon and garfunkel",
+   "simone biles"
+  ],
+  "wrong": [],
+  "none": [
+   "seth macfarlane"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Oscar or Owen": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "owen grady"
+  ],
+  "wrong": [],
+  "none": [
+   "oscar robertson"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Leo or Leonard": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "leonardo da vinci",
+   "pope leo"
+  ],
+  "wrong": [],
+  "none": [
+   "leonardo dicaprio",
+   "leo messi",
+   "leonardo the ninja turtle"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Lucy or Lily": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "lucille ball"
+  ],
+  "wrong": [],
+  "none": [
+   "lucy ricardo"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Rose or Ruby": {
+  "ok": true,
+  "pos": "7/7",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "rose dewitt bukater",
+   "rose nylund",
+   "rose mcgowan",
+   "rosie o'donnell",
+   "ruby gillman"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Victoria or Diana": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "diane keaton",
+   "diane sawyer"
+  ],
+  "wrong": [],
+  "none": [
+   "wonder woman diana"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Jackie or Jack-ie": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "jackie burkhart"
+  ],
+  "wrong": [],
+  "none": [
+   "jackie kennedy",
+   "jackie joyner-kersee",
+   "jackie moon"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Martin or Patrick": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "ricky martin",
+   "st. patrick"
+  ],
+  "wrong": [],
+  "none": [
+   "martin luther king jr"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Kenny or Ricky": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "ricky martin",
+   "ricky stanicky"
+  ],
+  "wrong": [],
+  "none": [
+   "ricky bobby",
+   "kenny powers",
+   "ricky ricardo",
+   "kenny from south park"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Larry, Jerry or Gary": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "larry bird",
+   "jerry from tom and jerry"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Carl, Ray or Tim": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "tim allen",
+   "carl lewis",
+   "tim mcgraw",
+   "carl from up"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Phil, Ted or Greg": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "ted lasso",
+   "phil dunphy"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Amanda or Natalie": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "amanda kloots"
+  ],
+  "wrong": [],
+  "none": [
+   "natalie imbruglia"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Charlotte or Chloe": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "charlotte's web"
+  ],
+  "wrong": [],
+  "none": [
+   "chloe kardashian",
+   "chloe grace moretz",
+   "charlotte york",
+   "chloe sevigny",
+   "charlotte la bouff",
+   "chloe x halle"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"train\" or \"ride\" in the title": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "ride",
+   "ride the wild surf"
+  ],
+  "wrong": [],
+  "none": [
+   "last train to clarksville",
+   "midnight train to georgia",
+   "ticket to ride",
+   "ride wit me"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"phone\", \"call\" or \"radio\" in the title": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "hotline bling",
+   "telephone",
+   "radio"
+  ],
+  "wrong": [],
+  "none": [
+   "mr. telephone man",
+   "i just called to say i love you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"king\", \"queen\" or \"prince\" in the title": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "the king of rock and roll",
+   "queen of hearts",
+   "little prince"
+  ],
+  "wrong": [],
+  "none": [
+   "king of the road"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"devil\" or \"hell\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "the devil you know",
+   "give 'em hell"
+  ],
+  "wrong": [],
+  "none": [
+   "highway to hell",
+   "devil went down to georgia",
+   "sympathy for the devil",
+   "shout at the devil"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"good\" or \"bad\" in the title": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "johnny b. goode"
+  ],
+  "wrong": [],
+  "none": [
+   "good as hell"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"lonely\" or \"alone\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "alone",
+   "alone together"
+  ],
+  "wrong": [],
+  "none": [
+   "alone again naturally",
+   "owner of a lonely heart"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"happy\" or \"smile\" in the title": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "smile",
+   "happier",
+   "happy days"
+  ],
+  "wrong": [],
+  "none": [
+   "don't worry be happy",
+   "the happy song",
+   "everybody's happy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"stop\" or \"go\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "stop",
+   "go"
+  ],
+  "wrong": [],
+  "none": [
+   "wake me up before you go-go",
+   "stop in the name of love",
+   "should i stay or should i go"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"want\" or \"need\" in the title": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "wannabe"
+  ],
+  "wrong": [],
+  "none": [
+   "i want to hold your hand",
+   "i need a dollar",
+   "i want to break free",
+   "i want you to want me",
+   "all i want for christmas is you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"feel\" or \"feeling\" in the title": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "i feel good"
+  ],
+  "wrong": [],
+  "none": [
+   "can't stop the feeling",
+   "feel good inc",
+   "you make me feel like a natural woman"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"remember\" or \"memory\" in the title": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "memories",
+   "memory",
+   "september",
+   "memory lane"
+  ],
+  "wrong": [],
+  "none": [
+   "try to remember",
+   "memories by maroon 5"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"free\" or \"alive\" in the title": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "freedom",
+   "alive",
+   "freedom! '90"
+  ],
+  "wrong": [],
+  "none": [
+   "i want to break free",
+   "free as a bird"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"eyes\" or \"hands\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "brown eyed girl",
+   "hand in my pocket"
+  ],
+  "wrong": [],
+  "none": [
+   "eye of the tiger",
+   "i want to hold your hand",
+   "my hands",
+   "i only have eyes for you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"friend\" in the title": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "friends",
+   "i'll be there for you",
+   "my best friend"
+  ],
+  "wrong": [],
+  "none": [
+   "you've got a friend in me",
+   "with a little help from my friends",
+   "thank you for being a friend"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"mama\", \"papa\" or \"daddy\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "mamma mia",
+   "daddy's home"
+  ],
+  "wrong": [],
+  "none": [
+   "papa was a rollin' stone",
+   "mama i'm coming home"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"American\" or \"USA\" in the title": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "living in america",
+   "this is america",
+   "the american dream"
+  ],
+  "wrong": [],
+  "none": [
+   "party in the usa",
+   "born in the usa",
+   "coming to america"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"run\" or \"fall\" in the title": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "run",
+   "free fallin'",
+   "falling",
+   "fall"
+  ],
+  "wrong": [],
+  "none": [
+   "born to run",
+   "run to you",
+   "you're gonna run",
+   "run around sue"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"ghost\" or \"spirit\" in the title": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "ghostbusters",
+   "ghost",
+   "ghost town",
+   "holy ghost",
+   "spirit"
+  ],
+  "wrong": [],
+  "none": [
+   "spirit in the sky",
+   "ghost riders in the sky",
+   "ghost in you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"lights\" in the title": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "lights",
+   "northern lights",
+   "in the light",
+   "turn off the light",
+   "bright lights"
+  ],
+  "wrong": [],
+  "none": [
+   "sky full of lights"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"ghost\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "ghostbusters",
+   "ghost"
+  ],
+  "wrong": [],
+  "none": [
+   "ghost in the shell",
+   "the ghost and the darkness",
+   "ghosts of girlfriends past",
+   "ghostbusters: afterlife"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"kid\" or \"kids\" in the title": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "the sundance kid"
+  ],
+  "wrong": [],
+  "none": [
+   "honey i shrunk the kids",
+   "kid detective"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"school\" or \"class\" in the title": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "old school",
+   "back to school"
+  ],
+  "wrong": [],
+  "none": [
+   "the school for good and evil",
+   "head of the class"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"summer\" or \"winter\" in the title": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "captain america: the winter soldier",
+   "the summer i turned pretty"
+  ],
+  "wrong": [],
+  "none": [
+   "500 days of summer",
+   "summer of sam"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"island\" or \"beach\" in the title": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "island of the blue dolphins"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"mission\" or \"impossible\" in the title": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "mission impossible",
+   "mission of honor"
+  ],
+  "wrong": [],
+  "none": [
+   "mission to mars",
+   "mission: impossible fallout",
+   "mission impossible rogue nation",
+   "mission impossible ghost protocol",
+   "mission impossible dead reckoning",
+   "the mission impossible"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"last\" or \"final\" in the title": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "the last airbender",
+   "the last king of scotland"
+  ],
+  "wrong": [],
+  "none": [
+   "the last of the mohicans",
+   "the last jedi",
+   "last action hero"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"Mr.\" or \"Mrs.\" in the title": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "mrs. doubtfire",
+   "mr. bean"
+  ],
+  "wrong": [],
+  "none": [
+   "mr. deeds",
+   "mr. peabody & sherman",
+   "mrs. harris goes to paris"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"American\" in the title": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "american pie",
+   "american psycho",
+   "captain america",
+   "an american tail"
+  ],
+  "wrong": [],
+  "none": [
+   "coming to america"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"life\" or \"time\" in the title": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "life of pi",
+   "the secret life of pets",
+   "the tree of life"
+  ],
+  "wrong": [],
+  "none": [
+   "it's a wonderful life",
+   "a bug's life",
+   "life as we know it"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a movie with \"heart\" or \"soul\" in the title": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "braveheart",
+   "the heartbreak kid",
+   "heartburn",
+   "heart of darkness"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Lizzo, Cardi B or Nicki Minaj song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "juice",
+   "anaconda"
+  ],
+  "wrong": [],
+  "none": [
+   "good as hell",
+   "wap"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Usher or Chris Brown song": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "burn",
+   "omg",
+   "without you",
+   "forever"
+  ],
+  "wrong": [],
+  "none": [
+   "dj got us fallin' in love",
+   "confessions part ii"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Alicia Keys or John Legend song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "ordinary people",
+   "green light",
+   "superwoman"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Snoop Dogg, Dr. Dre or Jay-Z song": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "hard knock life",
+   "beautiful"
+  ],
+  "wrong": [],
+  "none": [
+   "still d.r.e.",
+   "young wild and free",
+   "nuthin' but a g thang",
+   "dirt off your shoulder"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Lil Wayne or 50 Cent song": {
+  "ok": true,
+  "pos": "4/6",
+  "miss": [
+   "lollipop",
+   "mirror"
+  ],
+  "wrong": [],
+  "none": [
+   "how to love",
+   "in da club",
+   "p.i.m.p.",
+   "just a lil bit",
+   "many men",
+   "go shorty"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Justin Timberlake or Pharrell song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "cry me a river",
+   "what goes around"
+  ],
+  "wrong": [],
+  "none": [
+   "sexyback",
+   "can't stop the feeling"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Shawn Mendes or Camila Cabello song": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "mercy",
+   "havana",
+   "don't be shy",
+   "i know what you did last summer",
+   "wonder"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Selena Gomez or Demi Lovato song": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "good for you",
+   "wolves"
+  ],
+  "wrong": [],
+  "none": [
+   "lose you to love me",
+   "love you like a love song",
+   "cool for the summer"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Miley Cyrus song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "malibu",
+   "best of both worlds"
+  ],
+  "wrong": [],
+  "none": [
+   "party in the usa",
+   "nothing breaks like a heart"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a P!nk or Kesha song": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "blow"
+  ],
+  "wrong": [],
+  "none": [
+   "just give me a reason",
+   "f**kin' perfect"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Kelly Clarkson or Carrie Underwood song": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "stronger"
+  ],
+  "wrong": [],
+  "none": [
+   "jesus take the wheel"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Luke Combs or Morgan Wallen song": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "hurricane",
+   "last night"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Garth Brooks or Shania Twain song": {
+  "ok": true,
+  "pos": "5/7",
+  "miss": [
+   "the dance",
+   "that don't impress me much"
+  ],
+  "wrong": [],
+  "none": [
+   "thunder rolls",
+   "man! i feel like a woman",
+   "callin' baton rouge",
+   "standing outside the fire",
+   "ain't goin' down"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Willie Nelson or Kenny Rogers song": {
+  "ok": false,
+  "pos": "1/6",
+  "miss": [
+   "always on my mind",
+   "the gambler",
+   "lady",
+   "ruby",
+   "through the years"
+  ],
+  "wrong": [],
+  "none": [
+   "blue eyes crying in the rain",
+   "mammas don't let your babies grow up to be cowboys",
+   "islands in the stream",
+   "coward of the county",
+   "you decorated my life",
+   "she believes in me"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Aretha Franklin or Tina Turner song": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "respect",
+   "natural woman",
+   "proud mary",
+   "river deep mountain high",
+   "nutbush city limits"
+  ],
+  "wrong": [],
+  "none": [
+   "i say a little prayer",
+   "what's love got to do with it"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Janet Jackson or Jackson 5 song": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "abc"
+  ],
+  "wrong": [],
+  "none": [
+   "all for you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Cher or Celine Dion song": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "believe",
+   "i got you babe",
+   "the power of love",
+   "i drove all night",
+   "ashes"
+  ],
+  "wrong": [],
+  "none": [
+   "it's all coming back to me now",
+   "all by myself",
+   "gypsys tramps and thieves"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Christina Aguilera or Jennifer Lopez song": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "fighter"
+  ],
+  "wrong": [],
+  "none": [
+   "genie in a bottle",
+   "jenny from the block",
+   "waiting for tonight",
+   "if you had my love"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a No Doubt, Gwen Stefani or Avril Lavigne song": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "it's my life"
+  ],
+  "wrong": [],
+  "none": [
+   "just a girl",
+   "i'm with you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Fall Out Boy or Panic! at the Disco song": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "the phoenix"
+  ],
+  "wrong": [],
+  "none": [
+   "sugar we're goin down",
+   "thnks fr th mmrs",
+   "my songs know what you did in the dark",
+   "death of a bachelor",
+   "hey look ma i made it"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Paramore or My Chemical Romance song": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "helena"
+  ],
+  "wrong": [],
+  "none": [
+   "welcome to the black parade",
+   "i'm not okay"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a blink-182 or Foo Fighters song": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "times like these"
+  ],
+  "wrong": [],
+  "none": [
+   "what's my age again",
+   "learn to fly"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Guns N' Roses or Aerosmith song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "welcome to the jungle",
+   "patience"
+  ],
+  "wrong": [],
+  "none": [
+   "i don't want to miss a thing",
+   "livin' on the edge"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a KISS, Van Halen or Def Leppard song": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "jump",
+   "panama",
+   "photograph",
+   "hysteria",
+   "beth"
+  ],
+  "wrong": [],
+  "none": [
+   "i was made for lovin' you",
+   "hot for teacher",
+   "runnin' with the devil"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Twenty One Pilots or OneRepublic song": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "ride",
+   "secrets"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Matchbox Twenty, Train or Goo Goo Dolls song": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "3am",
+   "push",
+   "bent",
+   "iris",
+   "slide",
+   "name"
+  ],
+  "wrong": [],
+  "none": [
+   "hey soul sister",
+   "50 ways to say goodbye"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Nickelback or Creed song": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "photograph",
+   "rockstar",
+   "far away",
+   "someday",
+   "what if"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Beach Boys or Simon & Garfunkel song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "cecilia",
+   "scarborough fair"
+  ],
+  "wrong": [],
+  "none": [
+   "surfin' usa",
+   "bridge over troubled water"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a CCR, Tom Petty or Lynyrd Skynyrd song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "american girl",
+   "learning to fly",
+   "sweet home alabama"
+  ],
+  "wrong": [],
+  "none": [
+   "have you ever seen the rain"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Hall & Oates or Huey Lewis song": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "rich girl",
+   "maneater",
+   "private eyes",
+   "the power of love",
+   "do you believe in love"
+  ],
+  "wrong": [],
+  "none": [
+   "hip to be square",
+   "i want a new drug"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Destiny's Child or TLC song": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "survivor",
+   "independent women",
+   "creep"
+  ],
+  "wrong": [],
+  "none": [
+   "jumpin' jumpin'",
+   "bills bills bills"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Sandra Bullock or Julia Roberts movie": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "miss congeniality",
+   "gravity",
+   "while you were sleeping",
+   "pretty woman",
+   "erin brockovich",
+   "ocean's eleven"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Denzel Washington or Samuel L. Jackson movie": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "man on fire",
+   "pulp fiction",
+   "jurassic park",
+   "the avengers"
+  ],
+  "wrong": [],
+  "none": [
+   "remember the titans",
+   "snakes on a plane"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Harrison Ford movie": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "star wars",
+   "indiana jones",
+   "air force one",
+   "witness",
+   "patriot games",
+   "what lies beneath",
+   "the empire strikes back"
+  ],
+  "wrong": [],
+  "none": [
+   "raiders of the lost ark"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Matt Damon or Ben Affleck movie": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "the martian",
+   "ocean's eleven",
+   "the departed",
+   "argo",
+   "pearl harbor",
+   "oppenheimer",
+   "air"
+  ],
+  "wrong": [],
+  "none": [
+   "good will hunting"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Will Ferrell or Ben Stiller movie": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "old school",
+   "meet the parents",
+   "dodgeball"
+  ],
+  "wrong": [],
+  "none": [
+   "talladega nights",
+   "night at the museum",
+   "there's something about mary"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Kevin Hart or Melissa McCarthy movie": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "jumanji"
+  ],
+  "wrong": [],
+  "none": [
+   "think like a man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Ryan Reynolds or Chris Pratt movie": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "jurassic world",
+   "the lego movie"
+  ],
+  "wrong": [],
+  "none": [
+   "guardians of the galaxy",
+   "the super mario bros movie"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Scarlett Johansson or Jennifer Lawrence movie": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "the avengers",
+   "the hunger games",
+   "red sparrow"
+  ],
+  "wrong": [],
+  "none": [
+   "silver linings playbook",
+   "x-men"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Sylvester Stallone or Bruce Willis movie": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "rocky",
+   "creed",
+   "die hard",
+   "pulp fiction",
+   "look who's talking"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Nicolas Cage or Mark Wahlberg movie": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "national treasure",
+   "the rock",
+   "the departed",
+   "transformers"
+  ],
+  "wrong": [],
+  "none": [
+   "face/off"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Eddie Murphy or Steve Martin movie": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "beverly hills cop",
+   "the nutty professor",
+   "shrek",
+   "trading places"
+  ],
+  "wrong": [],
+  "none": [
+   "coming to america",
+   "father of the bride",
+   "cheaper by the dozen",
+   "planes trains and automobiles"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Vin Diesel or Dwayne Johnson movie": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "xxx",
+   "riddick",
+   "jumanji",
+   "moana",
+   "rampage",
+   "the scorpion king",
+   "black adam"
+  ],
+  "wrong": [],
+  "none": [
+   "guardians of the galaxy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Hugh Jackman or Ryan Gosling movie": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "logan",
+   "the prestige",
+   "real steel",
+   "la la land",
+   "crazy stupid love",
+   "blade runner 2049"
+  ],
+  "wrong": [],
+  "none": [
+   "x-men"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Margot Robbie or Zendaya movie": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "suicide squad",
+   "the wolf of wall street",
+   "birds of prey",
+   "babylon",
+   "dune"
+  ],
+  "wrong": [],
+  "none": [
+   "spider-man: homecoming"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Timothée Chalamet or Tom Holland movie": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "dune",
+   "call me by your name",
+   "cherry",
+   "onward",
+   "homecoming"
+  ],
+  "wrong": [],
+  "none": [
+   "spider-man: no way home"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Clint Eastwood or Al Pacino movie": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "million dollar baby",
+   "unforgiven",
+   "the godfather",
+   "heat",
+   "the irishman"
+  ],
+  "wrong": [],
+  "none": [
+   "the good the bad and the ugly",
+   "scent of a woman"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jack Nicholson or Anthony Hopkins movie": {
+  "ok": false,
+  "pos": "2/8",
+  "miss": [
+   "the shining",
+   "one flew over the cuckoo's nest",
+   "batman",
+   "the departed",
+   "thor",
+   "the mask of zorro"
+  ],
+  "wrong": [],
+  "none": [
+   "as good as it gets",
+   "the silence of the lambs",
+   "the remains of the day",
+   "legends of the fall"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Kate Winslet or Angelina Jolie movie": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "titanic",
+   "mr. & mrs. smith",
+   "salt",
+   "kung fu panda",
+   "girl interrupted"
+  ],
+  "wrong": [],
+  "none": [
+   "eternal sunshine of the spotless mind",
+   "avatar: the way of water"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Cameron Diaz or Reese Witherspoon movie": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "the mask"
+  ],
+  "wrong": [],
+  "none": [
+   "there's something about mary"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Owen Wilson or Seth Rogen movie": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "cars"
+  ],
+  "wrong": [],
+  "none": [
+   "wedding crashers",
+   "night at the museum",
+   "knocked up"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Liam Neeson or Jason Statham movie": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "non-stop",
+   "crank",
+   "snatch",
+   "fast & furious"
+  ],
+  "wrong": [],
+  "none": [
+   "star wars: the phantom menace"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Aaron, Austin or Blake": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "austin mahone",
+   "blake from gossip girl"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Eric, Derek or Ian": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "ian mckellen",
+   "derek zoolander"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Jeff, Jared or Jesse": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Keith, Kurt or Logan": {
+  "ok": true,
+  "pos": "11/12",
+  "miss": [
+   "logan roy"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Noah, Nathan or Oliver": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "noah's ark",
+   "oliver twist"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Ron, Roger or Scott": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "ron swanson",
+   "scott pilgrim"
+  ],
+  "wrong": [],
+  "none": [
+   "roger federer",
+   "ron burgundy",
+   "ronald mcdonald"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Tyler, Travis or Zach": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "zac efron"
+  ],
+  "wrong": [],
+  "none": [
+   "tyler the creator"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Wayne or Dwayne": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "wayne's world",
+   "wayne campbell"
+  ],
+  "wrong": [],
+  "none": [
+   "lil wayne",
+   "dwayne wade",
+   "dwyane wade"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Alice or Angela": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "alice in wonderland",
+   "angela martin",
+   "alicia silverstone"
+  ],
+  "wrong": [],
+  "none": [
+   "angela from the office"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Betty or Barbara": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "barbra streisand",
+   "betty crocker",
+   "betty rubble",
+   "betty draper",
+   "barbie"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Claire or Carrie": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "claire dunphy",
+   "carrie mathison"
+  ],
+  "wrong": [],
+  "none": [
+   "carrie-anne moss",
+   "claire bear"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Ella, Eva or Emma": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "ella mai",
+   "ella enchanted"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Heather, Holly or Hailey": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "hayley williams",
+   "hailee steinfeld"
+  ],
+  "wrong": [],
+  "none": [
+   "heather from heathers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Jane or Janet": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "jane eyre",
+   "jane the virgin",
+   "mary jane"
+  ],
+  "wrong": [],
+  "none": [
+   "janet from the good place"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Julia, Julie or Juliet": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "julianne moore",
+   "juliette lewis"
+  ],
+  "wrong": [],
+  "none": [
+   "julia louis-dreyfus",
+   "juliet from romeo and juliet"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Karen, Kristen or Kirsten": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "karen from mean girls"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Maria or Mia": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "mia thermopolis",
+   "mia wallace"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Molly, Nancy or Sally": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "molly brown",
+   "sally hansen"
+  ],
+  "wrong": [],
+  "none": [
+   "sally from charlie brown"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Tina, Vanessa or Wendy": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "wendy's"
+  ],
+  "wrong": [],
+  "none": [
+   "tina belcher",
+   "wendy from peter pan"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Zoe, Chloe or Stella": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "zoe kravitz",
+   "stella artois",
+   "zoe ball"
+  ],
+  "wrong": [],
+  "none": [
+   "zooey deschanel",
+   "stella mccartney",
+   "stella from how stella got her groove back",
+   "zoe from sesame street"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"man\" in the title": {
+  "ok": false,
+  "pos": "3/8",
+  "miss": [
+   "iron man",
+   "candy man",
+   "sandman",
+   "mr. sandman",
+   "superman"
+  ],
+  "wrong": [],
+  "none": [
+   "man in the mirror",
+   "man! i feel like a woman",
+   "the boogie man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"sorry\", \"please\" or \"thank you\" in the title": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "apologize"
+  ],
+  "wrong": [],
+  "none": [
+   "thank u next",
+   "thank you for the music",
+   "sorry seems to be the hardest word",
+   "thank you for being a friend"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"wish\", \"hope\" or \"pray\" in the title": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "hope",
+   "pray",
+   "wishlist"
+  ],
+  "wrong": [],
+  "none": [
+   "i say a little prayer",
+   "livin' on a prayer",
+   "like a prayer",
+   "hope you dance"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a song with \"mountain\", \"wind\" or \"storm\" in the title": {
+  "ok": true,
+  "pos": "4/5",
+  "miss": [
+   "mountain music"
+  ],
+  "wrong": [],
+  "none": [
+   "blowin' in the wind",
+   "candle in the wind",
+   "dust in the wind",
+   "colors of the wind",
+   "riders on the storm",
+   "go tell it on the mountain"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Abby, Allison or Ashley": {
+  "ok": false,
+  "pos": "4/9",
+  "miss": [
+   "abigail adams",
+   "alison brie",
+   "abigail breslin",
+   "abby cadabby",
+   "ali wong"
+  ],
+  "wrong": [],
+  "none": [
+   "abby from ncis",
+   "allie from the notebook"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Brooke, Bella or Bianca": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "brook lopez"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Courtney, Christina or Crystal": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "courteney cox"
+  ],
+  "wrong": [],
+  "none": [
+   "courtney kardashian"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Dana, Donna or Debbie": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "donna martin"
+  ],
+  "wrong": [],
+  "none": [
+   "donna from that '70s show"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Erin, Erica or Faith": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "erika jayne",
+   "erin hannon",
+   "faith no more"
+  ],
+  "wrong": [],
+  "none": [
+   "erin from the office",
+   "erica badu"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Gina, Gwen or Grace": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "gwyneth paltrow",
+   "gina linetti"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Naomi, Nora or Nina": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "norah jones"
+  ],
+  "wrong": [],
+  "none": [
+   "nora from a doll's house"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Penny, Paige or Paris": {
+  "ok": true,
+  "pos": "5/7",
+  "miss": [
+   "penny lane",
+   "pepper potts"
+  ],
+  "wrong": [],
+  "none": [
+   "paris hilton",
+   "paige from wwe",
+   "penny from big bang theory",
+   "penelope cruz",
+   "paris from gilmore girls"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Tracy, Tara or Tori": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "tracy flick",
+   "tracy anderson"
+  ],
+  "wrong": [],
+  "none": [
+   "tracy turnblad"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Brad, Brett or Brian": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "bradley cooper"
+  ],
+  "wrong": [],
+  "none": [
+   "brett michaels"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Carlos, Pablo or Pedro": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "pedro the lion"
+  ],
+  "wrong": [],
+  "none": [
+   "pedro almodovar"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Dean or Dennis": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "dennis the menace",
+   "dennis reynolds",
+   "dean ambrose"
+  ],
+  "wrong": [],
+  "none": [
+   "dennis rodman"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Fred or Felix": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "felix unger"
+  ],
+  "wrong": [],
+  "none": [
+   "felix from mission impossible"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Hank or Hugh": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "hank hill",
+   "hank pym"
+  ],
+  "wrong": [],
+  "none": [
+   "hugh dancy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Neil or Norman": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "neil degrasse tyson"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Todd, Troy or Trevor": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "todd chrisley",
+   "troy bolton"
+  ],
+  "wrong": [],
+  "none": [
+   "todd from bojack",
+   "troy barnes",
+   "trevor from gta"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Vince, Walter or Walt": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "walter mitty"
+  ],
+  "wrong": [],
+  "none": [
+   "vince mcmahon"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Kyle or Kai": {
+  "ok": true,
+  "pos": "8/8",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "kyle maclachlan",
+   "kyle from south park",
+   "kyle kuzma"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Stan or Sid": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "sid the sloth",
+   "stanley tucci",
+   "sidney crosby",
+   "stanley kubrick"
+  ],
+  "wrong": [],
+  "none": [
+   "sid from toy story",
+   "stan from american dad"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Arnold or Albert": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "fat albert",
+   "alberto"
+  ],
+  "wrong": [],
+  "none": [
+   "hey arnold",
+   "arnold from the magic school bus",
+   "arnold the pig"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Calvin or Colin": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "calvin harris",
+   "calvin and hobbes"
+  ],
+  "wrong": [],
+  "none": [
+   "calvin broadus"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Eli, Elliot or Ellen": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "elliot stabler",
+   "elliot alderson"
+  ],
+  "wrong": [],
+  "none": [
+   "ellen degeneres",
+   "elliott from e.t.",
+   "ellie goulding"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Gordon, Graham or Howard": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Joan, Joy or Judy": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "judi dench",
+   "judy hopps"
+  ],
+  "wrong": [],
+  "none": [
+   "joy from inside out"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Kendall, Kendrick or Kelsey": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "kendall roy",
+   "kelsea ballerini",
+   "kendra wilkinson",
+   "kenneth"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Lewis, Lionel or Lily": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "lewis and clark"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Marshall, Marvin or Martha": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "marshall mathers",
+   "martha kent"
+  ],
+  "wrong": [],
+  "none": [
+   "marshall from paw patrol",
+   "marshall mcluhan",
+   "marvin from hitchhiker's guide"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Percy, Perry or Penny": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "penny lane"
+  ],
+  "wrong": [],
+  "none": [
+   "penny from the big bang theory"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Terry, Teresa or Tess": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "terri irwin",
+   "tessa thompson",
+   "terry jeffords"
+  ],
+  "wrong": [],
+  "none": [
+   "terry hatcher",
+   "tess from the last of us"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Wesley, Xavier or Zane": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "wes anderson",
+   "zayn malik",
+   "xavi",
+   "wes craven"
+  ],
+  "wrong": [],
+  "none": [
+   "xavier from x-men",
+   "xavier mcdaniel",
+   "wesley from the princess bride",
+   "zane from ninjago"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Quincy, Quinn or Isabella": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "isabela merced",
+   "isla fisher",
+   "quentin tarantino",
+   "isabelle huppert"
+  ],
+  "wrong": [],
+  "none": [
+   "quinn from glee",
+   "isabella from phineas and ferb",
+   "quincy adams"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Lindsay, Sienna or Sierra": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "lindsey vonn",
+   "lindsey stirling",
+   "lindsey graham",
+   "lindsey morgan"
+  ],
+  "wrong": [],
+  "none": [
+   "sierra from sierra burgess",
+   "sienna from wwe",
+   "lindsay buckingham",
+   "sierra mccormick"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Lana Del Rey, Lorde or Halsey song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "without me",
+   "colors",
+   "solar power"
+  ],
+  "wrong": [],
+  "none": [
+   "born to die"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Sia, Sam Smith or Lewis Capaldi song": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "stay with me"
+  ],
+  "wrong": [],
+  "none": [
+   "dancing with a stranger"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chappell Roan, Charli XCX or Tate McRae song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "360",
+   "apple"
+  ],
+  "wrong": [],
+  "none": [
+   "good luck babe",
+   "hot to go"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Hozier, Noah Kahan or Gracie Abrams song": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "northern attitude",
+   "risk",
+   "mess it up"
+  ],
+  "wrong": [],
+  "none": [
+   "take me to church",
+   "i love you i'm sorry",
+   "unfortunately"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jonas Brothers or Hilary Duff song": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "sucker",
+   "cool",
+   "wake up"
+  ],
+  "wrong": [],
+  "none": [
+   "s.o.s.",
+   "what a man gotta do"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Pitbull, Flo Rida or Black Eyed Peas song": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "fireball",
+   "low",
+   "whistle",
+   "where is the love"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name an OutKast, Missy Elliott or Nelly song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "roses",
+   "country grammar"
+  ],
+  "wrong": [],
+  "none": [
+   "ride wit me"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a T-Pain, Akon or Ne-Yo song": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "bartender",
+   "right now",
+   "beautiful",
+   "because of you",
+   "closer"
+  ],
+  "wrong": [],
+  "none": [
+   "buy u a drank"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Sean Paul, Shaggy or Gorillaz song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "temperature",
+   "angel",
+   "no lie"
+  ],
+  "wrong": [],
+  "none": [
+   "feel good inc"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Daft Punk, Calvin Harris or Avicii song": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "harder better faster stronger",
+   "waiting for love"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chainsmokers, Marshmello or David Guetta song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "friends",
+   "alone",
+   "without you"
+  ],
+  "wrong": [],
+  "none": [
+   "i'm good (blue)"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Toto, Chicago or Boston song": {
+  "ok": null,
+  "pos": "0/0",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 14,
+  "error": null
+ },
+ "Name a Reba, Faith Hill or Tim McGraw song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "fancy",
+   "breathe"
+  ],
+  "wrong": [],
+  "none": [
+   "i'm a survivor",
+   "does he love you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Kenny Chesney, Zac Brown Band or Blake Shelton song": {
+  "ok": false,
+  "pos": "3/7",
+  "miss": [
+   "no shoes no shirt no problems",
+   "toes",
+   "honey bee",
+   "austin"
+  ],
+  "wrong": [],
+  "none": [
+   "she thinks my tractor's sexy",
+   "knee deep",
+   "colder weather",
+   "boys 'round here",
+   "the good stuff"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chris Stapleton, Jason Aldean or Kacey Musgraves song": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "starting over",
+   "slow burn",
+   "rainbow",
+   "space cowboy"
+  ],
+  "wrong": [],
+  "none": [
+   "fire away",
+   "try that in a small town"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Lil Nas X or Megan Thee Stallion song": {
+  "ok": false,
+  "pos": "4/10",
+  "miss": [
+   "montero",
+   "panini",
+   "savage",
+   "body",
+   "captain hook",
+   "plan b"
+  ],
+  "wrong": [],
+  "none": [
+   "that's what i want",
+   "wap"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Future, Lil Baby or Juice WRLD song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "drowning",
+   "robbery",
+   "legends"
+  ],
+  "wrong": [],
+  "none": [
+   "emotionless"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Childish Gambino, Chance the Rapper or Kid Cudi song": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "sober",
+   "no problem",
+   "feel the love",
+   "summertime"
+  ],
+  "wrong": [],
+  "none": [
+   "cocoa butter kisses"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Daddy Yankee, J Balvin or Karol G song": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "ginza",
+   "tusa",
+   "x",
+   "rojo",
+   "dura"
+  ],
+  "wrong": [],
+  "none": [
+   "mientras me curo del cora"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Enrique Iglesias, Ricky Martin or Marc Anthony song": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "hero",
+   "escape",
+   "tonight",
+   "valió la pena"
+  ],
+  "wrong": [],
+  "none": [
+   "i need to know"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a BLACKPINK, TWICE or NewJeans song": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "tt",
+   "fancy",
+   "what is love",
+   "ditto",
+   "omg"
+  ],
+  "wrong": [],
+  "none": [
+   "ddu-du ddu-du"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Pearl Jam, Soundgarden or Alice in Chains song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "alive",
+   "black"
+  ],
+  "wrong": [],
+  "none": [
+   "man in the box",
+   "down in a hole"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Smashing Pumpkins, Offspring or Sublime song": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "tonight tonight",
+   "wrong way",
+   "today"
+  ],
+  "wrong": [],
+  "none": [
+   "bullet with butterfly wings",
+   "pretty fly (for a white guy)"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Evanescence, System of a Down or Disturbed song": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "the sound of silence"
+  ],
+  "wrong": [],
+  "none": [
+   "bring me to life",
+   "b.y.o.b.",
+   "down with the sickness"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Three Days Grace, Shinedown or Breaking Benjamin song": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "never too late",
+   "second chance",
+   "breath",
+   "pain"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a George Michael, Wham! or Duran Duran song": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "faith",
+   "rio"
+  ],
+  "wrong": [],
+  "none": [
+   "wake me up before you go-go"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Cyndi Lauper, Bananarama or Go-Go's song": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "venus",
+   "vacation",
+   "head over heels"
+  ],
+  "wrong": [],
+  "none": [
+   "girls just want to have fun"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Tupac, Biggie or Nas song": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "changes",
+   "if i ruled the world",
+   "the world is yours"
+  ],
+  "wrong": [],
+  "none": [
+   "hit 'em up",
+   "ny state of mind"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Robert Downey Jr. or Chris Evans movie": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "iron man",
+   "oppenheimer",
+   "captain america"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chris Hemsworth or Paul Rudd movie": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "thor",
+   "rush",
+   "clueless"
+  ],
+  "wrong": [],
+  "none": [
+   "the cabin in the woods",
+   "ant-man",
+   "knocked up",
+   "i love you man",
+   "the 40-year-old virgin"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Emma Stone or Emma Watson movie": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "la la land",
+   "the help",
+   "zombieland",
+   "harry potter",
+   "beauty and the beast"
+  ],
+  "wrong": [],
+  "none": [
+   "easy a",
+   "the perks of being a wallflower"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Natalie Portman or Anne Hathaway movie": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "star wars",
+   "thor"
+  ],
+  "wrong": [],
+  "none": [
+   "v for vendetta",
+   "leon the professional"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jennifer Aniston or Drew Barrymore movie": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "scream"
+  ],
+  "wrong": [],
+  "none": [
+   "the break-up",
+   "e.t."
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jack Black or Jonah Hill movie": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "kung fu panda",
+   "jumanji",
+   "moneyball",
+   "the wolf of wall street",
+   "tenacious d"
+  ],
+  "wrong": [],
+  "none": [
+   "get him to the greek"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Bill Murray or John Candy movie": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "home alone",
+   "spaceballs",
+   "stripes"
+  ],
+  "wrong": [],
+  "none": [
+   "what about bob",
+   "planes trains and automobiles"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Michael Keaton or Michael Douglas movie": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "batman",
+   "birdman",
+   "spotlight",
+   "basic instinct"
+  ],
+  "wrong": [],
+  "none": [
+   "ant-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Gene Wilder or Mel Brooks movie": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "spaceballs",
+   "history of the world"
+  ],
+  "wrong": [],
+  "none": [
+   "willy wonka and the chocolate factory",
+   "robin hood men in tights",
+   "see no evil hear no evil"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Halle Berry or Viola Davis movie": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "die another day",
+   "the help",
+   "suicide squad"
+  ],
+  "wrong": [],
+  "none": [
+   "x-men",
+   "john wick 3",
+   "how to get away with murder"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Kristen Bell or Kristen Stewart movie": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "frozen",
+   "the good place",
+   "spencer"
+  ],
+  "wrong": [],
+  "none": [
+   "forgetting sarah marshall",
+   "snow white and the huntsman"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Alan or Alfred": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "alanis morissette",
+   "al pacino"
+  ],
+  "wrong": [],
+  "none": [
+   "alfred the butler",
+   "alan from the hangover"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Bernie or Bert": {
+  "ok": false,
+  "pos": "3/9",
+  "miss": [
+   "bert kreischer",
+   "burt reynolds",
+   "bernadette peters",
+   "burt bacharach",
+   "bertie",
+   "bernard"
+  ],
+  "wrong": [],
+  "none": [
+   "bert from sesame street",
+   "bernie from weekend at bernie's"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Clark or Clint": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "clinton"
+  ],
+  "wrong": [],
+  "none": [
+   "clark griswold",
+   "clark from lewis and clark"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Cole, Connor or Colin": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "kenneth cole"
+  ],
+  "wrong": [],
+  "none": [
+   "connor mcdavid",
+   "conor mcgregor",
+   "conan o'brien",
+   "connor roy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Dustin, Darren or Devin": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "devon aoki"
+  ],
+  "wrong": [],
+  "none": [
+   "dustin from stranger things",
+   "darren from bewitched"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Grant, Gavin or Garrett": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "gavin degraw",
+   "gavin from silicon valley"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Harvey or Hugo": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "harvey dent",
+   "harvey birdman"
+  ],
+  "wrong": [],
+  "none": [
+   "harvey specter",
+   "hugo weaving",
+   "harvey the rabbit"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Jay or Jasper": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "jay pritchett"
+  ],
+  "wrong": [],
+  "none": [
+   "jay-z",
+   "jasper from twilight",
+   "silent bob and jay"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Mason, Miles or Milo": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "mason dixon"
+  ],
+  "wrong": [],
+  "none": [
+   "mason from bluey",
+   "milo from atlantis",
+   "miles o'brien",
+   "milo murphy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Rocky, Rod or Roy": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "rodney dangerfield",
+   "rocky raccoon"
+  ],
+  "wrong": [],
+  "none": [
+   "rocky from paw patrol",
+   "roy kent",
+   "a$ap rocky",
+   "roy logan"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Toby or Tommy": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "tommy pickles",
+   "toby flenderson",
+   "toby the tram engine"
+  ],
+  "wrong": [],
+  "none": [
+   "tobey maguire",
+   "toby from the office",
+   "tommy from power rangers"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Wade or Wyatt": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "wade watts"
+  ],
+  "wrong": [],
+  "none": [
+   "dwyane wade",
+   "wade from bobs burgers",
+   "wyatt from wwe",
+   "wyatt from charmed",
+   "wade from fairly oddparents"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Val, Vera or Vivian": {
+  "ok": false,
+  "pos": "3/7",
+  "miss": [
+   "vera bradley",
+   "val chmerkovskiy",
+   "vivienne westwood",
+   "valerie bertinelli"
+  ],
+  "wrong": [],
+  "none": [
+   "vivian leigh",
+   "vivian ward",
+   "vera from cheers",
+   "vivica fox",
+   "val from the office"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Rita, Rosa or Rosie": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "rosa diaz",
+   "rita repulsa",
+   "rosamund pike"
+  ],
+  "wrong": [],
+  "none": [
+   "rosie o'donnell",
+   "rosie huntington-whiteley"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person named Sasha, Selena or Serena": {
+  "ok": true,
+  "pos": "3/5",
+  "miss": [
+   "sasha obama",
+   "sasha banks"
+  ],
+  "wrong": [],
+  "none": [
+   "selena quintanilla",
+   "serena van der woodsen",
+   "sasha baron cohen",
+   "serena from pokemon",
+   "sasha fierce"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Ivy, Iris or Gloria": {
+  "ok": true,
+  "pos": "5/7",
+  "miss": [
+   "ivy park",
+   "gloria pritchett"
+  ],
+  "wrong": [],
+  "none": [
+   "gloria from madagascar",
+   "gloria steinem",
+   "iris from the holiday",
+   "ivy from bones"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Pam, Patty or Peggy": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "pamela anderson",
+   "peggy hill",
+   "patti labelle",
+   "peggy bundy",
+   "patti smith",
+   "peggy olson"
+  ],
+  "wrong": [],
+  "none": [
+   "patty mayonnaise"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Monica, Mona or Molly": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "mona lisa",
+   "mona vanderwaal"
+  ],
+  "wrong": [],
+  "none": [
+   "monica from the singer"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Carol or Caroline": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "carole king",
+   "sweet caroline",
+   "carole baskin"
+  ],
+  "wrong": [],
+  "none": [
+   "carol brady",
+   "caroline from vampire diaries",
+   "carol from the office",
+   "caroline in the city"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Dolly, Daisy or Dottie": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "daisy buchanan",
+   "dolly the sheep",
+   "daisy duke"
+  ],
+  "wrong": [],
+  "none": [
+   "dottie from a league of their own",
+   "dolly levi",
+   "daisy from downton abbey",
+   "daisy edgar-jones"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Mumford & Sons, Lumineers or Florence + the Machine song": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "the cave",
+   "ophelia",
+   "stubborn love",
+   "cleopatra"
+  ],
+  "wrong": [],
+  "none": [
+   "you've got the love"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Meghan Trainor, Jason Derulo or Charlie Puth song": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "want to want me"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Carly Rae Jepsen, Ellie Goulding or Bebe Rexha song": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "burn",
+   "lights",
+   "me myself and i"
+  ],
+  "wrong": [],
+  "none": [
+   "run away with me",
+   "meant to be",
+   "i'm good (blue)",
+   "i'm a mess"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Tears for Fears, The Cure or Depeche Mode song": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "head over heels"
+  ],
+  "wrong": [],
+  "none": [
+   "everybody wants to rule the world"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Neil Diamond, Barry Manilow or Lionel Richie song": {
+  "ok": false,
+  "pos": "2/10",
+  "miss": [
+   "america",
+   "copacabana",
+   "mandy",
+   "can't smile without you",
+   "all night long",
+   "hello",
+   "easy",
+   "endless love"
+  ],
+  "wrong": [],
+  "none": [
+   "i'm a believer",
+   "dancing on the ceiling"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Marvin Gaye, Diana Ross or Smokey Robinson song": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "i heard it through the grapevine",
+   "upside down",
+   "baby love",
+   "the tracks of my tears",
+   "my girl",
+   "i second that emotion"
+  ],
+  "wrong": [],
+  "none": [
+   "the tears of a clown"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a James Brown, Ray Charles or Otis Redding song": {
+  "ok": false,
+  "pos": "3/7",
+  "miss": [
+   "sex machine",
+   "hit the road jack",
+   "georgia on my mind",
+   "respect"
+  ],
+  "wrong": [],
+  "none": [
+   "i got you (i feel good)",
+   "papa's got a brand new bag",
+   "i got a woman",
+   "(sittin' on) the dock of the bay",
+   "try a little tenderness"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Dean Martin, Louis Armstrong or Nat King Cole song": {
+  "ok": false,
+  "pos": "1/9",
+  "miss": [
+   "everybody loves somebody",
+   "volare",
+   "hello dolly",
+   "la vie en rose",
+   "unforgettable",
+   "the christmas song",
+   "mona lisa",
+   "when you're smiling"
+  ],
+  "wrong": [],
+  "none": [
+   "ain't that a kick in the head",
+   "what a wonderful world",
+   "l-o-v-e"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Zach Bryan, Jelly Roll or Lainey Wilson song": {
+  "ok": true,
+  "pos": "3/6",
+  "miss": [
+   "burn burn burn",
+   "heading south",
+   "save me"
+  ],
+  "wrong": [],
+  "none": [
+   "something in the orange",
+   "need a favor",
+   "son of a sinner",
+   "wild as her",
+   "heart like a truck",
+   "things a man oughta know"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Shaboozey, Benson Boone or Teddy Swims song": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "good news",
+   "ghost town",
+   "the door"
+  ],
+  "wrong": [],
+  "none": [
+   "a bar song (tipsy)",
+   "goodbye's her name"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Rosalía, Peso Pluma or Selena Quintanilla song": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Stray Kids, EXO or BIGBANG song": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "god's menu",
+   "maniac",
+   "s-class",
+   "growl",
+   "monster",
+   "lies"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Rascal Flatts, Lady A or The Chicks song": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "wide open spaces",
+   "landslide"
+  ],
+  "wrong": [],
+  "none": [
+   "life is a highway",
+   "just a kiss",
+   "not ready to make nice"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Brooks & Dunn, Alan Jackson or George Strait song": {
+  "ok": false,
+  "pos": "3/7",
+  "miss": [
+   "chattahoochee",
+   "where were you",
+   "the chair",
+   "red dirt road"
+  ],
+  "wrong": [],
+  "none": [
+   "boot scootin' boogie",
+   "it's five o'clock somewhere",
+   "amarillo by morning",
+   "carrying your love with me",
+   "write this down"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jack Johnson, Jason Mraz or John Mayer song": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "banana pancakes",
+   "lucky",
+   "gravity"
+  ],
+  "wrong": [],
+  "none": [
+   "your body is a wonderland",
+   "slow dancing in a burning room",
+   "waiting on the world to change",
+   "sitting waiting wishing"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Niall Horan, Louis Tomlinson or Zayn song": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "heaven",
+   "walls",
+   "two of us",
+   "flicker"
+  ],
+  "wrong": [],
+  "none": [
+   "nice to meet ya",
+   "back to you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Tom Hardy or Christian Bale movie": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "venom",
+   "the revenant",
+   "dunkirk",
+   "the dark knight",
+   "american psycho",
+   "the prestige",
+   "batman begins"
+  ],
+  "wrong": [],
+  "none": [
+   "ford v ferrari"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Matthew McConaughey or Jake Gyllenhaal movie": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "the wolf of wall street",
+   "sing",
+   "road house"
+  ],
+  "wrong": [],
+  "none": [
+   "dallas buyers club",
+   "how to lose a guy in 10 days",
+   "donnie darko",
+   "spider-man far from home"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Joaquin Phoenix or Adam Driver movie": {
+  "ok": true,
+  "pos": "10/12",
+  "miss": [
+   "gladiator",
+   "star wars"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Nicole Kidman or Cate Blanchett movie": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "moulin rouge",
+   "the others",
+   "big little lies",
+   "lord of the rings",
+   "the aviator"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Sigourney Weaver or Jodie Foster movie": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "alien",
+   "aliens",
+   "avatar",
+   "contact",
+   "taxi driver"
+  ],
+  "wrong": [],
+  "none": [
+   "the silence of the lambs"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Whoopi Goldberg or Goldie Hawn movie": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "sister act",
+   "ghost",
+   "the lion king"
+  ],
+  "wrong": [],
+  "none": [
+   "bird on a wire"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Dustin Hoffman or Robert De Niro movie": {
+  "ok": false,
+  "pos": "2/10",
+  "miss": [
+   "rain man",
+   "tootsie",
+   "meet the parents",
+   "goodfellas",
+   "taxi driver",
+   "raging bull",
+   "the irishman",
+   "casino"
+  ],
+  "wrong": [],
+  "none": [
+   "kramer vs kramer",
+   "the godfather part ii"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Danny DeVito or Joe Pesci movie": {
+  "ok": false,
+  "pos": "0/10",
+  "miss": [
+   "matilda",
+   "twins",
+   "batman returns",
+   "hercules",
+   "the lorax",
+   "junior",
+   "home alone",
+   "goodfellas",
+   "casino",
+   "the irishman"
+  ],
+  "wrong": [],
+  "none": [
+   "my cousin vinny",
+   "lethal weapon 2"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jamie Foxx or Idris Elba movie": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "ray",
+   "collateral",
+   "soul",
+   "thor",
+   "zootopia"
+  ],
+  "wrong": [],
+  "none": [
+   "the suicide squad",
+   "finding dory"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chadwick Boseman or Michael B. Jordan movie": {
+  "ok": true,
+  "pos": "9/12",
+  "miss": [
+   "black panther",
+   "marshall",
+   "creed"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Daniel Craig, Pierce Brosnan or Sean Connery movie": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "skyfall",
+   "goldeneye",
+   "mamma mia",
+   "mrs. doubtfire",
+   "the thomas crown affair",
+   "goldfinger",
+   "the rock"
+  ],
+  "wrong": [],
+  "none": [
+   "indiana jones and the last crusade"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Mel Gibson or Kevin Costner movie": {
+  "ok": false,
+  "pos": "3/10",
+  "miss": [
+   "braveheart",
+   "lethal weapon",
+   "mad max",
+   "what women want",
+   "the patriot",
+   "waterworld",
+   "yellowstone"
+  ],
+  "wrong": [],
+  "none": [
+   "dances with wolves",
+   "robin hood prince of thieves"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a John Travolta or Patrick Swayze movie": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "grease",
+   "pulp fiction",
+   "look who's talking",
+   "dirty dancing",
+   "ghost",
+   "road house"
+  ],
+  "wrong": [],
+  "none": [
+   "face/off"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chris Farley, David Spade or Rob Schneider movie": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "dickie roberts",
+   "the emperor's new groove"
+  ],
+  "wrong": [],
+  "none": [
+   "deuce bigalow"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Kurt Russell or Sally Field movie": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "the thing",
+   "forrest gump",
+   "mrs. doubtfire"
+  ],
+  "wrong": [],
+  "none": [
+   "escape from new york",
+   "smokey and the bandit",
+   "the amazing spider-man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Jimmy or Jimi": {
+  "ok": true,
+  "pos": "12/12",
+  "miss": [],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Barry or Benny": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "benny the bull",
+   "barry b. benson"
+  ],
+  "wrong": [],
+  "none": [
+   "benny blanco"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Cody, Corey or Cory": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "cory matthews",
+   "cory in the house"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Marty or Mickey": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "marty the zebra"
+  ],
+  "wrong": [],
+  "none": [
+   "marty mcfly",
+   "marty byrde"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Glen, Gus or Gil": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "glenn close",
+   "glenn frey",
+   "glenn quagmire",
+   "glenn danzig"
+  ],
+  "wrong": [],
+  "none": [
+   "gus from psych",
+   "glenn from the walking dead",
+   "gus the mouse"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Lance or Lenny": {
+  "ok": true,
+  "pos": "8/9",
+  "miss": [
+   "lenny dykstra"
+  ],
+  "wrong": [],
+  "none": [
+   "lenny from of mice and men",
+   "lance from voltron",
+   "lenny from shark tale"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Wanda, Winnie or Winona": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "winnie cooper",
+   "wanda from fairly oddparents",
+   "winona judd",
+   "winnie from hocus pocus",
+   "wanda from a fish called wanda",
+   "winnie the witch"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Ellie or Elle": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "ellie sattler",
+   "elle duncan"
+  ],
+  "wrong": [],
+  "none": [
+   "ellie goulding",
+   "ellie from the last of us",
+   "ellie from up",
+   "ellie fredricksen"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Frankie or Fiona": {
+  "ok": true,
+  "pos": "6/6",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "frankie muniz",
+   "fiona apple",
+   "frankie heck",
+   "fiona gallagher",
+   "frankie from grace and frankie",
+   "fiona from shrek"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Bobby or Robbie": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "bobby hill"
+  ],
+  "wrong": [],
+  "none": [
+   "ricky bobby"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Dwight or Duke": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "the duke",
+   "duke silver",
+   "duke dennis"
+  ],
+  "wrong": [],
+  "none": [
+   "dwight eisenhower",
+   "dwight howard",
+   "duke from gi joe"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Mary J. Blige, Boyz II Men or Bobby Brown song": {
+  "ok": true,
+  "pos": "10/10",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "end of the road",
+   "i'll make love to you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Paula Abdul, Gloria Estefan or Debbie Gibson song": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "conga"
+  ],
+  "wrong": [],
+  "none": [
+   "anything for you",
+   "words get in the way"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Keith Urban, Brad Paisley or Dierks Bentley song": {
+  "ok": false,
+  "pos": "3/7",
+  "miss": [
+   "days go by",
+   "celebrity",
+   "alcohol",
+   "sideways"
+  ],
+  "wrong": [],
+  "none": [
+   "somebody like me",
+   "mud on the tires",
+   "what was i thinkin'",
+   "drunk on a plane",
+   "5-1-5-0"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Luke Bryan, Thomas Rhett or Kane Brown song": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "marry me",
+   "heaven",
+   "crash my party"
+  ],
+  "wrong": [],
+  "none": [
+   "country girl (shake it for me)",
+   "die a happy man",
+   "thunder in the rain",
+   "rain is a good thing"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Miranda Lambert, Martina McBride or LeAnn Rimes song": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "independence day",
+   "blue",
+   "i need you",
+   "tin man"
+  ],
+  "wrong": [],
+  "none": [
+   "this one's for the girls"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a ZZ Top, Bob Seger or John Mellencamp song": {
+  "ok": true,
+  "pos": "7/12",
+  "miss": [
+   "la grange",
+   "legs",
+   "night moves",
+   "against the wind",
+   "small town"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Rod Stewart, Billy Idol or Bryan Adams song": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "forever young",
+   "mony mony",
+   "heaven"
+  ],
+  "wrong": [],
+  "none": [
+   "dancing with myself",
+   "(everything i do) i do it for you",
+   "run to you",
+   "cuts like a knife"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Rick Astley, a-ha or Pet Shop Boys song": {
+  "ok": true,
+  "pos": "6/8",
+  "miss": [
+   "always on my mind",
+   "go west"
+  ],
+  "wrong": [],
+  "none": [
+   "the sun always shines on tv",
+   "it's a sin",
+   "opportunities",
+   "cry for help"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Foreigner, Styx or REO Speedwagon song": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "renegade",
+   "babe"
+  ],
+  "wrong": [],
+  "none": [
+   "i want to know what love is",
+   "cold as ice",
+   "take it on the run"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Blondie, The Cars or Talking Heads song": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "rapture",
+   "drive",
+   "shake it up",
+   "once in a lifetime",
+   "road to nowhere"
+  ],
+  "wrong": [],
+  "none": [
+   "one way or another"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Counting Crows, Third Eye Blind or Hootie & the Blowfish song": {
+  "ok": false,
+  "pos": "3/9",
+  "miss": [
+   "mr. jones",
+   "big yellow taxi",
+   "jumper",
+   "never let you go",
+   "hold my hand",
+   "time"
+  ],
+  "wrong": [],
+  "none": [
+   "semi-charmed life",
+   "how's it going to be",
+   "only wanna be with you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Alanis Morissette, Sheryl Crow or Jewel song": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "hands",
+   "intuition"
+  ],
+  "wrong": [],
+  "none": [
+   "all i really want to do",
+   "every day is a winding road",
+   "you were meant for me"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Amy Winehouse, Norah Jones or Duffy song": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "valerie",
+   "sunrise",
+   "mercy",
+   "turn me on"
+  ],
+  "wrong": [],
+  "none": [
+   "back to black",
+   "come away with me",
+   "love is a losing game"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Robbie Williams, Take That or Westlife song": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "patience",
+   "shine",
+   "uptown girl"
+  ],
+  "wrong": [],
+  "none": [
+   "rock dj",
+   "back for good"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a George Ezra, James Arthur or Rag'n'Bone Man song": {
+  "ok": false,
+  "pos": "5/12",
+  "miss": [
+   "shotgun",
+   "impossible",
+   "train wreck",
+   "human",
+   "giant",
+   "skin",
+   "paradise"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Ludacris, Lil Jon or Soulja Boy song": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "stand up",
+   "get low",
+   "roll out"
+  ],
+  "wrong": [],
+  "none": [
+   "turn down for what",
+   "kiss me thru the phone",
+   "act a fool"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a DMX, LL Cool J or Run-DMC song": {
+  "ok": true,
+  "pos": "8/10",
+  "miss": [
+   "party up",
+   "walk this way"
+  ],
+  "wrong": [],
+  "none": [
+   "x gon' give it to ya",
+   "going back to cali"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an MC Hammer, Vanilla Ice or Coolio song": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "pray",
+   "play that funky music",
+   "fantastic voyage"
+  ],
+  "wrong": [],
+  "none": [
+   "ninja rap",
+   "1 2 3 4 (sumpin' new)",
+   "too legit to quit"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Hugh Grant or Colin Firth movie": {
+  "ok": true,
+  "pos": "6/9",
+  "miss": [
+   "mamma mia",
+   "kingsman",
+   "pride and prejudice"
+  ],
+  "wrong": [],
+  "none": [
+   "four weddings and a funeral",
+   "about a boy",
+   "the king's speech"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Keira Knightley or Orlando Bloom movie": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "lord of the rings",
+   "troy",
+   "kingdom of heaven",
+   "elizabethtown",
+   "the hobbit",
+   "carnival row"
+  ],
+  "wrong": [],
+  "none": [
+   "pirates of the caribbean"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Rachel McAdams or Amy Adams movie": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "spotlight",
+   "doctor strange",
+   "man of steel",
+   "catch me if you can"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Charlize Theron or Uma Thurman movie": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "the italian job",
+   "kill bill",
+   "pulp fiction",
+   "batman & robin"
+  ],
+  "wrong": [],
+  "none": [
+   "atomic blonde",
+   "my super ex-girlfriend"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Meg Ryan or Billy Crystal movie": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "top gun"
+  ],
+  "wrong": [],
+  "none": [
+   "sleepless in seattle",
+   "monsters inc"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Zac Efron or Channing Tatum movie": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "she's the man"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Antonio Banderas, Salma Hayek or Penelope Cruz movie": {
+  "ok": true,
+  "pos": "8/12",
+  "miss": [
+   "the mask of zorro",
+   "puss in boots",
+   "from dusk till dawn",
+   "vanilla sky"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jamie Lee Curtis or Lindsay Lohan movie": {
+  "ok": true,
+  "pos": "7/10",
+  "miss": [
+   "true lies",
+   "freaky friday",
+   "trading places"
+  ],
+  "wrong": [],
+  "none": [
+   "herbie fully loaded",
+   "confessions of a teenage drama queen"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Nelson or Ned": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "ned stark"
+  ],
+  "wrong": [],
+  "none": [
+   "ned from ned's declassified",
+   "ned ryerson"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Spencer or Stanley": {
+  "ok": false,
+  "pos": "5/11",
+  "miss": [
+   "spencer reid",
+   "spencer hastings",
+   "stanley hudson",
+   "stanley ipkiss",
+   "flat stanley",
+   "stanley kowalski"
+  ],
+  "wrong": [],
+  "none": [
+   "stanley yelnats"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Fran or Felicity": {
+  "ok": true,
+  "pos": "7/8",
+  "miss": [
+   "felicity smoak"
+  ],
+  "wrong": [],
+  "none": [
+   "fran fine",
+   "felicity porter",
+   "felicity the american girl",
+   "fran from black books"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Becky or Bonnie": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "bonnie and clyde",
+   "bonnie bennett",
+   "becky thatcher"
+  ],
+  "wrong": [],
+  "none": [
+   "becky from roseanne"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Marge, Maggie or Margaret": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "maggie smith"
+  ],
+  "wrong": [],
+  "none": [
+   "maggie rhee",
+   "margaret from are you there god"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Ralph or Randy": {
+  "ok": true,
+  "pos": "11/11",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "wreck-it ralph"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Archie or Arthur": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "king arthur",
+   "arthur fleck"
+  ],
+  "wrong": [],
+  "none": [
+   "arthur the aardvark"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Russell or Rusty": {
+  "ok": true,
+  "pos": "6/7",
+  "miss": [
+   "rusty ryan"
+  ],
+  "wrong": [],
+  "none": [
+   "russell westbrook",
+   "rusty griswold",
+   "russell from up",
+   "russell hantz",
+   "rusty the robot"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Edgar or Edward": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "edward scissorhands",
+   "edgar ramirez"
+  ],
+  "wrong": [],
+  "none": [
+   "edgar from the incredibles"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Conan Gray, Lauv or Alec Benjamin song": {
+  "ok": false,
+  "pos": "3/8",
+  "miss": [
+   "heather",
+   "maniac",
+   "people watching",
+   "memories",
+   "water fountain"
+  ],
+  "wrong": [],
+  "none": [
+   "paris in the rain",
+   "if we have each other",
+   "the boy in the bubble",
+   "never not"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jimmy Eat World, Yellowcard or All Time Low song": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "pain",
+   "only one",
+   "therapy",
+   "monsters"
+  ],
+  "wrong": [],
+  "none": [
+   "dear maria count me in",
+   "hello brooklyn"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Kings of Leon, The Fray or Snow Patrol song": {
+  "ok": false,
+  "pos": "3/9",
+  "miss": [
+   "notion",
+   "closer",
+   "over my head",
+   "never say never",
+   "run",
+   "open your eyes"
+  ],
+  "wrong": [],
+  "none": [
+   "waste a moment",
+   "how to save a life",
+   "set the fire to the third bar"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Lifehouse, Daughtry or 3 Doors Down song": {
+  "ok": false,
+  "pos": "4/11",
+  "miss": [
+   "you and me",
+   "first time",
+   "home",
+   "september",
+   "here without you",
+   "when i'm gone",
+   "loser"
+  ],
+  "wrong": [],
+  "none": [
+   "hanging by a moment"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Bonnie Tyler, Meat Loaf or Survivor song": {
+  "ok": true,
+  "pos": "5/6",
+  "miss": [
+   "i can't drive 55"
+  ],
+  "wrong": [],
+  "none": [
+   "total eclipse of the heart",
+   "holding out for a hero",
+   "it's a heartache",
+   "i'd do anything for love",
+   "paradise by the dashboard light",
+   "eye of the tiger"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Men at Work, INXS or Midnight Oil song": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "overkill",
+   "devil inside"
+  ],
+  "wrong": [],
+  "none": [
+   "who can it be now",
+   "it's a mistake",
+   "power and the passion"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Spin Doctors, Gin Blossoms or Semisonic song": {
+  "ok": true,
+  "pos": "4/7",
+  "miss": [
+   "closing time",
+   "allison road",
+   "chemistry"
+  ],
+  "wrong": [],
+  "none": [
+   "hey jealousy",
+   "found out about you",
+   "til i hear it from you",
+   "jimmy olsen's blues",
+   "singing in my sleep"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Vanessa Carlton, Michelle Branch or Natalie Imbruglia song": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "everywhere",
+   "torn",
+   "smoke",
+   "shiver"
+  ],
+  "wrong": [],
+  "none": [
+   "goodbye to you",
+   "are you happy now"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an LMFAO, Owl City or Fun. song": {
+  "ok": true,
+  "pos": "9/10",
+  "miss": [
+   "carry on"
+  ],
+  "wrong": [],
+  "none": [
+   "sorry for party rocking",
+   "deer in the headlights"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Bastille, Walk the Moon or Foster the People song": {
+  "ok": true,
+  "pos": "4/8",
+  "miss": [
+   "pompeii",
+   "houdini",
+   "don't stop",
+   "coming of age"
+  ],
+  "wrong": [],
+  "none": [
+   "things we lost in the fire",
+   "anna sun",
+   "different colors",
+   "sit next to me"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an MGMT, Portugal. The Man or Vampire Weekend song": {
+  "ok": true,
+  "pos": "7/9",
+  "miss": [
+   "kids",
+   "so young"
+  ],
+  "wrong": [],
+  "none": [
+   "time to pretend",
+   "live in the moment",
+   "a-punk"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Wesley Snipes or Laurence Fishburne movie": {
+  "ok": false,
+  "pos": "3/8",
+  "miss": [
+   "white men can't jump",
+   "demolition man",
+   "the matrix",
+   "mystic river",
+   "othello"
+  ],
+  "wrong": [],
+  "none": [
+   "boyz n the hood",
+   "john wick chapter 2",
+   "what's love got to do with it",
+   "ant-man and the wasp"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Don Cheadle or Forest Whitaker movie": {
+  "ok": false,
+  "pos": "3/12",
+  "miss": [
+   "ocean's eleven",
+   "crash",
+   "traffic",
+   "house of lies",
+   "the last king of scotland",
+   "black panther",
+   "the butler",
+   "rogue one",
+   "platoon"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Shia LaBeouf or Megan Fox movie": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "transformers",
+   "even stevens",
+   "eagle eye",
+   "fury"
+  ],
+  "wrong": [],
+  "none": [
+   "indiana jones and the kingdom of the crystal skull",
+   "wall street money never sleeps"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Matthew Broderick or Macaulay Culkin movie": {
+  "ok": true,
+  "pos": "7/11",
+  "miss": [
+   "the lion king",
+   "home alone",
+   "my girl",
+   "richie rich"
+  ],
+  "wrong": [],
+  "none": [
+   "home alone 2"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Kevin Bacon or Tim Robbins movie": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "apollo 13",
+   "mystic river",
+   "the shawshank redemption",
+   "top gun",
+   "flatliners"
+  ],
+  "wrong": [],
+  "none": [
+   "war of the worlds",
+   "x-men first class"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Rudy or Rudolph": {
+  "ok": true,
+  "pos": "5/8",
+  "miss": [
+   "rudy ruettiger",
+   "rudi voller",
+   "rudyard kipling"
+  ],
+  "wrong": [],
+  "none": [
+   "rudolph the red-nosed reindeer",
+   "rudy huxtable",
+   "rudolph hess",
+   "rudy from rudy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Ernie, Elmo or Elmer": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "elmo",
+   "ernie",
+   "ernie johnson",
+   "elmer gantry",
+   "ernest hemingway"
+  ],
+  "wrong": [],
+  "none": [
+   "elmo from sesame street",
+   "ernie the keebler elf"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Kirk or Kermit": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "kirk herbstreit"
+  ],
+  "wrong": [],
+  "none": [
+   "captain kirk"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Theo or Theodore": {
+  "ok": true,
+  "pos": "5/7",
+  "miss": [
+   "theo hernandez",
+   "dr. seuss"
+  ],
+  "wrong": [],
+  "none": [
+   "theo huxtable",
+   "theodore from alvin and the chipmunks",
+   "theo from bluey",
+   "theodore twombly",
+   "theo raeken"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Shirley or Sharon": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "shirley maclaine",
+   "shirley feeney",
+   "shirley bennett"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Dorothy or Doris": {
+  "ok": true,
+  "pos": "9/9",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "dorothy zbornak",
+   "doris from shrek",
+   "dorothy from the wizard of oz"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Heidi or Hazel": {
+  "ok": true,
+  "pos": "5/5",
+  "miss": [],
+  "wrong": [],
+  "none": [
+   "heidi from the book heidi",
+   "hazel grace lancaster",
+   "hazel the maid",
+   "hazel from watership down",
+   "hazel o'connor",
+   "heidi from the swiss alps",
+   "hazel from the umbrella academy"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a famous person or character named Moe or Mo": {
+  "ok": true,
+  "pos": "6/10",
+  "miss": [
+   "mo salah",
+   "mo bamba",
+   "mo rocca",
+   "mo amer"
+  ],
+  "wrong": [],
+  "none": [
+   "mo'nique",
+   "moe from the three stooges"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jeff Goldblum or Bill Pullman movie": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "jurassic park",
+   "independence day",
+   "spaceballs",
+   "while you were sleeping",
+   "casper"
+  ],
+  "wrong": [],
+  "none": [
+   "thor ragnarok",
+   "sleepless in seattle"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Ryan Phillippe or Freddie Prinze Jr. movie": {
+  "ok": true,
+  "pos": "5/9",
+  "miss": [
+   "crash",
+   "shooter",
+   "flags of our fathers",
+   "head over heels"
+  ],
+  "wrong": [],
+  "none": [
+   "she's all that",
+   "scooby-doo",
+   "down to you"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jennifer Connelly or Liv Tyler movie": {
+  "ok": true,
+  "pos": "5/10",
+  "miss": [
+   "a beautiful mind",
+   "labyrinth",
+   "lord of the rings",
+   "that thing you do",
+   "the incredible hulk"
+  ],
+  "wrong": [],
+  "none": [
+   "requiem for a dream",
+   "top gun maverick"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name an Everly Brothers, Buddy Holly or Roy Orbison song": {
+  "ok": true,
+  "pos": "9/11",
+  "miss": [
+   "that'll be the day",
+   "everyday"
+  ],
+  "wrong": [],
+  "none": [
+   "all i have to do is dream"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Chuck Berry, Little Richard or Jerry Lee Lewis song": {
+  "ok": true,
+  "pos": "6/12",
+  "miss": [
+   "johnny b. goode",
+   "roll over beethoven",
+   "tutti frutti",
+   "long tall sally",
+   "whole lotta shakin' goin' on",
+   "breathless"
+  ],
+  "wrong": [],
+  "none": [],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Kool & the Gang or Commodores song": {
+  "ok": true,
+  "pos": "6/11",
+  "miss": [
+   "celebration",
+   "cherish",
+   "fresh",
+   "easy",
+   "still"
+  ],
+  "wrong": [],
+  "none": [
+   "three times a lady"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a \"Weird Al\" Yankovic song": {
+  "ok": true,
+  "pos": "8/11",
+  "miss": [
+   "fat",
+   "yoda",
+   "tacky"
+  ],
+  "wrong": [],
+  "none": [
+   "like a surgeon"
+  ],
+  "failed": 0,
+  "error": null
+ },
+ "Name a Jack Harlow, Lil Uzi Vert or Roddy Ricch song": {
+  "ok": true,
+  "pos": "10/11",
+  "miss": [
+   "high fashion"
+  ],
+  "wrong": [],
+  "none": [
+   "xo tour llif3"
+  ],
+  "failed": 0,
+  "error": null
+ }
+}
