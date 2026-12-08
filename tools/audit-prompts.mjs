@@ -1,185 +1,193 @@
-// Audit of every prompt in the catalog: where its valid answers come from (Wikidata rule and the property and class
-// IDs it uses, or a hand-written / dictionary list, or nothing), how rarity is assigned, and wording problems.
+// Audits every prompt in play against Wikidata: for each family and wording, its Wikidata rule (the `where`
+// pattern src/check.js uses), how many distinct items that pattern matches on live Wikidata, how many
+// answers its list holds, its answer floor, and its ONE IN A VROOMILLION (the one answer rankedLists gives
+// tier 5). Writes docs/vroomillion-prompt-audit.md (the table) and .json (the same rows, for tools).
+//   node tools/audit-prompts.mjs            count what isn't cached yet, then write the table
+//   node tools/audit-prompts.mjs --no-count write the table from the cache only
+// Scope: every family that was in play before the audit (the old retire.mjs test: any wording with a rule, a
+// Wikidata long tail or more than a short hand-written list), plus CHRISTMAS, which used to keep every family.
+// "retired" marks the ones the audit took out of play (catalog/retired.js), whole families or single wordings.
+// Item counts are cached in tools/.audit-cache.json (git-ignored), keyed by the pattern.
 //
-//   node tools/audit-prompts.mjs                 summary
-//   node tools/audit-prompts.mjs --json out.json every prompt as JSON
-//   node tools/audit-prompts.mjs --md out.md     the full table as markdown
-//
-// "scheduled" = the prompt's family is in the fixed 79-day daily order or its extras (catalog/daily-order.js, daily-extra.js);
-// "daily pool" = a family the daily race can fill a gap from (a "daily" pool family with a full set of rules, catalog/ruled.js);
-// "other" = everything else (CLASSIC / UNLIMITED, GEARHEAD, the themed modes).
+// THE FLOOR. A prompt "accepts a great many answers" when its rule matches at least FLOOR (50) items on
+// Wikidata. Its answer floor is min(FLOOR, items): the list should hold at least that many answers (the live
+// check accepts the rest of the rule's items, at most TURBO). A rule under FLOOR items is flagged.
 import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import { execFileSync } from "node:child_process";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFile } from "node:child_process";
 import { FAMILIES } from "../public/vroomillion/js/catalog/index.js";
-import { RETIRED } from "../public/vroomillion/js/catalog/retired.js";
-import { RULED } from "../public/vroomillion/js/catalog/ruled.js";
-import { DAILY_ORDER } from "../public/vroomillion/js/catalog/daily-order.js";
-import { DAILY_EXTRA } from "../public/vroomillion/js/catalog/daily-extra.js";
-import { answerSlug, isWordGame } from "../public/vroomillion/js/racepick.js";
-import { QUESTIONS } from "../public/vroomillion/js/data.js";
+import { RETIRED, RETIRED_PROMPTS } from "../public/vroomillion/js/catalog/retired.js";
 import { CLASSES } from "../src/answer-classes.js";
 import { CATALOG_CLASSES } from "../src/catalog-classes.js";
-import { lintPrompt } from "./prompt-lint.mjs";
-import { WORDING } from "../public/vroomillion/js/catalog/wording.js";
+import { QUESTIONS } from "../public/vroomillion/js/data.js";
+import { answerSlug } from "../public/vroomillion/js/racepick.js";
+import { rankedLists, buildIndex, normalize, CRAZY_TOP } from "../public/vroomillion/js/logic.js";
 
-const ANSWERS = new URL("../public/vroomillion/answers/", import.meta.url);
-const legacy = new Map(QUESTIONS.map((q) => [q.q, q]));
-export const idsOf = (where) => [...new Set(String(where || "").match(/\b[PQ]\d+\b/g) || [])];
+export const FLOOR = 50;
+const args = process.argv.slice(2);
+const CACHE = new URL(".audit-cache.json", import.meta.url);
+const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, "utf8")) : {};
+const save = () => fs.writeFileSync(CACHE, JSON.stringify(cache));
+const ANS = new URL("../public/vroomillion/answers/", import.meta.url);
+const BUILT = new Map(QUESTIONS.map((q) => [q.q, q]));
 
-// how the rule asks Wikidata, in words: which properties and classes it uses
-export function ruleKind(where) {
-  if (!where) return "none";
-  if (/schema:description/.test(where)) return "description text match (weak)";
-  if (/wdt:P31\b/.test(where) && /wdt:P279/.test(where)) return "instance of / subclass of";
-  if (/wdt:P279\+?/.test(where)) return "subclass of";
-  if (/wdt:P31\b/.test(where)) return "instance of";
-  return "other pattern";
+export function listsFor(p) {
+  if (BUILT.has(p)) return { a: BUILT.get(p).a, from: "built-in" };
+  const file = new URL(answerSlug(p) + ".json", ANS);
+  if (!fs.existsSync(file)) return { a: [[], [], [], [], []], from: "none" };
+  return { a: JSON.parse(fs.readFileSync(file, "utf8")).a, from: "answers/" + answerSlug(p) + ".json" };
 }
 
-export function inventory() {
-  const order = new Set(DAILY_ORDER.flatMap((r) => r.split(",")));
-  const extra = new Set(DAILY_EXTRA.flatMap((r) => r.split(",")));
-  const rows = [];
+// The count query: the rule's pattern, plus the titleRx word test on the English name (XPath regex has no
+// lookarounds or \b, so those are dropped: a count can run a little high, never low).
+export function countQuery(rule) {
+  const title = rule.titleRx ? `?i rdfs:label ?tl. FILTER(lang(?tl) = "en" && REGEX(?tl, ${JSON.stringify(rule.titleRx.replace(/\(\?<!\\w\)|\(\?!\\w\)|\\b/g, ""))}, "i"))` : "";
+  return `SELECT (COUNT(DISTINCT ?i) AS ?n) WHERE { ${rule.where} ${title} }`;
+}
+// Counting a huge class exactly can take minutes; the floor only needs to know a rule reaches FLOOR. So a new
+// count stops at CAP distinct items (shown as "1000+"). (Counts cached before the cap are exact.)
+export const CAP = 1000;
+const capped = (q) => q.replace(/^SELECT \(COUNT\(DISTINCT \?i\) AS \?n\) WHERE \{ ([\s\S]*) \}$/, `SELECT (COUNT(*) AS ?n) WHERE { SELECT DISTINCT ?i WHERE { $1 } LIMIT ${CAP} }`);
+function count(query) {
+  return new Promise((resolve) => {
+    execFile("curl", ["-s", "-m", "45", "-X", "POST", "-H", "Accept: application/sparql-results+json",
+      "-H", "User-Agent: vroomillion-prompt-audit/1.0 (trivia game data)", "--data-urlencode", "query@-",
+      "-w", "\n%{http_code}", "https://query.wikidata.org/sparql"], { maxBuffer: 1 << 20 }, (err, out) => {
+      const cut = out ? out.lastIndexOf("\n") : -1;
+      const code = cut >= 0 ? out.slice(cut + 1).trim() : "000";
+      if (!err && code === "200") { try { return resolve(Number(JSON.parse(out.slice(0, cut)).results.bindings[0].n.value)); } catch { /* */ } }
+      resolve({ error: code });
+    }).stdin.end(query);
+  });
+}
+
+// ONE IN A VROOMILLION as the game deals it: rankedLists' tier-5 entry, and whether the index really
+// scores it 5 (an alias also written in a more common tier would shadow it) and keeps it out of the jackpot.
+export function vroomillion(a) {
+  const ranked = rankedLists(a);
+  const fives = ranked[4];
+  const index = buildIndex({ q: "x", a });
+  const scored = [...new Set([...index.values()].filter((h) => h.tier === 5).map((h) => h.line))];
+  const jackpot = [...index.values()].filter((h) => h.top).map((h) => h.first);
+  const v = fives[0] || null;
+  return {
+    answer: v ? v.split("|")[0] : null, entry: v,
+    count: scored.length, // answers that really score tier 5 (must be exactly 1)
+    inJackpot: !!v && jackpot.some((j) => normalize(j) === normalize(v.split("|")[0])),
+    written5: (a[4] || []).length, // how many the file lists as Vroomillions (the rest play as TURBO)
+  };
+}
+
+const DEEP = JSON.parse(fs.readFileSync(new URL("../public/vroomillion/deep/index.json", import.meta.url), "utf8"));
+const wasCheckable = (p) => {
+  if (CLASSES[p] || CATALOG_CLASSES[p] || DEEP[p]) return true;
+  const file = new URL(answerSlug(p) + ".json", ANS);
+  if (!fs.existsSync(file)) return true;
+  const d = JSON.parse(fs.readFileSync(file, "utf8"));
+  return !d.hand || !!(d.dict || d.live || d.expanded || d.at);
+};
+export function rows() {
+  const out = [];
   for (const f of FAMILIES) {
-    const scope = order.has(f.id) || extra.has(f.id) ? "scheduled" : f.pools.includes("daily") && RULED.has(f.id) ? "daily pool" : "other";
-    for (const prompt of f.prompts) {
-      const rule = CLASSES[prompt] || CATALOG_CLASSES[prompt] || null;
-      const file = new URL(answerSlug(prompt) + ".json", ANSWERS);
-      const d = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
-      const lists = d ? d.a : legacy.get(prompt)?.a || null;
-      const counts = lists ? lists.map((l) => l.length) : null;
-      const source = !lists ? "no list" : d?.dict ? "dictionary list" : d?.hand ? "hand-written list" : d ? "Wikidata list" : "legacy hand list (data.js)";
-      rows.push({
-        family: f.id, prompt, scope, pools: f.pools.join(" "), level: f.level, retired: RETIRED.has(f.id), wordGame: isWordGame(f),
-        ruleFrom: CLASSES[prompt] ? "answer-classes" : CATALOG_CLASSES[prompt] ? "catalog-classes" : null,
-        where: rule?.where || null, ids: idsOf(rule?.where), kind: ruleKind(rule?.where), exclude: rule?.exclude || null, titleRx: rule?.titleRx || null, exact: !!rule?.exact,
-        tiers: rule?.tiers || null, fileTiers: d?.tiers || null, source, counts, total: counts ? counts.reduce((a, b) => a + b, 0) : 0,
-        lint: lintPrompt(prompt),
+    if (!f.pools.includes("xmas") && !f.prompts.some(wasCheckable)) continue;
+    for (const p of f.prompts) {
+      const rule = CLASSES[p] || CATALOG_CLASSES[p] || null;
+      const { a, from } = listsFor(p);
+      const key = rule ? countQuery(rule) : null;
+      const items = key && typeof cache[key] === "number" ? cache[key] : null;
+      const answers = a.flat().length;
+      out.push({
+        family: f.id, prompt: p, slug: answerSlug(p), pools: f.pools.join(" "), level: f.level,
+        retired: RETIRED.has(f.id) || RETIRED_PROMPTS.has(p), hasRule: !!rule, where: rule?.where || null,
+        exclude: rule?.exclude || null, exact: !!rule?.exact, titleRx: rule?.titleRx || null,
+        items, lower: !!(key && cache["lower:" + key]), countFailed: key && cache[key]?.error ? cache[key].error : null, answers, list: from,
+        floor: items == null ? null : Math.min(FLOOR, items), vroom: vroomillion(a),
       });
-    }
-  }
-  return rows;
-}
-
-// what a prompt without a Wikidata source says about why
-export function whyNoRule(r) {
-  if (r.where) return "";
-  if (r.wordGame) return "word game: the answer is judged by spelling, not by what it is";
-  if (/\b(something|a thing|an? (color|colour|word))\b/i.test(r.prompt) && !/(movie|song|band)/i.test(r.prompt)) return "subjective or open: no Wikidata class";
-  return "no rule yet: hand list only";
-}
-
-// labels for every property and class ID the rules use, from Wikidata (wbgetentities, 50 a call): written to docs/wikidata-ids.json
-export async function fetchLabels(ids) {
-  const out = {};
-  for (let i = 0; i < ids.length; i += 50) {
-    const batch = ids.slice(i, i + 50);
-    const url = "https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels&languages=en&format=json&ids=" + batch.join("|");
-    for (let attempt = 0; attempt < 4; attempt++) {
-      try {
-        const res = await fetch(url, { headers: { "User-Agent": "vroomillion-prompt-audit/1.0" }, signal: AbortSignal.timeout(30000) });
-        if (!res.ok) throw new Error(String(res.status));
-        const j = await res.json();
-        for (const id of batch) out[id] = j.entities?.[id]?.labels?.en?.value || null;
-        break;
-      } catch { await new Promise((r) => setTimeout(r, 1500 * (attempt + 1))); }
     }
   }
   return out;
 }
 
-
-// ---- the per-prompt table (docs/prompt-audit.md, docs/prompt-audit.csv) ----
-const readJson = (rel) => { const f = new URL(rel, import.meta.url); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; };
-
-// the rules as they were at a git ref: [answer-classes CLASSES, catalog-classes CATALOG_CLASSES]
-async function oldRules(ref) {
-  const root = fileURLToPath(new URL("..", import.meta.url));
-  const load = async (rel, name) => {
-    let text;
-    try { text = execFileSync("git", ["show", `${ref}:${rel}`], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 }); } catch { return {}; }
-    const f = path.join(os.tmpdir(), `vroomillion-old-${name}-${process.pid}.mjs`);
-    fs.writeFileSync(f, text);
-    try { return (await import(pathToFileURL(f).href))[name] || {}; } finally { fs.rmSync(f, { force: true }); }
-  };
-  return { ...(await load("src/catalog-classes.js", "CATALOG_CLASSES")), ...(await load("src/answer-classes.js", "CLASSES")) };
-}
-
-// how the tiers of a prompt are decided, in words (tools/build-catalog.mjs tiersFor, tools/rarity-catalog.mjs)
-export function rarityMethod(r) {
-  if (r.source === "no list") return "none: no answer list";
-  if (r.source === "dictionary list") return "word game: tiers by word length and rarity of letters";
-  const base = r.source === "Wikidata list" || r.source === "hand-written list"
-    ? "COMMON = hand-picked obvious answers; UNCOMMON = top 12% of the rest by Wikipedia language count, RARE = next 25%, ULTRA RARE = the tail; 3 sampled from the sparsest are LEGENDARY candidates"
-    : "tiers as hand-written in data.js (older prompt), rescaled up by page views";
-  return base + "; then the page-view check moves answers both ways (tools/rarity-lib.mjs POLICY)";
-}
-
-// what the prompt's source is, with its IDs spelled out: "instance of / subclass of: Q5 (human), P106 (occupation)"
-function sourceText(r, labels) {
-  if (!r.where) return r.source === "no list" ? "none" : `${r.source} only: ${whyNoRule(r)}`;
-  const ids = r.ids.map((id) => (labels[id]?.label ? `${id} ${labels[id].label}` : id));
-  return `${r.kind}${ids.length ? ": " + ids.join(", ") : ""}`;
-}
-
-export async function table(base = "HEAD") {
-  const rows = inventory();
-  const labels = readJson("../docs/wikidata-ids.json");
-  const ver = readJson("../docs/wikidata-verification.json");
-  const rar = readJson("../docs/rarity-report.json").report || {};
-  const old = await oldRules(base);
-  return rows.map((r) => {
-    const changed = [];
-    const was = old[r.prompt]?.where;
-    if (r.where && was !== undefined && was !== r.where) changed.push("Wikidata rule replaced");
-    if (r.where && was === undefined && base) changed.push(old[r.prompt] === undefined && r.scope !== "other" ? "" : "");
-    if (WORDING[r.prompt]) changed.push(`shown as "${WORDING[r.prompt]}"`);
-    const moves = rar[r.prompt]?.moves || [];
-    if (moves.length) changed.push(`${moves.length} answer${moves.length > 1 ? "s" : ""} re-tiered`);
-    const issues = [];
-    const v = ver[r.prompt];
-    if (r.kind.includes("weak")) issues.push("rule is a description-text match");
-    if (v?.ok === false) issues.push(`live check: ${v.pos} obvious answers accepted${v.miss?.length ? ", missed " + v.miss.slice(0, 4).join("/") : ""}${v.wrong?.length ? ", WRONGLY accepts " + v.wrong.join("/") : ""}`);
-    if (!r.where && r.scope !== "other") issues.push("no Wikidata rule");
-    if (r.total && r.total < 15) issues.push(`short list (${r.total})`);
-    for (const l of r.lint) if (l === "subjective-word") issues.push('"famous" is wider than what is accepted'); else if (l === "vague-any") issues.push("bracket restates 'any'"); else issues.push("wording: " + l);
-    return { ...r, sourceText: sourceText(r, labels), rarity: rarityMethod(r), changed: changed.filter(Boolean).join("; ") || "-", issues: issues.join("; ") || "-", verified: v ? (v.ok === true ? "pass" : v.ok === false ? "flagged" : "no obvious answers") : "not run" };
-  });
-}
-
-const cell = (x) => String(x ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
-export function toMarkdown(rows) {
-  const head = "| Prompt | Scope | Wikidata source (properties and classes) | Answers | Rarity method | What changed | Live check | Open issues |\n|---|---|---|---|---|---|---|---|\n";
-  return head + rows.map((r) => `| ${cell(r.prompt)} | ${r.scope} | ${cell(r.sourceText)} | ${r.total} | ${cell(r.source === "Wikidata list" ? "sitelink rank + page views" : r.source === "hand-written list" ? "hand-picked COMMON + sitelink rank + page views" : r.source)} | ${cell(r.changed)} | ${r.verified} | ${cell(r.issues)} |`).join("\n") + "\n";
-}
-export function toCsv(rows) {
-  const q = (x) => '"' + String(x ?? "").replace(/"/g, '""') + '"';
-  const cols = ["family", "prompt", "scope", "source", "ruleKind", "wikidataIds", "answers", "rarityMethod", "changed", "liveCheck", "openIssues"];
-  return cols.join(",") + "\n" + rows.map((r) => [r.family, r.prompt, r.scope, r.source, r.kind, r.ids.join(" "), r.total, r.rarity, r.changed, r.verified, r.issues].map(q).join(",")).join("\n") + "\n";
-}
-
-const args = process.argv.slice(2);
-const arg = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL("file:///" + process.argv[1].replace(/\\/g, "/")))) {
-  const rows = inventory();
-  const by = (f) => rows.filter(f);
-  const line = (name, rs) => console.log(name.padEnd(30), String(rs.length).padStart(5), "| rule", String(rs.filter((r) => r.where).length).padStart(5), "| wikidata list", String(rs.filter((r) => r.source === "Wikidata list").length).padStart(5), "| hand", String(rs.filter((r) => /hand/.test(r.source)).length).padStart(5), "| dict", String(rs.filter((r) => r.source === "dictionary list").length).padStart(4), "| weak", String(rs.filter((r) => r.kind.includes("weak")).length).padStart(3));
-  for (const s of ["scheduled", "daily pool", "other"]) line(s, by((r) => r.scope === s));
-  line("all", rows);
-  if (arg("--json")) fs.writeFileSync(arg("--json"), JSON.stringify(rows));
-  if (arg("--md") || arg("--csv")) {
-    const full = await table(arg("--base") || "HEAD");
-    if (arg("--md")) fs.writeFileSync(arg("--md"), toMarkdown(full.filter((r) => r.scope !== "other")));
-    if (arg("--csv")) fs.writeFileSync(arg("--csv"), toCsv(full));
+// A rule that matches names ("a famous person named Paul": every person whose name has the word) can't be
+// counted over all of Wikidata in time. It's counted the way the live check finds answers instead: Wikidata's
+// search gives the top 500 items with the word in their English name, and SPARQL keeps those the rule accepts.
+// That's a lower bound (shown "≥N"), which is all the floor needs.
+// the search is narrowed to the rule's kind of item, or the top 500 hits for "night" would be anything but songs
+export const kindFilter = (where) => /wd:Q5\b/.test(where) ? "P31=Q5" : /wd:Q(7366|134556)\b/.test(where) ? "P31=Q7366|P31=Q134556|P31=Q105543609"
+  : /wd:Q11424\b/.test(where) ? "P31=Q11424|P31=Q24869|P31=Q202866" : "";
+export const nameWords = (rx) => { const m = /^\(\?<!\\w\)\(([^()]+)\)(?:\(\?:[^()]*\)\?)?\(\?!\\w\)$/.exec(rx || ""); return m ? m[1].split("|").map((w) => w.replace(/\\(.)/g, "$1")).filter((w) => /^[\w' .-]+$/.test(w)) : null; };
+export async function search(word, kind) {
+  for (let t = 0; t < 4; t++) { // (the search API refuses bursts: wait and try again)
+    const hits = await searchOnce(word, kind);
+    if (hits) return hits;
+    await new Promise((r) => setTimeout(r, 5000 * (t + 1)));
   }
-  if (args.includes("--labels")) {
-    const uses = {};
-    for (const r of rows) for (const id of r.ids) uses[id] = (uses[id] || 0) + 1;
-    const labels = await fetchLabels(Object.keys(uses));
-    fs.writeFileSync(new URL("../docs/wikidata-ids.json", import.meta.url), JSON.stringify(Object.fromEntries(Object.keys(uses).sort((a, b) => uses[b] - uses[a]).map((id) => [id, { label: labels[id], prompts: uses[id] }])), null, 1));
-    console.log(Object.keys(uses).length, "IDs labelled,", Object.values(labels).filter((x) => !x).length, "without a label");
+  return null;
+}
+function searchOnce(word, kind) {
+  const q = new URLSearchParams({ action: "query", list: "search", srsearch: `inlabel:${word}@en${kind ? " haswbstatement:" + kind : ""}`, srlimit: "500", srnamespace: "0", srprop: "", format: "json" });
+  return new Promise((resolve) => execFile("curl", ["-s", "-m", "30", "-H", "User-Agent: vroomillion-prompt-audit/1.0 (trivia game data)", "https://www.wikidata.org/w/api.php?" + q],
+    { maxBuffer: 8 << 20 }, (err, out) => { try { resolve(JSON.parse(out).query.search.map((x) => x.title)); } catch { resolve(null); } }));
+}
+async function searchCount(rule, key) {
+  const ids = new Set();
+  for (const w of nameWords(rule.titleRx).slice(0, 6)) {
+    const hits = await search(w, kindFilter(rule.where));
+    if (!hits) return { error: "search" }; // (a failed search isn't "no items": the count is retried)
+    for (const id of hits) ids.add(id);
+    await new Promise((r) => setTimeout(r, 300)); // gently: Wikidata's search API throttles bursts
   }
+  if (!ids.size) return 0;
+  return count(key.replace(/^SELECT \(COUNT\(DISTINCT \?i\) AS \?n\) WHERE \{ /, `SELECT (COUNT(DISTINCT ?i) AS ?n) WHERE { VALUES ?i { ${[...ids].map((x) => "wd:" + x).join(" ")} } `));
+}
+async function countAll() {
+  const ruleOf = new Map();
+  for (const r of rows().filter((r) => r.hasRule)) { const rule = CLASSES[r.prompt] || CATALOG_CLASSES[r.prompt]; ruleOf.set(countQuery(rule), rule); }
+  const keys = [...ruleOf.keys()].filter((k) => typeof cache[k] !== "number" && !(cache[k]?.error && !args.includes("--retry")));
+  console.log("patterns to count:", keys.length);
+  let done = 0;
+  const work = [...keys];
+  await Promise.all([0, 1, 2, 3].map(async () => {
+    while (work.length) {
+      const k = work.shift();
+      const rule = ruleOf.get(k);
+      if (nameWords(rule.titleRx)) { cache[k] = await searchCount(rule, k); if (typeof cache[k] === "number") cache["lower:" + k] = true; }
+      else cache[k] = await count(capped(k));
+      if (++done % 25 === 0) { save(); console.log(done, "/", keys.length); }
+    }
+  }));
+  save();
+}
+
+const esc = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
+function writeTable(all) {
+  fs.writeFileSync(new URL("../docs/vroomillion-prompt-audit.json", import.meta.url), JSON.stringify(all, null, 0));
+  const live = all.filter((r) => !r.retired);
+  const head = `# VROOMILLION prompt audit
+
+Generated by \`node tools/audit-prompts.mjs\` on ${new Date().toISOString().slice(0, 10)} against live Wikidata.
+
+- **Items**: distinct Wikidata items the rule's \`where\` pattern matches, counted up to ${CAP} (\"${CAP}+\"; COUNT(DISTINCT ?i); a titleRx rule is
+  counted with its word test on the English name). "timeout" = the count didn't finish in 70 s (a rule that scans
+  descriptions; such a rule is very broad).
+- **Answers**: entries on the prompt's own answer list (all tiers; aliases count once).
+- **Floor**: min(${FLOOR}, items). The list should hold at least this many answers; the rule should match at least
+  ${FLOOR} items to accept "a great many" answers. ⚠ marks a prompt below either.
+- **Vroomillion**: the one answer rankedLists (js/logic.js) scores ONE IN A VROOMILLION.
+
+${live.length} wordings in play (${new Set(live.map((r) => r.family)).size} families); ${live.filter((r) => r.hasRule).length} with a rule.
+
+| family | wording | slug | rule | items | answers | floor | Vroomillion | where |
+|---|---|---|---|---:|---:|---:|---|---|
+`;
+  const body = all.map((r) => {
+    const low = r.hasRule && ((r.items != null && r.items < FLOOR) || (r.floor != null && r.answers < r.floor));
+    return `| ${esc(r.family)} | ${esc(r.prompt)}${r.retired ? " *(retired)*" : ""} | ${r.slug} | ${r.hasRule ? "yes" : "no"} | ${r.items != null ? (r.items >= CAP ? CAP + "+" : (r.lower ? "≥" : "") + r.items) : r.countFailed ? "timeout" : r.hasRule ? "?" : "–"} | ${r.answers} | ${r.floor ?? "–"}${low ? " ⚠" : ""} | ${esc(r.vroom.answer ?? "none")}${r.vroom.count !== 1 ? ` ⚠${r.vroom.count}` : ""} | \`${esc((r.where || "").slice(0, 160))}${(r.where || "").length > 160 ? "…" : ""}\` |`;
+  }).join("\n");
+  fs.writeFileSync(new URL("../docs/vroomillion-prompt-audit.md", import.meta.url), head + body + "\n");
+  console.log("table:", all.length, "rows");
+}
+
+if (import.meta.url === "file://" + process.argv[1]) {
+  if (!args.includes("--no-count")) await countAll();
+  writeTable(rows());
 }

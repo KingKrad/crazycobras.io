@@ -9,7 +9,7 @@
 // Writes public/vroomillion/js/data-rarity-catalog.js (prompt -> { answer: new tier }) and docs/rarity-report.json.
 // Page views are cached in .rarity-views-cache.json (git-ignored), so a rerun only asks for what is new.
 import fs from "node:fs";
-import { inventory } from "./audit-prompts.mjs";
+import { inventory } from "./prompt-inventory.mjs";
 import { answerSlug } from "../public/vroomillion/js/racepick.js";
 import { CRAZY_TOP } from "../public/vroomillion/js/logic.js";
 import { classify, normalize, views, titleTries, POLICY, skipsCheck, dropSharedViews } from "./rarity-lib.mjs";

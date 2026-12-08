@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="xmas-theme.css">
   <link rel="stylesheet" href="race-header.css">
+  <link rel="stylesheet" href="cardrop.css">
   <script src="js/season-boot.js"></script>
 </head>
 <body>
@@ -52,38 +53,57 @@
           <g class="neon-layer core"><text x="500" y="114" text-anchor="middle" textLength="900" lengthAdjust="spacingAndGlyphs"><tspan class="na">V</tspan><tspan class="na">R</tspan><tspan class="na">O</tspan><tspan class="na">O</tspan><tspan class="na">M</tspan><tspan class="nb">I</tspan><tspan class="nb">L</tspan><tspan class="nb flick">L</tspan><tspan class="nb">I</tspan><tspan class="nb">O</tspan><tspan class="nb">N</tspan></text></g>
         </svg>
         <p class="tagline">THE DAILY TRIVIA RACE</p>
+        <p class="title-info" id="daily-status"></p>
       </div>
     </div>
 
     <main>
       <section class="screen" id="s-title">
         <!-- the road fills the screen behind this: your car waits on the start line -->
+        <!-- top-left: the menu (everywhere else in the game) -->
+        <button class="corner-btn menu-btn" id="btn-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="home-menu" title="Menu">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg>
+        </button>
+        <nav class="home-menu hidden" id="home-menu" aria-label="Menu">
+          <button type="button" data-go="modes">GAME MODES</button>
+          <button type="button" data-act="online">RACE A FRIEND</button>
+          <button type="button" data-go="garage">GARAGE</button>
+          <button type="button" data-go="board">PROGRESS</button>
+          <button type="button" data-go="archive">RACE ARCHIVE</button>
+          <button type="button" data-go="how">HOW TO PLAY</button>
+          <button type="button" data-go="account" id="menu-me">ME &amp; SETTINGS</button>
+        </nav>
+        <!-- top-right: sound, settings, your car -->
         <div class="corner-icons">
           <button class="corner-btn snd-ico" id="ico-sound" type="button" aria-label="Sound on" title="Sound">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="wave" d="M11 5h1v6h-1zM13 3h1v10h-1z"/><path class="mute" d="M11 5l4 6h-1.4L10 5zM15 5l-4 6H9.6L13.6 5z"/></svg>
           </button>
+          <button class="corner-btn" type="button" data-go="account" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v2h1.5l1-1.5 1.5 1.5-1.5 1v1.5H13v2h1v2h-1v1.5l1.5 1-1.5 1.5-1-1.5H10v2H6v-2H4.5l-1 1.5L2 13l1.5-1V10.5H2v-2h1V6.5H1.5L2 5l1.5-1.5 1 1.5H6V3h1zM6.5 6.5v3h3v-3z"/></svg>
+          </button>
+          <button class="corner-btn" type="button" data-go="garage" aria-label="Garage" title="Garage">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10l1 3v3h-1.5v-1h-9v1H2V9zM4.2 7l-.6 2h8.8l-.6-2zM4 12.5a1.2 1.2 0 1 0 2.4 0zM9.6 12.5a1.2 1.2 0 1 0 2.4 0z"/></svg>
+          </button>
         </div>
         <div class="title-bottom">
-          <button class="xmas-banner hidden" id="btn-xmas" type="button" data-go="christmas"><i class="ev-tag">LIMITED TIME</i><b>★ CHRISTMAS ★</b><span>Earn Santa's sleigh ›</span></button>
+          <button class="how-link js-teaser" id="btn-teaser" type="button">▶ HOW TO PLAY</button>
+          <button class="how-link" id="btn-how" type="button" data-go="how">▶ HOW TO PLAY</button>
+          <button class="event-card xmas-banner hidden" id="btn-xmas" type="button" data-go="christmas">
+            <i class="ev-tag">LIMITED TIME</i>
+            <svg class="ev-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="#1fe06a" d="M8 1l3 4H9.5l3 4H11l3 4H2l3-4H3.5l3-4H5z"/><path fill="#7a4a1c" d="M7 13h2v2H7z"/><path fill="#ffd23a" d="M7.5 0h1v1h-1z"/></svg>
+            <span class="ev-name"><b>CHRISTMAS</b><small>Earn Santa's sleigh ›</small></span>
+            <span class="ev-playing hidden" id="ev-playing"></span>
+          </button>
           <button class="daily-result hidden" id="daily-result" type="button"></button>
-          <p class="daily-status" id="daily-status"></p>
-          <div class="hero-row">
-            <button class="btn big daily-hero" id="btn-daily" type="button">▶ HIT THE GAS</button>
-            <!-- the whole game in five seconds -->
-            <div class="hook" role="group" aria-label="How a race works">
-              <ul class="hook-cells">
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#c4c1d4" d="M1 11h3v4H1z"/><path fill="#4f9dff" d="M6 7h3v8H6z"/><path fill="#ffd23f" d="M11 2h3v13h-3z"/></svg><b>RARER ANSWER</b><span>GOES FURTHER</span></li>
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" d="M3 3h10v10H3z"/><path fill="none" stroke="#ffd23f" stroke-width="2" d="M8 5v3.5h3"/></svg><b>3:00 CLOCK</b><span>ONE PER RACE</span></li>
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#4fd1ff" d="M3 6h10l1 3v3h-1.5v-1h-9v1H2V9zM4.2 7l-.6 2h8.8l-.6-2zM4 12.5a1.2 1.2 0 1 0 2.4 0zM9.6 12.5a1.2 1.2 0 1 0 2.4 0z"/></svg><b>CARS ×1 TO ×5</b><span>BOOST DISTANCE</span></li>
-              </ul>
-              <button class="hook-watch js-teaser" id="btn-teaser" type="button">▶ WATCH HOW IT WORKS · 15 SEC</button>
+          <button class="btn big daily-hero" id="btn-daily" type="button">▶ HIT THE GAS</button>
+          <div class="title-foot">
+            <p class="daily-meta" id="daily-meta"></p>
+            <div class="foot-links">
+              <button class="foot-btn" type="button" data-go="archive">ARCHIVE <i aria-hidden="true">⟲</i></button>
+              <button class="foot-btn" type="button" data-go="modes">GAME MODES</button>
+              <button class="foot-btn hidden" id="btn-1p" type="button">QUICK RACE <i aria-hidden="true">▶</i></button>
+              <button class="foot-btn" id="btn-unl" type="button">UNLIMITED <i aria-hidden="true">∞</i></button>
             </div>
-          </div>
-          <p class="daily-meta" id="daily-meta"></p>
-          <div class="home-tiles">
-            <button class="home-tile hidden" id="btn-1p" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10l1 3v3h-1.5v-1h-9v1H2V9zM4.2 7l-.6 2h8.8l-.6-2zM4 12.5a1.2 1.2 0 1 0 2.4 0zM9.6 12.5a1.2 1.2 0 1 0 2.4 0z"/></svg><b>QUICK RACE</b><span>Straight into a race</span></button>
-            <button class="home-tile tile-modes" type="button" data-go="modes"><i class="tile-new">NEW</i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg><b>GAME MODES</b><span>World Tour &amp; more</span></button>
-            <button class="home-tile" data-act="online" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H9l-3 3v-3H2zM4 5v1h8V5zM4 7v1h6V7z"/></svg><b>RACE A FRIEND</b><span>Send them a link</span></button>
           </div>
           <div class="daily" id="daily"></div>
         </div>

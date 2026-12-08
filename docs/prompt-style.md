@@ -30,7 +30,7 @@ No Krillion prompt is copied anywhere in the repo. The one day of prompts that w
 
 ## How VROOMILLION compared before this change (read from the repo)
 
-Measured by `tools/audit-prompts.mjs` over the 1,200 prompts a daily race can play (the 79-day order, its extras and the
+Measured by `tools/prompt-inventory.mjs` over the 1,200 prompts a daily race can play (the 79-day order, its extras and the
 daily pool; the rest of the 4,751 catalog prompts are in `docs/prompt-audit.csv`):
 
 - Wording: 100% start "Name a/an/the/any/something/someone ..."; length median **34**, 90th percentile **55**, longest **78**

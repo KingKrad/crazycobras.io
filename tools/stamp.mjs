@@ -1,6 +1,6 @@
-// Deploy-time build step (vercel.json buildCommand): tags every script, stylesheet, font and answer-list
-// link with this deploy's version (?v=<commit>), so browsers can cache them for a year (vercel.json
-// headers) and a new deploy always loads fresh files together. Also lists the start-up scripts as
+// Deploy-time build step (run by the Cloudflare build on every deploy): tags every script, stylesheet, font
+// and answer-list link with this deploy's version (?v=...), so browsers can cache them and a new deploy
+// always loads fresh files together. Also lists the start-up scripts as
 // modulepreload links so they download in parallel instead of one after another.
 // Runs on the deploy server's copy of the files; the repository itself is never changed.
 import fs from "node:fs";

@@ -6,7 +6,7 @@
 // For each prompt: how many of its obvious answers match the rule (positives), and which plainly wrong answers
 // the rule wrongly accepts (negatives: tools/rule-negatives.mjs plus two borrowed from unrelated prompts).
 import fs from "node:fs";
-import { inventory } from "./audit-prompts.mjs";
+import { inventory } from "./prompt-inventory.mjs";
 import { verify } from "./verify-rules.mjs";
 
 const args = process.argv.slice(2);

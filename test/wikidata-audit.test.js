@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { inventory, idsOf, ruleKind } from "../tools/audit-prompts.mjs";
+import { inventory, idsOf, ruleKind } from "../tools/prompt-inventory.mjs";
 
 const rows = inventory();
 const daily = rows.filter((r) => r.scope !== "other");

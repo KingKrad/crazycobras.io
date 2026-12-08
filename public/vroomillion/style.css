@@ -466,6 +466,8 @@ h3 { font-weight: normal; }
 .peek-head { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .peek-you { color: var(--cyan); }
 .peek-list { overflow-wrap: anywhere; color: var(--dim); }
+.peek-list.all { max-height: 180px; overflow-y: auto; }
+.peek-more { font-size: 8px; margin-left: 4px; }
 .log-a .rr { align-self: stretch; padding-bottom: 12px; }
 .log-text { overflow-wrap: anywhere; }
 .log-a.p1 .log-text { color: var(--cyan); }
@@ -2292,6 +2294,106 @@ body.tx-ui:not([data-screen="race"]) .screen.active { animation: none; }
   .pp-viewer-box { animation: fade-in 0.12s ease-out both; }
   .quest-toast.in { animation: fade-in 0.12s ease-out both; transform: translateX(-50%); }
   .quest-toast.out { animation: none; opacity: 0; }
+  body .home-menu { animation: fade-in 0.12s ease-out both; }
   body.launching .title-bottom, body.launching .corner-btn, body.launching .title-art { transform: none; transition: opacity 0.12s linear; }
   .btn, .tab { transition: none; }
 }
+/* ---------- home screen layout ----------
+   Menu top left; sound, settings and garage stacked top right; the sign, its tagline and a one-line
+   info strip in the sky; then, at the bottom: HOW TO PLAY, the event card, the big button, and a
+   footer row (today's race and streak on the left, small links on the right). No tab bar here: the
+   menu button has everything. */
+:root { --home-acc: #4fd1ff; --home-acc-glow: rgba(79, 209, 255, 0.45); --home-panel: rgba(10, 14, 34, 0.9); --home-dim: #9fb4d6; }
+html[data-season="xmas"] { --home-acc: #ffd23a; --home-acc-glow: rgba(255, 210, 58, 0.4); --home-panel: rgba(6, 22, 13, 0.9); --home-dim: #b9d8c4; }
+
+body[data-screen="title"] .tabbar { display: none; }
+body[data-screen="title"] main { padding-bottom: 0; }
+#s-title .title-bottom { width: min(840px, 100%); padding: 0 0 calc(16px + env(safe-area-inset-bottom)); gap: 12px; text-align: left; justify-items: stretch; }
+
+/* the info strip under the tagline */
+.title-info { display: none; }
+body[data-screen="title"] .title-info { display: block; margin: 1.3em 0 0; font-family: var(--font-body); font-weight: 700; font-size: clamp(11px, 1.5vw, 17px);
+  letter-spacing: 0.12em; color: #eef6ff; text-shadow: 0 0 8px rgba(0, 0, 0, 0.9), 2px 2px 0 #000; white-space: nowrap; }
+body[data-screen="title"] .title-info:empty { display: none; }
+
+/* top left: the menu */
+.menu-btn { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 12px; z-index: 6; }
+.menu-btn.has-dot::after, .home-menu .has-dot::after { content: ""; position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 0 2px #0b0618, 0 0 8px #ff3b5c; }
+.home-menu { position: fixed; top: calc(64px + env(safe-area-inset-top)); left: 12px; z-index: 6; display: grid; min-width: 220px;
+  background: var(--home-panel); border: 2px solid var(--home-acc); box-shadow: 0 0 0 2px #000, 0 10px 30px rgba(0, 0, 0, 0.6); animation: menu-in 0.16s ease-out both; }
+.home-menu button { position: relative; font: inherit; font-family: var(--font-title); font-size: 13px; letter-spacing: 0.1em; text-align: left; color: #fff; background: none; border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 13px 16px; cursor: pointer; }
+.home-menu button:last-child { border-bottom: 0; }
+.home-menu button:hover, .home-menu button:focus-visible { background: rgba(255, 255, 255, 0.08); color: var(--home-acc); outline: none; }
+.home-menu .has-dot::after { top: 50%; right: 14px; transform: translateY(-50%); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+body:not([data-screen="title"]) .home-menu { display: none; }
+
+/* top right: one column of icon buttons */
+#s-title .corner-icons { grid-auto-flow: row; }
+#s-title .corner-btn { background: rgba(30, 38, 62, 0.88); border-color: #5a6788; }
+
+/* HOW TO PLAY: a small link just above the card */
+.how-link { justify-self: start; font: inherit; font-family: var(--font-title); font-size: 12px; letter-spacing: 0.16em; color: var(--home-dim); background: none; border: 0; padding: 4px 2px; cursor: pointer;
+  text-shadow: 1px 1px 0 #000; margin-bottom: -4px; }
+.how-link:hover, .how-link:focus-visible { color: #fff; outline: none; }
+
+/* the event card: left-aligned, about half as wide as the big button */
+#s-title .event-card { position: relative; justify-self: start; width: min(480px, 58%); margin: 8px 0 0; display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+  padding: 16px 16px 14px; text-align: left; background: var(--home-panel); border: 3px solid var(--home-acc); box-shadow: 0 0 0 2px #000, 0 0 16px var(--home-acc-glow); color: #fff; }
+#s-title .event-card.hidden { display: none; }
+#s-title .event-card .ev-tag { position: absolute; top: -11px; left: 12px; font-style: normal; font-family: var(--font-title); font-size: 9px; letter-spacing: 0.14em;
+  padding: 3px 8px; background: var(--home-acc); color: #071018; border: 2px solid #000; }
+#s-title .event-card .ev-ico { flex: none; width: 30px; height: 30px; shape-rendering: crispEdges; }
+#s-title .event-card b { font-family: var(--font-title); font-size: clamp(15px, 2.2vw, 22px); letter-spacing: 0.16em; text-shadow: 2px 2px 0 #000; }
+#s-title .event-card span { margin-left: auto; font-size: 12px; color: var(--home-dim); white-space: nowrap; }
+#s-title .event-card:hover, #s-title .event-card:focus-visible { outline: none; border-color: #fff; }
+
+/* the big button: dark, outlined, glowing */
+#s-title .btn.daily-hero, html[data-season="xmas"] #s-title .btn.daily-hero { margin: 4px 0 0; padding: 24px 14px; font-size: clamp(16px, 2.8vw, 26px); letter-spacing: 0.22em;
+  background: var(--home-panel); color: #fff; border: 3px solid var(--home-acc); text-shadow: 2px 2px 0 #000;
+  box-shadow: 0 0 0 3px #000, 0 0 22px var(--home-acc-glow); animation: home-cta 2.4s ease-in-out infinite; }
+#s-title .btn.daily-hero:hover:not(:disabled), #s-title .btn.daily-hero:focus-visible { background: rgba(30, 40, 72, 0.95); border-color: #fff; outline: none; }
+#s-title .btn.daily-hero.done { border-color: #5dff8f; box-shadow: 0 0 0 3px #000, 0 0 18px rgba(93, 255, 143, 0.4); animation: none; }
+@keyframes home-cta { 50% { box-shadow: 0 0 0 3px #000, 0 0 38px var(--home-acc-glow); } }
+@media (prefers-reduced-motion: reduce) { #s-title .btn.daily-hero { animation: none; } }
+#s-title .daily-result { background: var(--home-panel); border: 3px solid #5dff8f; box-shadow: 0 0 0 2px #000; }
+
+/* the footer row */
+.title-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+#s-title .daily-meta { margin: 0; font-family: var(--font-title); font-size: 11px; letter-spacing: 0.16em; color: var(--home-dim); }
+.foot-links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.foot-btn { font: inherit; font-family: var(--font-title); font-size: 11px; letter-spacing: 0.14em; color: #dfe8ff; background: var(--home-panel); border: 2px solid #3a4668;
+  padding: 9px 14px; cursor: pointer; white-space: nowrap; }
+.foot-btn i { font-style: normal; margin-left: 4px; color: var(--home-dim); }
+.foot-btn:hover, .foot-btn:focus-visible { border-color: var(--home-acc); color: #fff; outline: none; }
+.foot-btn.hidden { display: none; }
+
+/* phones: everything full width, the footer stacks */
+@media (max-width: 600px) {
+  body[data-screen="title"] .title-info { font-size: 10px; letter-spacing: 0.06em; }
+  #s-title .event-card { width: 100%; padding: 14px 12px 11px; }
+  #s-title .btn.daily-hero, html[data-season="xmas"] #s-title .btn.daily-hero { padding: 17px 10px; font-size: 16px; letter-spacing: 0.14em; }
+  .title-foot { justify-content: center; }
+  #s-title .daily-meta { width: 100%; text-align: center; font-size: 10px; }
+  .foot-links { justify-content: center; gap: 6px; }
+  .foot-btn { font-size: 10px; padding: 8px 9px; letter-spacing: 0.08em; }
+  #s-title .title-bottom { gap: 10px; }
+}
+@media (max-width: 600px) {
+  /* leave room for the menu and the icon column either side of the sign */
+  body[data-screen="title"] .neon-sign { width: calc(100vw - 124px); }
+  body[data-screen="title"] .title-art { padding-top: calc(70px + env(safe-area-inset-top)); }
+}
+@media (max-width: 600px) {
+  body[data-screen="title"] .title-info { text-align: center; white-space: normal; max-width: calc(100vw - 124px); margin-left: auto; margin-right: auto; line-height: 1.5; }
+}
+
+/* the event card: the name (and what you win) on the left, today's real player count on the right */
+#s-title .event-card .ev-name { display: grid; gap: 3px; margin: 0; }
+#s-title .event-card .ev-name small { font-size: 11px; color: var(--home-dim); letter-spacing: 0.04em; }
+#s-title .event-card .ev-playing { margin-left: auto; display: flex; align-items: center; gap: 7px; font-family: var(--font-body); font-weight: 700; font-size: 12px; color: var(--home-dim); white-space: nowrap; }
+#s-title .event-card .ev-playing::before { content: ""; width: 7px; height: 7px; background: var(--home-acc); box-shadow: 0 0 6px var(--home-acc); animation: ev-live 1.6s steps(2) infinite; }
+#s-title .event-card .ev-playing.hidden { display: none; }
+@keyframes ev-live { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { #s-title .event-card .ev-playing::before { animation: none; } }

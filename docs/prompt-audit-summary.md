@@ -38,7 +38,7 @@ Left alone on purpose: the passport page turn, the car reveal, in-race effects (
 
 ## 2. Wikidata: every prompt
 
-`tools/audit-prompts.mjs` inventories all **4,751** catalog prompts; the **1,200** a daily race can play (79-day order, extras and
+`tools/prompt-inventory.mjs` inventories all **4,751** catalog prompts; the **1,200** a daily race can play (79-day order, extras and
 the daily pool) are in `docs/prompt-audit.md` with their rule's property and class IDs spelled out (labels in
 `docs/wikidata-ids.json`); every prompt, including the other modes, is in `docs/prompt-audit.csv`.
 

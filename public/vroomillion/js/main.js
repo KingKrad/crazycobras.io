@@ -38,6 +38,12 @@ import { flyover, presentCanvas } from "./presents.js";
 import { makeRig } from "./revshift.js";
 import { makeDive, miniTach, hudTop } from "./tachdive/dive.js";
 import { povView } from "./tachdive/timing.js";
+import { carForAnswer, addCard, cleanCards, cardRarity } from "./cardrop/cards.js";
+import { playCardReveal } from "./cardrop/reveal.js";
+import { collectionView } from "./cardrop/collection.js";
+// CAR DROPS: a right answer reveals a collectible car card instead of TACH DIVE's rev-counter dive.
+// false brings the TACH DIVE reveal back (its code is untouched below).
+const CAR_REVEAL = true;
 import { povSlow } from "./tachdive/cabin.js";
 import { DAILY, XMAS, MILESTONES as QUEST_MILESTONES, questState, raceEvents, addEvents, progressOf, claimable } from "./quests.js";
 import { StadiumScene } from "./stadium.js";
@@ -110,6 +116,7 @@ const tidy = (s) => {
   if (!s.passport || typeof s.passport !== "object") s.passport = {};
   if (!s.tracks || typeof s.tracks !== "object" || Array.isArray(s.tracks)) s.tracks = {};
   if (!s.records || typeof s.records !== "object" || Array.isArray(s.records)) s.records = {};
+  s.cards = cleanCards(s.cards); // CAR DROPS: car id -> how many times it was revealed
   for (const [id, p] of Object.entries(s.tracks)) if (!p || !Number.isInteger(p.prompts) || !Number.isFinite(p.ms)) delete s.tracks[id];
   cleanCounts(s); // "$NaN" from a damaged save
   if (!s.owned.includes(s.car)) s.car = s.owned[0] || "rustbucket";
@@ -166,16 +173,24 @@ const persist = () => {
   save.savedAt = Date.now();
   const text = JSON.stringify(save);
   try { localStorage.setItem(SAVE_KEY, text); localStorage.setItem(BACKUP_KEY, text); } catch { /* storage full or private mode */ }
-  // the server copy, a few seconds after the last change
+  // the server copy, half a minute after the last change (leaving or hiding the page sends it at once).
+  // Each copy is a database write, so a burst of changes is sent once.
   clearTimeout(backupTimer);
-  backupTimer = setTimeout(sendBackup, 4000);
+  backupTimer = setTimeout(sendBackup, 30000);
 };
+let lastBackup = "";
 function sendBackup() {
   clearTimeout(backupTimer);
   backupTimer = 0;
-  try {
-    fetch("/api/vroomillion/device-save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ save }), keepalive: true }).catch(() => {});
-  } catch { /* offline or no server */ }
+  // nothing changed since the last copy (only the save time): skip it
+  const { savedAt, ...content } = save;
+  const text = JSON.stringify(content);
+  if (text !== lastBackup) {
+    try {
+      fetch("/api/vroomillion/device-save", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ save }), keepalive: true })
+        .then((r) => { if (r.ok) lastBackup = text; }).catch(() => {});
+    } catch { /* offline or no server */ }
+  }
   // logged in: the account's copy too (only once this device has merged with it, so nothing is overwritten)
   if (account?.email && progressFor === account.email) {
     const { seen, acctSeen, seenMergedFor, progressOwner, ...progress } = save;
@@ -412,7 +427,7 @@ function fitScene() {
     // the title screen keeps the sky clear behind the neon sign and tagline
     chaseScene.clearTop = 0;
     if (current === "title") requestAnimationFrame(() => {
-      const tag = document.querySelector("#title-art .tagline");
+      const tag = document.querySelector("#title-art .title-info:not(:empty)") || document.querySelector("#title-art .tagline");
       if (current === "title" && tag) chaseScene.clearTop = Math.round((tag.getBoundingClientRect().bottom + 22) / css);
       // your car parks just above the buttons, wherever they end up on this screen
       const stack = document.querySelector("#s-title .title-bottom");
@@ -636,16 +651,17 @@ function drawDailyHero(today) {
   const done = dailyDone(save, today);
   const st = streakNow();
   const free = unlimitedNow() || FREE_PLAY;
-  // the streak, always shown under the big button (STREAK 0 is a start)
-  $("daily-meta").textContent = n ? (st ? `STREAK ${st} · DON'T BREAK IT` : "STREAK 0 · START ONE TODAY") : `STREAK ${st}`;
+  // today's race and the streak, bottom left under the big button (STREAK 0 is a start)
+  const dayLabel = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase();
+  $("daily-meta").textContent = `DAILY · ${dayLabel} · STREAK ${st}`;
+  // the info line under the sign: the whole game in one line
+  $("daily-status").textContent = `${(DAILY_LENGTH / 1000).toFixed(1)} km · 3:00 clock · rarer answers go further`;
   btn.classList.toggle("done", !n && free);
   const result = $("daily-result");
   result.textContent = "";
   result.classList.toggle("hidden", !!n);
   if (n) {
-    btn.textContent = "▶ HIT THE GAS";
-    // (the 3:00 clock is in the hook strip beside the button)
-    $("daily-status").textContent = save.races ? `${(DAILY_LENGTH / 1000).toFixed(1)} KM · FEWEST PROMPTS WINS` : `FREE · NO ACCOUNT NEEDED · ${(DAILY_LENGTH / 1000).toFixed(1)} KM`;
+    btn.textContent = "▶ HIT THE GAS ◀";
     btn.onclick = () => launchFromLine({ mode: "solo", daily: n });
   } else {
     // done: today's result takes the big spot, and racing on is the smaller button below it
@@ -657,7 +673,6 @@ function drawDailyHero(today) {
       h("span", { class: "dr-next", text: `BACK ON THE ROAD IN ${timeLeft()}` }),
       h("span", { class: "dr-link", text: "SEE TODAY'S LEADERBOARD ›" }));
     result.onclick = () => { audio.sfx.click(); show("board"); };
-    $("daily-status").textContent = "";
     // Unlimited players race again from here; everyone else can keep racing with Unlimited (the
     // leaderboard is a link just below)
     btn.textContent = free ? "▶ RACE AGAIN" : "▶ KEEP RACING — $5";
@@ -666,8 +681,10 @@ function drawDailyHero(today) {
   }
   // the teaser link is for new drivers; anyone can still watch it from HOW TO PLAY
   $("btn-teaser").classList.toggle("hidden", save.races > 0);
+  $("btn-how").classList.toggle("hidden", !(save.races > 0));
   // QUICK RACE (the mode and rules last used) is for Unlimited players; for everyone else it would only repeat the big button
   $("btn-1p").classList.toggle("hidden", !free);
+  $("btn-unl").classList.toggle("hidden", free);
 }
 
 // The start button: the menu fades away, the car revs and pulls off the line, and the race begins on
@@ -1495,7 +1512,25 @@ function sendRoundStats() {
 
 // Results screen: tap an answer row to see what would have been in every rarity for that prompt, from
 // COMMON up to ONE IN A VROOMILLION, with the tier you landed in marked.
-const PEEK_SHOWN = 8; // answers listed per rarity
+const PEEK_SHOWN = 24; // answers listed per rarity before "SHOW ALL"
+function peekList(list) {
+  const box = h("div", { class: "peek-list" });
+  if (!list.length) { box.textContent = "—"; return box; }
+  const text = h("span", { text: list.slice(0, PEEK_SHOWN).join(", ").toUpperCase() });
+  box.append(text);
+  if (list.length > PEEK_SHOWN) {
+    const more = h("button", { class: "link peek-more", type: "button", text: ` +${list.length - PEEK_SHOWN} MORE ▾` });
+    more.addEventListener("click", (e) => {
+      e.stopPropagation();
+      audio.sfx.click();
+      text.textContent = list.join(", ").toUpperCase();
+      box.classList.add("all");
+      more.remove();
+    });
+    box.append(more);
+  }
+  return box;
+}
 function rarityPeek(row, q, mine) {
   const lists = rankedLists(q?.a);
   if (!lists.some((l) => l?.length)) return row;
@@ -1508,7 +1543,7 @@ function rarityPeek(row, q, mine) {
       const list = (lists[t - 1] || []).map((x) => x.split("|")[0]);
       return h("div", { class: "peek-tier c" + t + (mine?.tier === t ? " mine" : "") },
         h("div", { class: "peek-head" }, tierBadge(t, "span", true), mine?.tier === t ? h("span", { class: "peek-you", text: "← YOU" }) : null),
-        h("div", { class: "peek-list", text: list.length ? list.slice(0, PEEK_SHOWN).join(", ").toUpperCase() + (list.length > PEEK_SHOWN ? ` · +${list.length - PEEK_SHOWN} MORE` : "") : "—" }));
+        peekList(list));
     }));
     row.append(panel);
     btn.textContent = "HIDE ▴";
@@ -1558,6 +1593,10 @@ api("config").then(({ body }) => {
   renderMeNews();
   signInWith = body.signIn || {};
   trialOffer = body.trialOffer === true;
+  // the real number of players in the last 24 hours, on the home screen's event card
+  const playing = Number.isInteger(body.playing) && body.playing > 0 ? body.playing : 0;
+  $("ev-playing").textContent = playing ? `${playing.toLocaleString("en-US")} playing` : "";
+  $("ev-playing").classList.toggle("hidden", !playing);
   if (current === "paywall") renderPaywall();
   if (!account && (signInWith.google || signInWith.apple)) { if (current === "account") renderAccount(); if (current === "paywall") renderPaywall(); }
 }).catch(() => {});
@@ -1946,6 +1985,12 @@ async function buyUnlimited() {
 const LOG_SEEN_KEY = "vroomillion.log-seen";
 const ME_SEEN_KEY = "vroomillion.me-seen";
 const newsKey = () => (CHANGELOG[0]?.id || "") + "|" + (announcementText || "");
+// the home menu button gets a dot when anything behind it does
+function menuDot() {
+  const any = !!document.querySelector("#tabbar .tab.dot, #tabbar .tab.has-dot");
+  $("btn-menu")?.classList.toggle("has-dot", any);
+  document.querySelector('#home-menu [data-go="board"]')?.classList.toggle("has-dot", !!document.querySelector('#tabbar .tab[data-tab="board"].dot'));
+}
 function renderMeNews(opened = false) {
   const box = $("me-news");
   box.textContent = "";
@@ -1955,6 +2000,8 @@ function renderMeNews(opened = false) {
   let seen = null;
   try { seen = localStorage.getItem(ME_SEEN_KEY); } catch {}
   document.querySelector('.tab[data-tab="account"]')?.classList.toggle("has-dot", seen !== newsKey());
+  $("menu-me")?.classList.toggle("has-dot", seen !== newsKey());
+  menuDot();
 }
 function logItems(entry) { return h("ul", { class: "log-items" }, ...entry.items.map((t) => h("li", { text: t }))); }
 function renderWhatsNew() {
@@ -1994,6 +2041,7 @@ function reloadForUpdate() {
 }
 async function checkForUpdate() {
   if (BUILD === "dev" || updateReady) return reloadForUpdate();
+  if (document.hidden) return; // a background tab checks when it's shown again
   try {
     const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
     const v = r.ok ? (await r.json()).v : null;
@@ -2485,7 +2533,7 @@ async function joinFriendRace(inv) {
 let friendCounts = { requests: 0, invites: 0 };
 let friendsWaiting = false, questsWaiting = false;
 // QUESTS and FRIENDS both live under the PROGRESS tab: a quest to claim or a friend waiting puts the dot on it
-const progressDot = () => document.querySelector('#tabbar .tab[data-tab="board"]')?.classList.toggle("dot", friendsWaiting || questsWaiting);
+const progressDot = () => { document.querySelector('#tabbar .tab[data-tab="board"]')?.classList.toggle("dot", friendsWaiting || questsWaiting); menuDot(); };
 function showFriendDot() {
   const n = friendCounts.requests + friendCounts.invites;
   friendsWaiting = n > 0;
@@ -2789,6 +2837,9 @@ function renderGarage() {
     h("div", { class: "note", text: (collectorTitle() ? `★ ${collectorTitle()} · ` : "") + (next ? `NEXT: ${next.pct}% → ${money(next.cash)} + "${next.title}"` : "EVERY CAR COLLECTED. LEGEND.") }));
   meter.querySelector(".collect-fill").style.width = pct + "%";
   root.append(meter);
+  // CAR DROPS: the cards won from right answers
+  const drops = Object.keys(save.cards || {}).length;
+  root.append(h("button", { class: "btn cd-open", type: "button", text: `★ CAR COLLECTION · ${drops} FOUND`, onclick: (e) => { audio.sfx.click(); openCarCollection(e.currentTarget); } }));
 
   // today's deals: the premium car of the day, then three cash deals
   const deals = todaysDeals();
@@ -2920,6 +2971,14 @@ function buy(car, price = car.price) {
   scene.setRacers([{ car: tuned(car), label: "P1", color: "#4fd1ff" }]);
   renderGarage();
   revealCar(car, checkCollection());
+}
+
+// CAR DROPS: the collection screen (owned cards, locked silhouettes, counts per rarity, progress)
+function openCarCollection(opener) {
+  openDialog({ label: "Car collection", className: "cars-pop", opener, content: [
+    h("div", { class: "gift-kicker", text: "★ CAR COLLECTION ★" }),
+    collectionView(save.cards),
+    h("button", { class: "btn big", type: "button", text: "CLOSE", "data-first": "", onclick: () => { audio.sfx.click(); openDialogs.at(-1)?.close(); } })] });
 }
 
 // A NEW CAR: the garage door rolls up on it, a drumroll, then a sound by its rarity.
@@ -3783,7 +3842,29 @@ async function runRace(token) {
       const from = tachEl?.getBoundingClientRect(), sb = stage.getBoundingClientRect();
       rigShow?.hide();
       $("answer-zone").classList.add("hidden");
-      await diveShow.play({
+      const stamp = () => { showBadge(a); audio.sfx.tier(fx); if (fx >= 3) scene.rare(fx); if (fx === 5) { scene.confetti(); audio.sfx.win(); } };
+      const launch = () => {
+        startRun(a); if (ghost) startRun(gi);
+        // a themed mode with no camera of its own: its first-person view goes over the scene
+        if (race.themed && !("pov" in scene) && !scene.calm) diveShow.pov(race.themed, BOOST_MS[fx], fx, alive, { kmh: () => lastKmh, car: race.racers[a].car });
+      };
+      if (CAR_REVEAL) {
+        // CAR DROPS: the card's rarity is the answer's (cardRarity), its car comes from the prompt's topic and the
+        // answer (cardrop/cards.js). It's saved before the show, so quitting mid-reveal still keeps it.
+        const car = carForAnswer({ tier: res.tier, key: res.key || normalize(res.display || ""), topic: q.cat });
+        const count = (save.cards?.[car.id] || 0) + 1;
+        save.cards = addCard(save.cards, car.id);
+        persist();
+        const rank = ["COMMON", "RARE", "EPIC", "LEGENDARY"].indexOf(cardRarity(res.tier));
+        if (rank >= 2) audio.sfx.drumroll(rank === 3 ? 1.6 : 1.1, fx); // the build-up before an EPIC or LEGENDARY
+        await playCardReveal({
+          car, count, isNew: count === 1, answer: res.display, metres: `+${gain[a].toLocaleString("en-US")} M`,
+          calm: !!scene.calm, alive,
+          onHint: () => shiftFx(a, Math.min(5, rank + 2)),
+          onFull: stamp,
+        });
+        if (alive()) launch();
+      } else await diveShow.play({
         fx, tier: res.tier, crazy: race.crazy, answer: res.display, half: !!res.half, skin: race.themed || (race.words ? "words" : "road"),
         title: race.crazy && isJackpot(res) ? "JACKPOT!" : TIERS[res.tier].name,
         rarity: race.crazy ? (isJackpot(res) ? "TOP " + CRAZY_TOP + " ANSWER" : "CRAZY MODE") : TIERS[res.tier].rarity,
@@ -3791,12 +3872,8 @@ async function runRace(token) {
         from: from?.width ? { x: from.left - sb.left, y: from.top - sb.top, width: from.width, height: from.height } : null,
         alive,
         onClick: (band) => { shiftFx(a, band); if (band >= 2) (race.racers[a].car.electric ? audio.ev : audio.sfx).whoosh?.(band); },
-        onStamp: () => { showBadge(a); audio.sfx.tier(fx); if (fx >= 3) scene.rare(fx); if (fx === 5) { scene.confetti(); audio.sfx.win(); } },
-        onLaunch: () => {
-          startRun(a); if (ghost) startRun(gi);
-          // a themed mode with no camera of its own: its first-person view goes over the scene
-          if (race.themed && !("pov" in scene) && !scene.calm) diveShow.pov(race.themed, BOOST_MS[fx], fx, alive, { kmh: () => lastKmh, car: race.racers[a].car });
-        },
+        onStamp: stamp,
+        onLaunch: launch,
       });
       rigShow?.hide();
       $("answer-zone").classList.remove("rs-busy");
@@ -4830,6 +4907,16 @@ document.addEventListener("click", (e) => {
 });
 $("btn-home").addEventListener("click", () => { overlay(""); show("title"); });
 $("ico-sound").addEventListener("click", () => $("btn-sound").click());
+// UNLIMITED on the home screen (for players without it): the Free vs Unlimited page
+$("btn-unl").addEventListener("click", () => { audio.sfx.click(); openPaywall("home"); });
+// the menu, top left on the home screen
+{
+  const btn = $("btn-menu"), menu = $("home-menu");
+  const setMenu = (open) => { menu.classList.toggle("hidden", !open); btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); audio.sfx.click(); setMenu(menu.classList.contains("hidden")); });
+  document.addEventListener("click", (e) => { if (!menu.classList.contains("hidden") && (!menu.contains(e.target) || e.target.closest("button"))) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.classList.contains("hidden")) { setMenu(false); btn.focus(); } });
+}
 // QUICK RACE: straight into the next race, in the mode and rules last used (settings are one link away)
 $("btn-1p").addEventListener("click", () => {
   // no free race of this kind left, but today's daily race is still waiting: that's the free race, so play it

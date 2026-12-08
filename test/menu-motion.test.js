@@ -59,8 +59,8 @@ test("the interface is not left hidden until the end of the trip, and CSS stands
 test("prefers-reduced-motion: menus and popups only fade", () => {
   const i = css.lastIndexOf("@media (prefers-reduced-motion: reduce) {\n  body:not(.tx-ui)");
   assert.ok(i > 0);
-  const block = css.slice(i);
-  for (const s of [".screen.active", ".pp-viewer-box", ".quest-toast.in", "body.launching"]) assert.ok(block.includes(s), s);
+  const block = css.slice(i, css.indexOf("\n}\n", i));
+  for (const s of [".screen.active", ".pp-viewer-box", ".quest-toast.in", ".home-menu", "body.launching"]) assert.ok(block.includes(s), s);
   const rest = block.replace("transform: translateX(-50%)", "").replace(/transform: none/g, "");
   assert.ok(!/translate|scale/.test(rest), rest.match(/.{0,40}(translate|scale).{0,20}/)?.[0]);
 });

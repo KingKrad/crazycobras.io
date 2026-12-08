@@ -5,11 +5,12 @@ An 8-bit trivia racer. Every question has lots of right answers; the more niche 
 The game lives in `public/vroomillion/`; the site's home page (`/`) redirects there. `src/` is the Cloudflare Worker that handles accounts and payments.
 
 ## Where it runs
-- **Vercel** (project `crazycobras-io`, https://vroomillion.com, DNS on Cloudflare; vroomillion.vercel.app and crazycobras-io.vercel.app still work) serves the game's files from `public/` with the same security headers as `public/_headers` (`vercel.json`). `api/proxy.js` forwards `/api/vroomillion/*` to the Worker (`WORKER_URL`), passing the player's IP in `x-client-ip` with `PROXY_SECRET`, so the Worker's rate limits count each player, not Vercel's servers.
-- **Cloudflare Worker** `crazycobras-io` (https://crazycobras-io.nucleargames8856.workers.dev) runs the API: accounts in the `vroomillion` D1 database, payments, the live answer check and rate limits. `npx wrangler deploy -c wrangler.api.jsonc` deploys it without the static files; plain `npx wrangler deploy` deploys the files too, so the workers.dev address also serves the game.
-- **Settings:** the Worker's plain variables are in `wrangler.jsonc` (`TURNSTILE_SITE_KEY`, `ALLOWED_ORIGINS`, which must list the Vercel address). Secrets live in the Cloudflare dashboard: `STRIPE_SECRET_KEY`, `TURNSTILE_SECRET`, `PROXY_SECRET`. On Vercel: `WORKER_URL`, and `PROXY_SECRET` (the same value as the Worker's).
+- **Cloudflare Worker** `crazycobras-io` serves everything at https://vroomillion.com (also https://crazycobras-io.nucleargames8856.workers.dev): the game's files from `public/` (security headers in `public/_headers`) and the API under `/api/vroomillion/*` (`src/`): accounts in the `vroomillion` D1 database, payments, the live answer check and rate limits.
+- **Deploys:** every push to `main` deploys the Worker automatically. By hand, `npx wrangler deploy` deploys the files and the API; `npx wrangler deploy -c wrangler.api.jsonc` deploys only the API.
+- **Settings:** the Worker's plain variables are in `wrangler.jsonc` (`TURNSTILE_SITE_KEY`, `ALLOWED_ORIGINS`). Secrets live in the Cloudflare dashboard: `STRIPE_SECRET_KEY`, `TURNSTILE_SECRET`, `ADMIN_EMAILS` and the sign-in secrets below.
 - **Turnstile:** the widget (Cloudflare dashboard → Turnstile) must list every address the game runs on.
-- Both run on free plans.
+- Runs on Cloudflare's free plan.
+- The site used to be served by Vercel. The Worker still trusts a forwarded player IP (`x-client-ip`) only when it comes with `PROXY_SECRET`; with that secret unset, it never does.
 
 ## How it works
 - **Modes:** 1P (solo; your distance is your score), 2P on one screen (answers hidden while typing), and ONLINE 1V1 (each on their own device; an Unlimited host makes a room, the friend joins free). Question modes: CLASSIC, GEARHEAD (cars) and HARD MODE (niche), plus WORD PLAY (rhymes and letters, with its own tile scene). GEARHEAD and HARD MODE are Unlimited-only with no free race (`LOCKED_DECKS` in `logic.js`); a free account gets exactly one WORD PLAY race, claimed server-side in `users.trials` (`src/trial.js`).
