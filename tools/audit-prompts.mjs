@@ -114,7 +114,7 @@ export function rows() {
 // the search is narrowed to the rule's kind of item, or the top 500 hits for "night" would be anything but songs
 export const kindFilter = (where) => /wd:Q5\b/.test(where) ? "P31=Q5" : /wd:Q(7366|134556)\b/.test(where) ? "P31=Q7366|P31=Q134556|P31=Q105543609"
   : /wd:Q11424\b/.test(where) ? "P31=Q11424|P31=Q24869|P31=Q202866" : "";
-export const nameWords = (rx) => { const m = /^\(\?<!\\w\)\(([^()]+)\)(?:\(\?:[^()]*\)\?)?\(\?!\\w\)$/.exec(rx || ""); return m ? m[1].split("|").filter((w) => /^[\w' .-]+$/.test(w)) : null; };
+export const nameWords = (rx) => { const m = /^\(\?<!\\w\)\(([^()]+)\)(?:\(\?:[^()]*\)\?)?\(\?!\\w\)$/.exec(rx || ""); return m ? m[1].split("|").map((w) => w.replace(/\\(.)/g, "$1")).filter((w) => /^[\w' .-]+$/.test(w)) : null; };
 export async function search(word, kind) {
   for (let t = 0; t < 4; t++) { // (the search API refuses bursts: wait and try again)
     const hits = await searchOnce(word, kind);
