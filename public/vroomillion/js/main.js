@@ -1509,7 +1509,25 @@ function sendRoundStats() {
 
 // Results screen: tap an answer row to see what would have been in every rarity for that prompt, from
 // COMMON up to ONE IN A VROOMILLION, with the tier you landed in marked.
-const PEEK_SHOWN = 8; // answers listed per rarity
+const PEEK_SHOWN = 24; // answers listed per rarity before "SHOW ALL"
+function peekList(list) {
+  const box = h("div", { class: "peek-list" });
+  if (!list.length) { box.textContent = "—"; return box; }
+  const text = h("span", { text: list.slice(0, PEEK_SHOWN).join(", ").toUpperCase() });
+  box.append(text);
+  if (list.length > PEEK_SHOWN) {
+    const more = h("button", { class: "link peek-more", type: "button", text: ` +${list.length - PEEK_SHOWN} MORE ▾` });
+    more.addEventListener("click", (e) => {
+      e.stopPropagation();
+      audio.sfx.click();
+      text.textContent = list.join(", ").toUpperCase();
+      box.classList.add("all");
+      more.remove();
+    });
+    box.append(more);
+  }
+  return box;
+}
 function rarityPeek(row, q, mine) {
   const lists = rankedLists(q?.a);
   if (!lists.some((l) => l?.length)) return row;
@@ -1522,7 +1540,7 @@ function rarityPeek(row, q, mine) {
       const list = (lists[t - 1] || []).map((x) => x.split("|")[0]);
       return h("div", { class: "peek-tier c" + t + (mine?.tier === t ? " mine" : "") },
         h("div", { class: "peek-head" }, tierBadge(t, "span", true), mine?.tier === t ? h("span", { class: "peek-you", text: "← YOU" }) : null),
-        h("div", { class: "peek-list", text: list.length ? list.slice(0, PEEK_SHOWN).join(", ").toUpperCase() + (list.length > PEEK_SHOWN ? ` · +${list.length - PEEK_SHOWN} MORE` : "") : "—" }));
+        peekList(list));
     }));
     row.append(panel);
     btn.textContent = "HIDE ▴";

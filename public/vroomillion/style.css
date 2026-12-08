@@ -466,6 +466,8 @@ h3 { font-weight: normal; }
 .peek-head { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .peek-you { color: var(--cyan); }
 .peek-list { overflow-wrap: anywhere; color: var(--dim); }
+.peek-list.all { max-height: 180px; overflow-y: auto; }
+.peek-more { font-size: 8px; margin-left: 4px; }
 .log-a .rr { align-self: stretch; padding-bottom: 12px; }
 .log-text { overflow-wrap: anywhere; }
 .log-a.p1 .log-text { color: var(--cyan); }
