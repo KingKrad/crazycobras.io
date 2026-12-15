@@ -2552,7 +2552,7 @@ async function pingFriends() {
     if (more && current === "friends") renderFriends();
   } catch { /* offline */ }
 }
-setInterval(pingFriends, 30000);
+setInterval(pingFriends, 60000); // once a minute: every ping is a request to the server
 
 function renderFriends() {
   const box = $("friends-box");
@@ -4361,7 +4361,7 @@ function askAnswer(r, i, token, index) {
           const same = (a) => normalize(a).replace(/ /g, "");
           if (liveHints && hit && same(hit.label) !== same(value)) hint(value, hit.label);
         });
-      }, 220);
+      }, 600); // a pause in the typing, not every letter: each look-up is a request to the server
     };
     // SKIP: give up on this prompt (0 m, and it counts as a prompt used)
     function onSkip() {

@@ -99,6 +99,26 @@ async function rankOf(db, day, race, mine) {
   return better.n + 1;
 }
 
+// The shared part of the leaderboard and the curve (everyone's results) is the same for every player, and
+// reading it means reading every row of the day's race. So it's kept for a short while in this data
+// centre's cache (caches.default), and each player's own row is added on top. A result newer than the
+// kept copy is counted in by hand, so your own score is in the field the moment it's sent.
+export const SHARED_TTL_S = 30;
+async function shared(name, compute) {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request(`https://daily-shared.invalid/${name}`);
+  if (cache) {
+    const hit = await cache.match(key).catch(() => null);
+    if (hit) { try { return await hit.json(); } catch { /* rebuild it */ } }
+  }
+  const value = { ...(await compute()), at: Date.now() };
+  if (cache) {
+    const res = new Response(JSON.stringify(value), { headers: { "content-type": "application/json", "Cache-Control": `public, max-age=${SHARED_TTL_S}` } });
+    await cache.put(key, res).catch(() => {});
+  }
+  return value;
+}
+
 export async function handleDailyBoard(request, env) {
   if (request.method !== "GET") return json({ error: "Method not allowed." }, 405);
   if (!env.DB) return json({ day: utcDay(), race: 1, top: [], me: null });
@@ -107,17 +127,23 @@ export async function handleDailyBoard(request, env) {
   const race = url.searchParams.get("race") === "2" ? 2 : 1;
   await ensureDailySchema(env.DB);
   const day = utcDay();
-  const rows = (await env.DB.prepare(`SELECT d.*, u.nickname FROM daily_scores d JOIN users u ON u.id = d.user_id
-    WHERE d.day = ? AND d.race = ? ORDER BY ${ORDER} LIMIT ?`).bind(day, race, BOARD).all()).results || [];
-  const top = rows.map((r) => ({ name: r.nickname || defaultName(r.user_id), ...resultOf(r) }));
+  const field = await shared(`board/${day}/${race}`, async () => {
+    const rows = (await env.DB.prepare(`SELECT d.*, u.nickname FROM daily_scores d JOIN users u ON u.id = d.user_id
+      WHERE d.day = ? AND d.race = ? ORDER BY ${ORDER} LIMIT ?`).bind(day, race, BOARD).all()).results || [];
+    const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ?").bind(day, race).first();
+    return { top: rows.map((r) => ({ name: r.nickname || defaultName(r.user_id), ...resultOf(r) })), players: total.n };
+  });
   let me = null;
+  let players = field.players;
   const user = await currentUser(request, env);
   if (user) {
     const mine = await env.DB.prepare("SELECT * FROM daily_scores WHERE day = ? AND race = ? AND user_id = ?").bind(day, race, user.id).first();
-    if (mine) me = { rank: await rankOf(env.DB, day, race, mine), ...resultOf(mine), name: user.nickname || defaultName(user.id) };
+    if (mine) {
+      me = { rank: await rankOf(env.DB, day, race, mine), ...resultOf(mine), name: user.nickname || defaultName(user.id) };
+      if (mine.at > field.at) players += 1; // sent after the kept copy was made
+    }
   }
-  const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ?").bind(day, race).first();
-  const out = json({ day, race, top, me, players: total.n });
+  const out = json({ day, race, top: field.top, me, players });
   out.headers.set("Cache-Control", "no-store");
   return out;
 }
@@ -136,22 +162,30 @@ export async function handleDailyCurve(request, env) {
   // a race finished just before midnight UTC still belongs to the day it was run: that day or today, nothing else
   const day = /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked <= today && asked >= prevDay(today) ? asked : today;
   await ensureDailySchema(env.DB);
-  const stale = (await env.DB.prepare("SELECT user_id, prompts, ms, finished, metres FROM daily_scores WHERE day = ? AND race = ? AND score IS NULL AND prompts IS NOT NULL")
-    .bind(day, race).all()).results || [];
-  if (stale.length) {
-    await env.DB.batch(stale.map((r) => env.DB.prepare("UPDATE daily_scores SET score = ? WHERE day = ? AND race = ? AND user_id = ?")
-      .bind(scoreOfResult(resultOf(r), DAILY_LENGTH), day, race, r.user_id)));
-  }
-  const rows = (await env.DB.prepare("SELECT score, COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ? AND score IS NOT NULL GROUP BY score")
-    .bind(day, race).all()).results || [];
-  const counts = {};
-  let players = 0;
-  for (const r of rows) { counts[r.score] = r.n; players += r.n; }
+  const field = await shared(`curve/${day}/${race}`, async () => {
+    const stale = (await env.DB.prepare("SELECT user_id, prompts, ms, finished, metres FROM daily_scores WHERE day = ? AND race = ? AND score IS NULL AND prompts IS NOT NULL")
+      .bind(day, race).all()).results || [];
+    if (stale.length) {
+      await env.DB.batch(stale.map((r) => env.DB.prepare("UPDATE daily_scores SET score = ? WHERE day = ? AND race = ? AND user_id = ?")
+        .bind(scoreOfResult(resultOf(r), DAILY_LENGTH), day, race, r.user_id)));
+    }
+    const rows = (await env.DB.prepare("SELECT score, COUNT(*) AS n FROM daily_scores WHERE day = ? AND race = ? AND score IS NOT NULL GROUP BY score")
+      .bind(day, race).all()).results || [];
+    const counts = {};
+    for (const r of rows) counts[r.score] = r.n;
+    return { counts, players: rows.reduce((t, r) => t + r.n, 0) };
+  });
+  const counts = { ...field.counts };
+  let players = field.players;
   let me = null;
   const user = await currentUser(request, env);
   if (user) {
     const mine = await env.DB.prepare("SELECT * FROM daily_scores WHERE day = ? AND race = ? AND user_id = ?").bind(day, race, user.id).first();
-    if (mine && mine.prompts != null) me = resultOf(mine);
+    if (mine && mine.prompts != null) {
+      me = resultOf(mine);
+      // sent after the kept copy was made: count it in, so the curve has your own result straight away
+      if (mine.at > field.at && me.score != null) { counts[me.score] = (counts[me.score] || 0) + 1; players += 1; }
+    }
   }
   const out = json({ day, race, players, counts, me });
   out.headers.set("Cache-Control", "no-store"); // your own result has to be in it the moment it's counted

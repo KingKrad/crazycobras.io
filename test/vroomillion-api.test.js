@@ -611,6 +611,34 @@ test("the curve's field: another day is another race, and bad questions get the 
   assert.deepEqual((await (await worker.fetch(get("daily-curve?race=1"), { ...env(), DB: undefined })).json()).counts, {}, "no database: an empty field");
 });
 
+test("the board and the curve keep everyone's field for a while, and your own new result is still in it", async () => {
+  // a stand-in for the data centre's cache (caches.default): what was put is what comes back
+  const kept = new Map();
+  globalThis.caches = { default: {
+    match: async (req) => (kept.has(req.url) ? new Response(kept.get(req.url)) : undefined),
+    put: async (req, res) => { kept.set(req.url, await res.text()); },
+  } };
+  try {
+    const a = await signup("a@example.com"), b = await signup("b@example.com");
+    const six = { race: 1, prompts: 6, ms: 102000, finished: true, metres: 2440, tiers: [3, 3, 3, 3, 3, 2] };
+    const curve = async (ck) => (await worker.fetch(get("daily-curve?race=1", ck ? { cookie: ck } : {}), env())).json();
+    const board = async (ck) => (await worker.fetch(get("daily-board?race=1", ck ? { cookie: ck } : {}), env())).json();
+    await worker.fetch(post("daily", six, { cookie: a.cookie }), env());
+    assert.equal((await curve()).players, 1);
+    assert.equal((await board()).players, 1);
+    await new Promise((r) => setTimeout(r, 5)); // b's result comes after the kept copies
+    await worker.fetch(post("daily", { ...six, ms: 90000 }, { cookie: b.cookie }), env());
+    assert.equal((await curve()).players, 1, "a guest sees the kept field");
+    const mine = await curve(b.cookie);
+    assert.equal(mine.players, 2, "your own new result is counted in");
+    assert.equal(mine.counts[mine.me.score] >= 1, true);
+    const top = await board(b.cookie);
+    assert.equal(top.players, 2);
+    assert.equal(top.me.rank, 1, "your rank is worked out fresh");
+    assert.equal((await curve(a.cookie)).players, 1, "an older result is already in the kept field");
+  } finally { delete globalThis.caches; }
+});
+
 test("daily scores refuse impossible results, the old kind of score, guests and other sites", async () => {
   const { cookie } = await signup();
   const send = (body, h = {}) => worker.fetch(post("daily", body, { cookie, ...h }), env());

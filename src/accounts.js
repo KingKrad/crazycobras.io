@@ -327,18 +327,33 @@ export async function passesBotCheck(request, env, token, fetchImpl = fetch) {
 }
 
 // players today: devices that played (and so saved) in the last 24 hours. Every device backs its save up
-// as it plays (device.js), account or not, so this is everyone. Kept for a minute per worker.
+// as it plays (device.js), account or not, so this is everyone. Counting reads a row for every one of
+// those devices, and every page load asks, so the number is kept for 15 minutes: per worker, and in this
+// data centre's cache (caches.default) so a fresh worker doesn't count again.
+export const PLAYING_TTL_MS = 15 * 60 * 1000;
 let playingCache = { at: 0, n: null };
 let playingIndexed = false;
+const PLAYING_KEY = "https://playing-now.invalid/";
 async function playingNow(env) {
   if (!env.DB) return null;
   const now = Date.now();
-  if (now - playingCache.at < 60000) return playingCache.n;
+  if (now - playingCache.at < PLAYING_TTL_MS) return playingCache.n;
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  if (cache) {
+    try {
+      const hit = await cache.match(new Request(PLAYING_KEY));
+      if (hit) { const kept = await hit.json(); playingCache = { at: kept.at, n: kept.n }; return kept.n; }
+    } catch { /* count it */ }
+  }
   try {
     if (!playingIndexed) { await env.DB.prepare("CREATE INDEX IF NOT EXISTS device_saves_updated ON device_saves (updated)").run(); playingIndexed = true; }
     const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM device_saves WHERE updated > ?").bind(now - 86400000).first();
     playingCache = { at: now, n: row ? row.n : null };
   } catch { playingCache = { at: now, n: null }; } // no device saves table yet
+  if (cache && playingCache.n != null) {
+    const res = new Response(JSON.stringify(playingCache), { headers: { "content-type": "application/json", "Cache-Control": `public, max-age=${PLAYING_TTL_MS / 1000}` } });
+    await cache.put(new Request(PLAYING_KEY), res).catch(() => {});
+  }
   return playingCache.n;
 }
 
