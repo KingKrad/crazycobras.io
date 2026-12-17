@@ -1,1 +1,2 @@
 - [phase 2] High Routes show 'Coming next.' (start, growth, jobs, fed, recession, consumers, markets, scorecard, notebook): skeleton scope; built in phase 3 steps 3.2-3.3
+- [phase 3] Medium Seven same-shaped lessons (4 headings, 3 questions, connects): plan fixes this structure (PLAN.md §3, phase-3 step 3.1)

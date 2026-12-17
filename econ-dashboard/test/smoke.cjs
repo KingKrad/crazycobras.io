@@ -46,12 +46,14 @@ const fail = (m) => { failures.push(m); console.error('FAIL: ' + m); };
         if (route === 'overview' && (await n('.node')) !== 5) fail(`${tag}: expected 5 .node`);
         if (['growth', 'jobs', 'inflation', 'fed', 'recession', 'consumers', 'markets'].includes(route) && (await n('.chart svg path, .chart svg rect')) < 1) fail(`${tag}: no chart marks`);
         if (route === 'inflation' && (await n('.chart svg path')) < 1) fail(`${tag}: no svg path`);
-        if (route === 'scorecard' && (await n('.sc-row')) < 9) fail(`${tag}: fewer than 9 scorecard rows`);
+        if (route === 'scorecard' && (await page.locator('.sc-section').first().locator('.sc-row').count()) < 9) fail(`${tag}: fewer than 9 rows in the first scorecard section`);
+        if (route === 'overview' && (await n('.card')) !== 7) fail(`${tag}: expected 7 topic cards`);
         if (route === 'notebook' && (await n('.seg')) !== 7) fail(`${tag}: expected 7 .seg controls, got ${await n('.seg')}`);
         if (route === 'start' && (await n('.primer-card')) !== 5) fail(`${tag}: expected 5 primer cards`);
         const over = await page.evaluate(() => {
           const out = [];
-          for (const e of document.querySelectorAll('.panel, .chart, table, .node')) {
+          for (const e of document.querySelectorAll('.panel, .chart, table, .node, .primer')) {
+            if (e.closest('.primer') && e !== e.closest('.primer')) continue; // cards in the sideways scroller may sit off-screen
             const r = e.getBoundingClientRect();
             if (r.right > window.innerWidth + 1) out.push(e.className || e.tagName);
           }
@@ -59,6 +61,27 @@ const fail = (m) => { failures.push(m); console.error('FAIL: ' + m); };
         });
         if (over.length) fail(`${tag}: horizontal overflow in ${over.join(', ')}`);
         await page.screenshot({ path: path.join(shots, `${route}-${w}.png`), fullPage: true });
+      }
+
+      if (w === 400 && routes.includes('inflation')) {
+        // stages: Hints, Analyst, then the notebook keeps what was written (database is absent locally)
+        await page.goto(`${base}#inflation`);
+        await page.reload();
+        await page.waitForFunction(() => /Data as of/.test(document.getElementById('asof').textContent), null, { timeout: 15000 });
+        await page.waitForSelector('.banner', { timeout: 15000 }); // no database locally
+        await page.click('.seg button:has-text("Hints")');
+        const fs = page.locator('fieldset');
+        if ((await fs.count()) !== 3) fail(`hints: expected 3 questions, got ${await fs.count()}`);
+        for (let i = 0; i < 3; i++) await fs.nth(i).locator('input[type=radio]').first().check();
+        if ((await page.locator('text=Latest:').count()) !== 3) fail('hints: expected 3 Latest lines');
+        if ((await page.locator('.guided-after h3').first().textContent()) !== 'The explanation') fail('hints: explanation not revealed');
+        await page.click('.seg button:has-text("Analyst")');
+        await page.fill('#an-inflation-q1', 'Core PCE is above the 2% target.');
+        await page.waitForSelector('text=Kept until you close the page.', { timeout: 5000 }).catch(() => fail('analyst: no save status'));
+        await page.evaluate(() => { location.hash = '#notebook'; });
+        await page.waitForSelector('article.panel', { timeout: 5000 }).catch(() => fail('notebook: no saved answers'));
+        if ((await page.locator('article.panel').count()) < 2) fail('notebook: expected hints and analyst entries');
+        await page.screenshot({ path: path.join(shots, 'notebook-interaction-400.png'), fullPage: true });
       }
       if (errors.length) fail(`${w}px console errors: ${errors.join(' | ')}`);
       await ctx.close();

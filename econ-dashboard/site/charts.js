@@ -183,7 +183,10 @@
         if (x.type === 'dots' || x.meta.projection) for (const p of x.pts) { const t = ms(p[0]); if (t > xmax) xmax = t; }
       }
       const visible = (x) => x.pts.filter((p) => { const t = ms(p[0]); return t >= xmin && t <= xmax; });
-      const px = (t) => ml + ((t - xmin) / (xmax - xmin)) * pw;
+      // bars are centred on their date, so inset the scale by half a bar to keep them off the axis labels
+      const nBars = Math.max(0, ...S.filter((x) => x.type === 'bar').map((x) => visible(x).length));
+      const inset = nBars ? pw / nBars / 2 : 0;
+      const px = (t) => ml + inset + ((t - xmin) / (xmax - xmin)) * (pw - 2 * inset);
 
       // y domain
       const vals = [];

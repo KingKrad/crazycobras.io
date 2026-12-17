@@ -89,7 +89,7 @@ for (const s of SERIES) {
   series[s.id] = {
     id: s.id, title: s.title, topic: s.topic, units: s.units, freq: s.freq, transform: s.transform,
     source: s.source, fredUrl: `https://fred.stlouisfed.org/series/${s.id}`,
-    formula: formulaOf(s), projection: !!s.projection,
+    formula: formulaOf(s), projection: !!s.projection, future: !!s.future,
     last: { date: last[0], value: last[1] }, points: pts, rawTail,
   };
 }
