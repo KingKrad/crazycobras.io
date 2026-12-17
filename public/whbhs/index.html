@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hurricane Hunch · Westhampton Beach High School</title>
+<meta name="description" content="A guessing game for Westhampton Beach High School: the fewer people who'd say your answer, the more it's worth.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand"><span class="swirl" aria-hidden="true"></span>HURRICANE<b>HUNCH</b></div>
+    <div class="score" aria-live="polite"><span id="score">0</span><small>PTS</small></div>
+  </header>
+
+  <!-- Start -->
+  <section id="screen-start" class="screen">
+    <p class="kicker">Westhampton Beach High School</p>
+    <h1>Think like<br>nobody else.</h1>
+    <p class="lede">One answer per question. Say what everyone says and you get a little. Say what almost nobody thinks of, and you get a lot.</p>
+    <ul class="ladder">
+      <li class="t-common"><span>HALLWAY TALK</span><b>10</b></li>
+      <li class="t-uncommon"><span>HONOR ROLL</span><b>25</b></li>
+      <li class="t-rare"><span>DEAN'S LIST</span><b>50</b></li>
+      <li class="t-legendary"><span>VALEDICTORIAN</span><b>100</b></li>
+    </ul>
+    <button id="btn-start" class="btn primary" type="button">START</button>
+    <p id="start-note" class="note" hidden></p>
+  </section>
+
+  <!-- Question -->
+  <section id="screen-q" class="screen" hidden>
+    <div class="progress" id="progress"></div>
+    <p class="kicker" id="q-num">QUESTION 1</p>
+    <h2 id="q-text"></h2>
+    <form id="q-form" class="answer" autocomplete="off">
+      <input id="q-input" type="text" maxlength="60" placeholder="Type your answer" aria-label="Your answer" spellcheck="false">
+      <button class="btn primary" type="submit">LOCK IT IN</button>
+    </form>
+    <button id="btn-skip" class="link" type="button">I've got nothing, skip</button>
+
+    <div id="verdict" class="verdict" hidden>
+      <div class="badge" id="v-badge"></div>
+      <p class="v-answer" id="v-answer"></p>
+      <p class="v-points" id="v-points"></p>
+      <details class="reveal">
+        <summary>See every answer</summary>
+        <div id="v-list"></div>
+      </details>
+      <button id="btn-next" class="btn primary" type="button">NEXT</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="screen-end" class="screen" hidden>
+    <p class="kicker">FINAL SCORE</p>
+    <div class="big" id="end-score">0</div>
+    <p class="rank" id="end-rank"></p>
+    <ol class="recap" id="recap"></ol>
+    <div class="row">
+      <button id="btn-share" class="btn primary" type="button">COPY MY SCORE</button>
+      <button id="btn-again" class="btn" type="button">PLAY AGAIN</button>
+    </div>
+    <p id="share-note" class="note" hidden></p>
+  </section>
+</main>
+<script src="answers.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
