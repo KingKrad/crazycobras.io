@@ -1211,7 +1211,7 @@ async function adminCall(body) {
 // ---------- ONLINE 1V1: race a friend, each on your own device ----------
 // The host (logged in, Unlimited) makes a room and shares its code or link; the friend joins with a name.
 // Both games load the same seven prompts, count down together from the server's start time, and after
-// each round swap results through /api/vroomillion/online (polling, about once a second while waiting).
+// each round swap results through /api/vroomillion/online (polling every few seconds while waiting).
 let online = null; // { code, token, seat, host: bool, deck, poll }
 const onlineCall = async (body) => {
   const { res, body: out } = await api("online", { method: "POST", body: JSON.stringify(body) });
@@ -1339,7 +1339,7 @@ function onlineLobby(box) {
         } catch (err) { status.textContent = err.message; e.target.disabled = false; }
       } }));
     } else status.textContent = `Waiting for ${st.players[0].name} to start · ${modeName(st.deck)}`;
-    me.poll = setTimeout(tick, 1500);
+    me.poll = setTimeout(tick, 3000); // the waiting room: every 3 s (each check is a request to the server)
   };
   tick();
 }
@@ -1385,7 +1385,7 @@ function rematchPoll(r) {
     r.ask = st.rematchAsk; r.next = st.next;
     if (r.seat === 1 && r.asked && r.next) return rematchJoin(r);
     drawRematch();
-  }).catch(() => {}).finally(() => { if (rematch === r && current === "results") r.poll = setTimeout(() => rematchPoll(r), 2000); });
+  }).catch(() => {}).finally(() => { if (rematch === r && current === "results") r.poll = setTimeout(() => rematchPoll(r), 4000); });
 }
 async function rematchJoin(r) {
   const car = tuned(carById(save.car));
@@ -1492,8 +1492,8 @@ function startOpponentFeed(token) {
     } catch { /* keep trying */ }
     // quiet for longer than their clock could last (and a good margin for their reveals): out of time
     if (!r.done && Date.now() - feed.lastNews > Math.max(0, RACE_SECONDS * 1000 - r.ms) + 60000) { r.ms = RACE_SECONDS * 1000; settle(); }
-    // every 1.5 s: two players on one home network share the server's 120-a-minute limit, answers included
-    if (!r.done) setTimeout(poll, 1500);
+    // every 2.5 s: each check is a request to the server, and the free plan allows only so many a day
+    if (!r.done) setTimeout(poll, 2500);
   };
   poll();
   feed.done = () => r.done;
