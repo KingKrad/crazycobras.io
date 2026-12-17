@@ -1,1 +1,38 @@
-null
+{
+  "weekOf": "2026-12-14",
+  "generatedAt": "2026-12-17T18:24:36Z",
+  "headline": "Rates, prices and markets held steady this week",
+  "items": [
+    {
+      "topic": "fed",
+      "mode": "explain",
+      "text": "The Fed's target range is 4 to 4.25 percent, and the 30-year mortgage rate is 7.15. Mortgage rates follow the 10-year Treasury yield, now 4.84, more than the Fed's own rate."
+    },
+    {
+      "topic": "inflation",
+      "mode": "explain",
+      "text": "People surveyed by the Cleveland Fed expect inflation of 3.3 percent over the next year. Markets expect 2.1 percent a year over ten years, based on the 10-year breakeven."
+    },
+    {
+      "topic": "recession",
+      "mode": "explain",
+      "text": "The yield curve, the 10-year yield minus the 3-month yield, is 0.51 points above zero. It is no longer inverted, which is the warning sign people watch for."
+    },
+    {
+      "topic": "markets",
+      "mode": "explain",
+      "text": "The VIX, the stock market's fear gauge, is 23.8. A higher VIX means traders expect bigger swings in stocks over the next month."
+    },
+    {
+      "topic": "jobs",
+      "mode": "explain",
+      "text": "Initial jobless claims were 181k last week. Claims are the earliest warning sign for the job market, so fewer claims mean fewer people are losing jobs."
+    }
+  ],
+  "question": {
+    "id": "w-2026-12-14",
+    "topic": "fed",
+    "text": "The 30-year mortgage rate is 7.15 percent but the Fed's range tops out at 4.25. Which chart on the Fed tab helps explain the gap?"
+  },
+  "feedback": null
+}
