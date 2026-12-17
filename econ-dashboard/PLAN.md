@@ -2,7 +2,7 @@
 
 **Executor:** Sonnet, in Claude Code (cloud session on repo `kingkrad/crazycobras.io`, branch `main`)
 **Field:** Web app + data analysis + education content
-**Size:** 5 phases, 34 steps. Phase details live in `econ-dashboard/plans/phase-N-*.md`; load only the phase you are on.
+**Size:** 5 phases, 35 steps. Phase details live in `econ-dashboard/plans/phase-N-*.md`; load only the phase you are on.
 
 ## Kickoff prompt (paste this to the executor)
 > Read `econ-dashboard/PLAN.md` fully, then execute `econ-dashboard/plans/phase-1-data.md` through `phase-5-final.md` in order, one step at a time. Run every Verify check before moving on. Run the ai-slop-detector skill exactly where the plan says. If anything differs from what the plan says, or a verify check fails twice, stop and write a Stop Report (format in PLAN.md §9). Do not do anything outside this plan.
@@ -22,6 +22,9 @@ The learner asked for: US economy, beginner level, official forecasts only (no u
 - Verified: the artifact `db` capability stores data outside the page; `data/users/<id>/` paths are hidden even from the owner, so progress is stored under `progress/` and `answers/` with owner-only rules so the weekly Claude task (acting as the owner) can read it.
 - Verified: reference values for tests: recessions since 2000 from USREC = `[["2001-04-01","2001-11-01"],["2008-01-01","2009-06-01"],["2020-03-01","2020-04-01"]]`; Dec-2018 Fed projections for 2019: fed funds 2.9, unemployment 3.5, PCE inflation 1.9, GDP 2.3; target range on 2019-12-31: 1.50–1.75 (midpoint 1.625).
 - Verified facts used in lesson text: Sahm rule real-time reading hit 0.53–0.57 in Jul–Sep 2024 with no recession following; RECPROUSM156N above 20% has occurred only during a recession or within the year before one (1969, 1979, early 2001); T10Y3M was inverted on and off from 2022-10-18 to 2025-10-16; VIX average since 1990 is 19.4.
+- Assumed: S&P 500 (S&P Dow Jones Indices), VIX (Cboe), the high-yield spread (ICE Data Indices) and consumer sentiment (University of Michigan) are copyrighted series that FRED allows for personal, non-commercial use. The artifact stays private (guardrail in §4).
+- Risk accepted: `fredgraph.csv` is a website download, not the documented FRED API. If it starts failing, the fix is the FRED API with a key saved as an environment secret (`request_credential`), never scraping pages.
+- Verified: some series have short FRED histories: BAMLH0A0HYM2 starts 2023-12-18, SP500 starts 2016-12-19. Charts clamp their window to the data (phase 2, step 2.4).
 - Assumed: weekly refresh runs Mondays 11:23 UTC (06:23 US Eastern). Overrule by changing the cron in step 4.6.
 - Assumed: artifact title "Economy learning dashboard". Overrule in step 2.7.
 - Assumed: data starts 2000-01-01; daily series are thinned to one reading per week to keep `data.json` under 1.5 MB.
@@ -32,7 +35,7 @@ The learner asked for: US economy, beginner level, official forecasts only (no u
 - **Folder layout (all new, all under `econ-dashboard/`):**
   ```
   econ-dashboard/
-    PLAN.md, plans/, REFRESH.md, artifact.json, .gitignore
+    PLAN.md, plans/, REFRESH.md, .gitignore, artifact.json (gitignored: holds the private artifact's slug)
     tools/series.mjs  tools/lib.mjs  tools/fetch.mjs  tools/changes.mjs  tools/check-note.mjs
     test/data.test.mjs  test/note.test.mjs  test/smoke.cjs
     site/index.html site/style.css site/charts.js site/lessons.js site/app.js
@@ -46,7 +49,7 @@ The learner asked for: US economy, beginner level, official forecasts only (no u
   - `answers/w-<weekOf>` → `{kind:"weekly", topic, weekOf, prompt, text, at}`
   - `answers/a-<topicId>-<weekOf>` → `{kind:"analyst", topic, weekOf, q1..q6 (strings), at}`
   - `answers/h-<topicId>-<weekOf>` → `{kind:"hints", topic, weekOf, picks:[int], correct:[bool], at}`
-- **Design tokens** ("Precision instrument" look: aluminium ground, black ink, one orange pointer accent):
+- **Design tokens** ("Precision instrument" look: aluminium ground, black ink, one burnt-orange pointer accent; light `--accent` is 4.87:1 on `--bg`, so it is safe as text):
 
   | Token | Light | Dark |
   |---|---|---|
@@ -55,13 +58,14 @@ The learner asked for: US economy, beginner level, official forecasts only (no u
   | `--ink` | `#111214` | `#ecedef` |
   | `--muted` | `#565b63` | `#9aa0a8` |
   | `--line` | `#c9cbcf` | `#34373c` |
-  | `--accent` | `#ff4f00` | `#ff6a26` |
+  | `--accent` | `#b83700` | `#ff6a26` |
+| `--field-border` (inputs, textareas, radio rings) | `#565b63` | `#9aa0a8` |
   | `--s2` (2nd series) | `#1f5fd1` | `#6f9bff` |
   | `--s3` (3rd series) | `#6b7280` | `#a3a9b3` |
-  | `--rec` (recession band) | `rgba(17,18,20,.08)` | `rgba(236,237,239,.08)` |
+  | `--rec` (recession band) | `rgba(17,18,20,.14)` | `rgba(236,237,239,.14)` |
 
   Type: Geist 500 for headings (title 44px desktop / 32px under 600px, line-height 1.05), Geist 400 body 16px/1.55, labels 13px. Radius 6px on panels, 999px on segmented controls. Content max-width 1240px, gutters 16px (24px above 900px). Up/down shown with ▲ ▼ ▬ in `--ink`; `--accent` marks only the single most important number per card and the active tab. No green/red colouring for better/worse (a rising number is not always better).
-- **Copy voice:** second person, plain words, short sentences, no jargon without a one-line definition, no exclamation marks, no emoji, no "investment advice". Footer text exactly: `Data: FRED®, Federal Reserve Bank of St. Louis, and the original sources named on each chart. For learning only, not investment advice.`
+- **Copy voice:** second person, plain words, short sentences, no jargon without a one-line definition, no exclamation marks, no emoji, no em dashes in any string shown to the learner, no "investment advice". At most one "not X" contrast per topic. Footer text exactly: `Data: FRED®, Federal Reserve Bank of St. Louis, and the original sources named on each chart. For learning only, not investment advice.` After it, a `<details>` with summary `Data notices` containing: `S&P 500 data © S&P Dow Jones Indices LLC. VIX data © Cboe. High-yield spread data © ICE Data Indices, LLC. Consumer sentiment © University of Michigan. These series are shown for personal, non-commercial learning only.`
 - **Commits:** one per checkpoint, pushed to `main` with `git push -u origin main` (retry up to 4 times on network error, waiting 2, 4, 8, 16 s). This repo's branch rule is "develop on main", so no pull request.
 
 ## 4. Guardrails (Do not)
@@ -70,8 +74,9 @@ The learner asked for: US economy, beginner level, official forecasts only (no u
 - Do not add npm dependencies or a `package.json` in `econ-dashboard/`.
 - Do not add a user-prediction log, Taylor rule, or any home-made forecast model. Only show published data and official forecasts.
 - Do not request or store any API key. FRED CSV endpoints need none.
+- Do not commit `econ-dashboard/artifact.json`. If it is missing (new session), find the slug with `mcp__claude-artifacts__list_artifacts` query `Economy learning dashboard` and recreate the file.
 - Do not share or make the artifact public; it stays private (this server cannot change sharing anyway).
-- Do not use `innerHTML` with any value from `data.json`, `note.json` or the database; use `textContent`. Static template strings written in `app.js`/`lessons.js` may use `innerHTML`.
+- Do not use `innerHTML` with any value from `data.json`, `note.json` or the database; use `textContent`. A template may use `innerHTML` only if it is a string literal with no `${...}` and no `+` concatenation; anything interpolated is built with `createElement` and `textContent`. This applies to `charts.js` too (tooltip, legend, labels, aria-label).
 - Do not write starter rows into the database from the page on load.
 - Do not run `npm test` (it runs the game's whole suite). Run only `node --test econ-dashboard/test/`.
 - Do not fix ai-slop findings beyond the fix policy in §6.

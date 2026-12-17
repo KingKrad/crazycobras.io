@@ -3,7 +3,7 @@
 Context, guardrails and Stop Report format: `econ-dashboard/PLAN.md`. All paths below are relative to `/home/user/crazycobras.io`.
 
 **Step 1.1: Create folders and ignore file**
-- Do: `mkdir -p econ-dashboard/{tools,test,site,audits}`; write `econ-dashboard/.gitignore` containing two lines: `.cache/` and `audits/screens/`.
+- Do: `mkdir -p econ-dashboard/{tools,test,site,audits}`; write `econ-dashboard/.gitignore` containing three lines: `.cache/`, `audits/screens/` and `artifact.json`.
 - Verify: `ls econ-dashboard` → `PLAN.md audits plans site test tools` (plus `.gitignore` with `ls -a`).
 
 **Step 1.2: Write the series list**
