@@ -11,8 +11,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const failures = [];
 const expect = (cond, msg) => { if (!cond) throw new Error(msg); };
 
-async function open(browser, hash, { width = 1240, query = '', reduced = false } = {}) {
-  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+async function open(browser, hash, { width = 1240, height = 900, query = '', reduced = false } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: reduced ? 'reduce' : 'no-preference' });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -24,6 +24,29 @@ async function open(browser, hash, { width = 1240, query = '', reduced = false }
 const settle = (page) => page.evaluate(() => window.Motion.settle());
 // a tab click changes the hash; the page re-renders a moment later
 const heading = (page, text) => page.waitForFunction((t) => { const e = document.querySelector('#view h2'); return e && e.textContent === t; }, text, { timeout: 5000 });
+
+// path data of the first Inflation chart after pressing its range buttons (by index) in order
+async function rangePaths(browser, { clicks, query = '', width = 1240, resizeTo = 0, probe = null }) {
+  const { ctx, page } = await open(browser, 'inflation', { query, width });
+  await settle(page);
+  const btns = page.locator('.chart').first().locator('.ranges button');
+  const firstD = () => page.evaluate(() => document.querySelector('.chart svg path').getAttribute('d'));
+  const start = await firstD();
+  for (let i = 0; i < clicks.length; i++) {
+    if (i) await sleep(50);
+    await btns.nth(clicks[i]).click();
+  }
+  if (probe) { await sleep(150); probe.start = start; probe.mid = await firstD(); }
+  if (resizeTo) { await sleep(150); await page.setViewportSize({ width: resizeTo, height: 900 }); await sleep(100); }
+  await settle(page);
+  await sleep(50);
+  const out = await page.evaluate(() => {
+    const c = document.querySelector('.chart');
+    return { d: [...c.querySelectorAll('svg path')].map((p) => p.getAttribute('d')), pressed: [...c.querySelectorAll('.ranges button')].map((x) => x.getAttribute('aria-pressed')) };
+  });
+  await ctx.close();
+  return [out.d, out.pressed];
+}
 
 const checks = {
   async 'motion.js loaded'(b) {
@@ -110,6 +133,71 @@ const checks = {
     await sleep(250);
     const t = await page.evaluate(() => getComputedStyle(document.querySelector('.card-jobs')).transform);
     expect(t !== 'none', 'card did not lift on hover');
+    await ctx.close();
+  },
+  async 'lines draw in once'(b) {
+    const { ctx, page } = await open(b, 'inflation');
+    const dur = await page.waitForFunction(() => {
+      const a = document.getAnimations().find((x) => x.effect && x.effect.target && x.effect.target.closest('.chart clipPath'));
+      return a ? a.effect.getTiming().duration : false;
+    }, null, { timeout: 2000 }).then((h) => h.jsonValue()).catch(() => 0);
+    expect(dur >= 640 && dur <= 960, `chart reveal duration ${dur} ms`);
+    await settle(page);
+    await page.click('#tabs a[data-route=jobs]');
+    await heading(page, 'Jobs');
+    await settle(page);
+    await page.click('#tabs a[data-route=inflation]');
+    await heading(page, 'Inflation');
+    await sleep(300);
+    const n = await page.evaluate(() => document.getAnimations().filter((a) => a.effect && a.effect.target && a.effect.target.closest('.chart')).length);
+    expect(n === 0, `${n} chart animations on a second visit`);
+    await ctx.close();
+  },
+  async 'waits until on screen'(b) {
+    const { ctx, page } = await open(b, 'jobs', { width: 400, height: 600 });
+    await sleep(1200);
+    const scale = () => page.evaluate(() => getComputedStyle(document.querySelectorAll('.chart')[3].querySelector('clipPath[id$=r] rect')).transform);
+    const before = await scale();
+    expect(before !== 'none', 'the last chart revealed before it was on screen');
+    await page.evaluate(() => document.querySelectorAll('.chart')[3].scrollIntoView());
+    await sleep(100);
+    await settle(page);
+    const after = await scale();
+    expect(after === 'none', `the last chart is not fully revealed after scrolling (${after})`);
+    await ctx.close();
+  },
+  async 'range stretch ends static'(b) {
+    for (const nth of [0, 2]) {
+      const probe = {};
+      const got = await rangePaths(b, { clicks: [nth], probe });
+      expect(probe.mid !== probe.start && probe.mid !== got[0][0], `range button ${nth}: no in-between frame 150 ms into the stretch`);
+      const want = await rangePaths(b, { clicks: [nth], query: '?motion=off' });
+      expect(got.length && JSON.stringify(got) === JSON.stringify(want), `range button ${nth}: stretched chart differs from a static draw`);
+    }
+  },
+  async 'double range click ends on last'(b) {
+    const got = await rangePaths(b, { clicks: [0, 1] });
+    const want = await rangePaths(b, { clicks: [1], query: '?motion=off' });
+    expect(JSON.stringify(got) === JSON.stringify(want), 'two quick clicks did not end on the second range');
+  },
+  async 'resize mid-stretch ends static'(b) {
+    const got = await rangePaths(b, { clicks: [0], resizeTo: 400 });
+    const want = await rangePaths(b, { clicks: [0], query: '?motion=off', width: 400 });
+    expect(JSON.stringify(got) === JSON.stringify(want), 'resizing during a stretch did not end on the static picture');
+  },
+  async 'tooltip fades'(b) {
+    const { ctx, page } = await open(b, 'inflation');
+    await settle(page);
+    const box = await page.locator('.chart').first().locator('svg rect[fill=transparent]').boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await sleep(250);
+    const on = await page.evaluate(() => { const t = document.querySelector('.chart .tip'); const cs = getComputedStyle(t); return { tr: cs.transitionProperty, op: cs.opacity }; });
+    expect(/opacity/.test(on.tr), `tooltip has no opacity transition (${on.tr})`);
+    expect(on.op === '1', `tooltip opacity ${on.op} while hovering`);
+    await page.mouse.move(2, 2);
+    await sleep(250);
+    const off = await page.evaluate(() => getComputedStyle(document.querySelector('.chart .tip')).opacity);
+    expect(off === '0', `tooltip opacity ${off} after leaving`);
     await ctx.close();
   },
 };

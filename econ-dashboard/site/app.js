@@ -418,7 +418,7 @@
     for (const c of topic.charts) {
       const box = h('div', null, null, view);
       view.appendChild(box);
-      window.drawChart(box, c);
+      window.drawChart(box, { ...c, enter: window.Motion.once('chart:' + c.id) });
     }
   }
 

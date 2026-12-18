@@ -94,9 +94,11 @@ main h2:focus { outline: none; }
 .tip {
   position: absolute; z-index: 2; pointer-events: none; background: var(--panel);
   border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 13px;
-  display: none; max-width: 240px;
+  max-width: 240px; opacity: 0; visibility: hidden;
+  transition: opacity 120ms, visibility 120ms, left 90ms ease-out, top 90ms ease-out;
 }
-.tip.on { display: block; }
+.tip.on { opacity: 1; visibility: visible; }
+.tip.jump { transition: opacity 120ms, visibility 120ms; }
 
 .doit { margin-top: 16px; }
 .doit ul { list-style: none; margin: 0; padding: 0; }

@@ -18,6 +18,7 @@
     if (parent) parent.appendChild(e);
     return e;
   }
+  let uid = 0; // clip-path ids, unique per chart on the page
   function s(tag, attrs, parent) {
     const e = document.createElementNS(NS, tag);
     if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -106,7 +107,7 @@
     const rangeBtns = {};
     for (const [key, label] of [['2y', '2Y'], ['10y', '10Y'], ['all', sinceLabel]]) {
       const b = h('button', { type: 'button', 'aria-pressed': 'false' }, label, ranges);
-      b.addEventListener('click', () => { range = key; draw(); });
+      b.addEventListener('click', () => { range = key; stretch(); });
       rangeBtns[key] = b;
     }
     const svg = s('svg', { tabindex: '0', role: 'img' }, null);
@@ -158,6 +159,8 @@
         lines.push(t);
       }
       live.textContent = lines.join('. ');
+      const wasOff = !tip.classList.contains('on');
+      if (wasOff) tip.classList.add('jump');
       tip.classList.add('on');
       const sr = svg.getBoundingClientRect(), er = el.getBoundingClientRect();
       const offX = sr.left - er.left, offY = sr.top - er.top;
@@ -165,33 +168,22 @@
       const maxLeft = el.clientWidth - tip.offsetWidth - 4;
       tip.style.left = Math.max(4, left > maxLeft ? offX + x - tip.offsetWidth - 12 : left) + 'px';
       tip.style.top = offY + 8 + 'px';
+      if (wasOff) { void tip.offsetWidth; tip.classList.remove('jump'); }
     }
 
-    function draw() {
-      const width = el.clientWidth;
-      if (!width) return;
-      lastWidth = width;
-      const height = width < 500 ? 180 : 240;
-      const ml = 44, mr = 12, mt = 12, mb = 28;
-      const pw = width - ml - mr, ph = height - mt - mb;
-      for (const k in rangeBtns) rangeBtns[k].setAttribute('aria-pressed', String(k === range));
-
-      // x domain
-      let xmin = range === 'all' ? minMs : Math.max(endMs - (range === '2y' ? 730 : 3652) * DAY, minMs);
+    // the time window and value range a range button shows
+    function domainFor(r) {
+      const xmin = r === 'all' ? minMs : Math.max(endMs - (r === '2y' ? 730 : 3652) * DAY, minMs);
       let xmax = endMs;
       for (const x of S) {
         if (x.type === 'dots' || x.meta.projection) for (const p of x.pts) { const t = ms(p[0]); if (t > xmax) xmax = t; }
       }
-      const visible = (x) => x.pts.filter((p) => { const t = ms(p[0]); return t >= xmin && t <= xmax; });
-      // bars are centred on their date, so inset the scale by half a bar to keep them off the axis labels
-      const nBars = Math.max(0, ...S.filter((x) => x.type === 'bar').map((x) => visible(x).length));
-      const inset = nBars ? pw / nBars / 2 : 0;
-      const px = (t) => ml + inset + ((t - xmin) / (xmax - xmin)) * (pw - 2 * inset);
-
-      // y domain
       const vals = [];
       let hasBar = false;
-      for (const x of S) { for (const p of visible(x)) vals.push(p[1]); if (x.type === 'bar') hasBar = true; }
+      for (const x of S) {
+        for (const p of x.pts) { const t = ms(p[0]); if (t >= xmin && t <= xmax) vals.push(p[1]); }
+        if (x.type === 'bar') hasBar = true;
+      }
       if (spec.ref) vals.push(spec.ref.y);
       if (hasBar) vals.push(0);
       let lo = Math.min(...vals), hi = Math.max(...vals);
@@ -199,12 +191,80 @@
       const pad = (hi - lo) * 0.08;
       lo -= pad; hi += pad;
       if (hasBar) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+      return { xmin, xmax, lo, hi };
+    }
+
+    // ---- motion state: first-visit reveal, and the stretch between ranges
+    let enterState = spec.enter && window.Motion && window.Motion.level() !== 'off' ? 'pending' : 'done';
+    let revealRect = null, barEls = [], lastDom = null, tw = null;
+
+    function play() {
+      if (enterState !== 'pending') return;
+      const M = window.Motion;
+      if (M.level() !== 'full') { enterState = 'done'; draw(); M.enter(svg, { rise: 0 }); return; }
+      enterState = 'running';
+      const anims = [revealRect.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, easing: M.ease.inOutCss })];
+      barEls.forEach((r, i) => anims.push(r.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
+        { duration: 600, delay: barEls.length > 1 ? (i / (barEls.length - 1)) * 300 : 0, easing: M.ease.outCss, fill: 'backwards' })));
+      revealRect.style.transform = '';
+      for (const r of barEls) r.style.transform = '';
+      Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(() => { if (enterState === 'running') enterState = 'done'; });
+    }
+
+    function stretch() {
+      hideTip();
+      const from = lastDom, to = domainFor(range);
+      if (tw) { tw.cancel(); tw = null; }
+      if (!from) { draw(); return; }
+      const L = window.Motion.lerp;
+      let mine = null;
+      const t = window.Motion.tween(450, (p) => {
+        if (mine && tw !== mine) return;
+        if (p >= 1) { draw(); return; }
+        draw({
+          xmin: L(from.xmin, to.xmin, p), xmax: L(from.xmax, to.xmax, p), lo: L(from.lo, to.lo, p), hi: L(from.hi, to.hi, p),
+          wmin: Math.min(from.xmin, to.xmin), wmax: Math.max(from.xmax, to.xmax),
+        });
+      });
+      mine = t;
+      tw = t;
+      t.done.then(() => { if (tw === t) tw = null; });
+    }
+
+    function draw(dom) {
+      const width = el.clientWidth;
+      if (!width) return;
+      lastWidth = width;
+      if (enterState === 'running') enterState = 'done'; // a redraw mid-reveal just shows the finished chart
+      const height = width < 500 ? 180 : 240;
+      const ml = 44, mr = 12, mt = 12, mb = 28;
+      const pw = width - ml - mr, ph = height - mt - mb;
+      for (const k in rangeBtns) rangeBtns[k].setAttribute('aria-pressed', String(k === range));
+
+      const D = dom || domainFor(range);
+      lastDom = D;
+      const { xmin, xmax, lo, hi } = D;
+      const wmin = D.wmin ?? xmin, wmax = D.wmax ?? xmax; // mid-stretch, draw the union of both windows (clipped)
+      const visible = (x) => x.pts.filter((p) => { const t = ms(p[0]); return t >= wmin && t <= wmax; });
+      // bars are centred on their date, so inset the scale by half a bar to keep them off the axis labels
+      const nBars = Math.max(0, ...S.filter((x) => x.type === 'bar').map((x) => visible(x).length));
+      const inset = nBars ? pw / nBars / 2 : 0;
+      const px = (t) => ml + inset + ((t - xmin) / (xmax - xmin)) * (pw - 2 * inset);
       const step = STEPS.find((st) => (hi - lo) / st <= 5) || STEPS[STEPS.length - 1];
       const py = (v) => mt + ((hi - v) / (hi - lo)) * ph;
 
       svg.textContent = '';
       svg.setAttribute('width', width); svg.setAttribute('height', height);
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      // marks sit in the plot clip (so a stretch never spills over the axes); lines, dots and the
+      // reference line also sit in the reveal clip, which wipes in left to right on a first visit
+      const cid = `cc${++uid}`;
+      const defs = s('defs', null, svg);
+      s('rect', { x: ml - 5, y: mt - 5, width: pw + 10, height: ph + 10 }, s('clipPath', { id: `${cid}p` }, defs)); // 5px spare so edge dots stay round
+      revealRect = s('rect', { x: ml - 4, y: 0, width: pw + 8, height }, s('clipPath', { id: `${cid}r` }, defs));
+      revealRect.style.transformOrigin = `${ml - 4}px 0`;
+      if (enterState === 'pending') revealRect.style.transform = 'scaleX(0)';
+      barEls = [];
       const m = first.meta;
       svg.setAttribute('aria-label', `${first.label}, latest ${window.fmt(m.last.value, m.units)}${suffix(m.units).replace(/^%/, '')} (${fmtDate(m.last.date, m.freq)})`);
 
@@ -240,10 +300,13 @@
         bands++;
       }
       bandLegend.hidden = bands === 0;
+      const plotG = s('g', { 'clip-path': `url(#${cid}p)` }, svg);
+      const revealG = s('g', { 'clip-path': `url(#${cid}r)` }, svg);
+      const lineG = s('g', { 'clip-path': `url(#${cid}p)` }, revealG);
       // ref
       if (spec.ref) {
-        s('line', { x1: ml, x2: ml + pw, y1: py(spec.ref.y), y2: py(spec.ref.y), stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, svg);
-        const t = s('text', { x: width < 500 ? ml + 4 : ml + pw, y: py(spec.ref.y) - 5, 'text-anchor': width < 500 ? 'start' : 'end', fill: 'var(--ink)', 'font-size': 13, stroke: 'var(--panel)', 'stroke-width': 3, 'paint-order': 'stroke' }, svg);
+        s('line', { x1: ml, x2: ml + pw, y1: py(spec.ref.y), y2: py(spec.ref.y), stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, lineG);
+        const t = s('text', { x: width < 500 ? ml + 4 : ml + pw, y: py(spec.ref.y) - 5, 'text-anchor': width < 500 ? 'start' : 'end', fill: 'var(--ink)', 'font-size': 13, stroke: 'var(--panel)', 'stroke-width': 3, 'paint-order': 'stroke' }, revealG);
         t.textContent = spec.ref.label;
       }
       // marks
@@ -257,18 +320,21 @@
           const bw = Math.max(1, pw / pts.length - 1);
           for (const p of pts) {
             const y = py(p[1]), y0p = py(0);
-            s('rect', { x: px(ms(p[0])) - bw / 2, y: Math.min(y, y0p), width: bw, height: Math.max(0.5, Math.abs(y0p - y)), fill: x.color }, svg);
+            const r = s('rect', { x: px(ms(p[0])) - bw / 2, y: Math.min(y, y0p), width: bw, height: Math.max(0.5, Math.abs(y0p - y)), fill: x.color }, plotG);
+            r.style.transformOrigin = `0 ${y0p}px`;
+            if (enterState === 'pending') r.style.transform = 'scaleY(0)';
+            barEls.push(r);
           }
         } else if (type === 'dots') {
           const d = pts.map((p, i) => `${i ? 'L' : 'M'}${px(ms(p[0])).toFixed(1)},${py(p[1]).toFixed(1)}`).join('');
-          if (pts.length > 1) s('path', { d, fill: 'none', stroke: x.color, 'stroke-width': 1, 'stroke-dasharray': '3 3' }, svg);
-          for (const p of pts) s('circle', { cx: px(ms(p[0])), cy: py(p[1]), r: 4, fill: x.color }, svg);
+          if (pts.length > 1) s('path', { d, fill: 'none', stroke: x.color, 'stroke-width': 1, 'stroke-dasharray': '3 3' }, lineG);
+          for (const p of pts) s('circle', { cx: px(ms(p[0])), cy: py(p[1]), r: 4, fill: x.color }, lineG);
         } else {
           const d = pts.map((p, i) => `${i ? 'L' : 'M'}${px(ms(p[0])).toFixed(1)},${py(p[1]).toFixed(1)}`).join('');
           const dash = x.dash ? '5 4' : idx === 2 ? '2 3' : null;
           const attrs = { d, fill: 'none', stroke: x.color, 'stroke-width': 2, 'stroke-linejoin': 'round' };
           if (dash) attrs['stroke-dasharray'] = dash;
-          s('path', attrs, svg);
+          s('path', attrs, lineG);
           if (lineCount >= 2 && width >= 500) {
             const lp = pts[pts.length - 1];
             labels.push({ text: x.label, y: py(lp[1]) - 6, color: x.color });
@@ -310,7 +376,18 @@
     document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !el.contains(e.target)) hideTip(); });
 
     draw();
-    const ro = new ResizeObserver(() => { if (el.clientWidth !== lastWidth) draw(); });
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth === lastWidth) return;
+      if (tw) { tw.cancel(); tw = null; }
+      draw();
+    });
     ro.observe(el);
+    if (enterState === 'pending') {
+      if (typeof IntersectionObserver === 'undefined') play();
+      else {
+        const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: 0.3 });
+        io.observe(el);
+      }
+    }
   };
 }
