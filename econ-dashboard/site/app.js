@@ -120,6 +120,12 @@
       { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`, width: `${from.width}px` },
       { transform: 'none', width: `${to.width}px` },
     ], { duration: 320, easing: M.ease.outCss });
+    // text colours follow the pill: the new choice lightens as it arrives, the old one darkens as it leaves
+    const plain = [...seg.querySelectorAll('button')].find((b) => b !== btn);
+    const ink = getComputedStyle(plain || seg).color, light = getComputedStyle(btn).color;
+    const old = [...seg.querySelectorAll('button')].find((b) => b.offsetLeft === from.left && b.offsetTop === from.top);
+    btn.animate([{ color: ink }, { color: light }], { duration: 320, easing: M.ease.outCss });
+    if (old && old !== btn) old.animate([{ color: light }, { color: ink }], { duration: 320, easing: M.ease.outCss });
     const done = () => { pill.remove(); seg.classList.remove('sliding'); };
     a.onfinish = done;
     a.oncancel = done;

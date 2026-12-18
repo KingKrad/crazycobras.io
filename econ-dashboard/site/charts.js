@@ -345,7 +345,7 @@
       labels.sort((a, b) => a.y - b.y);
       for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 15) labels[i].y = labels[i - 1].y + 15;
       for (const l of labels) {
-        const t = s('text', { x: ml + pw - 2, y: Math.min(l.y, height - mb - 2), 'text-anchor': 'end', fill: l.color, 'font-size': 13, stroke: 'var(--panel)', 'stroke-width': 3, 'paint-order': 'stroke' }, svg);
+        const t = s('text', { x: ml + pw - 2, y: Math.min(l.y, height - mb - 2), 'text-anchor': 'end', fill: l.color, 'font-size': 13, stroke: 'var(--panel)', 'stroke-width': 3, 'paint-order': 'stroke' }, revealG);
         t.textContent = l.text;
       }
 

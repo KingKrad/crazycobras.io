@@ -89,11 +89,13 @@ const checks = {
       const anims = document.getAnimations().filter((a) => a.effect && a.effect.target);
       return {
         pill: anims.some((a) => a.effect.target.matches('.seg .pill')),
+        text: anims.some((a) => !(a instanceof CSSTransition) && a.effect.target.matches('.seg button[aria-pressed=true]') && a.effect.getKeyframes().some((k) => 'color' in k)),
         chart: anims.some((a) => a.effect.target.closest('.chart')),
         focus: document.activeElement && document.activeElement.textContent,
       };
     });
     expect(r.pill, 'the stage pill did not animate');
+    expect(r.text, 'the new stage button text does not change colour with the pill');
     expect(!r.chart, 'a chart animated on a stage switch');
     expect(r.focus === 'Hints', `focus is on "${r.focus}", not Hints`);
     await ctx.close();
@@ -151,6 +153,15 @@ const checks = {
     await sleep(300);
     const n = await page.evaluate(() => document.getAnimations().filter((a) => a.effect && a.effect.target && a.effect.target.closest('.chart')).length);
     expect(n === 0, `${n} chart animations on a second visit`);
+    await ctx.close();
+  },
+  async 'line labels wait for the line'(b) {
+    const { ctx, page } = await open(b, 'inflation');
+    const inReveal = await page.evaluate(() => {
+      const labels = [...document.querySelector('.chart svg').querySelectorAll('text')].filter((t) => /CPI|PCE/.test(t.textContent));
+      return labels.length > 0 && labels.every((t) => t.closest('g[clip-path*="r)"]'));
+    });
+    expect(inReveal, 'line labels are not revealed with their lines');
     await ctx.close();
   },
   async 'waits until on screen'(b) {
@@ -286,6 +297,30 @@ const checks = {
     const bad = await page.evaluate(() => window.__anims.filter((a) => a.props.some((p) => !['opacity', 'offset', 'easing', 'composite'].includes(p)) || a.duration > 160));
     expect(!bad.length, `not fades only: ${JSON.stringify(bad.slice(0, 3))}`);
     await ctx.close();
+  },
+  async 'screens'(b) {
+    const shots = path.join(root, 'audits', 'screens');
+    require('node:fs').mkdirSync(shots, { recursive: true });
+    for (const w of [400, 1240]) {
+      let { ctx, page } = await open(b, 'overview', { width: w });
+      await sleep(500);
+      await page.screenshot({ path: path.join(shots, `motion-overview-mid-${w}.png`) });
+      await settle(page);
+      await page.screenshot({ path: path.join(shots, `motion-overview-settled-${w}.png`) });
+      await page.click('#tabs a[data-route=inflation]');
+      await heading(page, 'Inflation');
+      await sleep(400);
+      await page.screenshot({ path: path.join(shots, `motion-inflation-draw-${w}.png`) });
+      await settle(page);
+      await page.locator('.chart').first().locator('.ranges button').nth(2).click();
+      await sleep(200);
+      await page.screenshot({ path: path.join(shots, `motion-inflation-stretch-${w}.png`) });
+      await settle(page);
+      await page.click('.seg button:has-text("Analyst")');
+      await sleep(120);
+      await page.screenshot({ path: path.join(shots, `motion-stage-slide-${w}.png`), clip: await page.locator('.seg').boundingBox() });
+      await ctx.close();
+    }
   },
 };
 
