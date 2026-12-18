@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economy learning dashboard</title>
+<meta name="claude:search" content="Private dashboard for learning the US economy from live FRED data. Seven topics, each with three stages: guided, hints, then your own read. Also scores past Fed forecasts against what happened.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <h1>The US economy, this week</h1>
+  <p id="asof">Loading the latest data…</p>
+</header>
+<nav id="tabs" class="scroll" aria-label="Sections"></nav>
+<main id="view"><noscript>This page needs JavaScript.</noscript></main>
+<footer>
+  <p>Data: FRED®, Federal Reserve Bank of St. Louis, and the original sources named on each chart. For learning only, not investment advice.</p>
+  <details>
+    <summary>Data notices</summary>
+    <p>S&amp;P 500 data © S&amp;P Dow Jones Indices LLC. VIX data © Cboe. High-yield spread data © ICE Data Indices, LLC. Consumer sentiment © University of Michigan. These series are shown for personal, non-commercial learning only.</p>
+  </details>
+</footer>
+<script src="motion.js"></script>
+<script src="charts.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
