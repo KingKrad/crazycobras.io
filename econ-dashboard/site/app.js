@@ -83,15 +83,38 @@
     progress.updatedAt = new Date().toISOString();
     return persist('progress/state', progress);
   }
+  const segFor = (id) => [...document.querySelectorAll('.seg')].find((g) => g.getAttribute('aria-label') === `${TOPIC_NAMES[id]} stage`);
+  const spot = (b) => b && { left: b.offsetLeft, top: b.offsetTop, width: b.offsetWidth, height: b.offsetHeight };
   function setStage(id, stage) {
     const cur = topicState(id);
     if (cur.stage === stage) return;
+    const from = spot(segFor(id)?.querySelector('[aria-pressed=true]'));
     progress.topics[id] = { ...cur, stage };
     saveProgress();
     render();
     // keep keyboard focus on the stage control the person just used
-    const group = [...document.querySelectorAll('.seg')].find((g) => g.getAttribute('aria-label') === `${TOPIC_NAMES[id]} stage`);
+    const group = segFor(id);
     group?.querySelector('[aria-pressed=true]')?.focus();
+    if (group) slidePill(group, from);
+    const body = document.querySelector('#view .stage-body');
+    if (body) window.Motion.enter(body);
+  }
+  // the dark highlight glides from the old stage button to the new one, then hands back to the button's own style
+  function slidePill(seg, from) {
+    const M = window.Motion;
+    const btn = seg.querySelector('[aria-pressed=true]');
+    if (!from || !btn || M.level() !== 'full') return;
+    const to = spot(btn);
+    const pill = h('span', { class: 'pill', 'aria-hidden': 'true' }, null, seg);
+    Object.assign(pill.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px` });
+    seg.classList.add('sliding');
+    const a = pill.animate([
+      { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`, width: `${from.width}px` },
+      { transform: 'none', width: `${to.width}px` },
+    ], { duration: 320, easing: M.ease.outCss });
+    const done = () => { pill.remove(); seg.classList.remove('sliding'); };
+    a.onfinish = done;
+    a.oncancel = done;
   }
 
   async function connectDb() {
@@ -185,8 +208,11 @@
     const row = h('div', { class: 'tabs-row' }, null, nav);
     for (const r of ROUTES) h('a', { href: '#' + r.id, 'data-route': r.id }, r.name, row);
   }
+  let lastRoute = null;
   function render() {
     const id = currentId();
+    const changed = id !== lastRoute;
+    lastRoute = id;
     const route = ROUTES.find((r) => r.id === id);
     const view = $('view');
     view.textContent = '';
@@ -206,6 +232,33 @@
     else heading = renderTopic(view, topic);
     heading.setAttribute('tabindex', '-1');
     heading.focus({ preventScroll: true });
+    if (!changed) return;
+    if (id === 'overview' && window.Motion.once('overview')) revealOverview(view);
+    else window.Motion.enter(view);
+  }
+
+  // first Overview visit: the chain boxes and arrows, then the weekly note, then the rest
+  function revealOverview(view) {
+    const M = window.Motion;
+    const chain = view.querySelector('.chain');
+    const story = [...chain.children, view.querySelector('.ret')].filter(Boolean);
+    M.enter(view.querySelector('h2'));
+    M.stagger(story, { step: 120 });
+    let t = story.length * 120;
+    const note = view.querySelector('.note');
+    if (note) {
+      M.enter(note, { delay: t, rise: 0 });
+      const items = [...note.querySelectorAll(':scope > h2, li, :scope > p:not(.qtext)')];
+      M.stagger(items, { start: t, step: 90 });
+      t += items.length * 90;
+      for (const e of note.querySelectorAll('.qtext, textarea, [role=status], .btn')) M.enter(e, { delay: t });
+      t += 90;
+    }
+    let after = false;
+    for (const e of view.children) {
+      if (after) M.enter(e, { delay: t });
+      if (e === note) after = true;
+    }
   }
 
   // ---- overview
@@ -351,12 +404,13 @@
     });
     topicCharts(view, topic);
     topicForecasts(view, topic);
+    const body = h('div', { class: 'stage-body' }, null, view);
     if (st === 1) {
-      topicGuided(view, topic);
-      h('p', { class: 'connects' }, topic.connects, view);
-      renderDoIt(view, topic);
-    } else if (st === 2) renderHints(view, topic);
-    else renderAnalyst(view, topic);
+      topicGuided(body, topic);
+      h('p', { class: 'connects' }, topic.connects, body);
+      renderDoIt(body, topic);
+    } else if (st === 2) renderHints(body, topic);
+    else renderAnalyst(body, topic);
     return h2;
   }
 
