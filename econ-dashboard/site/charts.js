@@ -195,13 +195,14 @@
     }
 
     // ---- motion state: first-visit reveal, and the stretch between ranges
-    let enterState = spec.enter && window.Motion && window.Motion.level() !== 'off' ? 'pending' : 'done';
+    // only at full motion; with reduced motion the page fade is enough (a later fade would blink a chart already shown)
+    let enterState = spec.enter && window.Motion && window.Motion.level() === 'full' ? 'pending' : 'done';
     let revealRect = null, barEls = [], lastDom = null, tw = null;
 
     function play() {
       if (enterState !== 'pending') return;
       const M = window.Motion;
-      if (M.level() !== 'full') { enterState = 'done'; draw(); M.enter(svg, { rise: 0 }); return; }
+      if (M.level() !== 'full') { enterState = 'done'; draw(); return; }
       enterState = 'running';
       const anims = [revealRect.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, easing: M.ease.inOutCss })];
       barEls.forEach((r, i) => anims.push(r.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],

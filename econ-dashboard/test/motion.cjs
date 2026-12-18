@@ -270,6 +270,15 @@ const checks = {
     expect(dim, 'the save status did not dim within 2.5 s');
     await ctx.close();
   },
+  async 'reduced motion: no chart blink on scroll'(b) {
+    const { ctx, page } = await open(b, 'jobs', { width: 400, height: 600, reduced: true });
+    await sleep(600);
+    await page.evaluate(() => document.querySelectorAll('.chart')[3].scrollIntoView());
+    await sleep(100);
+    const n = await page.evaluate(() => document.getAnimations().filter((a) => a.effect && a.effect.target && a.effect.target.closest('.chart')).length);
+    expect(n === 0, `${n} chart animations after scrolling with reduced motion`);
+    await ctx.close();
+  },
   async 'reduced motion is fades only'(b) {
     const ctx = await b.newContext({ viewport: { width: 1240, height: 900 }, reducedMotion: 'reduce' });
     await ctx.addInitScript(() => {
