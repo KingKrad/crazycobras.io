@@ -37,7 +37,7 @@ const fail = (m) => { failures.push(m); console.error('FAIL: ' + m); };
       page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 
       for (const route of routes) {
-        await page.goto(`${base}#${route}`);
+        await page.goto(`${base}?motion=off#${route}`);
         await page.reload();
         await page.waitForFunction(() => /Data as of/.test(document.getElementById('asof').textContent), null, { timeout: 15000 });
         await page.waitForTimeout(300);
@@ -65,7 +65,7 @@ const fail = (m) => { failures.push(m); console.error('FAIL: ' + m); };
 
       if (w === 400 && routes.includes('inflation')) {
         // stages: Hints, Analyst, then the notebook keeps what was written (database is absent locally)
-        await page.goto(`${base}#inflation`);
+        await page.goto(`${base}?motion=off#inflation`);
         await page.reload();
         await page.waitForFunction(() => /Data as of/.test(document.getElementById('asof').textContent), null, { timeout: 15000 });
         await page.waitForSelector('.banner', { timeout: 15000 }); // no database locally

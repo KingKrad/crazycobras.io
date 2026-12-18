@@ -120,7 +120,9 @@ footer details { margin-top: 8px; }
   :root { --gutter: 24px; }
   nav#tabs { position: sticky; top: 0; z-index: 5; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transform: none !important; transition-property: opacity !important; transition-duration: 160ms !important; }
+}
 
 /* phase 3 */
 h2.sub { font-size: 22px; margin: 28px 0 8px; }
