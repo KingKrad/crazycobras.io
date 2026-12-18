@@ -171,3 +171,11 @@ fieldset legend { font-weight: 500; padding: 0 4px; }
 .nb-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .nb-stage .seg { margin: 4px 0; }
 .nb-name { min-width: 190px; font-weight: 500; }
+
+/* motion touches */
+:root { --ok: light-dark(#1d7a3a, #5fd07f); --bad: light-dark(#b3261e, #ff8a80); }
+fieldset label.tint-ok { background: color-mix(in srgb, var(--ok) 22%, transparent); }
+fieldset label.tint-bad { background: color-mix(in srgb, var(--bad) 22%, transparent); }
+fieldset label { border-radius: 4px; }
+[role=status] { transition: color 400ms; }
+[role=status].lit { color: var(--ink); }

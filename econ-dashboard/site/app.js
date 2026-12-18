@@ -83,6 +83,14 @@
     progress.updatedAt = new Date().toISOString();
     return persist('progress/state', progress);
   }
+  function markStatus(el, saved) {
+    clearTimeout(el._dim);
+    el.classList.remove('dim');
+    el.classList.toggle('lit', saved);
+    if (!saved) return;
+    window.Motion.enter(el, { rise: 0, duration: 200 });
+    el._dim = setTimeout(() => { el.classList.remove('lit'); el.classList.add('dim'); }, 2000);
+  }
   const segFor = (id) => [...document.querySelectorAll('.seg')].find((g) => g.getAttribute('aria-label') === `${TOPIC_NAMES[id]} stage`);
   const spot = (b) => b && { left: b.offsetLeft, top: b.offsetTop, width: b.offsetWidth, height: b.offsetHeight };
   function setStage(id, stage) {
@@ -235,6 +243,19 @@
     if (!changed) return;
     if (id === 'overview' && window.Motion.once('overview')) revealOverview(view);
     else window.Motion.enter(view);
+    if (id === 'scorecard') growBars(view);
+  }
+
+  function growBars(view) {
+    const M = window.Motion;
+    if (M.level() !== 'full') return;
+    for (const sec of view.querySelectorAll('.sc-section')) {
+      sec.querySelectorAll('.sc-row').forEach((row, i) => {
+        for (const b of row.querySelectorAll('.track .bar')) {
+          b.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 600, delay: Math.min(300, i * 30), easing: M.ease.outCss, fill: 'backwards' });
+        }
+      });
+    }
   }
 
   // first Overview visit: the chain boxes and arrows, then the weekly note, then the rest
@@ -359,6 +380,7 @@
       else if (r === 'memory') { delete drafts['weekly-answer']; status.textContent = ' Kept until you close the page.'; }
       else if (r === 'toolong') status.textContent = ' Too long to save.';
       else status.textContent = ' Not saved. Try again.';
+      markStatus(status, r === 'saved' || r === 'memory');
     });
     if (note.feedback && note.feedback.text) {
       const fb = h('div', { class: 'feedback' }, null, box);
@@ -380,7 +402,7 @@
       h('p', null, text(c.body), card);
     });
     const step = () => (row.querySelector('.primer-card')?.getBoundingClientRect().width || 300) + 12;
-    const go = (dir) => row.scrollBy({ left: dir * step(), behavior: 'smooth' });
+    const go = (dir) => row.scrollBy({ left: dir * step(), behavior: window.Motion.level() === 'full' ? 'smooth' : 'auto' });
     const nav = h('div', { class: 'primer-nav' }, null, wrap);
     h('button', { type: 'button', class: 'btn plain' }, 'Previous', nav).addEventListener('click', () => go(-1));
     h('button', { type: 'button', class: 'btn plain' }, 'Next', nav).addEventListener('click', () => go(1));
@@ -474,6 +496,17 @@
     return `Latest: ${fmtU(m.last.value, m.units)} (${dateByFreq(m.last.date, m.freq)})`;
   }
 
+  // a fresh answer: feedback fades in; the picked option briefly shows green or red (not with reduced motion)
+  function flash(fb, lab, right) {
+    const M = window.Motion;
+    M.enter(fb);
+    if (M.level() !== 'full') return;
+    lab.classList.add(right ? 'tint-ok' : 'tint-bad');
+    const from = getComputedStyle(lab).backgroundColor;
+    lab.classList.remove('tint-ok', 'tint-bad');
+    lab.animate([{ backgroundColor: from }, { backgroundColor: 'transparent' }], { duration: 1000, easing: 'ease-out' });
+  }
+
   function renderHints(view, topic) {
     const weekOf = window.DATA.weekOf;
     const key = `h-${topic.id}-${weekOf}`;
@@ -483,6 +516,16 @@
     const guidedBox = h('div', { class: 'guided-after' }, null, view);
     const switchBox = h('div', null, null, view);
 
+    const unfold = () => {
+      const M = window.Motion;
+      if (M.level() !== 'full') { M.enter(guidedBox, { rise: 0 }); return; }
+      const h = guidedBox.scrollHeight;
+      guidedBox.style.overflow = 'hidden';
+      const a = guidedBox.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], { duration: 320, easing: M.ease.outCss });
+      const done = () => { guidedBox.style.overflow = ''; };
+      a.onfinish = done;
+      a.oncancel = done;
+    };
     const reveal = () => {
       guidedBox.textContent = '';
       h('h3', null, 'The explanation', guidedBox);
@@ -515,6 +558,7 @@
         saveProgress();
       }
       reveal();
+      unfold();
       offer();
     };
 
@@ -522,9 +566,10 @@
       const fs = h('fieldset', null, null, view);
       h('legend', null, q.q, fs);
       const fb = h('div', { role: 'status' }, null, null);
-      const radios = [];
+      const radios = [], labs = [];
       q.choices.forEach((c, ci) => {
         const lab = h('label', null, null, fs);
+        labs.push(lab);
         const r = h('input', { type: 'radio', name: `q-${topic.id}-${i}`, value: String(ci) }, null, lab);
         lab.append(c);
         radios.push(r);
@@ -538,6 +583,7 @@
         h('p', null, ci === right ? 'Right.' : `Not quite. The answer is ${q.choices[right]}.`, fb);
         h('p', null, q.why, fb);
         h('p', { class: 'muted' }, latestLine(q), fb);
+        if (fresh) flash(fb, labs[ci], ci === right);
         if (fresh) {
           picks[i] = ci;
           if (picks.every((p) => p !== null)) finish();
@@ -581,6 +627,7 @@
       else if (r === 'memory') { fields.forEach((f) => delete drafts[f.id]); status.textContent = ' Kept until you close the page.'; }
       else if (r === 'toolong') status.textContent = ' Too long to save.';
       else { status.textContent = ' Not saved. Retrying.'; retry = setTimeout(flush, 5000); }
+      markStatus(status, r === 'saved' || r === 'memory');
     };
     PROMPTS.forEach((p, i) => {
       const id = `an-${topic.id}-q${i + 1}`;
@@ -615,6 +662,7 @@
     b.style.background = color;
     b.style.width = w + '%';
     b.style.left = (value >= 0 ? 50 : 50 - w) + '%';
+    b.style.transformOrigin = value >= 0 ? 'left center' : 'right center'; // grows out from the zero line
   }
 
   function renderScorecard(view) {

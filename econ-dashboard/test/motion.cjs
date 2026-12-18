@@ -200,6 +200,93 @@ const checks = {
     expect(off === '0', `tooltip opacity ${off} after leaving`);
     await ctx.close();
   },
+  async 'hint feedback'(b) {
+    const { ctx, page } = await open(b, 'inflation');
+    await settle(page);
+    await page.click('.seg button:has-text("Hints")');
+    await settle(page);
+    await page.locator('fieldset').nth(0).locator('input[type=radio]').first().check();
+    const r = await page.evaluate(() => {
+      const anims = document.getAnimations().filter((a) => a.effect && a.effect.target);
+      return {
+        fb: anims.some((a) => a.effect.target.matches('fieldset [role=status]')),
+        tint: anims.some((a) => a.effect.target.matches('fieldset label') && a.effect.getKeyframes().some((k) => 'backgroundColor' in k)),
+      };
+    });
+    expect(r.fb, 'the answer feedback did not fade in');
+    expect(r.tint, 'the picked answer got no tint');
+    for (let i = 1; i < 3; i++) await page.locator('fieldset').nth(i).locator('input[type=radio]').first().check();
+    await settle(page);
+    await page.click('#tabs a[data-route=jobs]');
+    await heading(page, 'Jobs');
+    await settle(page);
+    await page.click('#tabs a[data-route=inflation]');
+    await heading(page, 'Inflation');
+    const n = await page.evaluate(() => document.getAnimations().filter((a) => a.effect && a.effect.target && a.effect.target.closest('fieldset, .guided-after')).length);
+    expect(n === 0, `${n} animations when answers are shown again`);
+    await ctx.close();
+  },
+  async 'explanation unfolds'(b) {
+    const { ctx, page } = await open(b, 'inflation');
+    await settle(page);
+    await page.click('.seg button:has-text("Hints")');
+    await settle(page);
+    for (let i = 0; i < 3; i++) await page.locator('fieldset').nth(i).locator('input[type=radio]').first().check();
+    const ok = await page.evaluate(() => document.getAnimations().some((a) => a.effect && a.effect.target && a.effect.target.matches('.guided-after') && a.effect.getKeyframes().some((k) => 'height' in k || 'clipPath' in k)));
+    expect(ok, 'the explanation did not unfold');
+    await settle(page);
+    const inline = await page.evaluate(() => document.querySelector('.guided-after').style.height);
+    expect(inline === '', `explanation left with a fixed height (${inline})`);
+    await ctx.close();
+  },
+  async 'scorecard bars grow'(b) {
+    const { ctx, page } = await open(b, 'scorecard');
+    const n = await page.evaluate(() => document.getAnimations().filter((a) => a.effect && a.effect.target && a.effect.target.matches('.track .bar') && /scaleX\(0\)/.test(String(a.effect.getKeyframes()[0].transform))).length);
+    expect(n > 0, 'no scorecard bar grew');
+    await settle(page);
+    const left = await page.evaluate(() => [...document.querySelectorAll('.track .bar')].filter((e) => getComputedStyle(e).transform !== 'none').length);
+    expect(left === 0, `${left} bars still transformed after settling`);
+    await ctx.close();
+  },
+  async 'saved dims'(b) {
+    const { ctx, page } = await open(b, 'jobs');
+    await settle(page);
+    await page.click('.seg button:has-text("Analyst")');
+    await settle(page);
+    await page.fill('#an-jobs-q1', 'Unemployment is close to normal.');
+    await page.waitForFunction(() => /Saved|Kept until/.test(document.querySelector('.stage-body p.status').textContent), null, { timeout: 5000 });
+    const dim = await page.waitForFunction(() => document.querySelector('.stage-body p.status').classList.contains('dim'), null, { timeout: 2600 }).then(() => true).catch(() => false);
+    expect(dim, 'the save status did not dim within 2.5 s');
+    await ctx.close();
+  },
+  async 'reduced motion is fades only'(b) {
+    const ctx = await b.newContext({ viewport: { width: 1240, height: 900 }, reducedMotion: 'reduce' });
+    await ctx.addInitScript(() => {
+      window.__anims = [];
+      const orig = Element.prototype.animate;
+      Element.prototype.animate = function (kf, opts) {
+        const props = new Set();
+        for (const k of Array.isArray(kf) ? kf : [kf]) for (const p of Object.keys(k)) props.add(p);
+        window.__anims.push({ props: [...props], duration: typeof opts === 'number' ? opts : (opts && opts.duration) || 0, cls: this.className && this.className.baseVal !== undefined ? this.className.baseVal : this.className });
+        return orig.call(this, kf, opts);
+      };
+    });
+    const page = await ctx.newPage();
+    await page.goto(`${base}#overview`);
+    await page.waitForFunction(() => /Data as of/.test(document.getElementById('asof').textContent), null, { timeout: 15000 });
+    for (const r of ['start', 'growth', 'jobs', 'fed', 'recession', 'consumers', 'markets', 'scorecard', 'notebook', 'inflation']) {
+      await page.click(`#tabs a[data-route=${r}]`);
+      await page.waitForFunction((id) => document.querySelector(`#tabs a[data-route=${id}]`).getAttribute('aria-current') === 'page', r);
+      await sleep(150);
+    }
+    await page.locator('.chart').first().locator('.ranges button').first().click();
+    await page.click('.seg button:has-text("Hints")');
+    await page.locator('fieldset').nth(0).locator('input[type=radio]').first().check();
+    await sleep(300);
+    const bad = await page.evaluate(() => window.__anims.filter((a) => a.props.some((p) => !['opacity', 'offset', 'easing', 'composite'].includes(p)) || a.duration > 160));
+    expect(!bad.length, `not fades only: ${JSON.stringify(bad.slice(0, 3))}`);
+    await ctx.close();
+  },
 };
 
 (async () => {
